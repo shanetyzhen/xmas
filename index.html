@@ -2224,7 +2224,7 @@ async function start(){
   let pid=""; if(h){ try{ pid=await sha12(h); }catch(e){} }
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
-  try{ const old=localStorage.getItem("xv26-code")||""; if(!(found.guest&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  try{ const old=localStorage.getItem("xv26-code")||""; if(!((found.guest||found.tester)&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
   me=found; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
