@@ -1159,7 +1159,8 @@ try{ if(!localStorage.getItem("xv26-litreset2")||(document.getElementById("dev")
 PEOPLE.forEach(p=>{ p.web=!!p.web||p.tag==="神秘網友"; p.note2=p.note2||"新年快樂。這句之後會換成我過年想對你說的話。"; p.lit=p.state==="lit"; if(!p.lit){ try{ if(localStorage.getItem("xv26-lit3-"+p.id)) p.lit=true; }catch(e){} } p.note=p.note||"謝謝你今年也在。這句之後會換成我親手寫給你的話。"; });
 const GUEST_P={"id":"0ece2784eec7","guest":true,"ig":"guest","tag":"Guest","hair":"twin","iris":"rings","mo":"open","wink":false,"gl":"none","weather":"snow","act":"book","pet":"bunny","wish":"luck","say":"Just visiting ✦","state":"sent","lit":true,"sl":"en","lang":"en","acc":COL["紫"],"note":"Thanks for visiting Xmas World. Every friend finds a handwritten note from me right here.","note2":"Happy New Year. Friends find a second note from me here.","web":false};
 const isGuest=()=>!!(me&&me.guest);
-function guestDemo(){ PEOPLE.forEach(p=>{ if(p.id==="fa01d76f29cf"||p.lit) return; const r=parseInt(p.id.slice(0,6),16)%10; if(r<4){ p.state="sent"; p.lit=true; } else if(r<7){ p.state="sent"; } }); } const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:null);
+function guestDemo(){ PEOPLE.forEach(p=>{ if(!("_g0" in p)) p._g0=[p.state,p.lit]; if(p.id==="fa01d76f29cf"||p.lit) return; const r=parseInt(p.id.slice(0,6),16)%10; if(r<4){ p.state="sent"; p.lit=true; } else if(r<7){ p.state="sent"; } }); }
+function guestUndo(){ PEOPLE.forEach(p=>{ if("_g0" in p){ [p.state,p.lit]=p._g0; delete p._g0; } }); } const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:null);
 let me=PEOPLE[0]; const GUIDE_MEM={};
 const isMy=p=>p.state==="pending"||!!p.hide;
 const petOf=(p)=>pet(p.pet==="self"?"mirror":p.pet,p.acc,{mascot:(L[p.lang]||L.zh).mascot,fig:{hair:p.hair,iris:p.iris,mo:p.mo,gl:p.gl||"none"}});
@@ -2221,7 +2222,7 @@ async function start(){
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
   try{ const old=localStorage.getItem("xv26-code")||""; if(!(found.guest&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  me=found; if(me.guest) guestDemo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
+  me=found; if(me.guest) guestDemo(); else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
   renderIntro(); show("intro"); tick(); arm();
