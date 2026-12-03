@@ -218,7 +218,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* gifts */
 #gsheet,#wsheet{position:absolute;inset:0;z-index:92;pointer-events:none}#wsheet.on{pointer-events:auto}#wsheet.on .gx-dim{opacity:1}#wsheet.on .gx-sheet{transform:none}
 .gborig{font-size:12px;line-height:1.6;color:#8E8F98;text-align:center;margin-top:4px;max-height:5em;overflow:hidden;white-space:pre-line}
-.mtr{position:absolute;left:50%;top:126px;translate:-50% 0;padding:4px 12px!important;border-radius:999px;border:1px solid rgba(160,132,79,.5)!important;font-size:11px;letter-spacing:.05em;color:#A0844F;z-index:3}.mtr.on{background:var(--gl)!important;color:#24262D}
+.mtr{position:absolute;left:50%;top:131px;translate:-50% 0;padding:4px 12px!important;border-radius:999px;border:1px solid rgba(160,132,79,.5)!important;font-size:11px;letter-spacing:.05em;color:#A0844F;z-index:3}.wsc .mtr{font-size:11px}.mtr.on{background:var(--gl)!important;color:#24262D}
 .mpop{position:absolute;left:50%;top:300px;translate:-50% 0;width:250px;z-index:5;opacity:0;scale:.8;pointer-events:none;transition:opacity .25s,scale .3s cubic-bezier(.2,1,.3,1)}.mpop.on{opacity:1;scale:1;pointer-events:auto}.mpc{background:rgba(255,243,214,.98);border:1px solid var(--gl2);border-radius:14px;padding:16px 18px;color:#5A4521;font-size:15px;line-height:1.6;text-align:center;box-shadow:0 12px 30px rgba(90,69,33,.25),0 0 16px rgba(227,184,106,.4);word-break:break-word}
 .mdots{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:9px}.mdots i{width:6px;height:6px;border-radius:50%;background:rgba(160,132,79,.35);cursor:pointer;transition:background .3s,transform .3s}.mdots i.on{background:var(--gl2);transform:scale(1.25);box-shadow:0 0 6px var(--gl2)}
 .wf-n{text-align:right;font-size:11px;color:#8E8F98;margin-top:5px;font-family:var(--disp)}
@@ -1157,8 +1157,9 @@ const PEOPLE=[
 ];
 try{ if(!localStorage.getItem("xv26-litreset2")||(document.getElementById("dev")&&!localStorage.getItem("xv26-litreset3"))){ try{ localStorage.setItem("xv26-litreset3","1"); }catch(e){} for(let i=localStorage.length-1;i>=0;i--){ const k=localStorage.key(i); if(k&&k.startsWith("xv26-lit3-")&&k!=="xv26-lit3-fa01d76f29cf") localStorage.removeItem(k); } localStorage.setItem("xv26-litreset2","1"); } }catch(e){}
 PEOPLE.forEach(p=>{ p.web=!!p.web||p.tag==="神秘網友"; p.note2=p.note2||"新年快樂。這句之後會換成我過年想對你說的話。"; p.lit=p.state==="lit"; if(!p.lit){ try{ if(localStorage.getItem("xv26-lit3-"+p.id)) p.lit=true; }catch(e){} } p.note=p.note||"謝謝你今年也在。這句之後會換成我親手寫給你的話。"; });
-const GUEST_P={"id":"0ece2784eec7","guest":true,"ig":"guest","tag":"Guest","hair":"pony","iris":"star","mo":"smile","wink":false,"gl":"none","weather":"snow","act":"book","pet":"penguin","wish":"luck","say":"Just visiting ✦","state":"sent","lit":true,"sl":"en","lang":"en","acc":COL["綠"],"note":"Thanks for visiting Xmas World. Every friend finds a handwritten note from me right here.","note2":"Happy New Year. Friends find a second note from me here.","web":false};
-const isGuest=()=>!!(me&&me.guest); const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:null);
+const GUEST_P={"id":"0ece2784eec7","guest":true,"ig":"guest","tag":"Guest","hair":"twin","iris":"rings","mo":"open","wink":false,"gl":"none","weather":"snow","act":"book","pet":"bunny","wish":"luck","say":"Just visiting ✦","state":"sent","lit":true,"sl":"en","lang":"en","acc":COL["紫"],"note":"Thanks for visiting Xmas World. Every friend finds a handwritten note from me right here.","note2":"Happy New Year. Friends find a second note from me here.","web":false};
+const isGuest=()=>!!(me&&me.guest);
+function guestDemo(){ PEOPLE.forEach(p=>{ if(p.id==="fa01d76f29cf"||p.lit) return; const r=parseInt(p.id.slice(0,6),16)%10; if(r<4){ p.state="sent"; p.lit=true; } else if(r<7){ p.state="sent"; } }); } const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:null);
 let me=PEOPLE[0]; const GUIDE_MEM={};
 const isMy=p=>p.state==="pending"||!!p.hide;
 const petOf=(p)=>pet(p.pet==="self"?"mirror":p.pet,p.acc,{mascot:(L[p.lang]||L.zh).mascot,fig:{hair:p.hair,iris:p.iris,mo:p.mo,gl:p.gl||"none"}});
@@ -1493,7 +1494,7 @@ const WS_TR = {
   plazaSub:"Tous ensemble à minuit le 31", sameCat:{weather:"Même météo",acc:"Même couleur",pet:"Même compagnon",wish:"Même vœu"},
   sameLine:{weather:(n,v)=>`${n} personnes ont aussi choisi « ${v} » cette année`,acc:(n)=>`${n} personnes ont choisi la même couleur que toi`,pet:(n,v)=>`${n} personnes ont aussi emmené ${v}`,wish:(n,v)=>`${n} personnes veulent aussi « ${v} » en 2027`},
   sameNone:"Personne ne te ressemble encore aujourd'hui, reviens demain", sameHint:"Choisis-en un pour voir qui te ressemble", you:"Toi",
-  msgHint:"Un arbre anonyme : touche en bas pour accrocher un vœu ou un mot", hang:"Accrocher le mien", formSoon:"Le formulaire arrive bientôt", from:"FROM", anon:"Anonyme",
+  msgHint:"Anonyme. Accroche un mot en bas", hang:"Accrocher le mien", formSoon:"Le formulaire arrive bientôt", from:"FROM", anon:"Anonyme",
   boothSolo:"Tu es seul ✦ appuie sur SWAP pour inviter quelqu'un", swapTitle:"Prendre une photo ensemble", picked:(n)=>`${n} / 3 choisis`, done:"OK", search:"Chercher un pseudo",
   tabSame:"Comme toi", tabAll:"Tous", maxThree:"3 personnes maximum", withPhoto:"Photo ensemble", frame:"Cadre", tone:"Ton", white:"Blanc", black:"Noir", color:"Couleur", mono:"N&B",
   retake:"Reprendre", saveImg:"Enregistrer l'image", capTitle:"Le toi de 2026 a écrit un mot pour le toi de 2027", capDays:(d)=>`${d}`, capDaysUnit:"jours avant l'ouverture",
@@ -1509,7 +1510,7 @@ const WS_TR = {
   plazaSub:"大晦日 0:00 にみんなで", sameCat:{weather:"同じ天気",acc:"同じ色",pet:"同じ相棒",wish:"同じ願い"},
   sameLine:{weather:(n,v)=>`${n} 人も今年は「${v}」`,acc:(n)=>`${n} 人があなたと同じ色を選んだ`,pet:(n,v)=>`${n} 人も${v}を連れてきた`,wish:(n,v)=>`${n} 人も 2027 は「${v}」がほしい`},
   sameNone:"今日はまだ同じ人がいないよ、また明日見てみて", sameHint:"ひとつ選んで、誰が同じか見てみよう", you:"あなた",
-  msgHint:"匿名の木。下をタップして、願いごとや伝えたいことを掛けよう", hang:"わたしも掛ける", formSoon:"メッセージフォームはもうすぐ", from:"FROM", anon:"匿名",
+  msgHint:"匿名の木。下から願いごとを掛けよう", hang:"わたしも掛ける", formSoon:"メッセージフォームはもうすぐ", from:"FROM", anon:"匿名",
   boothSolo:"今はあなただけ ✦ SWAP で誰かと一緒に撮ろう", swapTitle:"一緒に撮る人を選ぶ", picked:(n)=>`${n} / 3 選択中`, done:"完了", search:"ニックネームで検索",
   tabSame:"同じ人", tabAll:"全員", maxThree:"最大 3 人まで", withPhoto:"一緒に撮る", frame:"フレーム", tone:"トーン", white:"白", black:"黒", color:"カラー", mono:"モノクロ",
   retake:"撮り直す", saveImg:"画像を保存", capTitle:"2026 のあなたが、2027 の自分にひとこと書いた", capDays:(d)=>`${d}`, capDaysUnit:"日後に開く",
@@ -1525,7 +1526,7 @@ const WS_TR = {
   plazaSub:"Together at midnight on NYE", sameCat:{weather:"Same weather",acc:"Same colour",pet:"Same buddy",wish:"Same wish"},
   sameLine:{weather:(n,v)=>`${n} people were also "${v}" this year`,acc:(n)=>`${n} people picked the same colour as you`,pet:(n,v)=>`${n} people also brought ${v}`,wish:(n,v)=>`${n} people also want "${v}" in 2027`},
   sameNone:"No one matches you yet today, check again tomorrow", sameHint:"Pick one to see who's like you", you:"You",
-  msgHint:"An anonymous tree. Tap below to hang a wish or anything you want to say", hang:"Hang one too", formSoon:"The message form is almost ready", from:"FROM", anon:"Anonymous",
+  msgHint:"Anonymous. Tap below to hang a note", hang:"Hang one too", formSoon:"The message form is almost ready", from:"FROM", anon:"Anonymous",
   boothSolo:"It's just you ✦ tap SWAP to invite someone", swapTitle:"Pick who to shoot with", picked:(n)=>`${n} / 3 picked`, done:"Done", search:"Search nickname",
   tabSame:"Like you", tabAll:"All", maxThree:"Up to 3 people", withPhoto:"Take a photo", frame:"Frame", tone:"Tone", white:"White", black:"Black", color:"Colour", mono:"B&W",
   retake:"Retake", saveImg:"Save image", capTitle:"You in 2026 wrote a line to you in 2027", capDays:(d)=>`${d}`, capDaysUnit:"days until it opens",
@@ -2219,8 +2220,8 @@ async function start(){
   let pid=""; if(h){ try{ pid=await sha12(h); }catch(e){} }
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
-  try{ localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  me=found; villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
+  try{ const old=localStorage.getItem("xv26-code")||""; if(!(found.guest&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  me=found; if(me.guest) guestDemo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
   renderIntro(); show("intro"); tick(); arm();
