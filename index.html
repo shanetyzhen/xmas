@@ -556,7 +556,7 @@ b,strong{font-weight:500}
 #maker .mgrid button{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;color:#C9C8C2;font:inherit;font-size:11px;letter-spacing:.04em;line-height:1.3}
 #maker .mgrid button.on{border-color:var(--gl);box-shadow:0 0 10px rgba(227,184,106,.45);color:#F2F0EA}
 #maker .mgrid button svg{width:112%;height:112%;flex:none}
-#maker .mgrid button.pt svg{width:86%;height:86%}
+#maker .mgrid button.pt svg{width:86%;height:86%}#maker .mgrid button svg.wx{width:66%;height:66%}
 #maker .mgrid button i{width:58%;height:58%;border-radius:50%;box-shadow:inset 0 -4px 8px rgba(0,0,0,.25),0 0 0 2px rgba(255,255,255,.2)}
 #maker .mdots{position:absolute;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.3em;color:#8E8F98}
 #maker .mbar{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:10px}
@@ -576,8 +576,18 @@ b,strong{font-weight:500}
 #maker .mtext button{font:inherit;font-size:12px;color:#C9C8C2;letter-spacing:.08em;background:none;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,221,176,.6)}
 #village .vtnav{position:absolute;left:0;right:0;top:calc(6% + 2px);display:flex;justify-content:space-between;padding:0 14px;z-index:7;pointer-events:none}
 #village .vtnav button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--gl);display:flex;align-items:center;justify-content:center;color:#F2F0EA;font-size:15px;background:rgba(36,38,45,.8);padding:0;font-family:inherit}
-#village .vtdots{text-align:center;font-size:9px;letter-spacing:.5em;color:#8E8F98;margin:-6px 0 6px}
+#village .vtdots{display:flex;justify-content:center;gap:2px;margin:-8px 0 4px}
+#village .vtdots button{background:none;border:0;padding:4px 6px;font-size:9px;color:#8E8F98;font-family:inherit;line-height:1}
 #village .vtdots b{color:var(--gl);font-weight:400}
+#village .scroll{touch-action:pan-y}
+#village .vthint{position:absolute;left:50%;top:44%;translate:-50% 0;z-index:20;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(36,38,45,.82);border:1px solid rgba(243,221,176,.45);color:#F2F0EA;font-size:12.5px;letter-spacing:.1em;white-space:nowrap;pointer-events:none;animation:vthint 3.6s ease both;backdrop-filter:blur(4px)}
+#village .vthint .vtarr{color:var(--gl);font-size:15px;animation:vtarr 1.2s ease-in-out infinite}
+#village .vthint .vtarr:first-child{animation-name:vtarrL}
+@keyframes vthint{0%{opacity:0;transform:translateY(6px)}12%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
+@keyframes vtarr{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes vtarrL{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+.tree2.vtnudge{animation:vtnudge 1.8s ease-in-out .3s 1}
+@keyframes vtnudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-22px)}65%{transform:translateX(14px)}}
 #village .vtempty{text-align:center;font-size:12px;color:#A3A3AB;letter-spacing:.08em;margin:10px 0 0}
 </style></head><body>
 <div id="app">
@@ -1209,9 +1219,13 @@ function guestDemo(){ PEOPLE.forEach(p=>{ if(!("_g0" in p)) p._g0=[p.state,p.lit
 function guestUndo(){ PEOPLE.forEach(p=>{ if("_g0" in p){ [p.state,p.lit]=p._g0; delete p._g0; } }); const k=PEOPLE.indexOf(TESTER_P); if(k>=0) PEOPLE.splice(k,1); } const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:id===TESTER_P.id?TESTER_P:null);
 
 /* ===== netizens: self-made characters on three trees ===== */
-const TREES=[{k:"friends",n:"好朋朋樹"},{k:"new",n:"新來的樹"},{k:"net",n:"網友樹"}];
-const treeOf=p=>!p.net?"friends":p.tree==="好朋朋樹"?"friends":p.tree==="新來的樹"?"new":"net";
-let VT=0;
+const TREES=[{k:"friends",n:"好朋朋樹"},{k:"new",n:"新朋朋樹"},{k:"net",n:"網友之樹"}];
+let VT_DRAG=0, VT_GO=null;
+document.addEventListener("keydown",e=>{ const v=document.getElementById("village"); if(!VT_GO||!v||!v.classList.contains("on")) return; if(e.key==="ArrowRight") VT_GO(1,1); else if(e.key==="ArrowLeft") VT_GO(-1,-1); });
+const treeOf=p=>!p.net?"friends":p.tree==="好朋朋樹"?"friends":(p.tree==="新朋朋樹"||p.tree==="新來的樹")?"new":"net";
+let VK="friends";
+const visTrees=()=>TREES.filter(t=>t.k!=="new"||PEOPLE.some(p=>treeOf(p)==="new"));
+const curTree=()=>{ const v=visTrees(); return v.find(t=>t.k===VK)||v[0]; };
 const NET_NOTE="歡迎來到聖誕世界 ✦ 謝謝你來玩，祝你有一個溫暖的聖誕節。", NET_NOTE2="新年快樂 ✦ 謝謝你今年來過聖誕世界。";
 const NET_PETS=["cat","dog","bunny","penguin","snowman"], NET_WS=["sun","rainbow","snow","storm","fog"], NET_WI=["luck","money","love","health","adventure","rest","study"], NET_ACTS=["sleep","book","game","food","travel","tv"];
 function netClean(d){ if(!d||typeof d!=="object") return null; const tag=String(d.tag||"").replace(/\s+/g," ").trim().slice(0,10); if(!tag) return null;
@@ -1352,8 +1366,8 @@ function bigCount(){ const left=NY-now(), big=$("#big");
   if(left>0&&left<=10000){ const n=String(Math.ceil(left/1000)); if(big.dataset.n!==n){ big.dataset.n=n; big.textContent=n; big.className=""; void big.offsetWidth; big.className="on"; tone(n==="1"?880:660,0,.14,"sine",.08); } }
   else if(left<=0&&left>-3000){ if(big.dataset.n!=="go"){ big.dataset.n="go"; big.textContent="2027"; big.className=""; void big.offsetWidth; big.className="on go"; tick(); } }
   else if(big.dataset.n){ big.dataset.n=""; big.className=""; } }
-function progText(L_){ if(!L_.length) return "0 位住在這棵樹"; const litN=L_.filter(p=>p.lit).length, ny=now()>=NY; if(TREES[VT].k!=="friends") return `${L_.length} 位住在這棵樹 ✦`; return litN===L_.length?(ny?T().progAllNY:T().progAll):T().prog(litN,L_.length); }
-function progUpd(){ const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE.filter(p=>treeOf(p)===TREES[VT].k), litN=L_.filter(p=>p.lit).length, allLit=L_.length>0&&litN===L_.length, ny=now()>=NY; const t=progText(L_); if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
+function progText(L_){ if(!L_.length) return "0 位住在這棵樹"; const litN=L_.filter(p=>p.lit).length, ny=now()>=NY; if(curTree().k!=="friends") return `${L_.length} 位住在這棵樹 ✦`; return litN===L_.length?(ny?T().progAllNY:T().progAll):T().prog(litN,L_.length); }
+function progUpd(){ const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE.filter(p=>treeOf(p)===curTree().k), litN=L_.filter(p=>p.lit).length, allLit=L_.length>0&&litN===L_.length, ny=now()>=NY; const t=progText(L_); if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
 function tickText(){ bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>el.innerHTML=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027")); }
 
 /* intro: own bauble, power on, burst */
@@ -1396,12 +1410,12 @@ let villageBuilt=false;
 function buildVillage(){
   if(villageBuilt) return; villageBuilt=true;
   /* stacked cone layers, pointed on top, each with a rounded glowing rim */
-  const pattern=[[1,2,3],[2,3,4]], rest=[3,4,5]; let i=0, t=0; const tiers=[]; const TR=TREES[VT], LIST=PEOPLE.filter(p=>treeOf(p)===TR.k);
+  const pattern=[[1,2,3],[2,3,4]], rest=[3,4,5]; let i=0, t=0; const tiers=[]; const TR=curTree(), VIS=visTrees(), VI=VIS.indexOf(TR), LIST=PEOPLE.filter(p=>treeOf(p)===TR.k), EVERY=PEOPLE.length>0&&PEOPLE.every(p=>p.lit);
   while(i<LIST.length){ const shape=pattern[t]||rest; const rows=shape.map(n=>{const r=LIST.slice(i,i+n).map(d=>({d,idx:PEOPLE.indexOf(d)})); i+=n; return r;}).filter(r=>r.length); tiers.push({rows,shape}); t++; }
   let selfLight=false;
   if(!me.lit){ me.lit=true; selfLight=true; try{ if(!document.getElementById("dev")||me.id==="fa01d76f29cf") localStorage.setItem("xv26-lit3-"+me.id,"1"); }catch(e){} }
   const litN=LIST.filter(p=>p.lit).length, allLit=LIST.length>0&&litN===LIST.length, fr=TR.k==="friends";
-  const progHTML=`<div class="prog"><div class="pt">${progText(LIST)}</div><div class="pb"><i style="width:${(LIST.length?litN/LIST.length*100:0).toFixed(1)}%"></i></div>${allLit||!fr||!LIST.length?"":`<div class="ph">${now()>=NY?T().progHint.split(" ✦")[0]:T().progHint}</div>`}</div><div class="vtdots">${TREES.map((x,k)=>k===VT?"<b>●</b>":"○").join(" ")}</div>${LIST.length?"":`<div class="vtempty">這棵樹還在等第一個人</div>`}`;
+  const progHTML=`<div class="prog"><div class="pt">${progText(LIST)}</div><div class="pb"><i style="width:${(LIST.length?litN/LIST.length*100:0).toFixed(1)}%"></i></div>${allLit||!fr||!LIST.length?"":`<div class="ph">${now()>=NY?T().progHint.split(" ✦")[0]:T().progHint}</div>`}</div>${VIS.length>1?`<div class="vtdots">${VIS.map((x,k)=>`<button data-k="${x.k}" aria-label="${x.n}">${k===VI?"<b>●</b>":"○"}</button>`).join("")}</div>`:""}${LIST.length?"":`<div class="vtempty">這棵樹還在等第一個人</div>`}`;
   const ball=({d,idx})=>`<div class="o2${d===me?" mine":""}${isMy(d)&&d!==me?" pend":""}${d.lit?" glow":""}" data-i="${idx}">${baubleSVG(d,{lite:true,self:d===me,mine:d===me})}<span class="nm">${isMy(d)&&d!==me?T().mystery:(d.id===SELF_ID?HOSTSTAR:"")+esc(d.tag)}</span></div>`;
   const tiersHTML=tiers.map((T_,ti)=>{ const wt=ti===0?0:Math.max(8,(T_.shape[0]-.9)/5.6*100), wb=Math.min(100,(T_.shape[Math.min(2,T_.rows.length-1)]+1)/5.6*100), id="tg"+ti;
     const L_=50-wb/2, Rr=50+wb/2, arc=`M${L_} 86 A${wb/2} 14 0 0 0 ${Rr} 86`;
@@ -1409,8 +1423,8 @@ function buildVillage(){
       <path d="M${50-wt/2} 0 L${50+wt/2} 0 L${Rr} 86 A${wb/2} 14 0 0 1 ${L_} 86 Z" fill="url(#${id})"/>
       <path class="rim" d="${arc}" fill="none" stroke="#FFF3DD" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>${
       T_.rows.map(r=>`<div class="trow">${r.map(ball).join("")}</div>`).join("")}</div>`; }).join("");
-  $("#village").innerHTML=`<div class="head"><div class="cap">XMAS FOREST · ${VT+1} / ${TREES.length}</div><div class="name">${TR.n}</div></div><div class="vtnav"><button class="vtp" aria-label="上一棵樹">‹</button><button class="vtn" aria-label="下一棵樹">›</button></div>${cdsHTML()}
-    <div class="scroll">${progHTML}<div class="tree2${allLit?" alllit":""}"><svg class="tstar" viewBox="-30 -30 60 60"><defs><radialGradient id="vsg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="${GL}" stop-opacity=".6"/><stop offset="1" stop-color="${GL2}" stop-opacity="0"/></radialGradient></defs><g class="rays">${[...Array(12)].map((_,k)=>{const a=k*30*Math.PI/180, r0=17, r1=k%2?24:30; return `<line x1="${(Math.cos(a)*r0).toFixed(1)}" y1="${(Math.sin(a)*r0).toFixed(1)}" x2="${(Math.cos(a)*r1).toFixed(1)}" y2="${(Math.sin(a)*r1).toFixed(1)}" stroke="${GL}" stroke-width="${k%2?.8:1.2}" stroke-linecap="round"/>`}).join("")}</g><circle class="sglow" r="28" fill="url(#vsg)"/><path class="tw" d="${star4p(0,0,15)}" fill="#fff" stroke="${GL}" stroke-width="1.2"/></svg>
+  $("#village").innerHTML=`<div class="head"><div class="cap">XMAS FOREST · ${VI+1} / ${VIS.length}</div><div class="name vtname">${TR.n}</div></div>${cdsHTML()}
+    <div class="scroll">${progHTML}<div class="tree2${EVERY?" alllit":""}"><svg class="tstar" viewBox="-30 -30 60 60"><defs><radialGradient id="vsg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="${GL}" stop-opacity=".6"/><stop offset="1" stop-color="${GL2}" stop-opacity="0"/></radialGradient></defs><g class="rays">${[...Array(12)].map((_,k)=>{const a=k*30*Math.PI/180, r0=17, r1=k%2?24:30; return `<line x1="${(Math.cos(a)*r0).toFixed(1)}" y1="${(Math.sin(a)*r0).toFixed(1)}" x2="${(Math.cos(a)*r1).toFixed(1)}" y2="${(Math.sin(a)*r1).toFixed(1)}" stroke="${GL}" stroke-width="${k%2?.8:1.2}" stroke-linecap="round"/>`}).join("")}</g><circle class="sglow" r="28" fill="url(#vsg)"/><path class="tw" d="${star4p(0,0,15)}" fill="#fff" stroke="${GL}" stroke-width="1.2"/></svg>
       ${tiersHTML}<div class="base"><i></i></div></div></div>
     <div class="actions solid"><button id="toHome">${WS.world}</button><button id="findMe">${isGuest()?WS.myRoom:T().findMe}</button></div>`;
   const token=buildVillage.token=(buildVillage.token||0)+1;
@@ -1418,10 +1432,22 @@ function buildVillage(){
   document.querySelectorAll("#village .tier").forEach(el=>io.observe(el));
   setTimeout(()=>upgradeHQ(token),60); decorateVillage();
   $("#toHome").addEventListener("click",()=>openWorld());
-  const goTree=k=>{ VT=(k+TREES.length)%TREES.length; villageBuilt=false; buildVillage(); requestAnimationFrame(fixTops); sBlip(); };
-  $("#village .vtp").addEventListener("click",()=>goTree(VT-1)); $("#village .vtn").addEventListener("click",()=>goTree(VT+1));
-  { const sc=$("#village .scroll"); let x0=null,y0=0; sc.addEventListener("touchstart",e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true}); sc.addEventListener("touchend",e=>{ if(x0===null) return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null; if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5) goTree(VT+(dx<0?1:-1)); },{passive:true}); }
-  $("#findMe").addEventListener("click",()=>{ if(isGuest()){ sBlip(); show("home"); return; } const mt=TREES.findIndex(t=>t.k===treeOf(me)); if(mt>=0&&mt!==VT){ goTree(mt); setTimeout(()=>{ const m2=$("#village .o2.mine"); if(m2){ m2.scrollIntoView({block:"center",behavior:"smooth"}); m2.classList.add("ping"); } },400); return; } const mine=$("#village .o2.mine"); if(!mine) return; mine.scrollIntoView({block:"center",behavior:"smooth"}); mine.classList.remove("ping"); void mine.offsetWidth; mine.classList.add("ping"); sBlip(); });
+  const goTree=(k,dir)=>{ const v=visTrees(); if(v.length<2) return; const i=((v.findIndex(t=>t.k===curTree().k)+k)%v.length+v.length)%v.length; VK=v[i].k; villageBuilt=false; buildVillage(); requestAnimationFrame(fixTops); sBlip();
+    const ins=["#village .tree2","#village .vtname","#village .prog"].map(q=>$(q)).filter(Boolean); ins.forEach(e=>{ e.style.transition="none"; e.style.transform=`translateX(${dir>0?70:-70}px)`; e.style.opacity="0"; }); requestAnimationFrame(()=>requestAnimationFrame(()=>ins.forEach(e=>{ e.style.transition="transform .42s cubic-bezier(.2,.8,.2,1),opacity .42s ease"; e.style.transform=""; e.style.opacity=""; }))); };
+  VT_GO=goTree;
+  $("#village").querySelectorAll(".vtdots button").forEach(b=>b.addEventListener("click",()=>{ const v=visTrees(), a=v.findIndex(t=>t.k===curTree().k), z=v.findIndex(t=>t.k===b.dataset.k); if(z!==a) goTree(z-a,z>a?1:-1); }));
+  { const sc=$("#village .scroll"); let x0=null,y0=0,drag=false,pid=null; const moving=()=>["#village .tree2","#village .vtname"].map(q=>$(q)).filter(Boolean);
+    sc.addEventListener("pointerdown",e=>{ if(visTrees().length<2) return; x0=e.clientX; y0=e.clientY; drag=false; pid=e.pointerId; });
+    sc.addEventListener("pointermove",e=>{ if(x0===null||e.pointerId!==pid) return; const dx=e.clientX-x0, dy=e.clientY-y0;
+      if(!drag){ if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){ drag=true; try{ sc.setPointerCapture(pid); }catch(_){} } else if(Math.abs(dy)>12){ x0=null; return; } else return; }
+      moving().forEach(m=>{ m.style.transition="none"; m.style.transform=`translateX(${dx*.75}px)`; m.style.opacity=String(Math.max(.25,1-Math.abs(dx)/420)); }); });
+    const end=e=>{ if(x0===null) return; const dx=e.clientX-x0; x0=null; if(!drag) return; VT_DRAG=Date.now(); const ms=moving();
+      if(Math.abs(dx)>64){ const dir=dx<0?1:-1; ms.forEach(m=>{ m.style.transition="transform .2s ease-in,opacity .2s ease-in"; m.style.transform=`translateX(${dx<0?-160:160}px)`; m.style.opacity="0"; }); setTimeout(()=>goTree(dir,dir),190); }
+      else ms.forEach(m=>{ m.style.transition="transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s"; m.style.transform=""; m.style.opacity=""; }); };
+    sc.addEventListener("pointerup",end); sc.addEventListener("pointercancel",end);
+    sc.addEventListener("click",e=>{ if(Date.now()-VT_DRAG<350){ e.stopPropagation(); e.preventDefault(); } },true); }
+  if(visTrees().length>1){ let seen=false; try{ seen=!!localStorage.getItem("xv26-swipehint"); }catch(_){} if(!seen){ try{ localStorage.setItem("xv26-swipehint","1"); }catch(_){} setTimeout(()=>{ const v=$("#village"); if(!v||!v.classList.contains("on")) { try{ localStorage.removeItem("xv26-swipehint"); }catch(_){} return; } const h=document.createElement("div"); h.className="vthint"; h.innerHTML=`<span class="vtarr">‹</span><span>左右滑動，看看其他樹</span><span class="vtarr">›</span>`; v.appendChild(h); const t2=$("#village .tree2"); if(t2) t2.classList.add("vtnudge"); setTimeout(()=>{ h.remove(); if(t2) t2.classList.remove("vtnudge"); },3600); },900); } }
+  $("#findMe").addEventListener("click",()=>{ if(isGuest()){ sBlip(); show("home"); return; } const v=visTrees(), mt=v.findIndex(t=>t.k===treeOf(me)), ct=v.findIndex(t=>t.k===curTree().k); if(mt>=0&&mt!==ct){ goTree(mt-ct,mt>ct?1:-1); setTimeout(()=>{ const m2=$("#village .o2.mine"); if(m2){ m2.scrollIntoView({block:"center",behavior:"smooth"}); m2.classList.add("ping"); } },400); return; } const mine=$("#village .o2.mine"); if(!mine) return; mine.scrollIntoView({block:"center",behavior:"smooth"}); mine.classList.remove("ping"); void mine.offsetWidth; mine.classList.add("ping"); sBlip(); });
   $("#village .scroll").addEventListener("click",(e)=>{ const el=e.target.closest(".o2"); if(!el) return; const d=PEOPLE[+el.dataset.i];
     if(d===me){
       if(d.lit&&!el.classList.contains("got")){ gotFlash(el,d.web?T().litMine:T().gotCard,true); }
@@ -2301,10 +2327,10 @@ async function start(){
   me=found; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
-  VT=Math.max(0,TREES.findIndex(t=>t.k===treeOf(me)));
+  VK=treeOf(me);
   renderIntro(); show("intro"); tick(); arm();
 }
-function netEnter(p,ev,dest){ me=p; guestUndo(); VT=Math.max(0,TREES.findIndex(t=>t.k===treeOf(me))); villageBuilt=false; lastMode=""; logEv(me.id,ev);
+function netEnter(p,ev,dest){ me=p; guestUndo(); VK=treeOf(me); villageBuilt=false; lastMode=""; logEv(me.id,ev);
   if(dest==="world"){ tick(); arm(); openWorld(); } else if(dest==="home"){ tick(); arm(); renderHome(true); show("home"); } else { renderIntro(); show("intro"); tick(); arm(); } }
 
 /* ===== maker: netizens build their own character ===== */
@@ -2314,7 +2340,7 @@ function openMaker(){ if(!MK.d){ const r=a=>a[Math.floor(Math.random()*a.length)
 function mkFig(o){ return Object.assign({},MK.d,o||{},{gl:"none",wink:false}); }
 function renderMaker(){ const v=$("#maker"), d=MK.d;
   if(MK.step===1){
-    const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,pet(k,d.acc)]):NET_WS.map(k=>[k,esc(L.zh.weather[k])]);
+    const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,pet(k,d.acc)]):NET_WS.map(k=>[k,`<svg viewBox="-15 -15 30 30" class="wx">${weatherIcon(k)}</svg>`]);
     const cur=d[MK.tab];
     v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">捏一個你的小人</div></div>
       <div class="mpv" style="top:116px;width:200px;height:200px">${bustSVG(mkFig())}</div>
@@ -2336,7 +2362,7 @@ function renderMaker(){ const v=$("#maker"), d=MK.d;
       <div class="mta" style="top:316px"><textarea maxlength="40" placeholder="可以不寫">${esc(d.say)}</textarea><small>${[...d.say].length} / 40</small></div>
       <div class="mlbl" style="top:436px">2027 想要的祝福</div>
       <div class="mchips" style="top:456px">${NET_WI.map(k=>`<button data-w="${k}" class="${k===d.wish?"on":""}">${esc(L.zh.wishName[k])}</button>`).join("")}</div>
-      <div class="mnote" style="top:578px">送出後你的小人會住進網友樹<br>暱稱和這句話大家都看得到</div>
+      <div class="mnote" style="top:578px">送出後你的小人會住進網友之樹<br>暱稱和這句話大家都看得到</div>
       <div class="mdots" style="top:676px">○ ○ ●</div>
       <div class="mbar"><button class="mb">上一步</button><button class="mn">完成</button></div>`;
     const ta=v.querySelector("textarea"); ta.addEventListener("input",()=>{ d.say=[...ta.value.replace(/\n/g," ")].slice(0,40).join(""); v.querySelector(".mta small").textContent=[...d.say].length+" / 40"; });
@@ -2363,15 +2389,28 @@ function makerDone(){ const d=netClean(MK.d); if(!d){ MK.step=1; renderMaker(); 
   const p=netObj(id,d,""); PEOPLE.push(p); villageBuilt=false;
   if(LIVE) postEv(id,"n|"+JSON.stringify(d));
   sDing(); MK.p=p; MK.step=3; MK.d=null; renderMaker(); }
+function shareRoom(p,W){ const vb=ROOM_VB, RW=Math.min(820,650*vb[2]/vb[3]), RH=RW*vb[3]/vb[2], RX=(W-RW)/2, RY=300+(650-RH)/2;
+  const pos=(st,asp)=>{ const g=k=>parseFloat((st.match(new RegExp(k+":([\\-0-9.]+)%"))||[])[1]||0); const w=g("width")/100*RW; return {x:RX+g("left")/100*RW,y:RY+g("top")/100*RH,w,h:w*asp}; };
+  const lay=(st,asp,svg)=>{ const o=pos(st,asp); return `<svg x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}" width="${o.w.toFixed(1)}" height="${o.h.toFixed(1)}">${svg}</svg>`; };
+  const big=p.pet==="self", m0=me; me=p; let out="";
+  try{ out=`<svg x="${RX.toFixed(1)}" y="${RY.toFixed(1)}" width="${RW.toFixed(1)}" height="${RH.toFixed(1)}">${roomSVG(p,{night:true,xmas:true})}</svg>`+lay(spot("gift",58,1),1,giftSVG(p.acc))+lay(spot("pet",big?210:86,1),1,petOf(p))+lay(spot("me",150,2),2,figOf(p)); }finally{ me=m0; }
+  return out; }
 function netShareImg(p){ const o=$("#cardov"); o.innerHTML=`<div class="cwrap"><div class="cload">${T().making}</div></div>`; o.classList.add("on");
   const W=1080,H=1350, url=netUrl(p.id).replace(/^https?:\/\//,"");
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#17181D"/><rect x="40" y="40" width="${W-80}" height="${H-80}" rx="40" fill="none" stroke="#E3B86A" stroke-opacity=".55" stroke-width="2"/>
-    <text x="${W/2}" y="170" text-anchor="middle" font-family="${SANS}" font-size="30" letter-spacing="14" fill="#E3B86A">XMAS WORLD 2026</text>
-    <svg x="${W/2-260}" y="230" width="520" height="610">${baubleSVG(p,{self:true,mine:true,plainRim:true})}</svg>
-    <text x="${W/2}" y="940" text-anchor="middle" font-family="${SANS}" font-size="64" font-weight="300" letter-spacing="6" fill="#F2F0EA">${esc(p.tag)}</text>
-    ${p.say?`<text x="${W/2}" y="1020" text-anchor="middle" font-family="${SANS}" font-size="32" fill="#C9C8C2">${esc(clipW(p.say,24))}</text>`:""}
-    <text x="${W/2}" y="1170" text-anchor="middle" font-family="${SANS}" font-size="28" letter-spacing="3" fill="#A3A3AB">捏一個你的小人</text>
-    <text x="${W/2}" y="1220" text-anchor="middle" font-family="${SANS}" font-size="30" letter-spacing="2" fill="#F3DDB0">${esc(url.replace(/#.*$/,""))}</text></svg>`;
+  let sd=7; const rn=()=>{ sd=(sd*9301+49297)%233280; return sd/233280; };
+  const snow=[...Array(90)].map(()=>`<circle cx="${(rn()*W).toFixed(0)}" cy="${(rn()*H).toFixed(0)}" r="${(1+rn()*3.2).toFixed(1)}" fill="#fff" opacity="${(.12+rn()*.5).toFixed(2)}"/>`).join("");
+  const spk=(x,y,k,o)=>`<g transform="translate(${x} ${y}) scale(${k})" opacity="${o||1}"><path d="${SPK}" fill="#F3DDB0"/></g>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2030"/><stop offset="1" stop-color="#121319"/></linearGradient><radialGradient id="sgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E3B86A" stop-opacity=".28"/><stop offset="1" stop-color="#E3B86A" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#sbg)"/>${snow}<rect x="36" y="36" width="${W-72}" height="${H-72}" rx="40" fill="none" stroke="#E3B86A" stroke-opacity=".5" stroke-width="2"/>
+    <text x="${W/2}" y="138" text-anchor="middle" font-family="${SANS}" font-size="26" letter-spacing="14" fill="#E3B86A">XMAS WORLD 2026</text>
+    <text x="${W/2}" y="250" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="104" fill="#F3DDB0">Merry Christmas</text>
+    <ellipse cx="${W/2}" cy="660" rx="430" ry="330" fill="url(#sgl)"/>
+    ${shareRoom(p,W)}
+    ${spk(150,330,2.6)}${spk(935,300,2,.8)}${spk(905,880,2.8)}${spk(180,860,1.7,.8)}${spk(540,284,1.4,.7)}
+    <text x="${W/2}" y="1022" text-anchor="middle" font-family="${SANS}" font-size="62" font-weight="300" letter-spacing="6" fill="#F2F0EA">${esc(p.tag)}</text>
+    ${p.say?`<text x="${W/2}" y="1086" text-anchor="middle" font-family="${SANS}" font-size="30" fill="#C9C8C2">「${esc(clipW(p.say,22))}」</text>`:""}
+    <text x="${W/2}" y="1196" text-anchor="middle" font-family="${SANS}" font-size="27" letter-spacing="4" fill="#A3A3AB">來聖誕世界，捏一個你的小人</text>
+    <text x="${W/2}" y="1246" text-anchor="middle" font-family="${SANS}" font-size="29" letter-spacing="2" fill="#F3DDB0">${esc(url.replace(/#.*$/,""))}</text></svg>`;
   const img=new Image(); img.onload=()=>{ try{ const c=document.createElement("canvas"); c.width=W; c.height=H; c.getContext("2d").drawImage(img,0,0,W,H);
       const src=c.toDataURL("image/png");
       o.innerHTML=`<div class="cwrap"><img alt="${esc(p.tag)}" src="${src}">${DL?`<button class="gsave">${T().saveImg}</button>`:`<div class="ctip">${T().longPress}</div>`}<button class="gclose ghost">${T().close}</button></div>`;
