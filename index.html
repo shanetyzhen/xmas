@@ -550,7 +550,7 @@ b,strong{font-weight:500}
 #maker .mfield input{flex:1;min-width:0;background:none;border:0;outline:0;color:#F2F0EA;font:inherit;font-size:16px;letter-spacing:.06em}
 #maker .mfield small,#maker .mta small{font-size:11px;color:#8E8F98}
 #maker .mtabs{position:absolute;left:18px;right:18px;display:flex;justify-content:space-between}
-#maker .mtabs button{font:inherit;font-size:13px;letter-spacing:.08em;color:#8E8F98;padding:6px 8px;background:none;border:0;border-bottom:1px solid transparent}
+#maker .mtabs button{font:inherit;font-size:13px;letter-spacing:.06em;color:#8E8F98;padding:6px 5px;background:none;border:0;border-bottom:1px solid transparent}
 #maker .mtabs button.on{color:#F2F0EA;border-bottom-color:var(--gl)}
 #maker .mgrid{position:absolute;left:22px;right:22px;display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-height:200px;overflow:auto}
 #maker .mgrid button{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;color:#C9C8C2;font:inherit;font-size:11px;letter-spacing:.04em;line-height:1.3}
@@ -1230,16 +1230,17 @@ const NET_NOTE="歡迎來到聖誕世界 ✦ 謝謝你來玩，祝你有一個�
 const NET_PETS=["cat","dog","bunny","penguin","snowman"], NET_WS=["sun","rainbow","snow","storm","fog"], NET_WI=["luck","money","love","health","adventure","rest","study"], NET_ACTS=["sleep","book","game","food","travel","tv"];
 function netClean(d){ if(!d||typeof d!=="object") return null; const tag=String(d.tag||"").replace(/\s+/g," ").trim().slice(0,10); if(!tag) return null;
   const pickIn=(v,arr,def)=>arr.includes(v)?v:def;
-  return {tag,hair:pickIn(d.hair,HAIR_K,"long"),iris:pickIn(d.iris,IRIS_K,"star"),mo:pickIn(d.mo,MO_K,"smile"),acc:pickIn(d.acc,Object.values(COL),COL["藍"]),pet:pickIn(d.pet,NET_PETS,"cat"),weather:pickIn(d.weather,NET_WS,"snow"),wish:pickIn(d.wish,NET_WI,"luck"),act:pickIn(d.act,NET_ACTS,"sleep"),say:String(d.say||"").replace(/\s+/g," ").trim().slice(0,40)}; }
-function netObj(id,d,tree){ return {id,net:true,ig:d.tag,tag:d.tag,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,say:d.say,sl:"zh",tr:{},state:"sent",lit:true,acc:d.acc,web:true,note:NET_NOTE,note2:NET_NOTE2,tree:tree||""}; }
+  return {tag,hair:pickIn(d.hair,HAIR_K,"long"),iris:pickIn(d.iris,IRIS_K,"star"),mo:pickIn(d.mo,MO_K,"smile"),acc:pickIn(d.acc,Object.values(COL),COL["藍"]),pet:pickIn(d.pet,NET_PETS,"cat"),weather:pickIn(d.weather,NET_WS,"snow"),wish:pickIn(d.wish,NET_WI,"luck"),act:pickIn(d.act,NET_ACTS,"sleep"),gl:pickIn(d.gl,["none","glasses","sun"],"none"),say:String(d.say||"").replace(/\s+/g," ").trim().slice(0,40)}; }
+function netObj(id,d,tree){ return {id,net:true,ig:d.tag,tag:d.tag,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:d.gl||"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,say:d.say,sl:"zh",tr:{},state:"sent",lit:true,acc:d.acc,web:true,note:NET_NOTE,note2:NET_NOTE2,tree:tree||""}; }
 function netUpsert(id,d,tree,hidden){ const p=PEOPLE.find(x=>x.id===id);
   if(hidden){ if(p&&p.net&&p!==me){ PEOPLE.splice(PEOPLE.indexOf(p),1); return true; } return false; }
   if(p){ if(!p.net) return false; const t=tree||""; if(p.tree!==t){ p.tree=t; return true; } return false; }
   PEOPLE.push(netObj(id,d,tree)); return true; }
-function netLocal(){ try{ const o=JSON.parse(localStorage.getItem("xv26-netme")||"null"); const d=o&&/^[0-9a-f]{12}$/.test(o.id)&&netClean(o.d); return d?{id:o.id,d}:null; }catch(e){ return null; } }
+function netLocal(){ try{ const o=JSON.parse(localStorage.getItem("xv26-netme")||"null"); const d=o&&/^[0-9a-f]{12}$/.test(o.id)&&netClean(o.d); return d?{id:o.id,d,k:/^[0-9a-f]{8}$/.test(o.k||"")?o.k:""}:null; }catch(e){ return null; } }
+const netKey=id=>{ try{ const k=localStorage.getItem("xv26-netkey-"+id)||""; if(/^[0-9a-f]{8}$/.test(k)) return k; }catch(e){} const m=netLocal(); return m&&m.id===id?m.k:""; };
 (()=>{ const m=netLocal(); if(m&&!PEOPLE.find(p=>p.id===m.id)) PEOPLE.push(netObj(m.id,m.d,"")); })();
 let NET_WAIT="", NET_SYNCED=false;
-const netUrl=id=>location.origin+location.pathname+"#n"+id;
+const netUrl=id=>location.origin+location.pathname+"#n"+id+netKey(id);
 let me=PEOPLE[0]; const GUIDE_MEM={};
 const isMy=p=>p.state==="pending"||!!p.hide;
 const petOf=(p)=>pet(p.pet==="self"?"mirror":p.pet,p.acc,{mascot:(L[p.lang]||L.zh).mascot,fig:{hair:p.hair,iris:p.iris,mo:p.mo,gl:p.gl||"none"}});
@@ -1943,7 +1944,7 @@ function openCapsule(){
       <div class="capnote"><div class="wcap">ONE YEAR LATER</div><div class="cnt">${esc(CAP_NOTE)}</div><div class="csg">Shanety</div></div></div>`
     :`<div style="position:absolute;left:0;right:0;top:452px;text-align:center"><div class="wcap">OPENS ON 2027.12.25</div><div style="margin-top:8px"><span class="wnum">${days}</span><span class="wunit">${WS.capDaysUnit}</span></div></div>
       <div class="wglass" style="top:578px;font-size:12px;line-height:1.8;letter-spacing:.04em" ><div class="wcap" style="margin-bottom:4px">INSIDE</div>${(()=>{ const ls=WS.capInside.split("<br>"), last=ls.pop(), btn=me.capE?"":LS.get("xv26-capsent-"+me.id,0)?`<span class="capw done">${WF().capDone}</span>`:`<button class="capw">${WF().capBtn}</button>`; return ls.join("<br>")+`<div class="capin"><span class="capl">${last}</span>${btn}</div>`; })()}<div style="margin-top:8px;color:#A3A3AB">${WS.capHow}</div></div>`}${backBtn()}`);
-  const cw=$("#capsule .capw"); if(cw) cw.addEventListener("click",()=>{ const L=WF(); openWrite({cap:L.capCap,title:L.capT,fields:[{ph:L.capPh,max:500,rows:4}],send:([t])=>{ postForm(CAP_POST,{"entry.102721511":me.tag+"|"+me.id,"entry.1210585563":t}); LS.set("xv26-capsent-"+me.id,1); toast(L.capSent); openCapsule(); }}); });
+  const cw=$("#capsule .capw"); if(cw) cw.addEventListener("click",()=>{ const L=WF(); openWrite({cap:L.capCap,title:L.capT,fields:[{ph:L.capPh,max:500,rows:4}],send:([t])=>{ postForm(CAP_POST,{"entry.102721511":me.tag+"|"+me.id+(me.net&&netKey(me.id)?"|"+netKey(me.id):""),"entry.1210585563":t}); LS.set("xv26-capsent-"+me.id,1); toast(L.capSent); openCapsule(); }}); });
   wireBack($("#capsule")); go("capsule");
 }
 
@@ -2312,10 +2313,11 @@ async function decCap(e,code){ const raw=Uint8Array.from(atob(e),c=>c.charCodeAt
   const k=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]); const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12)); return new TextDecoder().decode(pt); }
 async function start(){
   let h=""; try{ h=decodeURIComponent(location.hash.slice(1)).trim(); }catch(e){}
-  { let nid=/^n[0-9a-f]{12}$/.test(h)?h.slice(1):"", fromS=false; if(!h&&!nid){ try{ const c=localStorage.getItem("xv26-code")||""; if(/^n[0-9a-f]{12}$/.test(c)){ nid=c.slice(1); fromS=true; } }catch(e){} }
+  { const NRX=/^n([0-9a-f]{12})([0-9a-f]{8})?$/; let mm=h.match(NRX), nid=mm?mm[1]:"", fromS=false; if(mm&&mm[2]){ try{ localStorage.setItem("xv26-netkey-"+nid,mm[2]); }catch(e){} }
+    if(!h&&!nid){ try{ const c=localStorage.getItem("xv26-code")||"", m2=c.match(NRX); if(m2){ nid=m2[1]; fromS=true; } }catch(e){} }
     if(nid){ const p=PEOPLE.find(x=>x.id===nid&&x.net);
       if(!p){ NET_WAIT=nid; renderEntry(); show("entry"); const er=$("#entry .eerr"); if(er) er.textContent=NET_SYNCED||!LIVE?"找不到這個小人，剛做好的話過幾分鐘再打開一次":"正在找你的小人…"; return; }
-      NET_WAIT=""; try{ const old=localStorage.getItem("xv26-code")||""; if(!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+nid); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+      NET_WAIT=""; try{ const old=localStorage.getItem("xv26-code")||""; if(!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+nid+netKey(nid)); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
       netEnter(p,fromS?"open":"enter","intro"); return; } }
   h=h.replace(/[^0-9]/g,"");
   let fromStore=false;
@@ -2335,12 +2337,13 @@ function netEnter(p,ev,dest){ me=p; guestUndo(); VK=treeOf(me); villageBuilt=fal
 
 /* ===== maker: netizens build their own character ===== */
 const MK={step:1,tab:"hair",d:null};
-const MK_TABS=[["hair","髮型"],["iris","眼睛"],["mo","嘴巴"],["acc","顏色"],["pet","夥伴"],["weather","天氣"]];
-function openMaker(){ if(!MK.d){ const r=a=>a[Math.floor(Math.random()*a.length)]; MK.d={tag:"",hair:r(HAIR_K),iris:r(IRIS_K),mo:r(MO_K),acc:r(Object.values(COL)),pet:r(NET_PETS),weather:r(NET_WS),wish:"luck",act:r(NET_ACTS),say:""}; } MK.step=1; renderMaker(); show("maker"); }
-function mkFig(o){ return Object.assign({},MK.d,o||{},{gl:"none",wink:false}); }
+const MK_TABS=[["hair","髮型"],["iris","眼睛"],["mo","嘴巴"],["gl","眼鏡"],["acc","顏色"],["pet","夥伴"],["weather","天氣"]];
+const NET_GL=["none","glasses","sun"];
+function openMaker(){ if(!MK.d){ const r=a=>a[Math.floor(Math.random()*a.length)]; MK.d={tag:"",hair:r(HAIR_K),iris:r(IRIS_K),mo:r(MO_K),acc:r(Object.values(COL)),pet:r(NET_PETS),weather:r(NET_WS),wish:"luck",act:r(NET_ACTS),gl:"none",say:""}; } MK.step=1; renderMaker(); show("maker"); }
+function mkFig(o){ return Object.assign({},MK.d,{wink:false},o||{}); }
 function renderMaker(){ const v=$("#maker"), d=MK.d;
   if(MK.step===1){
-    const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,pet(k,d.acc)]):NET_WS.map(k=>[k,`<svg viewBox="-15 -15 30 30" class="wx">${weatherIcon(k)}</svg>`]);
+    const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="gl"?NET_GL.map(k=>[k,bustSVG(mkFig({gl:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,pet(k,d.acc)]):NET_WS.map(k=>[k,`<svg viewBox="-15 -15 30 30" class="wx">${weatherIcon(k)}</svg>`]);
     const cur=d[MK.tab];
     v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">捏一個你的聖誕小人</div></div>
       <div class="mpv" style="top:116px;width:200px;height:200px">${bustSVG(mkFig())}</div>
@@ -2385,7 +2388,8 @@ function renderMaker(){ const v=$("#maker"), d=MK.d;
 }
 function makerDone(){ const d=netClean(MK.d); if(!d){ MK.step=1; renderMaker(); return; }
   const id=[...crypto.getRandomValues(new Uint8Array(6))].map(b=>b.toString(16).padStart(2,"0")).join("");
-  try{ localStorage.setItem("xv26-netme",JSON.stringify({id,d})); const old=localStorage.getItem("xv26-code")||""; if(!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+id); }catch(e){}
+  const key=[...crypto.getRandomValues(new Uint8Array(4))].map(b=>b.toString(16).padStart(2,"0")).join("");
+  try{ localStorage.setItem("xv26-netme",JSON.stringify({id,d,k:key})); localStorage.setItem("xv26-netkey-"+id,key); const old=localStorage.getItem("xv26-code")||""; if(!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+id+key); }catch(e){}
   const p=netObj(id,d,""); PEOPLE.push(p); villageBuilt=false;
   if(LIVE) postEv(id,"n|"+JSON.stringify(d));
   sDing(); MK.p=p; MK.step=3; MK.d=null; renderMaker(); }
