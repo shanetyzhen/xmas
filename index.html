@@ -1366,8 +1366,8 @@ function bigCount(){ const left=NY-now(), big=$("#big");
   if(left>0&&left<=10000){ const n=String(Math.ceil(left/1000)); if(big.dataset.n!==n){ big.dataset.n=n; big.textContent=n; big.className=""; void big.offsetWidth; big.className="on"; tone(n==="1"?880:660,0,.14,"sine",.08); } }
   else if(left<=0&&left>-3000){ if(big.dataset.n!=="go"){ big.dataset.n="go"; big.textContent="2027"; big.className=""; void big.offsetWidth; big.className="on go"; tick(); } }
   else if(big.dataset.n){ big.dataset.n=""; big.className=""; } }
-function progText(L_){ if(!L_.length) return "0 位住在這棵樹"; const litN=L_.filter(p=>p.lit).length, ny=now()>=NY; if(curTree().k!=="friends") return `${L_.length} 位住在這棵樹 ✦`; return litN===L_.length?(ny?T().progAllNY:T().progAll):T().prog(litN,L_.length); }
-function progUpd(){ const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE.filter(p=>treeOf(p)===curTree().k), litN=L_.filter(p=>p.lit).length, allLit=L_.length>0&&litN===L_.length, ny=now()>=NY; const t=progText(L_); if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
+function progText(){ const A=PEOPLE, litN=A.filter(p=>p.lit).length, ny=now()>=NY; return litN===A.length?(ny?T().progAllNY:T().progAll):T().prog(litN,A.length); }
+function progUpd(){ const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE, litN=L_.filter(p=>p.lit).length, allLit=litN===L_.length, ny=now()>=NY; const t=progText(); const pb=document.querySelector(".prog .pb i"); if(pb) pb.style.width=(litN/L_.length*100).toFixed(1)+"%"; if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
 function tickText(){ bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>el.innerHTML=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027")); }
 
 /* intro: own bauble, power on, burst */
@@ -1387,7 +1387,7 @@ function magicEnter(v,bx){ const N=bx.length, app=document.getElementById("app")
 function renderEntry(){ const N=6;
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="esub">${WS.enterCode}</div>
     <div class="eboxes">${"<i></i>".repeat(N)}<input inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" maxlength="${N}" aria-label="${WS.codeLbl}"></div>
-    <div class="eerr"></div><button class="ego">${WS.enter}</button><div class="emk">沒有卡片<span class="qh">？</span><button class="emkb">捏一個自己的小人 ✦</button></div>`;
+    <div class="eerr"></div><button class="ego">${WS.enter}</button><div class="emk">沒有卡片<span class="qh">？</span><button class="emkb">捏一個自己的聖誕小人 ✦</button></div>`;
   const inp=$("#entry input"), bx=[...document.querySelectorAll("#entry .eboxes i")], err=$("#entry .eerr");
   const draw=()=>{ const v=inp.value.replace(/[^0-9]/g,"").slice(0,N); inp.value=v; bx.forEach((b,i)=>{ b.textContent=v[i]||""; b.classList.toggle("cur",i===Math.min(v.length,N-1)); }); err.textContent=""; };
   const go=async()=>{ const v=inp.value; if(v.length<N){ err.textContent=WS.codeShort; return; }
@@ -1414,8 +1414,8 @@ function buildVillage(){
   while(i<LIST.length){ const shape=pattern[t]||rest; const rows=shape.map(n=>{const r=LIST.slice(i,i+n).map(d=>({d,idx:PEOPLE.indexOf(d)})); i+=n; return r;}).filter(r=>r.length); tiers.push({rows,shape}); t++; }
   let selfLight=false;
   if(!me.lit){ me.lit=true; selfLight=true; try{ if(!document.getElementById("dev")||me.id==="fa01d76f29cf") localStorage.setItem("xv26-lit3-"+me.id,"1"); }catch(e){} }
-  const litN=LIST.filter(p=>p.lit).length, allLit=LIST.length>0&&litN===LIST.length, fr=TR.k==="friends";
-  const progHTML=`<div class="prog"><div class="pt">${progText(LIST)}</div><div class="pb"><i style="width:${(LIST.length?litN/LIST.length*100:0).toFixed(1)}%"></i></div>${allLit||!fr||!LIST.length?"":`<div class="ph">${now()>=NY?T().progHint.split(" ✦")[0]:T().progHint}</div>`}</div>${VIS.length>1?`<div class="vtdots">${VIS.map((x,k)=>`<button data-k="${x.k}" aria-label="${x.n}">${k===VI?"<b>●</b>":"○"}</button>`).join("")}</div>`:""}${LIST.length?"":`<div class="vtempty">這棵樹還在等第一個人</div>`}`;
+  const litN=PEOPLE.filter(p=>p.lit).length, allLit=EVERY;
+  const progHTML=`<div class="prog"><div class="pt">${progText()}</div><div class="pb"><i style="width:${(litN/PEOPLE.length*100).toFixed(1)}%"></i></div>${allLit?"":`<div class="ph">${now()>=NY?T().progHint.split(" ✦")[0]:T().progHint}</div>`}</div>${VIS.length>1?`<div class="vtdots">${VIS.map((x,k)=>`<button data-k="${x.k}" aria-label="${x.n}">${k===VI?"<b>●</b>":"○"}</button>`).join("")}</div>`:""}${LIST.length?"":`<div class="vtempty">這棵樹還在等第一個人</div>`}`;
   const ball=({d,idx})=>`<div class="o2${d===me?" mine":""}${isMy(d)&&d!==me?" pend":""}${d.lit?" glow":""}" data-i="${idx}">${baubleSVG(d,{lite:true,self:d===me,mine:d===me})}<span class="nm">${isMy(d)&&d!==me?T().mystery:(d.id===SELF_ID?HOSTSTAR:"")+esc(d.tag)}</span></div>`;
   const tiersHTML=tiers.map((T_,ti)=>{ const wt=ti===0?0:Math.max(8,(T_.shape[0]-.9)/5.6*100), wb=Math.min(100,(T_.shape[Math.min(2,T_.rows.length-1)]+1)/5.6*100), id="tg"+ti;
     const L_=50-wb/2, Rr=50+wb/2, arc=`M${L_} 86 A${wb/2} 14 0 0 0 ${Rr} 86`;
@@ -2342,7 +2342,7 @@ function renderMaker(){ const v=$("#maker"), d=MK.d;
   if(MK.step===1){
     const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,pet(k,d.acc)]):NET_WS.map(k=>[k,`<svg viewBox="-15 -15 30 30" class="wx">${weatherIcon(k)}</svg>`]);
     const cur=d[MK.tab];
-    v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">捏一個你的小人</div></div>
+    v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">捏一個你的聖誕小人</div></div>
       <div class="mpv" style="top:116px;width:200px;height:200px">${bustSVG(mkFig())}</div>
       <div class="mlbl" style="top:334px">你的暱稱</div>
       <div class="mfield" style="top:354px"><input maxlength="10" autocomplete="off" spellcheck="false" placeholder="最多 10 個字" value="${esc(d.tag)}"><small>${[...d.tag].length} / 10</small></div>
@@ -2405,11 +2405,11 @@ function netShareImg(p){ const o=$("#cardov"); o.innerHTML=`<div class="cwrap"><
     <text x="${W/2}" y="138" text-anchor="middle" font-family="${SANS}" font-size="26" letter-spacing="14" fill="#E3B86A">XMAS WORLD 2026</text>
     <text x="${W/2}" y="250" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="104" fill="#F3DDB0">Merry Christmas</text>
     <ellipse cx="${W/2}" cy="660" rx="430" ry="330" fill="url(#sgl)"/>
-    ${shareRoom(p,W)}
+    <svg x="${W/2-250}" y="320" width="500" height="590">${baubleSVG(p,{self:true,mine:true,plainRim:true})}</svg>
     ${spk(150,330,2.6)}${spk(935,300,2,.8)}${spk(905,880,2.8)}${spk(180,860,1.7,.8)}${spk(540,284,1.4,.7)}
     <text x="${W/2}" y="1022" text-anchor="middle" font-family="${SANS}" font-size="62" font-weight="300" letter-spacing="6" fill="#F2F0EA">${esc(p.tag)}</text>
     ${p.say?`<text x="${W/2}" y="1086" text-anchor="middle" font-family="${SANS}" font-size="30" fill="#C9C8C2">「${esc(clipW(p.say,22))}」</text>`:""}
-    <text x="${W/2}" y="1196" text-anchor="middle" font-family="${SANS}" font-size="27" letter-spacing="4" fill="#A3A3AB">來聖誕世界，捏一個你的小人</text>
+    <text x="${W/2}" y="1196" text-anchor="middle" font-family="${SANS}" font-size="27" letter-spacing="4" fill="#A3A3AB">來聖誕世界，捏一個你的聖誕小人</text>
     <text x="${W/2}" y="1246" text-anchor="middle" font-family="${SANS}" font-size="29" letter-spacing="2" fill="#F3DDB0">${esc(url.replace(/#.*$/,""))}</text></svg>`;
   const img=new Image(); img.onload=()=>{ try{ const c=document.createElement("canvas"); c.width=W; c.height=H; c.getContext("2d").drawImage(img,0,0,W,H);
       const src=c.toDataURL("image/png");
