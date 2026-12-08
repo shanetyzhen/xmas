@@ -534,11 +534,56 @@ b,strong{font-weight:500}
 #instov li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:13px;line-height:1.6;padding:8px 0;border-top:1px solid rgba(243,221,176,.15)}
 #instov li::before{content:counter(s);width:22px;height:22px;border-radius:50%;border:1px solid var(--gl);color:var(--gl);font-family:var(--disp);font-size:11px;display:grid;place-items:center;margin-top:1px}
 #instov .ix{margin-top:14px;padding:9px 24px;border-radius:999px;border:1px solid var(--gl);background:#24262D;color:#FFF8EC;font-size:13px;letter-spacing:.08em}
+
+#entry .emk{margin-top:20px;font-size:12.5px;color:#7E7F88;letter-spacing:.08em}.night #entry .emk{color:#C9C8C2}
+#entry .emk .qh,#maker .qh{font-feature-settings:"halt";margin:0 .22em 0 .14em}
+#entry .emk button{font:inherit;font-size:12.5px;letter-spacing:.08em;color:#24262D;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(200,160,90,.8);cursor:pointer}.night #entry .emk button{color:#F2F0EA}
+#maker{color:#F2F0EA;background:#1B1C22}
+#maker .mhd{position:absolute;top:46px;left:0;right:0;text-align:center}
+#maker .mcap{font-family:var(--disp);font-size:10px;letter-spacing:.42em;color:var(--gl)}
+#maker .mttl{font-size:22px;font-weight:300;letter-spacing:.14em;margin-top:6px}
+#maker .mpv{position:absolute;left:50%;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.10),rgba(255,255,255,0) 65%)}
+#maker .mpv svg{width:100%;height:100%;display:block}
+#maker .mtag{position:absolute;left:50%;translate:-50% 0;padding:5px 14px;border-radius:999px;border:1px solid rgba(243,221,176,.6);font-size:12px;letter-spacing:.08em;background:rgba(36,38,45,.9);white-space:nowrap}
+#maker .mlbl{position:absolute;left:30px;font-size:11px;letter-spacing:.2em;color:#A3A3AB}
+#maker .mfield{position:absolute;left:28px;right:28px;height:42px;border-radius:14px;border:1px solid rgba(243,221,176,.45);background:rgba(255,255,255,.04);display:flex;align-items:center;padding:0 14px;box-sizing:border-box}
+#maker .mfield input{flex:1;min-width:0;background:none;border:0;outline:0;color:#F2F0EA;font:inherit;font-size:16px;letter-spacing:.06em}
+#maker .mfield small,#maker .mta small{font-size:11px;color:#8E8F98}
+#maker .mtabs{position:absolute;left:18px;right:18px;display:flex;justify-content:space-between}
+#maker .mtabs button{font:inherit;font-size:13px;letter-spacing:.08em;color:#8E8F98;padding:6px 8px;background:none;border:0;border-bottom:1px solid transparent}
+#maker .mtabs button.on{color:#F2F0EA;border-bottom-color:var(--gl)}
+#maker .mgrid{position:absolute;left:22px;right:22px;display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-height:200px;overflow:auto}
+#maker .mgrid button{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;color:#C9C8C2;font:inherit;font-size:11px;letter-spacing:.04em;line-height:1.3}
+#maker .mgrid button.on{border-color:var(--gl);box-shadow:0 0 10px rgba(227,184,106,.45);color:#F2F0EA}
+#maker .mgrid button svg{width:112%;height:112%;flex:none}
+#maker .mgrid button.pt svg{width:86%;height:86%}
+#maker .mgrid button i{width:58%;height:58%;border-radius:50%;box-shadow:inset 0 -4px 8px rgba(0,0,0,.25),0 0 0 2px rgba(255,255,255,.2)}
+#maker .mdots{position:absolute;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.3em;color:#8E8F98}
+#maker .mbar{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:10px}
+#maker .mbar button{padding:11px 22px;border-radius:999px;border:1px solid var(--gl);background:rgba(255,255,255,.85);font:inherit;font-size:14px;letter-spacing:.08em;color:#1F2026}
+#maker .mbar button:last-child{background:#24262D;color:#FFF8EC;box-shadow:0 0 16px rgba(227,184,106,.45)}
+#maker .mta{position:absolute;left:28px;right:28px;height:96px;border-radius:16px;border:1px solid rgba(243,221,176,.45);background:rgba(255,255,255,.04);padding:12px 14px 22px;box-sizing:border-box}
+#maker .mta textarea{width:100%;height:100%;background:none;border:0;outline:0;resize:none;color:#F2F0EA;font:inherit;font-size:16px;line-height:1.5;letter-spacing:.04em}
+#maker .mta small{position:absolute;right:12px;bottom:8px}
+#maker .mchips{position:absolute;left:28px;right:28px;display:flex;flex-wrap:wrap;gap:8px}
+#maker .mchips button{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font:inherit;font-size:12px;color:#C9C8C2;letter-spacing:.06em;background:none}
+#maker .mchips button.on{border-color:var(--gl);color:#F2F0EA;background:rgba(243,221,176,.08)}
+#maker .mnote{position:absolute;left:34px;right:34px;text-align:center;font-size:11.5px;line-height:1.7;color:#A3A3AB;letter-spacing:.04em}
+#maker .mlink{position:absolute;left:28px;right:28px;height:44px;border-radius:14px;border:1px dashed rgba(243,221,176,.55);display:flex;align-items:center;padding:0 8px 0 14px;font-size:12.5px;color:#E9E4D8;letter-spacing:.02em;box-sizing:border-box}
+#maker .mlink span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#maker .mlink button{margin-left:8px;font:inherit;font-size:12px;padding:7px 12px;border-radius:999px;background:#24262D;color:#FFF8EC;border:1px solid var(--gl)}
+#maker .mtext{position:absolute;left:34px;right:34px;text-align:center}
+#maker .mtext button{font:inherit;font-size:12px;color:#C9C8C2;letter-spacing:.08em;background:none;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,221,176,.6)}
+#village .vtnav{position:absolute;left:0;right:0;top:calc(6% + 2px);display:flex;justify-content:space-between;padding:0 14px;z-index:7;pointer-events:none}
+#village .vtnav button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--gl);display:flex;align-items:center;justify-content:center;color:#F2F0EA;font-size:15px;background:rgba(36,38,45,.8);padding:0;font-family:inherit}
+#village .vtdots{text-align:center;font-size:9px;letter-spacing:.5em;color:#8E8F98;margin:-6px 0 6px}
+#village .vtdots b{color:var(--gl);font-weight:400}
+#village .vtempty{text-align:center;font-size:12px;color:#A3A3AB;letter-spacing:.08em;margin:10px 0 0}
 </style></head><body>
 <div id="app">
   <div class="hall"><i></i><i></i><b></b></div><div class="gsnow"></div>
   <canvas id="fw"></canvas><div id="snowfx"></div>
-  <section id="entry" class="view"></section><section id="intro" class="view"></section><section id="home" class="view"></section><section id="village" class="view"></section><section id="world" class="view"></section><section id="same" class="view"></section><section id="msg" class="view"></section><section id="booth" class="view"></section><section id="capsule" class="view"></section><section id="globe" class="view"></section><section id="plaza" class="view"></section><section id="atelier" class="view"></section><section id="people" class="view"></section><section id="recap" class="view"></section>
+  <section id="entry" class="view"></section><section id="intro" class="view"></section><section id="home" class="view"></section><section id="village" class="view"></section><section id="world" class="view"></section><section id="same" class="view"></section><section id="msg" class="view"></section><section id="booth" class="view"></section><section id="capsule" class="view"></section><section id="globe" class="view"></section><section id="plaza" class="view"></section><section id="atelier" class="view"></section><section id="people" class="view"></section><section id="recap" class="view"></section><section id="maker" class="view"></section>
   <div id="zoom" class="ov"></div><div id="giftov" class="ov"></div><div id="cardov" class="ov"></div><div id="swap"></div><div id="toast"></div><div id="big"></div>
   <button id="inst" aria-label="add to home screen"><svg viewBox="0 0 24 24" width="15" height="15"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div id="instov"></div>
   <button id="mute" aria-label="聲音開關"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9.500 h3.500 L12 6 v12 l-4.500 -3.500 H4 Z" fill="currentColor"/><path class="w" d="M15 9 q2.500 3 0 6 M17.500 6.500 q4.500 5.500 0 11" stroke="currentColor" stroke-width="1.600" fill="none" stroke-linecap="round"/><path class="x" d="M15.500 9.500 l5 5 M20.500 9.500 l-5 5" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg></button>
@@ -1162,6 +1207,25 @@ const TESTER_P={"id":"18e422de192f","tester":true,"ig":"tester","tag":"測試員
 const isGuest=()=>!!(me&&me.guest); const isTester=()=>!!(me&&me.tester); const isDemo=()=>isGuest()||isTester();
 function guestDemo(){ PEOPLE.forEach(p=>{ if(!("_g0" in p)) p._g0=[p.state,p.lit]; if(p.id==="fa01d76f29cf"||p.lit) return; const r=parseInt(p.id.slice(0,6),16)%10; if(r<4){ p.state="sent"; p.lit=true; } else if(r<7){ p.state="sent"; } }); }
 function guestUndo(){ PEOPLE.forEach(p=>{ if("_g0" in p){ [p.state,p.lit]=p._g0; delete p._g0; } }); const k=PEOPLE.indexOf(TESTER_P); if(k>=0) PEOPLE.splice(k,1); } const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:id===TESTER_P.id?TESTER_P:null);
+
+/* ===== netizens: self-made characters on three trees ===== */
+const TREES=[{k:"friends",n:"好朋朋樹"},{k:"new",n:"新來的樹"},{k:"net",n:"網友樹"}];
+const treeOf=p=>!p.net?"friends":p.tree==="好朋朋樹"?"friends":p.tree==="新來的樹"?"new":"net";
+let VT=0;
+const NET_NOTE="歡迎來到聖誕世界 ✦ 謝謝你來玩，祝你有一個溫暖的聖誕節。", NET_NOTE2="新年快樂 ✦ 謝謝你今年來過聖誕世界。";
+const NET_PETS=["cat","dog","bunny","penguin","snowman"], NET_WS=["sun","rainbow","snow","storm","fog"], NET_WI=["luck","money","love","health","adventure","rest","study"], NET_ACTS=["sleep","book","game","food","travel","tv"];
+function netClean(d){ if(!d||typeof d!=="object") return null; const tag=String(d.tag||"").replace(/\s+/g," ").trim().slice(0,10); if(!tag) return null;
+  const pickIn=(v,arr,def)=>arr.includes(v)?v:def;
+  return {tag,hair:pickIn(d.hair,HAIR_K,"long"),iris:pickIn(d.iris,IRIS_K,"star"),mo:pickIn(d.mo,MO_K,"smile"),acc:pickIn(d.acc,Object.values(COL),COL["藍"]),pet:pickIn(d.pet,NET_PETS,"cat"),weather:pickIn(d.weather,NET_WS,"snow"),wish:pickIn(d.wish,NET_WI,"luck"),act:pickIn(d.act,NET_ACTS,"sleep"),say:String(d.say||"").replace(/\s+/g," ").trim().slice(0,40)}; }
+function netObj(id,d,tree){ return {id,net:true,ig:d.tag,tag:d.tag,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,say:d.say,sl:"zh",tr:{},state:"sent",lit:true,acc:d.acc,web:true,note:NET_NOTE,note2:NET_NOTE2,tree:tree||""}; }
+function netUpsert(id,d,tree,hidden){ const p=PEOPLE.find(x=>x.id===id);
+  if(hidden){ if(p&&p.net&&p!==me){ PEOPLE.splice(PEOPLE.indexOf(p),1); return true; } return false; }
+  if(p){ if(!p.net) return false; const t=tree||""; if(p.tree!==t){ p.tree=t; return true; } return false; }
+  PEOPLE.push(netObj(id,d,tree)); return true; }
+function netLocal(){ try{ const o=JSON.parse(localStorage.getItem("xv26-netme")||"null"); const d=o&&/^[0-9a-f]{12}$/.test(o.id)&&netClean(o.d); return d?{id:o.id,d}:null; }catch(e){ return null; } }
+(()=>{ const m=netLocal(); if(m&&!PEOPLE.find(p=>p.id===m.id)) PEOPLE.push(netObj(m.id,m.d,"")); })();
+let NET_WAIT="", NET_SYNCED=false;
+const netUrl=id=>location.origin+location.pathname+"#n"+id;
 let me=PEOPLE[0]; const GUIDE_MEM={};
 const isMy=p=>p.state==="pending"||!!p.hide;
 const petOf=(p)=>pet(p.pet==="self"?"mirror":p.pet,p.acc,{mascot:(L[p.lang]||L.zh).mascot,fig:{hair:p.hair,iris:p.iris,mo:p.mo,gl:p.gl||"none"}});
@@ -1202,7 +1266,7 @@ function runTr(a,b){ if(!a||!b||a===b||!a.animate) return; try{ if(matchMedia("(
 function trChip(){ if(!me||me.id!==SELF_ID||document.getElementById("trchip")) return; const c=document.createElement("button"); c.id="trchip"; c.textContent="轉場 "+TRM;
   c.style.cssText="position:absolute;left:10px;top:10px;z-index:96;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gl);background:rgba(36,38,45,.85);color:var(--gl);font-size:12px;letter-spacing:.08em";
   c.addEventListener("click",()=>{ TRM=TRM%4+1; c.textContent="轉場 "+TRM; try{ localStorage.setItem("xv26-trm",TRM); }catch(e){} }); app.appendChild(c); }
-function show(id){ try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap"].includes(id)); }
+function show(id){ try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker"].includes(id)); }
 function fmt(ms,done){ if(ms<=0) return `<em>${done}</em>`; const m=Math.floor(ms/60000); if(ms<60000) return `${Math.ceil(ms/1000)}<small>${T().s}</small>`;
   if(m>=1440) return `${Math.ceil(ms/86400000)}<small>${T().d}</small>`; return `${Math.floor(m/60)}<small>${T().h}</small>${String(m%60).padStart(2,"0")}<small>${T().m}</small>`; }
 const cdsHTML=()=>`<div class="cds"><div class="cd"><span class="k">${T().xmas}</span><span class="v" data-to="x"></span></div><div class="cd"><span class="k">${T().ny}</span><span class="v" data-to="n"></span></div></div>`;
@@ -1288,7 +1352,8 @@ function bigCount(){ const left=NY-now(), big=$("#big");
   if(left>0&&left<=10000){ const n=String(Math.ceil(left/1000)); if(big.dataset.n!==n){ big.dataset.n=n; big.textContent=n; big.className=""; void big.offsetWidth; big.className="on"; tone(n==="1"?880:660,0,.14,"sine",.08); } }
   else if(left<=0&&left>-3000){ if(big.dataset.n!=="go"){ big.dataset.n="go"; big.textContent="2027"; big.className=""; void big.offsetWidth; big.className="on go"; tick(); } }
   else if(big.dataset.n){ big.dataset.n=""; big.className=""; } }
-function progUpd(){ const pt=document.querySelector(".prog .pt"); if(!pt) return; const litN=PEOPLE.filter(p=>p.lit).length, allLit=litN===PEOPLE.length, ny=now()>=NY; const t=allLit?(ny?T().progAllNY:T().progAll):T().prog(litN,PEOPLE.length); if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
+function progText(L_){ if(!L_.length) return "0 位住在這棵樹"; const litN=L_.filter(p=>p.lit).length, ny=now()>=NY; if(TREES[VT].k!=="friends") return `${L_.length} 位住在這棵樹 ✦`; return litN===L_.length?(ny?T().progAllNY:T().progAll):T().prog(litN,L_.length); }
+function progUpd(){ const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE.filter(p=>treeOf(p)===TREES[VT].k), litN=L_.filter(p=>p.lit).length, allLit=L_.length>0&&litN===L_.length, ny=now()>=NY; const t=progText(L_); if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
 function tickText(){ bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>el.innerHTML=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027")); }
 
 /* intro: own bauble, power on, burst */
@@ -1308,14 +1373,14 @@ function magicEnter(v,bx){ const N=bx.length, app=document.getElementById("app")
 function renderEntry(){ const N=6;
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="esub">${WS.enterCode}</div>
     <div class="eboxes">${"<i></i>".repeat(N)}<input inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" maxlength="${N}" aria-label="${WS.codeLbl}"></div>
-    <div class="eerr"></div><button class="ego">${WS.enter}</button>`;
+    <div class="eerr"></div><button class="ego">${WS.enter}</button><div class="emk">沒有卡片<span class="qh">？</span><button class="emkb">捏一個自己的小人 ✦</button></div>`;
   const inp=$("#entry input"), bx=[...document.querySelectorAll("#entry .eboxes i")], err=$("#entry .eerr");
   const draw=()=>{ const v=inp.value.replace(/[^0-9]/g,"").slice(0,N); inp.value=v; bx.forEach((b,i)=>{ b.textContent=v[i]||""; b.classList.toggle("cur",i===Math.min(v.length,N-1)); }); err.textContent=""; };
   const go=async()=>{ const v=inp.value; if(v.length<N){ err.textContent=WS.codeShort; return; }
     const pid=await sha12(v); if(findCode(pid)){ inp.blur(); inp.disabled=true; magicEnter(v,bx); }
     else { sLock(); const e=$("#entry .eboxes"); e.classList.remove("bad"); void e.offsetWidth; e.classList.add("bad"); err.textContent=WS.codeBad; } };
   inp.addEventListener("input",draw); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
-  $("#entry .ego").addEventListener("click",go); draw(); setTimeout(()=>{ try{ inp.focus(); }catch(e){} },400);
+  $("#entry .ego").addEventListener("click",go); $("#entry .emkb").addEventListener("click",()=>{ sBlip(); openMaker(); }); draw(); setTimeout(()=>{ try{ inp.focus(); }catch(e){} },400);
 }
 function renderIntro(){
   const it0=$("#intro"); it0.classList.remove("arrive"); if(document.querySelector(".magic")){ void it0.offsetWidth; it0.classList.add("arrive"); }
@@ -1331,12 +1396,12 @@ let villageBuilt=false;
 function buildVillage(){
   if(villageBuilt) return; villageBuilt=true;
   /* stacked cone layers, pointed on top, each with a rounded glowing rim */
-  const pattern=[[1,2,3],[2,3,4]], rest=[3,4,5]; let i=0, t=0; const tiers=[];
-  while(i<PEOPLE.length){ const shape=pattern[t]||rest; const rows=shape.map(n=>{const r=PEOPLE.slice(i,i+n).map((d,k)=>({d,idx:i+k})); i+=n; return r;}).filter(r=>r.length); tiers.push({rows,shape}); t++; }
+  const pattern=[[1,2,3],[2,3,4]], rest=[3,4,5]; let i=0, t=0; const tiers=[]; const TR=TREES[VT], LIST=PEOPLE.filter(p=>treeOf(p)===TR.k);
+  while(i<LIST.length){ const shape=pattern[t]||rest; const rows=shape.map(n=>{const r=LIST.slice(i,i+n).map(d=>({d,idx:PEOPLE.indexOf(d)})); i+=n; return r;}).filter(r=>r.length); tiers.push({rows,shape}); t++; }
   let selfLight=false;
   if(!me.lit){ me.lit=true; selfLight=true; try{ if(!document.getElementById("dev")||me.id==="fa01d76f29cf") localStorage.setItem("xv26-lit3-"+me.id,"1"); }catch(e){} }
-  const litN=PEOPLE.filter(p=>p.lit).length, allLit=litN===PEOPLE.length;
-  const progHTML=`<div class="prog"><div class="pt">${allLit?(now()>=NY?T().progAllNY:T().progAll):T().prog(litN,PEOPLE.length)}</div><div class="pb"><i style="width:${(litN/PEOPLE.length*100).toFixed(1)}%"></i></div>${allLit?"":`<div class="ph">${now()>=NY?T().progHint.split(" ✦")[0]:T().progHint}</div>`}</div>`;
+  const litN=LIST.filter(p=>p.lit).length, allLit=LIST.length>0&&litN===LIST.length, fr=TR.k==="friends";
+  const progHTML=`<div class="prog"><div class="pt">${progText(LIST)}</div><div class="pb"><i style="width:${(LIST.length?litN/LIST.length*100:0).toFixed(1)}%"></i></div>${allLit||!fr||!LIST.length?"":`<div class="ph">${now()>=NY?T().progHint.split(" ✦")[0]:T().progHint}</div>`}</div><div class="vtdots">${TREES.map((x,k)=>k===VT?"<b>●</b>":"○").join(" ")}</div>${LIST.length?"":`<div class="vtempty">這棵樹還在等第一個人</div>`}`;
   const ball=({d,idx})=>`<div class="o2${d===me?" mine":""}${isMy(d)&&d!==me?" pend":""}${d.lit?" glow":""}" data-i="${idx}">${baubleSVG(d,{lite:true,self:d===me,mine:d===me})}<span class="nm">${isMy(d)&&d!==me?T().mystery:(d.id===SELF_ID?HOSTSTAR:"")+esc(d.tag)}</span></div>`;
   const tiersHTML=tiers.map((T_,ti)=>{ const wt=ti===0?0:Math.max(8,(T_.shape[0]-.9)/5.6*100), wb=Math.min(100,(T_.shape[Math.min(2,T_.rows.length-1)]+1)/5.6*100), id="tg"+ti;
     const L_=50-wb/2, Rr=50+wb/2, arc=`M${L_} 86 A${wb/2} 14 0 0 0 ${Rr} 86`;
@@ -1344,7 +1409,7 @@ function buildVillage(){
       <path d="M${50-wt/2} 0 L${50+wt/2} 0 L${Rr} 86 A${wb/2} 14 0 0 1 ${L_} 86 Z" fill="url(#${id})"/>
       <path class="rim" d="${arc}" fill="none" stroke="#FFF3DD" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>${
       T_.rows.map(r=>`<div class="trow">${r.map(ball).join("")}</div>`).join("")}</div>`; }).join("");
-  $("#village").innerHTML=`<div class="head"><div class="cap">XMAS VILLAGE</div><div class="name">2026</div></div>${cdsHTML()}
+  $("#village").innerHTML=`<div class="head"><div class="cap">XMAS FOREST · ${VT+1} / ${TREES.length}</div><div class="name">${TR.n}</div></div><div class="vtnav"><button class="vtp" aria-label="上一棵樹">‹</button><button class="vtn" aria-label="下一棵樹">›</button></div>${cdsHTML()}
     <div class="scroll">${progHTML}<div class="tree2${allLit?" alllit":""}"><svg class="tstar" viewBox="-30 -30 60 60"><defs><radialGradient id="vsg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="${GL}" stop-opacity=".6"/><stop offset="1" stop-color="${GL2}" stop-opacity="0"/></radialGradient></defs><g class="rays">${[...Array(12)].map((_,k)=>{const a=k*30*Math.PI/180, r0=17, r1=k%2?24:30; return `<line x1="${(Math.cos(a)*r0).toFixed(1)}" y1="${(Math.sin(a)*r0).toFixed(1)}" x2="${(Math.cos(a)*r1).toFixed(1)}" y2="${(Math.sin(a)*r1).toFixed(1)}" stroke="${GL}" stroke-width="${k%2?.8:1.2}" stroke-linecap="round"/>`}).join("")}</g><circle class="sglow" r="28" fill="url(#vsg)"/><path class="tw" d="${star4p(0,0,15)}" fill="#fff" stroke="${GL}" stroke-width="1.2"/></svg>
       ${tiersHTML}<div class="base"><i></i></div></div></div>
     <div class="actions solid"><button id="toHome">${WS.world}</button><button id="findMe">${isGuest()?WS.myRoom:T().findMe}</button></div>`;
@@ -1353,7 +1418,10 @@ function buildVillage(){
   document.querySelectorAll("#village .tier").forEach(el=>io.observe(el));
   setTimeout(()=>upgradeHQ(token),60); decorateVillage();
   $("#toHome").addEventListener("click",()=>openWorld());
-  $("#findMe").addEventListener("click",()=>{ if(isGuest()){ sBlip(); show("home"); return; } const mine=$("#village .o2.mine"); if(!mine) return; mine.scrollIntoView({block:"center",behavior:"smooth"}); mine.classList.remove("ping"); void mine.offsetWidth; mine.classList.add("ping"); sBlip(); });
+  const goTree=k=>{ VT=(k+TREES.length)%TREES.length; villageBuilt=false; buildVillage(); requestAnimationFrame(fixTops); sBlip(); };
+  $("#village .vtp").addEventListener("click",()=>goTree(VT-1)); $("#village .vtn").addEventListener("click",()=>goTree(VT+1));
+  { const sc=$("#village .scroll"); let x0=null,y0=0; sc.addEventListener("touchstart",e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true}); sc.addEventListener("touchend",e=>{ if(x0===null) return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null; if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5) goTree(VT+(dx<0?1:-1)); },{passive:true}); }
+  $("#findMe").addEventListener("click",()=>{ if(isGuest()){ sBlip(); show("home"); return; } const mt=TREES.findIndex(t=>t.k===treeOf(me)); if(mt>=0&&mt!==VT){ goTree(mt); setTimeout(()=>{ const m2=$("#village .o2.mine"); if(m2){ m2.scrollIntoView({block:"center",behavior:"smooth"}); m2.classList.add("ping"); } },400); return; } const mine=$("#village .o2.mine"); if(!mine) return; mine.scrollIntoView({block:"center",behavior:"smooth"}); mine.classList.remove("ping"); void mine.offsetWidth; mine.classList.add("ping"); sBlip(); });
   $("#village .scroll").addEventListener("click",(e)=>{ const el=e.target.closest(".o2"); if(!el) return; const d=PEOPLE[+el.dataset.i];
     if(d===me){
       if(d.lit&&!el.classList.contains("got")){ gotFlash(el,d.web?T().litMine:T().gotCard,true); }
@@ -2218,6 +2286,11 @@ async function decCap(e,code){ const raw=Uint8Array.from(atob(e),c=>c.charCodeAt
   const k=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]); const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12)); return new TextDecoder().decode(pt); }
 async function start(){
   let h=""; try{ h=decodeURIComponent(location.hash.slice(1)).trim(); }catch(e){}
+  { let nid=/^n[0-9a-f]{12}$/.test(h)?h.slice(1):"", fromS=false; if(!h&&!nid){ try{ const c=localStorage.getItem("xv26-code")||""; if(/^n[0-9a-f]{12}$/.test(c)){ nid=c.slice(1); fromS=true; } }catch(e){} }
+    if(nid){ const p=PEOPLE.find(x=>x.id===nid&&x.net);
+      if(!p){ NET_WAIT=nid; renderEntry(); show("entry"); const er=$("#entry .eerr"); if(er) er.textContent=NET_SYNCED||!LIVE?"找不到這個小人，剛做好的話過幾分鐘再打開一次":"正在找你的小人…"; return; }
+      NET_WAIT=""; try{ const old=localStorage.getItem("xv26-code")||""; if(!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+nid); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+      netEnter(p,fromS?"open":"enter","intro"); return; } }
   h=h.replace(/[^0-9]/g,"");
   let fromStore=false;
   if(!h){ try{ h=localStorage.getItem("xv26-code")||""; fromStore=!!h; }catch(e){} }
@@ -2228,8 +2301,85 @@ async function start(){
   me=found; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
+  VT=Math.max(0,TREES.findIndex(t=>t.k===treeOf(me)));
   renderIntro(); show("intro"); tick(); arm();
 }
+function netEnter(p,ev,dest){ me=p; guestUndo(); VT=Math.max(0,TREES.findIndex(t=>t.k===treeOf(me))); villageBuilt=false; lastMode=""; logEv(me.id,ev);
+  if(dest==="world"){ tick(); arm(); openWorld(); } else if(dest==="home"){ tick(); arm(); renderHome(true); show("home"); } else { renderIntro(); show("intro"); tick(); arm(); } }
+
+/* ===== maker: netizens build their own character ===== */
+const MK={step:1,tab:"hair",d:null};
+const MK_TABS=[["hair","髮型"],["iris","眼睛"],["mo","嘴巴"],["acc","顏色"],["pet","夥伴"],["weather","天氣"]];
+function openMaker(){ if(!MK.d){ const r=a=>a[Math.floor(Math.random()*a.length)]; MK.d={tag:"",hair:r(HAIR_K),iris:r(IRIS_K),mo:r(MO_K),acc:r(Object.values(COL)),pet:r(NET_PETS),weather:r(NET_WS),wish:"luck",act:r(NET_ACTS),say:""}; } MK.step=1; renderMaker(); show("maker"); }
+function mkFig(o){ return Object.assign({},MK.d,o||{},{gl:"none",wink:false}); }
+function renderMaker(){ const v=$("#maker"), d=MK.d;
+  if(MK.step===1){
+    const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,pet(k,d.acc)]):NET_WS.map(k=>[k,esc(L.zh.weather[k])]);
+    const cur=d[MK.tab];
+    v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">捏一個你的小人</div></div>
+      <div class="mpv" style="top:116px;width:200px;height:200px">${bustSVG(mkFig())}</div>
+      <div class="mlbl" style="top:334px">你的暱稱</div>
+      <div class="mfield" style="top:354px"><input maxlength="10" autocomplete="off" spellcheck="false" placeholder="最多 10 個字" value="${esc(d.tag)}"><small>${[...d.tag].length} / 10</small></div>
+      <div class="mtabs" style="top:414px">${MK_TABS.map(([k,n])=>`<button data-t="${k}" class="${k===MK.tab?"on":""}">${n}</button>`).join("")}</div>
+      <div class="mgrid" style="top:460px">${opts.map(([k,h])=>`<button data-v="${esc(k)}" class="${k===cur?"on":""}${MK.tab==="pet"?" pt":""}">${h}</button>`).join("")}</div>
+      <div class="mdots" style="top:676px">● ○ ○</div>
+      <div class="mbar"><button class="mb">返回</button><button class="mn">下一步</button></div>`;
+    const inp=v.querySelector("input"); inp.addEventListener("input",()=>{ d.tag=[...inp.value].slice(0,10).join(""); v.querySelector(".mfield small").textContent=[...d.tag].length+" / 10"; });
+    v.querySelectorAll(".mtabs button").forEach(b=>b.addEventListener("click",()=>{ MK.tab=b.dataset.t; sBlip(); renderMaker(); }));
+    v.querySelectorAll(".mgrid button").forEach(b=>b.addEventListener("click",()=>{ d[MK.tab]=b.dataset.v; sBlip(); const sc=v.querySelector(".mgrid").scrollTop; renderMaker(); v.querySelector(".mgrid").scrollTop=sc; }));
+    v.querySelector(".mb").addEventListener("click",()=>{ sBlip(); renderEntry(); show("entry"); });
+    v.querySelector(".mn").addEventListener("click",()=>{ d.tag=d.tag.replace(/\s+/g," ").trim(); if(!d.tag){ toast("先幫小人取個暱稱"); inp.focus(); return; } sBlip(); MK.step=2; renderMaker(); });
+  } else if(MK.step===2){
+    v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">想對世界說的一句話</div></div>
+      <div class="mpv" style="top:108px;width:150px;height:150px">${bustSVG(mkFig())}</div>
+      <div class="mtag" style="top:264px">${esc(d.tag)}</div>
+      <div class="mta" style="top:316px"><textarea maxlength="40" placeholder="可以不寫">${esc(d.say)}</textarea><small>${[...d.say].length} / 40</small></div>
+      <div class="mlbl" style="top:436px">2027 想要的祝福</div>
+      <div class="mchips" style="top:456px">${NET_WI.map(k=>`<button data-w="${k}" class="${k===d.wish?"on":""}">${esc(L.zh.wishName[k])}</button>`).join("")}</div>
+      <div class="mnote" style="top:578px">送出後你的小人會住進網友樹<br>暱稱和這句話大家都看得到</div>
+      <div class="mdots" style="top:676px">○ ○ ●</div>
+      <div class="mbar"><button class="mb">上一步</button><button class="mn">完成</button></div>`;
+    const ta=v.querySelector("textarea"); ta.addEventListener("input",()=>{ d.say=[...ta.value.replace(/\n/g," ")].slice(0,40).join(""); v.querySelector(".mta small").textContent=[...d.say].length+" / 40"; });
+    v.querySelectorAll(".mchips button").forEach(b=>b.addEventListener("click",()=>{ d.wish=b.dataset.w; v.querySelectorAll(".mchips button").forEach(x=>x.classList.toggle("on",x===b)); sBlip(); }));
+    v.querySelector(".mb").addEventListener("click",()=>{ sBlip(); MK.step=1; renderMaker(); });
+    v.querySelector(".mn").addEventListener("click",()=>{ makerDone(); });
+  } else {
+    const p=MK.p;
+    v.innerHTML=`<div class="mhd"><div class="mcap">WELCOME TO XMAS WORLD</div><div class="mttl">${esc(p.tag)}，你的小人完成了</div></div>
+      <div class="mpv" style="top:116px;width:220px;height:258px;border-radius:0;background:none">${baubleSVG(p,{self:true,mine:true,plainRim:true})}</div>
+      <div class="mnote" style="top:398px">這是你的專屬連結<br>換手機或換瀏覽器時，打開它就能找回你的小人</div>
+      <div class="mlink" style="top:452px"><span>${esc(netUrl(p.id).replace(/^https?:\/\//,""))}</span><button class="mcp">複製</button></div>
+      <div class="mtext" style="top:520px"><button class="msv">存成圖片分享</button></div>
+      <div class="mbar"><button class="mw">聖誕世界</button><button class="mh">我的房間</button></div>`;
+    v.querySelector(".mcp").addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(netUrl(p.id)); toast("複製好了"); }catch(e){ toast("長按連結就能複製"); } });
+    v.querySelector(".msv").addEventListener("click",()=>netShareImg(p));
+    v.querySelector(".mw").addEventListener("click",()=>{ sBlip(); netEnter(p,"enter","world"); });
+    v.querySelector(".mh").addEventListener("click",()=>{ sBlip(); netEnter(p,"enter","home"); });
+  }
+}
+function makerDone(){ const d=netClean(MK.d); if(!d){ MK.step=1; renderMaker(); return; }
+  const id=[...crypto.getRandomValues(new Uint8Array(6))].map(b=>b.toString(16).padStart(2,"0")).join("");
+  try{ localStorage.setItem("xv26-netme",JSON.stringify({id,d})); const old=localStorage.getItem("xv26-code")||""; if(!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+id); }catch(e){}
+  const p=netObj(id,d,""); PEOPLE.push(p); villageBuilt=false;
+  if(LIVE) postEv(id,"n|"+JSON.stringify(d));
+  sDing(); MK.p=p; MK.step=3; MK.d=null; renderMaker(); }
+function netShareImg(p){ const o=$("#cardov"); o.innerHTML=`<div class="cwrap"><div class="cload">${T().making}</div></div>`; o.classList.add("on");
+  const W=1080,H=1350, url=netUrl(p.id).replace(/^https?:\/\//,"");
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#17181D"/><rect x="40" y="40" width="${W-80}" height="${H-80}" rx="40" fill="none" stroke="#E3B86A" stroke-opacity=".55" stroke-width="2"/>
+    <text x="${W/2}" y="170" text-anchor="middle" font-family="${SANS}" font-size="30" letter-spacing="14" fill="#E3B86A">XMAS WORLD 2026</text>
+    <svg x="${W/2-260}" y="230" width="520" height="610">${baubleSVG(p,{self:true,mine:true,plainRim:true})}</svg>
+    <text x="${W/2}" y="940" text-anchor="middle" font-family="${SANS}" font-size="64" font-weight="300" letter-spacing="6" fill="#F2F0EA">${esc(p.tag)}</text>
+    ${p.say?`<text x="${W/2}" y="1020" text-anchor="middle" font-family="${SANS}" font-size="32" fill="#C9C8C2">${esc(clipW(p.say,24))}</text>`:""}
+    <text x="${W/2}" y="1170" text-anchor="middle" font-family="${SANS}" font-size="28" letter-spacing="3" fill="#A3A3AB">捏一個你的小人</text>
+    <text x="${W/2}" y="1220" text-anchor="middle" font-family="${SANS}" font-size="30" letter-spacing="2" fill="#F3DDB0">${esc(url.replace(/#.*$/,""))}</text></svg>`;
+  const img=new Image(); img.onload=()=>{ try{ const c=document.createElement("canvas"); c.width=W; c.height=H; c.getContext("2d").drawImage(img,0,0,W,H);
+      const src=c.toDataURL("image/png");
+      o.innerHTML=`<div class="cwrap"><img alt="${esc(p.tag)}" src="${src}">${DL?`<button class="gsave">${T().saveImg}</button>`:`<div class="ctip">${T().longPress}</div>`}<button class="gclose ghost">${T().close}</button></div>`;
+      o.querySelector(".gclose").addEventListener("click",()=>o.classList.remove("on"));
+      const sb=o.querySelector(".gsave"); if(sb) sb.addEventListener("click",()=>c.toBlob(async(blob)=>{ try{ await DL.save({filename:`xmas-world-${p.id}.png`,data:blob}); toast(T().saved); }catch(e){ if(!e||e.code!=="declined") toast(T().saveFail); } },"image/png"));
+    }catch(e){ o.classList.remove("on"); toast(T().saveFail); } };
+  img.onerror=()=>{ o.classList.remove("on"); toast(T().saveFail); };
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); }
 /* ===== live sync: auto-light, visit log, message tree (formal version only) ===== */
 const LIVE=!document.getElementById("dev"), SELF_ID="fa01d76f29cf";
 const LOG_FORM="https://docs.google.com/forms/u/0/d/e/1FAIpQLScur7edg5mTL4Kd4blqXevQj2gZ9YyhJ1LNLyRgTbadcTCngg/formResponse";
@@ -2246,6 +2396,8 @@ async function syncLive(){ if(!LIVE) return;
   try{ const rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); const ids=new Set(rows.map(r=>(r[0]||"").trim()));
     try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
     let ch=false; PEOPLE.forEach(p=>{ if(!p.lit&&ids.has(p.id)){ p.lit=true; ch=true; } });
+    try{ const seen=new Set(); rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; if(netUpsert(id,d,(r[17]||"").trim(),!!(r[18]||"").trim())) ch=true; }); NET_SYNCED=true;
+      if(NET_WAIT&&$("#entry.on")) start(); }catch(e){}
     if(ch){ const v=document.getElementById("village"); if(!(v&&v.classList.contains("on"))) villageBuilt=false; } }catch(e){}
   try{ const m=csvRows(await (await fetch(TREE_CSV+"&t="+Date.now())).text()).slice(1).map(r=>(r[1]||"").trim()).filter(Boolean).map(t=>({t}));
     if(m.length){ MSGS.length=0; MSGS.push(...m); try{ if(me&&LS.get("xv26-msgseen-"+me.id,null)===null) LS.set("xv26-msgseen-"+me.id,m.length); bellRefresh(); }catch(e){} } }catch(e){} }
@@ -2572,12 +2724,12 @@ function bellItems(){ if(!me) return []; const L=BL[curLang()]||BL.zh, seen=LS.g
   try{ const k=GIFT_ON?visitsOf(me.id):0; if(k) out.push({t:0,html:L.knock(k),icon:`<svg width="22" height="14" viewBox="0 0 22 14"><ellipse cx="5" cy="9" rx="3" ry="4" fill="#F3DDB0"/><ellipse cx="15" cy="5" rx="3" ry="4" fill="#F3DDB0" opacity=".7"/></svg>`}); }catch(e){}
   return out.sort((a,b)=>b.t-a.t); }
 const PUSH_APP="59368e96-2c83-4103-a367-c039a010a02d", PUSH_HOST=location.hostname==="shanetyzhen.github.io"; let pushOS=null, pushSt="";
-function pushInit(){ if(!PUSH_HOST||pushOS!==null||isDemo()) return; pushOS=false; try{ window.OneSignalDeferred=window.OneSignalDeferred||[]; const sc=document.createElement("script"); sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; sc.defer=true; document.head.appendChild(sc);
+function pushInit(){ if(!PUSH_HOST||pushOS!==null||isDemo()||(me&&me.net)) return; pushOS=false; try{ window.OneSignalDeferred=window.OneSignalDeferred||[]; const sc=document.createElement("script"); sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; sc.defer=true; document.head.appendChild(sc);
   OneSignalDeferred.push(async OS=>{ try{ await OS.init({appId:PUSH_APP,serviceWorkerPath:"xmas/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/xmas/"},notifyButton:{enable:false},autoResubscribe:true,welcomeNotification:{title:"Notifications on ✦",message:"We'll tell you when a gift arrives"}}); pushOS=OS; pushLogin(); OS.Notifications.addEventListener("permissionChange",()=>{ pushLogin(); }); }catch(e){} }); }catch(e){} }
-function pushLogin(){ if(isDemo()) return; try{ if(pushOS&&me&&me.id){ pushOS.login(me.id); pushOS.User.addTag("lang",curLang()); } }catch(e){} }
+function pushLogin(){ if(isDemo()||(me&&me.net)) return; try{ if(pushOS&&me&&me.id){ pushOS.login(me.id); pushOS.User.addTag("lang",curLang()); } }catch(e){} }
 function pushState(){ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1); let sa=false; try{ sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }catch(e){}
   if(ios&&!sa) return "ios"; if(!("Notification" in window)||!("serviceWorker" in navigator)) return "no"; if(Notification.permission==="denied") return "den"; try{ if(pushOS) return pushOS.User.PushSubscription.optedIn?"ok":"off"; }catch(e){} if(Notification.permission==="granted"&&!LS.get("xv26-pushoff",0)) return "ok"; return "off"; }
-function pushBox(L){ if(isGuest()) return `<div class="bpush"><b>${L.pt}</b>Guest mode. Phone notifications are for invited friends.</div>`; if(isTester()) return `<div class="bpush"><b>${L.pt}</b>測試角色不會收到手機通知</div>`; const st=pushState(); pushSt=st; if(st==="ok") return `<div class="bpush ok"><b>${L.pok}</b>${L.pokd}<a class="bpoff">${L.poff}</a></div>`; if(st==="ios") return `<div class="bpush"><b>${L.pt}</b>${L.pios}</div>`; if(st==="no") return `<div class="bpush"><b>${L.pt}</b>${L.pno}</div>`; if(st==="den") return `<div class="bpush"><b>${L.pt}</b>${L.pden}</div>`; return `<div class="bpush"><b>${L.pt}</b>${L.pd}<button class="bpbtn">${L.pb}</button></div>`; }
+function pushBox(L){ if(isGuest()) return `<div class="bpush"><b>${L.pt}</b>Guest mode. Phone notifications are for invited friends.</div>`; if(isTester()) return `<div class="bpush"><b>${L.pt}</b>測試角色不會收到手機通知</div>`; if(me&&me.net) return `<div class="bpush"><b>${L.pt}</b>手機通知目前只開放給收到卡片的朋友</div>`; const st=pushState(); pushSt=st; if(st==="ok") return `<div class="bpush ok"><b>${L.pok}</b>${L.pokd}<a class="bpoff">${L.poff}</a></div>`; if(st==="ios") return `<div class="bpush"><b>${L.pt}</b>${L.pios}</div>`; if(st==="no") return `<div class="bpush"><b>${L.pt}</b>${L.pno}</div>`; if(st==="den") return `<div class="bpush"><b>${L.pt}</b>${L.pden}</div>`; return `<div class="bpush"><b>${L.pt}</b>${L.pd}<button class="bpbtn">${L.pb}</button></div>`; }
 async function pushAsk(btn){ if(!PUSH_HOST){ btn.textContent="正式版才能開"; return; } pushInit(); btn.disabled=true; btn.style.opacity=".6"; for(let i=0;i<40&&!pushOS;i++) await new Promise(r=>setTimeout(r,150)); try{ if(pushOS){ await pushOS.Notifications.requestPermission(); pushLogin(); try{ await pushOS.User.PushSubscription.optIn(); }catch(e){} LS.set("xv26-pushoff",0); } }catch(e){} setTimeout(()=>{ const L=BL[curLang()]||BL.zh, box=btn.closest(".bpush"); if(box) box.outerHTML=pushBox(L); },400); }
 function bellRefresh(){ const b=$("#bell"); if(!b) return; if(me){ if(PUSH_HOST&&pushOS===null&&("Notification" in window)&&Notification.permission==="granted") pushInit(); pushLogin(); } b.classList.toggle("show",!!me); b.classList.toggle("new",bellItems().some(x=>x.nw)); }
 $("#bell").addEventListener("click",e=>{ e.stopPropagation(); const p=$("#bellp"); if(p.classList.contains("on")){ p.classList.remove("on"); return; } try{ sBlip(); }catch(_){} const L=BL[curLang()]||BL.zh, it=bellItems();
