@@ -2518,7 +2518,7 @@ function postEv(id,ev){ if(isDemo()) return; try{ fetch(LOG_FORM,{method:"POST",
 function logVisit(id){ if(!GIFT_ON||!me||id===me.id) return; const k="xv26-knock-"+todayKey(), m=LS.get(k,{}); if(m[id]) return; m[id]=1; LS.set(k,m);
   if(LIVE) postEv(id,"v|"+me.id); else { const v=LS.get("xv26-dev-visits2",{}); (v[id]=v[id]||[]).push({t:now().getTime(),by:me.id}); LS.set("xv26-dev-visits2",v); } }
 function sendGift(to,type,anon){ const m=LS.get(sentKey(),{}); m[to.id]=type; LS.set(sentKey(),m); const ms=LS.get("xv26-mysent-"+me.id,[]); ms.push({to:to.id,type,anon:!!anon}); LS.set("xv26-mysent-"+me.id,ms);
-  if(LIVE) postEv(to.id,`g|${type}|${me.id}|${anon?1:0}`);
+  if(LIVE) postEv(to.id,`g|${type}|${me.id}|${me.net&&!anon?String(me.tag).replace(/[|\n\r]/g," ")+"|":""}${anon?1:0}`);
   else { const a=devGifts(); const d=now(); const p=n=>String(n).padStart(2,"0"); a.push({t:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`,to:to.id,type,from:anon?"":me.id}); LS.set("xv26-dev-gifts",a); } }
 
 /* ---------- art ---------- */
