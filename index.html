@@ -1640,7 +1640,8 @@ const AW_TR = {
  en:{atelier:"Atelier", people:"Everyone", posterTab:"POSTER", cardTab:"CARD", atSub:"Your Xmas World self, made into a piece", peopleSub:"Everyone, together as one piece", change:"Change design", savePoster:"Save poster", saveCard:"Save card", saveArt:"Save image", gotIt:"Got it", peopleCount:(n)=>`${n} villagers`, tapHint:"Tap anyone to see their card"}
 };
 
-const WS=new Proxy({},{get:(_,k)=>{ const t=WS_TR[curLang()]; return t&&k in t?t[k]:WS_ZH[k]; }});
+const NET_WS_ZH={capHow:"明年聖誕，打開你的專屬連結就能打開"};
+const WS=new Proxy({},{get:(_,k)=>{ if(me&&me.net&&k in NET_WS_ZH) return NET_WS_ZH[k]; const t=WS_TR[curLang()]; return t&&k in t?t[k]:WS_ZH[k]; }});
 
 const dayIdx = () => { const n=now(); return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/86400000); };
 const hashStr = s => { let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return h; };
@@ -1873,7 +1874,7 @@ const WF_L={zh:{hangCap:"MESSAGE TREE",hangT:"掛一張到留言樹",hangPh:"想
 const GUEST_WF={hung:"Hung! Guest notes stay on this device only",privT:"A private note for shanety (guest notes stay on this device only)",capDone:"Saved on this device ✦",capSent:"Sealed. Guest notes stay on this device only"};
 const TESTER_WF={capDone:"存在這台裝置了 ✦",capSent:"封好了！測試角色寫的只留在這台裝置"};
 const DEMO_TX={treeG:"Play freely. Guest notes are never posted",capG:"Play freely. Guest notes are never sent",giftG:"Guest mode: play freely, gifts are never really sent",capT:"測試角色：隨便寫，不會真的存進時光郵筒",giftT:"測試角色：隨便送，禮物不會真的送出"};
-const WF=()=>{ const w=WF_L[curLang()]||WF_L.zh; return isGuest()?Object.assign({},w,GUEST_WF):isTester()?Object.assign({},w,TESTER_WF):w; };
+const WF=()=>{ const w=WF_L[curLang()]||WF_L.zh; return isGuest()?Object.assign({},w,GUEST_WF):isTester()?Object.assign({},w,TESTER_WF):(me&&me.net)?Object.assign({},w,{privPh:"想對 Shanety 說的悄悄話都可以"}):w; };
 function postForm(url,data){ if(!LIVE||isGuest()||(isTester()&&url!==MSG_POST)) return; try{ fetch(url,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)}).catch(()=>{}); }catch(e){} }
 function openWrite(o){ let el=$("#wsheet"); if(!el){ el=document.createElement("div"); el.id="wsheet"; $("#app").appendChild(el); }
   el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet wf"><div class="gx-cap">${o.cap}</div><div class="gx-ttl">${esc(o.title)}</div>${o.fields.map((f,i)=>`${f.label?`<div class="wf-lb">${esc(f.label)}</div>`:""}<textarea class="wf-ta" data-i="${i}" rows="${f.rows||3}" maxlength="${f.max||300}" placeholder="${esc(f.ph||"")}"></textarea>${f.count?`<div class="wf-n" data-n="${i}">0 / ${f.max}</div>`:""}`).join("")}
@@ -2414,7 +2415,7 @@ function netShareImg(p){ const o=$("#cardov"); o.innerHTML=`<div class="cwrap"><
     <text x="${W/2}" y="1022" text-anchor="middle" font-family="${SANS}" font-size="62" font-weight="300" letter-spacing="6" fill="#F2F0EA">${esc(p.tag)}</text>
     ${p.say?`<text x="${W/2}" y="1086" text-anchor="middle" font-family="${SANS}" font-size="30" fill="#C9C8C2">「${esc(clipW(p.say,22))}」</text>`:""}
     <text x="${W/2}" y="1196" text-anchor="middle" font-family="${SANS}" font-size="27" letter-spacing="4" fill="#A3A3AB">來聖誕世界，捏一個你的聖誕小人</text>
-    <text x="${W/2}" y="1246" text-anchor="middle" font-family="${SANS}" font-size="29" letter-spacing="2" fill="#F3DDB0">${esc(url.replace(/#.*$/,""))}</text></svg>`;
+    <text x="${W/2}" y="1246" text-anchor="middle" font-family="${SANS}" font-size="29" letter-spacing="2" fill="#F3DDB0">shanetyzhen.github.io/xmas</text></svg>`;
   const img=new Image(); img.onload=()=>{ try{ const c=document.createElement("canvas"); c.width=W; c.height=H; c.getContext("2d").drawImage(img,0,0,W,H);
       const src=c.toDataURL("image/png");
       o.innerHTML=`<div class="cwrap"><img alt="${esc(p.tag)}" src="${src}">${DL?`<button class="gsave">${T().saveImg}</button>`:`<div class="ctip">${T().longPress}</div>`}<button class="gclose ghost">${T().close}</button></div>`;
