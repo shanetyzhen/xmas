@@ -2441,6 +2441,7 @@ async function syncLive(){ if(!LIVE) return;
     try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
     let ch=false; PEOPLE.forEach(p=>{ if(!p.lit&&ids.has(p.id)){ p.lit=true; ch=true; } });
     try{ const seen=new Set(); rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; if(netUpsert(id,d,(r[17]||"").trim(),!!(r[18]||"").trim())) ch=true; }); NET_SYNCED=true;
+      { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
       if(NET_WAIT&&$("#entry.on")) start(); }catch(e){}
     if(ch){ const v=document.getElementById("village"); if(!(v&&v.classList.contains("on"))) villageBuilt=false; } }catch(e){}
   try{ const m=csvRows(await (await fetch(TREE_CSV+"&t="+Date.now())).text()).slice(1).map(r=>(r[1]||"").trim()).filter(Boolean).map(t=>({t}));
