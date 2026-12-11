@@ -1953,8 +1953,10 @@ function openCapsule(){
 function sayBubble(t){ const a=[...String(t||"").trim()]; if(!a.length) return ""; const txt=esc(clip(t,80));
   if(a.length<=13) return `<span class="say">${txt}</span>`;
   return `<span class="say mq" style="--mqd:${Math.max(5,Math.round(a.length*.28))}s"><span class="mqw"><span class="mqi">${txt}</span></span></span>`; }
-const globePool=()=>PEOPLE.filter(p=>p!==me&&p.say&&String(p.say).trim()).sort((a,b)=>hashStr(a.id)-hashStr(b.id));
-function globePick(k){ const L=globePool(), n=L.length; if(!n) return null; return L[(hashStr(me.id)%n+dayIdx()*3+k)%n]; }
+/* 今日一句: friends in fixed hash order, netizens appended in join order, so a newcomer never shifts anyone's place; start point depends only on the friends count */
+const GB_DAY0=Math.floor(Date.UTC(2026,11,18)/86400000);
+const globePool=()=>{ const L=PEOPLE.filter(p=>p!==me&&p.say&&String(p.say).trim()), f=L.filter(p=>!p.net).sort((a,b)=>hashStr(a.id)-hashStr(b.id)); return {L:f.concat(L.filter(p=>p.net)),F:f.length}; };
+function globePick(k){ const {L,F}=globePool(), n=L.length; if(!n||k>=n) return null; const x=hashStr(me.id)%(F||n)+(dayIdx()-GB_DAY0)*3+k; return L[((x%n)+n)%n]; }
 const gbKey=()=>"xv26-gb-"+me.id+"-"+dayIdx(); let GBMEM={};
 const gbSeen=()=>{ let v=GBMEM[gbKey()]||0; try{ v=Math.max(v,+localStorage.getItem(gbKey())||0); }catch(e){} return Math.min(3,v); };
 const gbSet=(v)=>{ GBMEM[gbKey()]=v; try{ localStorage.setItem(gbKey(),v); }catch(e){} };
