@@ -1225,7 +1225,7 @@ let VT_DRAG=0, VT_GO=null;
 document.addEventListener("keydown",e=>{ const v=document.getElementById("village"); if(!VT_GO||!v||!v.classList.contains("on")) return; if(e.key==="ArrowRight") VT_GO(1,1); else if(e.key==="ArrowLeft") VT_GO(-1,-1); });
 const treeOf=p=>!p.net?"friends":p.tree==="好朋朋樹"?"friends":(p.tree==="新朋朋樹"||p.tree==="新來的樹")?"new":"net";
 let VK="friends";
-const visTrees=()=>TREES.filter(t=>t.k!=="new"||PEOPLE.some(p=>treeOf(p)==="new"));
+const visTrees=()=>TREES.filter(t=>t.k==="friends"||PEOPLE.some(p=>treeOf(p)===t.k)); /* 新朋朋樹 and 網友之樹 only show once someone lives there (a netizen who just joined here counts right away) */
 const curTree=()=>{ const v=visTrees(); return v.find(t=>t.k===VK)||v[0]; };
 const NET_NOTE="歡迎來到聖誕世界 ✦ 謝謝你來玩，祝你有一個溫暖的聖誕節。", NET_NOTE2="新年快樂 ✦ 謝謝你今年來過聖誕世界。";
 const NET_PETS=["cat","dog","bunny","penguin","snowman"], NET_WS=["sun","rainbow","snow","storm","fog"], NET_WI=["luck","money","love","health","adventure","rest","study"], NET_ACTS=["sleep","book","game","food","travel","tv"];
