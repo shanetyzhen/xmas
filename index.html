@@ -1327,7 +1327,7 @@ const netKey=id=>{ try{ const k=localStorage.getItem("xv26-netkey-"+id)||""; if(
 (()=>{ const m=netLocal(); if(m&&!PEOPLE.find(p=>p.id===m.id)) PEOPLE.push(netObj(m.id,m.d,"")); })();
 let NET_WAIT="", NET_SYNCED=false;
 const netUrl=id=>location.origin+location.pathname+"#n"+id+netKey(id);
-let me=PEOPLE[0]; const GUIDE_MEM={};
+let me=PEOPLE[0], meIn=false; const GUIDE_MEM={};
 const isMy=p=>p.state==="pending"||!!p.hide;
 const petOf=(p)=>pet(p.pet==="self"?"mirror":p.pet,p.acc,{mascot:(L[p.lang]||L.zh).mascot,fig:{hair:p.hair,iris:p.iris,mo:p.mo,gl:p.gl||"none"}});
 
@@ -1482,7 +1482,7 @@ function renderLangPick(){
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="elpw"><div class="elpq">選擇語言 · Choose a language<br>Choisis ta langue · 言語を選ぶ</div><div class="elp">${LANGS.map(k=>`<button data-l="${k}" class="${k===ELANG?"on":""}">${LANG_FULL[k]}</button>`).join("")}</div></div>`;
   document.querySelectorAll("#entry .elp button").forEach(b=>b.addEventListener("click",()=>{ sBlip(); setLang(b.dataset.l); renderEntry(); }));
 }
-function renderEntry(){ const N=6, W=Object.assign({},WS_ZH,WS_TR[ELANG]||{}), M=MK_L[ELANG]||MK_L.zh;
+function renderEntry(){ meIn=false; try{ bellRefresh(); const bp=$("#bellp"); if(bp) bp.classList.remove("on"); }catch(e){} const N=6, W=Object.assign({},WS_ZH,WS_TR[ELANG]||{}), M=MK_L[ELANG]||MK_L.zh;
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="esub">${W.enterCode}</div>
     <div class="eboxes">${"<i></i>".repeat(N)}<input inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" maxlength="${N}" aria-label="${W.codeLbl}"></div>
     <div class="eerr"></div><button class="ego">${W.enter}</button><div class="emk">${ELANG==="zh"?'沒有卡片<span class="qh">？</span>':M.noCard+" "}<button class="emkb">${M.make}</button></div><div class="elang${langChosen()?"":" lhint"}">${LANGS.map(k=>`<button data-l="${k}" class="${k===ELANG?"on":""}">${LANG_LBL[k]}</button>`).join("")}</div>`;
@@ -2443,13 +2443,13 @@ async function start(){
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
   try{ const old=localStorage.getItem("xv26-code")||""; if(!((found.guest||found.tester)&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} me=found; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
+  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} me=found; meIn=true; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
   VK=treeOf(me);
   renderIntro(); show("intro"); tick(); arm();
 }
-function netEnter(p,ev,dest){ me=p; guestUndo(); VK=treeOf(me); villageBuilt=false; lastMode=""; logEv(me.id,ev);
+function netEnter(p,ev,dest){ me=p; meIn=true; guestUndo(); VK=treeOf(me); villageBuilt=false; lastMode=""; logEv(me.id,ev);
   if(dest==="world"){ tick(); arm(); openWorld(); } else if(dest==="home"){ tick(); arm(); renderHome(true); show("home"); setTimeout(instNudge,900); } else { renderIntro(); show("intro"); tick(); arm(); } }
 
 /* ===== maker: netizens build their own character ===== */
@@ -2559,7 +2559,7 @@ function logEv(id,ev){ if(!LIVE||!id||id===SELF_ID||isDemo()) return;
   try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
 async function syncLive(){ if(!LIVE) return;
   try{ const rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); const ids=new Set(rows.map(r=>(r[0]||"").trim()));
-    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
+    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ [[24,25],[26,27]].forEach(([a,b])=>{ const id=(r[a]||"").trim(); if(id) GD.plays[id]=Math.max(GD.plays[id]||0,+r[b]||0); }); }); if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
     let ch=false; PEOPLE.forEach(p=>{ if(!p.lit&&ids.has(p.id)){ p.lit=true; ch=true; } });
     try{ const seen=new Set(); rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; if(netUpsert(id,d,(r[17]||"").trim(),!!(r[18]||"").trim())) ch=true; }); NET_SYNCED=true;
       { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
@@ -2618,7 +2618,10 @@ function guestGifts(){ const p=n=>String(n).padStart(2,"0"), tw=new Date(Date.no
   return [{t:f(1,21,40),to:GUEST_P.id,type:"cocoa",from:SELF_ID},{t:f(1,15,12),to:GUEST_P.id,type:"flower",from:""},{t:f(2,19,5),to:GUEST_P.id,type:"firework",from:SELF_ID}]; }
 function giftsTo(id){ if(id===GUEST_P.id||id===TESTER_P.id) return guestGifts().map(g=>Object.assign(g,{to:id})); return allGifts().filter(g=>g.to===id&&GK.includes(g.type)); }
 function visitsOf(id){ if(GIFT_ON&&!LIVE){ const v=LS.get("xv26-dev-visits2",{}); return new Set((v[id]||[]).filter(x=>now().getTime()-x.t<7*DAY).map(x=>x.by)).size+((TEST_SNAP.visits||{})[id]||0); } return GD.visits[id]||0; }
-function openedSet(){ return new Set(LS.get("xv26-gopen-"+(me&&me.id),[])); }
+function openedSet(){ const s=new Set(LS.get("xv26-gopen-"+(me&&me.id),[]));
+  try{ if(LIVE&&me&&GD.opens&&GD.opens.length){ const gs=giftsTo(me.id).map(g=>({g,t:gDate(g.t).getTime()})).sort((a,b)=>a.t-b.t), used=new Set();
+    GD.opens.filter(o=>o.id===me.id).sort((a,b)=>a.t-b.t).forEach(o=>{ const x=gs.find(x=>!used.has(x)&&x.g.type===o.type&&x.t<=o.t+12e4); if(x){ used.add(x); s.add(gKey(x.g)); } }); } }catch(e){}
+  return s; }
 function markOpened(g){ const s=openedSet(); if(s.has(gKey(g))) return; s.add(gKey(g)); LS.set("xv26-gopen-"+me.id,[...s]);
   const o={t:now().getTime(),id:me.id,type:g.type}, k=(GIFT_ON&&!LIVE)?"xv26-dev-opens":"xv26-myopens", a=LS.get(k,[]); a.push(o); LS.set(k,a.filter(x=>now().getTime()-x.t<2*DAY||k==="xv26-dev-opens"));
   if(LIVE) postEv(me.id,"o|"+g.type); }
@@ -2884,7 +2887,7 @@ $("#devwipe").addEventListener("click",(e)=>{ const b=e.currentTarget;
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(_){}
   try{ location.reload(); }catch(_){}
   setTimeout(()=>{ try{ const n=(navigator.language||"").toLowerCase(); ELANG=!n||n.startsWith("zh")?"zh":n.startsWith("fr")?"fr":n.startsWith("ja")?"ja":"en"; }catch(_){ ELANG="zh"; }
-    me=null; villageBuilt=false; $("#dev").classList.remove("open"); renderEntry(); show("entry"); },400); });
+    me=null; meIn=false; villageBuilt=false; $("#dev").classList.remove("open"); renderEntry(); show("entry"); },400); });
 }
 
 /* add-to-home-screen guide */
@@ -2906,7 +2909,7 @@ const BL={zh:{t:"NOTIFICATIONS",unopened:n=>`房間裡有 <b>${n} 個禮物</b> 
  en:{t:"NOTIFICATIONS",unopened:n=>`<b>${n} gift${n>1?"s":""}</b> waiting in your room`,recap:"<b>Merry Xmas!</b> Your year in review is open. Come see your 2026",none:"No notifications yet",gift:(n,g)=>`<b>${n}</b> sent you a gift`,msgs:n=>`<b>${n}</b> new notes on the message tree`,knock:n=>`<b>${n}</b> villagers knocked this week`,pt:"Phone notifications",pd:"Get a notification when someone sends you a gift, and when your year in review opens on Christmas",pb:"Turn on notifications",pok:"Notifications are on",pokd:"We will let you know when a gift arrives",poff:"Turn off",pios:"Add Xmas World to your home screen and open it from there to turn on notifications",pno:"This browser does not support notifications. Try Chrome or Safari",pden:"Notifications are blocked. Turn them on in your phone settings",now:"just now",m:n=>`${n} min ago`,h:n=>`${n} h ago`,d:n=>`${n} d ago`},
  fr:{t:"NOTIFICATIONS",unopened:n=>`<b>${n} cadeau${n>1?"x":""}</b> t'attend${n>1?"ent":""} dans ta chambre`,recap:"<b>Joyeux Noël !</b> Ton année 2026 est prête, viens la voir",none:"Aucune notification",gift:(n,g)=>`<b>${n}</b> t'a offert un cadeau`,msgs:n=>`<b>${n}</b> nouveaux mots sur l'arbre`,knock:n=>`<b>${n}</b> villageois ont frappé cette semaine`,pt:"Notifications",pd:"Reçois une notification quand quelqu'un t'offre un cadeau, et quand ton année 2026 s'ouvre à Noël",pb:"Activer les notifications",pok:"Notifications activées",pokd:"On te prévient quand un cadeau arrive",poff:"Désactiver",pios:"Ajoute Xmas World à ton écran d'accueil et ouvre-le depuis là pour activer les notifications",pno:"Ce navigateur ne gère pas les notifications. Essaie Chrome ou Safari",pden:"Les notifications sont bloquées. Active-les dans les réglages du téléphone",now:"à l'instant",m:n=>`il y a ${n} min`,h:n=>`il y a ${n} h`,d:n=>`il y a ${n} j`},
  ja:{t:"NOTIFICATIONS",unopened:n=>`部屋に <b>${n} 個のプレゼント</b> がまだ開けられずにあるよ`,recap:"<b>メリークリスマス！</b>年間ふりかえりが公開されたよ。あなたの 2026 を見に来て",none:"まだ通知はないよ",gift:(n,g)=>`<b>${n}</b> からプレゼントが届いた`,msgs:n=>`メッセージツリーに新しいメッセージが <b>${n}</b> 件`,knock:n=>`今週 <b>${n}</b> 人がノックしに来た`,pt:"スマホ通知",pd:"プレゼントが届いたときと、クリスマスに年間ふりかえりが公開されたときに通知するよ",pb:"通知をオンにする",pok:"通知はオンになってるよ",pokd:"プレゼントが届いたらお知らせするね",poff:"通知をオフにする",pios:"Xmas World をホーム画面に追加して、そこから開くと通知をオンにできるよ",pno:"このブラウザは通知に対応していないよ。Chrome か Safari で試してね",pden:"通知がオフになってるよ。スマホの設定でオンにしてね",now:"たった今",m:n=>`${n} 分前`,h:n=>`${n} 時間前`,d:n=>`${n} 日前`}};
-function bellItems(){ if(!me) return []; const L=BL[curLang()]||BL.zh, seen=LS.get("xv26-bellseen-"+me.id,0), out=[], n=now().getTime();
+function bellItems(){ if(!me||!meIn) return []; const L=BL[curLang()]||BL.zh, seen=LS.get("xv26-bellseen-"+me.id,0), out=[], n=now().getTime();
   const ago=t=>{ const m=Math.max(0,Math.floor((n-t)/60000)); return m<1?L.now:m<60?L.m(m):m<1440?L.h(Math.floor(m/60)):L.d(Math.floor(m/1440)); };
   try{ if(RECAP_OPEN&&now()>=XMAS){ const t=XMAS.getTime(); out.push({t,nw:t>seen,html:L.recap,sub:ago(t),icon:`<svg width="22" height="22" viewBox="-11 -11 22 22"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#E3B86A"/></svg>`,go:"recap"}); } }catch(e){}
   try{ if(GIFT_ON){ const op=openedSet(), u=giftsTo(me.id).filter(g=>!op.has(gKey(g))).length; if(u) out.push({t:n+1,nw:true,html:L.unopened(u),icon:`<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3.5" y="8.5" width="15" height="10" rx="1.5" fill="none" stroke="#E3B86A" stroke-width="1.4"/><rect x="2.5" y="6" width="17" height="3.5" rx="1" fill="none" stroke="#E3B86A" stroke-width="1.4"/><path d="M11 6v12.5M11 6c-2-3-5-3-4.5-.8M11 6c2-3 5-3 4.5-.8" fill="none" stroke="#E3B86A" stroke-width="1.4"/></svg>`,go:"home"}); } }catch(e){}
@@ -2918,13 +2921,13 @@ const PUSH_WELCOME={zh:{title:"手機通知開啟了 ✦",message:"有人送你�
 const PUSH_APP="59368e96-2c83-4103-a367-c039a010a02d", PUSH_HOST=location.hostname==="shanetyzhen.github.io"; let pushOS=null, pushSt="";
 function pushInit(){ if(!PUSH_HOST||pushOS!==null||isDemo()) return; pushOS=false; try{ window.OneSignalDeferred=window.OneSignalDeferred||[]; const sc=document.createElement("script"); sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; sc.defer=true; document.head.appendChild(sc);
   OneSignalDeferred.push(async OS=>{ try{ await OS.init({appId:PUSH_APP,serviceWorkerPath:"xmas/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/xmas/"},notifyButton:{enable:false},autoResubscribe:true,welcomeNotification:(PUSH_WELCOME[curLang()]||PUSH_WELCOME.en)}); pushOS=OS; pushLogin(); OS.Notifications.addEventListener("permissionChange",()=>{ pushLogin(); }); }catch(e){} }); }catch(e){} }
-function pushLogin(){ if(isDemo()) return; try{ if(pushOS&&me&&me.id){ pushOS.login(me.id); pushOS.User.addTag("lang",curLang()); } }catch(e){} }
+function pushLogin(){ if(isDemo()||!meIn) return; try{ if(pushOS&&me&&me.id){ pushOS.login(me.id); pushOS.User.addTag("lang",curLang()); } }catch(e){} }
 function pushState(){ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1); let sa=false; try{ sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }catch(e){}
   if(ios&&!sa) return "ios"; if(!("Notification" in window)||!("serviceWorker" in navigator)) return "no"; if(Notification.permission==="denied") return "den"; try{ if(pushOS) return pushOS.User.PushSubscription.optedIn?"ok":"off"; }catch(e){} if(Notification.permission==="granted"&&!LS.get("xv26-pushoff",0)) return "ok"; return "off"; }
 function pushBox(L){ if(isGuest()) return `<div class="bpush"><b>${L.pt}</b>Guest mode. Phone notifications are for invited friends.</div>`; if(isTester()) return `<div class="bpush"><b>${L.pt}</b>測試角色不會收到手機通知</div>`; const st=pushState(); pushSt=st; if(st==="ok") return `<div class="bpush ok"><b>${L.pok}</b>${L.pokd}<a class="bpoff">${L.poff}</a></div>`; if(st==="ios") return `<div class="bpush"><b>${L.pt}</b>${L.pios}</div>`; if(st==="no") return `<div class="bpush"><b>${L.pt}</b>${L.pno}</div>`; if(st==="den") return `<div class="bpush"><b>${L.pt}</b>${L.pden}</div>`; return `<div class="bpush"><b>${L.pt}</b>${L.pd}<button class="bpbtn">${L.pb}</button></div>`; }
 async function pushAsk(btn){ if(!PUSH_HOST){ btn.textContent="正式版才能開"; return; } pushInit(); btn.disabled=true; btn.style.opacity=".6"; for(let i=0;i<40&&!pushOS;i++) await new Promise(r=>setTimeout(r,150)); try{ if(pushOS){ await pushOS.Notifications.requestPermission(); pushLogin(); try{ await pushOS.User.PushSubscription.optIn(); }catch(e){} LS.set("xv26-pushoff",0); } }catch(e){} setTimeout(()=>{ const L=BL[curLang()]||BL.zh, box=btn.closest(".bpush"); if(box) box.outerHTML=pushBox(L); },400); }
-function bellRefresh(){ const b=$("#bell"); if(!b) return; if(me){ if(PUSH_HOST&&pushOS===null&&("Notification" in window)&&Notification.permission==="granted") pushInit(); pushLogin(); } b.classList.toggle("show",!!me); b.classList.toggle("new",bellItems().some(x=>x.nw)); }
-$("#bell").addEventListener("click",e=>{ e.stopPropagation(); const p=$("#bellp"); if(p.classList.contains("on")){ p.classList.remove("on"); return; } try{ sBlip(); }catch(_){} const L=BL[curLang()]||BL.zh, it=bellItems();
+function bellRefresh(){ const b=$("#bell"); if(!b) return; const on=!!(me&&meIn); if(on){ if(PUSH_HOST&&pushOS===null&&("Notification" in window)&&Notification.permission==="granted") pushInit(); pushLogin(); } b.classList.toggle("show",on); b.classList.toggle("new",bellItems().some(x=>x.nw)); }
+$("#bell").addEventListener("click",e=>{ e.stopPropagation(); const p=$("#bellp"); if(!me||!meIn){ p.classList.remove("on"); return; } if(p.classList.contains("on")){ p.classList.remove("on"); return; } try{ sBlip(); }catch(_){} const L=BL[curLang()]||BL.zh, it=bellItems();
   p.innerHTML=`<div class="bh">${L.t}</div>${it.length?it.map((x,i)=>`<div class="bi${x.nw?" nw":""}" data-i="${i}">${x.icon}<span class="bt">${x.html}${x.sub?`<span class="ba">${x.sub}</span>`:""}</span></div>`).join(""):`<div class="be">${L.none}</div>`}${pushBox(L)}`; const pb=p.querySelector(".bpbtn"); if(pb) pb.addEventListener("click",ev=>{ ev.stopPropagation(); pushAsk(pb); }); const po=p.querySelector(".bpoff"); if(po) po.addEventListener("click",async ev=>{ ev.stopPropagation(); pushInit(); for(let i=0;i<40&&!pushOS;i++) await new Promise(r=>setTimeout(r,150)); try{ await pushOS.User.PushSubscription.optOut(); }catch(e){} LS.set("xv26-pushoff",1); const box=po.closest(".bpush"); if(box) box.outerHTML=pushBox(BL[curLang()]||BL.zh); });
   p.querySelectorAll(".bi").forEach(d=>d.addEventListener("click",()=>{ const x=it[+d.dataset.i]; p.classList.remove("on"); if(x.go==="home"){ renderHome(false); show("home"); } else if(x.go==="msg") openMsg(); else if(x.go==="recap"&&typeof openRecap==="function") openRecap(); }));
   p.classList.add("on"); LS.set("xv26-bellseen-"+me.id,now().getTime()); if(MSGS) LS.set("xv26-msgseen-"+me.id,MSGS.length); $("#bell").classList.remove("new"); });
@@ -2958,7 +2961,7 @@ const GTR={
 const GT=()=>GTR[curLang()]||GTR.zh;
 const gDay=()=>new Date(now().getTime()+8*3600e3).toISOString().slice(0,10);
 const gPlaysK=()=>"xv26-game-plays-"+(me?me.id:"x")+"-"+gDay();
-const gPlays=()=>+LS.get(gPlaysK(),0)||0;
+const gPlays=()=>Math.max(+LS.get(gPlaysK(),0)||0,(LIVE&&me&&GD.plays&&GD.plays[me.id])||0);
 const gLeft=()=>Math.max(0,GAME_MAX-gPlays());
 const gBests=()=>LS.get("xv26-game-best2",{})||{};
 const gMyBest=()=>+(gBests()[me.id]||0);
@@ -3175,7 +3178,7 @@ async function gBoard(){
   gToMine(s);
 }
 function gPlay(){
-  gStop(); LS.set(gPlaysK(),gPlays()+1); try{ ac(); }catch(e){}
+  gStop(); LS.set(gPlaysK(),gPlays()+1); if(LIVE&&me&&!isDemo()) postEv(me.id,"p|1"); try{ ac(); }catch(e){}
   const f=$("#game .gfield"); $("#game .gscr").style.display="none";
   f.querySelectorAll(".ghud,.gcv,.gcd,.ghint").forEach(e=>e.remove());
   gGaming(true);
