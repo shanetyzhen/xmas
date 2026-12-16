@@ -681,7 +681,7 @@ body:not(.gaming) .gground{display:none}
 #tut .td{display:flex;gap:5px;margin:0 0 9px}#tut .td i{width:5px;height:5px;border-radius:3px;background:rgba(243,221,176,.3);transition:width .25s}#tut .td i.on{background:var(--gl);width:14px}
 #tut h3{font-size:15px;font-weight:500;margin:0 0 5px;letter-spacing:.05em;line-height:1.4;color:var(--gl)}
 #tut p{font-size:13px;line-height:1.6;color:#E4E4EA;margin:0 0 12px}
-#tut ol{margin:-4px 0 12px;padding:0 0 0 18px;font-size:12px;line-height:1.6;color:#CFCFD6}#tut ol li{margin:2px 0}
+#tut ol{list-style:none;margin:-4px 0 12px;padding:0;font-size:12px;line-height:1.6;color:#CFCFD6}#tut ol li{margin:2px 0;padding-left:12px;position:relative}#tut ol li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gl)}
 #tut .tb{display:flex;gap:10px;justify-content:flex-end;align-items:center}#tut .tb button{padding:8px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer}
 #tut .ts{border:1px solid rgba(243,221,176,.35);background:none;color:#CFCFD6}#tut .tn{border:1px solid var(--gl);background:var(--gl);color:#24262D}#tut .tl{border:0!important;background:none;color:#A3A3AB;padding:8px 6px!important;font-size:12px!important}
 </style></head><body>
@@ -3001,8 +3001,8 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   if(!steps.length) return;
   let i=0; const o=document.createElement("div"); o.id="tut"; o.innerHTML=`<div class="tr"></div><div class="tc"></div>`;
   const ring=o.querySelector(".tr"), card=o.querySelector(".tc");
-  const place=()=>{ const s=steps[i]; if(!s||!s.el.isConnected) return; const A=app.getBoundingClientRect(), r=s.el.getBoundingClientRect(), pad=s.round?6:4;
-    let x=r.left-A.left-pad, y=r.top-A.top-pad, w=r.width+pad*2, h=r.height+pad*2;
+  const place=()=>{ const s=steps[i]; if(!s||!s.el.isConnected) return; const A=app.getBoundingClientRect(), r=s.el.getBoundingClientRect(), pad=s.round?6:4, px=s.round?6:12;
+    let x=Math.max(4,r.left-A.left-px), y=r.top-A.top-pad, w=Math.min(A.width-4,r.right-A.left+px)-x, h=r.height+pad*2;
     ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${s.round?"999px":"24px"}`;
     const cw=card.offsetWidth, ch=card.offsetHeight, below=(y+h/2)<A.height/2;
     let cx=Math.min(Math.max(12,x+w/2-cw/2),A.width-cw-12), cy=below?y+h+14:y-ch-14; cy=Math.min(Math.max(12,cy),A.height-ch-12);
