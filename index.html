@@ -1037,7 +1037,7 @@ function baubleSVG(p,o={}){
     :(()=>{ let g=0; try{ g=GIFT_ON&&eggOf(p.id); }catch(e){} return g?`<radialGradient id="${u}gd" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".55" stop-color="#F0C862"/><stop offset="1" stop-color="#B8862E"/></radialGradient><circle cx="60" cy="72" r="50" fill="url(#${u}gd)"/>${bust}`:`<circle cx="60" cy="72" r="50" fill="${mix(a,"#FFFFFF",.84)}"/>${bust}`; })();
   return `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><defs>${GWF}<clipPath id="${u}c"><circle cx="60" cy="72" r="48"/></clipPath>
    <linearGradient id="${u}cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6DE"/><stop offset=".5" stop-color="#FFD98A"/><stop offset="1" stop-color="#E9B45C"/></linearGradient><radialGradient id="${u}g" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#C9CCD6" stop-opacity=".6"/></radialGradient></defs>
-   <line x1="60" y1="0" x2="60" y2="14" stroke="${lit?"#E3B86A":"#B9BCC6"}" stroke-width="1.4"/>
+   <line x1="60" y1="0" x2="60" y2="14" stroke="${lit?"#D9A957":"#9EA2AE"}" stroke-width="1.4"/>
    <g clip-path="url(#${u}c)">${body}</g>
    <circle cx="60" cy="72" r="50" fill="url(#${u}g)"/><circle cx="60" cy="72" r="50" fill="none" stroke="${o.mine&&!o.plainRim?a:"#FFFFFF"}" stroke-width="${o.mine&&!o.plainRim?2.2:2.4}"/>
    ${pend?`<circle cx="60" cy="72" r="50" fill="#FFFFFF" opacity=".25"/>`:""}
@@ -3027,7 +3027,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-17x";
+const BUILD="2026-12-17y";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
