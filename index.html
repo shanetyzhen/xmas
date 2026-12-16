@@ -9,7 +9,7 @@
 
 <meta property="og:type" content="website"><meta property="og:site_name" content="Xmas World"><meta property="og:title" content="Xmas World 2026"><meta property="og:description" content="Enter the code on your card."><meta property="og:url" content="https://shanetyzhen.github.io/xmas/"><meta property="og:image" content="https://shanetyzhen.github.io/xmas/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://shanetyzhen.github.io/xmas/og.jpg">
 <meta name="apple-mobile-web-app-title" content="Xmas2026">
-<title>Xmas Village 2026</title>
+<title>Xmas World 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--sbg,#F8F8F9);transition:background .8s}
@@ -3023,7 +3023,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-17p";
+const BUILD="2026-12-17q";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
