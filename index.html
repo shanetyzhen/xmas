@@ -138,6 +138,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .nm{font-size:9px;letter-spacing:.03em;color:var(--gl);background:#24262D;border-radius:999px;padding:3.5px 6px;text-box:trim-both cap alphabetic;margin-top:-4px;white-space:nowrap;max-width:170%;overflow:hidden;text-overflow:ellipsis;justify-self:center}
 .o2.pend .nm{color:#C9D0E2}
+.nm.two{white-space:nowrap;text-align:center;line-height:1.35;border-radius:9px;padding:4px 7px;text-box:none}
+.nm.sm{font-size:8px;letter-spacing:0;padding:3.5px 5px;max-width:122%}
 
 .o2.ping{animation:ping 1.2s ease-out 2}@keyframes ping{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}
 .base{position:relative;height:56px;margin:-4px -2% 0}
@@ -586,7 +588,7 @@ b,strong{font-weight:500}
 #village .vtdots{display:flex;justify-content:center;gap:2px;margin:-8px 0 4px}
 #village .vtdots button{background:none;border:0;padding:4px 6px;font-size:9px;color:#8E8F98;font-family:inherit;line-height:1}
 #village .vtdots b{color:var(--gl);font-weight:400}
-#village .scroll{touch-action:pan-y}
+#village .scroll{touch-action:pan-y;-webkit-mask-image:linear-gradient(transparent 0,transparent calc(16.5% + 36px),#000 calc(16.5% + 54px));mask-image:linear-gradient(transparent 0,transparent calc(16.5% + 36px),#000 calc(16.5% + 54px))}
 #village .vthint{position:absolute;left:50%;top:44%;translate:-50% 0;z-index:20;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(36,38,45,.82);border:1px solid rgba(243,221,176,.45);color:#F2F0EA;font-size:12.5px;letter-spacing:.1em;white-space:nowrap;pointer-events:none;animation:vthint 3.6s ease both;backdrop-filter:blur(4px)}
 #village .vthint .vtarr{color:var(--gl);font-size:15px;animation:vtarr 1.2s ease-in-out infinite}
 #village .vthint .vtarr:first-child{animation-name:vtarrL}
@@ -1512,7 +1514,14 @@ function buildVillage(){
   if(!me.lit){ me.lit=true; selfLight=true; try{ if(!document.getElementById("dev")||me.id==="fa01d76f29cf") localStorage.setItem("xv26-lit3-"+me.id,"1"); }catch(e){} }
   const litN=PEOPLE.filter(p=>p.lit).length, allLit=EVERY;
   const progHTML=`<div class="prog"><div class="pt">${progText()}</div><div class="pb"><i style="width:${(litN/PEOPLE.length*100).toFixed(1)}%"></i></div>${allLit?"":`<div class="ph">${now()>=NY?T().progHint.split(" ✦")[0]:T().progHint}</div>`}</div>${VIS.length>1?`<div class="vtdots">${VIS.map((x,k)=>`<button data-k="${x.k}" aria-label="${x.n}">${k===VI?"<b>●</b>":"○"}</button>`).join("")}</div>`:""}${LIST.length?"":`<div class="vtempty">這棵樹還在等第一個人</div>`}`;
-  const ball=({d,idx})=>`<div class="o2${d===me?" mine":""}${isMy(d)&&d!==me?" pend":""}${d.lit?" glow":""}" data-i="${idx}">${baubleSVG(d,{lite:true,self:d===me,mine:d===me})}<span class="nm">${isMy(d)&&d!==me?T().mystery:(d.id===SELF_ID?HOSTSTAR:"")+esc(d.tag)}</span></div>`;
+  const nmLab=(d)=>{ if(isMy(d)&&d!==me) return T().mystery; const pre=d.id===SELF_ID?HOSTSTAR:"", ch=[...d.tag], wd=c=>c.codePointAt(0)>0x2E80?1:.58, w=ch.reduce((a,c)=>a+wd(c),0);
+    if(w<=5.2) return pre+esc(d.tag); let acc=0, cut=-1, sp=-1, bd=1e9;
+    ch.forEach((c,k)=>{ acc+=wd(c); if(c===" "&&Math.abs(acc-w/2)<bd){ bd=Math.abs(acc-w/2); sp=k; } if(cut<0&&acc>=w/2) cut=k+1; });
+    if(sp>0) return `${pre}${esc(ch.slice(0,sp).join(""))}<br>${esc(ch.slice(sp+1).join(""))}`;
+    if(ch.some(c=>wd(c)===1)) return `${pre}${esc(ch.slice(0,cut).join(""))}<br>${esc(ch.slice(cut).join(""))}`;
+    return pre+esc(d.tag); };
+  const nmCls=(d)=>{ const t=nmLab(d); return t.includes("<br>")?" two":(!(isMy(d)&&d!==me)&&[...d.tag].reduce((a,c)=>a+(c.codePointAt(0)>0x2E80?1:.58),0)>7?" sm":""); };
+  const ball=({d,idx})=>`<div class="o2${d===me?" mine":""}${isMy(d)&&d!==me?" pend":""}${d.lit?" glow":""}" data-i="${idx}">${baubleSVG(d,{lite:true,self:d===me,mine:d===me})}<span class="nm${nmCls(d)}">${nmLab(d)}</span></div>`;
   const tiersHTML=tiers.map((T_,ti)=>{ const wt=ti===0?0:Math.max(8,(T_.shape[0]-.9)/5.6*100), wb=Math.min(100,(T_.shape[Math.min(2,T_.rows.length-1)]+1)/5.6*100), id="tg"+ti;
     const L_=50-wb/2, Rr=50+wb/2, arc=`M${L_} 86 A${wb/2} 14 0 0 0 ${Rr} 86`;
     return `<div class="tier${ti===0?" top":""}" style="z-index:${40-ti}"><svg class="tbg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#F3F3F5"/><stop offset=".8" stop-color="#D3D5DC"/><stop offset="1" stop-color="#B7BAC4"/></linearGradient></defs>
@@ -1817,7 +1826,8 @@ function openWorld(){
 
 
 /* ---------- year in review (recap) ---------- */
-const RECAP_ON = !!document.getElementById("dev"); /* test version only until Shanety approves */
+const RECAP_ON = true; /* the kiosk icon shows; before it opens a tap shows the 12/25 note */
+const RECAP_OPEN = !!document.getElementById("dev"); /* the review itself: test version only until Shanety switches it on */
 const RC_L = {
  zh:{title:"2026 年度回顧", en:"YEAR IN REVIEW", lock:"12/25 聖誕節開放 ✦", hub:"年度回顧", unit:"個人，住在這個村子",
   intro1:"2026 的聖誕村", intro2:(n)=>`一共住了 <b>${n}</b> 個人`, intro3:"來看看今年的大家，和你",
@@ -1926,7 +1936,7 @@ function rcCardSVG(){
   </svg>`;
 }
 function openRecap(){
-  if(now()<XMAS){ toast(RC().lock); return; }
+  if(now()<XMAS||!RECAP_OPEN){ toast(RC().lock); return; }
   RCI=0; renderRecap(); go("recap");
 }
 function renderRecap(){
@@ -2897,7 +2907,7 @@ const BL={zh:{t:"NOTIFICATIONS",unopened:n=>`房間裡有 <b>${n} 個禮物</b> 
  ja:{t:"NOTIFICATIONS",unopened:n=>`部屋に <b>${n} 個のプレゼント</b> がまだ開けられずにあるよ`,recap:"<b>メリークリスマス！</b>年間ふりかえりが公開されたよ。あなたの 2026 を見に来て",none:"まだ通知はないよ",gift:(n,g)=>`<b>${n}</b> からプレゼントが届いた`,msgs:n=>`メッセージツリーに新しいメッセージが <b>${n}</b> 件`,knock:n=>`今週 <b>${n}</b> 人がノックしに来た`,pt:"スマホ通知",pd:"プレゼントが届いたときと、クリスマスに年間ふりかえりが公開されたときに通知するよ",pb:"通知をオンにする",pok:"通知はオンになってるよ",pokd:"プレゼントが届いたらお知らせするね",poff:"通知をオフにする",pios:"Xmas World をホーム画面に追加して、そこから開くと通知をオンにできるよ",pno:"このブラウザは通知に対応していないよ。Chrome か Safari で試してね",pden:"通知がオフになってるよ。スマホの設定でオンにしてね",now:"たった今",m:n=>`${n} 分前`,h:n=>`${n} 時間前`,d:n=>`${n} 日前`}};
 function bellItems(){ if(!me) return []; const L=BL[curLang()]||BL.zh, seen=LS.get("xv26-bellseen-"+me.id,0), out=[], n=now().getTime();
   const ago=t=>{ const m=Math.max(0,Math.floor((n-t)/60000)); return m<1?L.now:m<60?L.m(m):m<1440?L.h(Math.floor(m/60)):L.d(Math.floor(m/1440)); };
-  try{ if(RECAP_ON&&now()>=XMAS){ const t=XMAS.getTime(); out.push({t,nw:t>seen,html:L.recap,sub:ago(t),icon:`<svg width="22" height="22" viewBox="-11 -11 22 22"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#E3B86A"/></svg>`,go:"recap"}); } }catch(e){}
+  try{ if(RECAP_OPEN&&now()>=XMAS){ const t=XMAS.getTime(); out.push({t,nw:t>seen,html:L.recap,sub:ago(t),icon:`<svg width="22" height="22" viewBox="-11 -11 22 22"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#E3B86A"/></svg>`,go:"recap"}); } }catch(e){}
   try{ if(GIFT_ON){ const op=openedSet(), u=giftsTo(me.id).filter(g=>!op.has(gKey(g))).length; if(u) out.push({t:n+1,nw:true,html:L.unopened(u),icon:`<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3.5" y="8.5" width="15" height="10" rx="1.5" fill="none" stroke="#E3B86A" stroke-width="1.4"/><rect x="2.5" y="6" width="17" height="3.5" rx="1" fill="none" stroke="#E3B86A" stroke-width="1.4"/><path d="M11 6v12.5M11 6c-2-3-5-3-4.5-.8M11 6c2-3 5-3 4.5-.8" fill="none" stroke="#E3B86A" stroke-width="1.4"/></svg>`,go:"home"}); } }catch(e){}
   try{ const ms=MSGS.length, ms0=LS.get("xv26-msgseen-"+me.id,null); if(ms0!==null&&ms>ms0) out.push({t:n,nw:true,html:L.msgs(ms-ms0),icon:`<svg width="22" height="22" viewBox="0 0 22 22"><line x1="11" y1="2" x2="11" y2="7" stroke="#E3B86A" stroke-width="1"/><rect x="3" y="7" width="16" height="10" rx="3" fill="rgba(255,243,214,.94)" stroke="#E3B86A"/></svg>`,go:"msg"}); }catch(e){}
   try{ if(GIFT_ON) giftsTo(me.id).forEach(g=>{ const t=gDate(g.t).getTime(); out.push({t,nw:t>seen,html:L.gift(esc(fromName(g)),gt().name[g.type]),sub:ago(t),icon:`<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3.5" y="8.5" width="15" height="10" rx="1.5" fill="none" stroke="#E3B86A" stroke-width="1.4"/><rect x="2.5" y="6" width="17" height="3.5" rx="1" fill="none" stroke="#E3B86A" stroke-width="1.4"/><path d="M11 6v12.5M11 6c-2-3-5-3-4.5-.8M11 6c2-3 5-3 4.5-.8" fill="none" stroke="#E3B86A" stroke-width="1.4"/></svg>`,go:"home"}); }); }catch(e){}
@@ -2930,8 +2940,8 @@ start();
    Drawn on one canvas with pre-rendered sprites. 10 plays a day per person (Asia/Taipei day), board = each person's all-time best.
    Test version: board is mock scores plus the bests played on this device. Live: GAME_CSV (published tab id,best) once it exists;
    scores are posted to LOG_FORM as "g|<score>" only when GAME_CSV is set. */
-const GAME_ON=true, GAME_MAX=10, GAME_SEC=30, GAME_CSV="";
-const GAME_BOARD=!LIVE||!!GAME_CSV; /* the leaderboard and crown stay hidden until real scores are published */
+const GAME_ON=true, GAME_MAX=10, GAME_SEC=30, GAME_CSV=LIT_CSV, GAME_COL=21, GAME_CAP=30000;
+const GAME_BOARD=!LIVE||!!GAME_CSV; /* the leaderboard and crown stay hidden until real scores are published */ /* the sheet also refuses scores over GAME_CAP and more than 10 a day per code */
 const GF_W=350, GF_H=620, GP_W=104, GP_H=135, GP_HIT=38;
 const GPTS={gift:10,flake:5,pet:30,gold:50};
 const G_COAL_SEC=4, G_GOLD_SEC=3, G_LV_SEC=8, G_MAG_SEC=3, G_X2=10, G_X3=25;
@@ -3092,10 +3102,13 @@ async function gSprites(){
 
 /* leaderboard: list of {id,s,p}, best first */
 let GBOARD=[];
+function gSent(s){ const m=LS.get("xv26-game-sent",{}); if(s>(+m[me.id]||0)){ m[me.id]=s; LS.set("xv26-game-sent",m); } }
+/* scores played before the board opened (or lost on the way) are sent once more */
+function gResend(){ if(!LIVE||!GAME_CSV||!me||isDemo()) return; const b=+gBests()[me.id]||0, m=LS.get("xv26-game-sent",{}); if(b>0&&b<=GAME_CAP&&b%5===0&&b>(+m[me.id]||0)){ postEv(me.id,"s|"+b); gSent(b); } }
 async function gLoadBoard(){
   if(!GAME_BOARD){ GBOARD=[]; return; }
-  let rows=[];
-  if(LIVE&&GAME_CSV){ try{ rows=csvRows(await (await fetch(GAME_CSV+"&t="+Date.now())).text()).slice(1).map(r=>({id:(r[0]||"").trim(),s:Math.round(+r[1]||0)})); }catch(e){} }
+  let rows=[]; gResend();
+  if(LIVE&&GAME_CSV){ try{ rows=csvRows(await (await fetch(GAME_CSV+"&t="+Date.now())).text()).slice(1).map(r=>({id:(r[GAME_COL]||"").trim(),s:Math.round(+r[GAME_COL+1]||0)})).filter(r=>r.s<=GAME_CAP); }catch(e){} }
   else if(!LIVE){ rows=PEOPLE.map(p=>{ const h=hashStr(p.id+"|game"); return (p.state!=="pending"&&h%10<6)?{id:p.id,s:120+(h>>>4)%60*25}:null; }).filter(Boolean); }
   const m=new Map(); rows.forEach(r=>{ if(/^[0-9a-f]{12}$/.test(r.id)&&r.s>(m.get(r.id)||0)) m.set(r.id,r.s); });
   const loc=gBests(); Object.keys(loc).forEach(id=>{ if(!LIVE||id===me.id){ const s=+loc[id]||0; if(s>(m.get(id)||0)) m.set(id,s); } });
@@ -3284,7 +3297,7 @@ function gDraw(g){
 async function gEnd(g){
   g.run=false; cancelAnimationFrame(g.raf); g.items=[]; g.fx=[]; gGaming(false);
   const score=g.score, lv=g.lv, demo=isDemo(), isNew=!demo&&gKeepBest(score);
-  if(LIVE&&GAME_CSV&&!demo&&score>0) postEv(me.id,"g|"+score);
+  if(LIVE&&GAME_CSV&&!demo&&score>0&&score<=GAME_CAP){ postEv(me.id,"s|"+score); gSent(score); }
   [523.3,659.3,784,1046.5].forEach((h,j)=>tone(h,j*.09,.35,"triangle",.07));
   g.f.querySelectorAll(".ghud,.gcv,.ghint,.gcd").forEach(e=>e.remove()); G=null;
   const L=GT(), left=gLeft();
