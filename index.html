@@ -2559,7 +2559,7 @@ function logEv(id,ev){ if(!LIVE||!id||id===SELF_ID||isDemo()) return;
   try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
 async function syncLive(){ if(!LIVE) return;
   try{ const rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); const ids=new Set(rows.map(r=>(r[0]||"").trim()));
-    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ [[24,25],[26,27]].forEach(([a,b])=>{ const id=(r[a]||"").trim(); if(id) GD.plays[id]=Math.max(GD.plays[id]||0,+r[b]||0); }); }); if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
+    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
     let ch=false; PEOPLE.forEach(p=>{ if(!p.lit&&ids.has(p.id)){ p.lit=true; ch=true; } });
     try{ const seen=new Set(); rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; if(netUpsert(id,d,(r[17]||"").trim(),!!(r[18]||"").trim())) ch=true; }); NET_SYNCED=true;
       { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
@@ -2959,9 +2959,9 @@ const GTR={
  ja:{zcr:"プレゼントキャッチ 歴代1位",crown:"歴代1位の人は、村のオーナメントに金の王冠がつきます",hub:"プレゼントキャッチ",title:"プレゼントキャッチ",sub:"自分のキャラを左右に動かして、落ちてくるものをキャッチ",start:"スタート",again:"もう一回",left:n=>`今日はあと ${n} 回`,none:"今日の 10 回はおしまい。また明日",board:"ランキング",boardSub:"みんなの最高スコア",you:"あなた",yourBest:n=>`ベスト ${n}`,rankOf:n=>`${n} 位`,newBest:"ベスト更新",gift:"プレゼント",flake:"雪",coal:"石炭",gold:"金のプレゼント",magnet:"引き寄せ",sec:n=>`${n} 秒`,back:"戻る",demo:"テスト用の入場ではランキングに載りません",test:"テスト版：仮のランキングと、この端末で遊んだスコア",empty:"まだ誰もいません。一番乗りしよう",reset:"今日の回数をリセット（テスト用）",hint:"押したまま左右に",rule1:"連続キャッチ",rule2:"目標スコアごとに +8 秒、どんどん速く。取り逃すとコンボが切れる",chase:(d,n)=>`あと ${d} 点で ${n} 位を抜ける`,top:"あなたが 1 位",lvl:n=>`レベル ${n}`}
 };
 const GT=()=>GTR[curLang()]||GTR.zh;
-const gDay=()=>new Date(now().getTime()+8*3600e3).toISOString().slice(0,10);
+const gDay=()=>{ const d=now(), z=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); };
 const gPlaysK=()=>"xv26-game-plays-"+(me?me.id:"x")+"-"+gDay();
-const gPlays=()=>Math.max(+LS.get(gPlaysK(),0)||0,(LIVE&&me&&GD.plays&&GD.plays[me.id])||0);
+const gPlays=()=>Math.max(+LS.get(gPlaysK(),0)||0,(LIVE&&me&&GD.plays&&GD.plays[me.id+"|"+gDay()])||0);
 const gLeft=()=>Math.max(0,GAME_MAX-gPlays());
 const gBests=()=>LS.get("xv26-game-best2",{})||{};
 const gMyBest=()=>+(gBests()[me.id]||0);
@@ -3178,7 +3178,7 @@ async function gBoard(){
   gToMine(s);
 }
 function gPlay(){
-  gStop(); LS.set(gPlaysK(),gPlays()+1); if(LIVE&&me&&!isDemo()) postEv(me.id,"p|1"); try{ ac(); }catch(e){}
+  gStop(); LS.set(gPlaysK(),gPlays()+1); if(LIVE&&me&&!isDemo()) postEv(me.id,"p|"+gDay()); try{ ac(); }catch(e){}
   const f=$("#game .gfield"); $("#game .gscr").style.display="none";
   f.querySelectorAll(".ghud,.gcv,.gcd,.ghint").forEach(e=>e.remove());
   gGaming(true);
