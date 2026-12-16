@@ -3,16 +3,16 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4"><link rel="shortcut icon" href="favicon.ico?v=4">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#16171C">
+<meta name="theme-color" content="#16171C"><script>(function(){try{var h=new Date().getHours(),n=h>=18||h<6,c=n?"#17181D":"#F8F8F9",d=document.documentElement;d.style.setProperty("--sbg",c);d.classList.toggle("nt",n);document.querySelector('meta[name="theme-color"]').setAttribute("content",c);}catch(e){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Xmas World"><meta property="og:title" content="Xmas World 2026"><meta property="og:description" content="Enter the code on your card."><meta property="og:url" content="https://shanetyzhen.github.io/xmas/"><meta property="og:image" content="https://shanetyzhen.github.io/xmas/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://shanetyzhen.github.io/xmas/og.jpg">
 <meta name="apple-mobile-web-app-title" content="Xmas2026">
 <title>Xmas Village 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#E9E9EC}
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--sbg,#F8F8F9);transition:background .8s}
 body{font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;color:#1F2026;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{position:relative;width:min(100vw,430px);height:100dvh;min-height:620px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#F8F8F9 0%,#ECECEF 62%,#F4F4F6 100%);isolation:isolate;transition:background .8s;--disp:"Space Grotesk","Noto Sans TC",sans-serif;--gl:#F3DDB0;--gl2:#E3B86A}
@@ -314,7 +314,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes gotup{0%{opacity:0;transform:translateY(8px) scale(.8)}18%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 /* ===== Xmas World ===== */
 html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
-@media (display-mode: standalone){ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--sbg,#F8F8F9)} #app{position:fixed;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0px);bottom:0;height:auto;margin:0} }
+@media (display-mode: standalone){ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--sbg,#F8F8F9)} #app{position:fixed;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0px);bottom:0;height:auto;margin:0} body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 14px);z-index:2147483000;pointer-events:none;background:linear-gradient(180deg,rgba(28,29,35,.5) 0,rgba(28,29,35,.14) env(safe-area-inset-top,0px),rgba(28,29,35,0) 100%);transition:opacity .8s} html.nt body::before{opacity:0} }
 .scroll{overscroll-behavior:contain}
 .wsc{position:absolute;left:50%;top:50%;width:390px;height:var(--wh,844px);translate:-50% -50%;scale:var(--wk,1)}
 .wsc button{font:inherit;color:inherit;background:none;border:0;padding:0}
@@ -1391,7 +1391,7 @@ let lastMode="";
 function tick(){
   tickText();
   const mode=(isNight()?"n":"d")+(isXmas()?"x":"")+(now()>=NY?"y":"")+(fwLevel()>0?"f":"")+(redShow()?"r":"");
-  if(mode!==lastMode){ lastMode=mode; app.classList.toggle("night",isNight()); try{ const c=isNight()?"#17181D":"#F8F8F9"; document.documentElement.style.setProperty("--sbg",c); document.querySelector('meta[name="theme-color"]').setAttribute("content",c); }catch(e){} document.body.classList.toggle("xmas-on",isXmas()); renderHome(false); villageBuilt=false; }
+  if(mode!==lastMode){ lastMode=mode; app.classList.toggle("night",isNight()); try{ const c=isNight()?"#17181D":"#F8F8F9"; document.documentElement.style.setProperty("--sbg",c); document.documentElement.classList.toggle("nt",isNight()); document.querySelector('meta[name="theme-color"]').setAttribute("content",c); }catch(e){} document.body.classList.toggle("xmas-on",isXmas()); renderHome(false); villageBuilt=false; }
   app.classList.toggle("snowing",isSnowing()); setFW(fwLevel());
 }
 function arm(){ clearTimeout(arm.t); const n=now();
