@@ -15,8 +15,8 @@
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--sbg,#F8F8F9);transition:background .8s}
 body{font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;color:#1F2026;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
-#app{position:relative;width:min(100vw,430px);height:100dvh;min-height:620px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#F8F8F9 0%,#ECECEF 62%,#F4F4F6 100%);isolation:isolate;transition:background .8s;--disp:"Space Grotesk","Noto Sans TC",sans-serif;--gl:#F3DDB0;--gl2:#E3B86A}
-#app.night{background:linear-gradient(180deg,#17181D 0%,#23252C 62%,#1B1C22 100%);color:#F4F2EE}
+#app{position:relative;width:min(100vw,430px);height:100dvh;min-height:620px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#F8F8F9 0%,#ECECEF 62%,#F8F8F9 100%);isolation:isolate;transition:background .8s;--disp:"Space Grotesk","Noto Sans TC",sans-serif;--gl:#F3DDB0;--gl2:#E3B86A}
+#app.night{background:linear-gradient(180deg,#17181D 0%,#23252C 62%,#17181D 100%);color:#F4F2EE}
 .hall{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .hall i{position:absolute;top:0;bottom:36%;width:26px}
 .hall i::after{content:"";position:absolute;left:11px;top:0;bottom:0;width:3px;background:var(--gl);box-shadow:0 0 10px var(--gl2);animation:br 4s ease-in-out infinite}
@@ -314,7 +314,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes gotup{0%{opacity:0;transform:translateY(8px) scale(.8)}18%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 /* ===== Xmas World ===== */
 html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
-@media (display-mode: standalone){ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--sbg,#F8F8F9)} #app{position:fixed;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0px);bottom:0;height:auto;margin:0}  }
+@media (display-mode: standalone){ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--sbg,#F8F8F9)} #app{position:fixed;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0px);bottom:0;height:auto;margin:0} #mute,#bell,#tutb{top:38px} #bellp{top:78px} }
 .scroll{overscroll-behavior:contain}
 .wsc{position:absolute;left:50%;top:50%;width:390px;height:var(--wh,844px);translate:-50% -50%;scale:var(--wk,1)}
 .wsc button{font:inherit;color:inherit;background:none;border:0;padding:0}
@@ -674,6 +674,15 @@ body:not(.gaming) .gground{display:none}
 .gbe{text-align:center;color:#8E8F98;font-size:12px;padding:24px 0}
 .gbtns{display:flex;gap:10px;align-items:center}.gbtns .gbtn2{margin-top:0;min-width:100px}.gbtns .gbtn{min-width:140px}
 .gtest{margin-top:8px;font-size:10px;color:#A3A3AB;text-align:center;letter-spacing:.04em}
+#tutb{position:absolute;right:50px;top:10px;z-index:96;width:32px;height:32px;border-radius:50%;border:1px solid var(--gl);background:rgba(36,38,45,.85);color:var(--gl);display:none;place-items:center;padding:0;cursor:pointer;font:500 15px var(--disp);line-height:1}#bell.show+#tutb{display:grid}#tutb{right:90px}#inst.hide~#tutb{right:50px}@media (display-mode: standalone){#tutb{top:38px}}
+#tut{position:absolute;inset:0;z-index:99;display:grid;place-items:center;background:rgba(10,11,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}#tut.on{opacity:1}
+#tut .tc{width:min(300px,82%);background:rgba(26,27,33,.97);border:1px solid rgba(243,221,176,.6);border-radius:22px;box-shadow:0 10px 36px rgba(0,0,0,.35),0 0 18px rgba(227,184,106,.25);color:#FFF8EC;padding:22px 20px 16px;text-align:center}
+#tut .ti{color:var(--gl);display:grid;place-items:center}#tut .ti svg{width:54px;height:54px;filter:drop-shadow(0 0 8px rgba(227,184,106,.45))}
+#tut .td{display:flex;gap:6px;justify-content:center;margin:12px 0 10px}#tut .td i{width:6px;height:6px;border-radius:3px;background:rgba(243,221,176,.3);transition:width .25s}#tut .td i.on{background:var(--gl);width:16px}
+#tut h3{font-size:17px;font-weight:500;margin:0 0 8px;letter-spacing:.04em;line-height:1.4}
+#tut p{font-size:13px;line-height:1.65;color:#CFCFD6;margin:0 0 16px}
+#tut .tb{display:flex;gap:10px;justify-content:center}#tut .tb button{padding:9px 20px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer}
+#tut .ts{border:1px solid rgba(243,221,176,.35);background:none;color:#CFCFD6}#tut .tn{border:1px solid var(--gl);background:var(--gl);color:#24262D}
 </style></head><body>
 <div id="app">
   <div class="hall"><i></i><i></i><b></b></div><div class="gsnow"></div>
@@ -682,7 +691,7 @@ body:not(.gaming) .gground{display:none}
   <div id="zoom" class="ov"></div><div id="giftov" class="ov"></div><div id="cardov" class="ov"></div><div id="swap"></div><div id="toast"></div><div id="big"></div>
   <button id="inst" aria-label="add to home screen"><svg viewBox="0 0 24 24" width="15" height="15"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div id="instov"></div>
   <button id="mute" aria-label="聲音開關"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9.500 h3.500 L12 6 v12 l-4.500 -3.500 H4 Z" fill="currentColor"/><path class="w" d="M15 9 q2.500 3 0 6 M17.500 6.500 q4.500 5.500 0 11" stroke="currentColor" stroke-width="1.600" fill="none" stroke-linecap="round"/><path class="x" d="M15.500 9.500 l5 5 M20.500 9.500 l-5 5" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg></button>
-  <button id="bell" aria-label="notifications"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 4.2c-3 0-5.2 2.3-5.2 5.4v3.2L5.2 15.6c-.3.5 0 1 .6 1h12.4c.6 0 .9-.5.6-1l-1.6-2.8V9.6c0-3.1-2.2-5.4-5.2-5.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18.6a2.1 2.1 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></button><div id="bellp"></div>
+  <button id="bell" aria-label="notifications"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 4.2c-3 0-5.2 2.3-5.2 5.4v3.2L5.2 15.6c-.3.5 0 1 .6 1h12.4c.6 0 .9-.5.6-1l-1.6-2.8V9.6c0-3.1-2.2-5.4-5.2-5.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18.6a2.1 2.1 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></button><button id="tutb" type="button" aria-label="help">?</button><div id="bellp"></div>
 </div>
 <script>
 function mix(a,b,k){const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B=p(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,"0")).join("")}
@@ -1367,7 +1376,7 @@ function runTr(a,b){ if(!a||!b||a===b||!a.animate) return; try{ if(matchMedia("(
 function trChip(){ if(!me||me.id!==SELF_ID||document.getElementById("trchip")) return; const c=document.createElement("button"); c.id="trchip"; c.textContent="轉場 "+TRM;
   c.style.cssText="position:absolute;left:10px;top:10px;z-index:96;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gl);background:rgba(36,38,45,.85);color:var(--gl);font-size:12px;letter-spacing:.08em";
   c.addEventListener("click",()=>{ TRM=TRM%4+1; c.textContent="轉場 "+TRM; try{ localStorage.setItem("xv26-trm",TRM); }catch(e){} }); app.appendChild(c); }
-function show(id){ try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); }
+function show(id){ try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(["home","world","village"].includes(id)) setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600); }catch(e){} }
 function fmt(ms,done){ if(ms<=0) return `<em>${done}</em>`; const m=Math.floor(ms/60000); if(ms<60000) return `${Math.ceil(ms/1000)}<small>${T().s}</small>`;
   if(m>=1440) return `${Math.ceil(ms/86400000)}<small>${T().d}</small>`; return `${Math.floor(m/60)}<small>${T().h}</small>${String(m%60).padStart(2,"0")}<small>${T().m}</small>`; }
 const cdsHTML=()=>`<div class="cds"><div class="cd"><span class="k">${T().xmas}</span><span class="v" data-to="x"></span></div><div class="cd"><span class="k">${T().ny}</span><span class="v" data-to="n"></span></div></div>`;
@@ -1399,7 +1408,7 @@ function arm(){ clearTimeout(arm.t); const n=now();
   if(next&&next<2e9) arm.t=setTimeout(()=>{ tick(); arm(); },next+30); }
 
 /* home: the room floats, tilts with the finger, LEDs breathe */
-function instNudge(){ const ib=document.getElementById("inst"); if(!ib||ib.classList.contains("hide")) return; if(!me) return; let seen=false; try{ seen=localStorage.getItem("xv26-instseen-"+me.id)==="1"; }catch(e){} if(seen) return; try{ localStorage.setItem("xv26-instseen-"+me.id,"1"); }catch(e){}
+function instNudge(){ const ib=document.getElementById("inst"); if(!ib||ib.classList.contains("hide")) return; if(!me||!meIn) return; if(!document.querySelector("#world.on")) return;
   ib.classList.remove("nudge"); void ib.offsetWidth; ib.classList.add("nudge");
   const TIP={zh:"加到主畫面，像 App 一樣",en:"Add to your home screen",fr:"Ajoute-le à ton écran d'accueil",ja:"ホーム画面に追加しよう"};
   let t=document.getElementById("instTip"); if(!t){ t=document.createElement("div"); t.id="instTip"; t.addEventListener("click",()=>{ t.classList.remove("on"); }); document.getElementById("app").appendChild(t); }
@@ -1501,7 +1510,7 @@ function renderIntro(){
     <div class="ball" role="button" aria-label="${T().tapBall}">${baubleSVG(me,{self:true,mine:true,plainRim:true})}</div><div class="bloom"></div><div class="hint pulse">${T().tapBall}</div><div class="flash"></div>`;
   $("#intro .ball").addEventListener("click",()=>{ const it=$("#intro"); if(it.classList.contains("power")) return; it.classList.add("power"); sBlip(); askMotion();
     setTimeout(()=>{ it.classList.add("go"); sDing(); },520);
-    setTimeout(()=>{ renderHome(true); show("home"); it.classList.remove("go","power"); setTimeout(instNudge,700); },1400); });
+    setTimeout(()=>{ renderHome(true); show("home"); it.classList.remove("go","power"); },1400); });
 }
 
 /* village: scroll down the cone, rings light up as you pass */
@@ -2450,7 +2459,7 @@ async function start(){
   renderIntro(); show("intro"); tick(); arm();
 }
 function netEnter(p,ev,dest){ me=p; meIn=true; guestUndo(); VK=treeOf(me); villageBuilt=false; lastMode=""; logEv(me.id,ev);
-  if(dest==="world"){ tick(); arm(); openWorld(); } else if(dest==="home"){ tick(); arm(); renderHome(true); show("home"); setTimeout(instNudge,900); } else { renderIntro(); show("intro"); tick(); arm(); } }
+  if(dest==="world"){ tick(); arm(); openWorld(); } else if(dest==="home"){ tick(); arm(); renderHome(true); show("home"); } else { renderIntro(); show("intro"); tick(); arm(); } }
 
 /* ===== maker: netizens build their own character ===== */
 const MK={step:1,tab:"hair",d:null};
@@ -2559,7 +2568,7 @@ function logEv(id,ev){ if(!LIVE||!id||id===SELF_ID||isDemo()) return;
   try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
 async function syncLive(){ if(!LIVE) return;
   try{ const rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); const ids=new Set(rows.map(r=>(r[0]||"").trim()));
-    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
+    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); GD.tut=new Set(rows.map(r=>(r[27]||"").trim()).filter(Boolean)); GD.tutOK=true; if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
     let ch=false; PEOPLE.forEach(p=>{ if(!p.lit&&ids.has(p.id)){ p.lit=true; ch=true; } });
     try{ const seen=new Set(); rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; if(netUpsert(id,d,(r[17]||"").trim(),!!(r[18]||"").trim())) ch=true; }); NET_SYNCED=true;
       { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
@@ -2963,7 +2972,28 @@ const gDay=()=>{ const d=now(), z=n=>String(n).padStart(2,"0"); return d.getFull
 const gPlaysK=()=>"xv26-gp2-"+(me?me.id:"x")+"-"+gDay();
 const gPlays=()=>Math.max(+LS.get(gPlaysK(),0)||0,(LIVE&&me&&GD.plays&&GD.plays[me.id+"|"+gDay()])||0);
 const gLeft=()=>Math.max(0,GAME_MAX-gPlays());
-const BUILD="2026-12-17f";
+/* ===== first-visit tutorial: 3 cards, once per code (synced through xv lit AB) ===== */
+const TUT_L={
+ zh:{t:["這是大家的聖誕樹","送禮物、留言給朋友","每天玩接禮物"],b:["每顆球是一個朋友，你一進來，自己那顆就亮了。點別人的球可以看看對方。","在聖誕世界送禮物、在留言樹寫話，也可以寫一句給明年的自己，放進時光郵筒。右上角的鈴鐺會告訴你誰送了你東西。","一天 10 次，最高分會上排行榜，第一名的球會戴金冠。聖誕節和跨年夜記得回來。"],bn:t=>`每顆球是一個人，你的球在${t}，一進來就亮了。左右滑可以看其他樹，點別人的球可以看看對方。`,skip:"略過",next:"下一步",go:"開始逛"},
+ en:{t:["This is everyone's Christmas tree","Send gifts and notes","Play Catch the Gifts every day"],b:["Each ornament is a friend. Yours lit up the moment you came in. Tap anyone's ornament to take a look.","Send gifts in Xmas World, write on the Message tree, or leave a line for next year's you in the Time capsule. The bell at the top right tells you who sent you something.","10 plays a day. Your best score goes on the leaderboard, and the top player's ornament wears a gold crown. Come back on Christmas and New Year's Eve."],bn:t=>`Each ornament is a person. Yours hangs on the ${t} and lit up the moment you came in. Swipe to see the other trees, and tap any ornament to take a look.`,skip:"Skip",next:"Next",go:"Let's go"},
+ fr:{t:["Voici le sapin de tout le monde","Offre des cadeaux, laisse des mots","Joue à Attrape les cadeaux chaque jour"],b:["Chaque boule est un ami. La tienne s'est allumée dès ton arrivée. Touche la boule de quelqu'un pour la voir.","Offre des cadeaux dans le Monde de Noël, écris sur L'arbre à messages, ou glisse un mot pour toi l'an prochain dans la Capsule temporelle. La cloche en haut à droite te dit qui t'a envoyé quelque chose.","10 parties par jour. Ton meilleur score va au classement, et la boule du premier porte une couronne dorée. Reviens à Noël et le soir du Nouvel An."],bn:t=>`Chaque boule est une personne. La tienne est sur ${t} et s'est allumée dès ton arrivée. Glisse pour voir les autres arbres, et touche une boule pour la voir.`,skip:"Passer",next:"Suivant",go:"C'est parti"},
+ ja:{t:["みんなのクリスマスツリー","プレゼントとメッセージを送ろう","毎日プレゼントキャッチ"],b:["オーナメントひとつひとつが友だち。あなたが来たとき、自分のオーナメントが光ったよ。ほかの人のオーナメントをタップするとのぞけます。","クリスマスワールドでプレゼントを送ったり、メッセージツリーに書いたり、来年の自分へのひとことをタイムカプセルに入れたりできます。右上のベルで、誰が何をくれたかわかります。","1日10回まで。ベストスコアはランキングにのって、1位の人のオーナメントには金の王冠がつきます。クリスマスと大晦日にまた来てね。"],bn:t=>`オーナメントひとつひとつがひとりの人。あなたのは「${t}」にあって、来たときに光ったよ。左右にスワイプでほかの木も見られて、オーナメントをタップするとのぞけます。`,skip:"スキップ",next:"次へ",go:"はじめる"}};
+const TUT_IC=[
+ `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4l1.6 3.3 3.6.5-2.6 2.5.6 3.6L24 12.2l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/><path d="M24 15l8 10h-4l7 9H13l7-9h-4z"/><path d="M21 34v6h6v-6"/><circle cx="21" cy="25.5" r="1.3"/><circle cx="27.5" cy="30" r="1.3"/><circle cx="19" cy="31" r="1.3"/></svg>`,
+ `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="19" width="30" height="8" rx="1.5"/><path d="M12 27v13h24V27"/><path d="M24 19v21"/><path d="M24 19c-3-6-11-7-11-2.5S20 19 24 19zM24 19c3-6 11-7 11-2.5S28 19 24 19z"/></svg>`,
+ `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M15 8h18v9a9 9 0 0 1-18 0z"/><path d="M15 11H9v3a6 6 0 0 0 6.5 6M33 11h6v3a6 6 0 0 1-6.5 6"/><path d="M24 26v7M18 40h12M20 33h8l1 7H19z"/></svg>`];
+const tutKey=()=>"xv26-tut-"+(me?me.id:"x");
+function tutSeen(){ return !!LS.get(tutKey(),0)||!!(GD.tut&&me&&GD.tut.has(me.id)); }
+function tutMaybe(n){ n=n||0; try{ if(!me||!meIn||G||document.getElementById("tut")) return; if(tutSeen()) return; const v=(document.querySelector(".view.on")||{}).id; if(v==="home"){ let gs=3; try{ gs=+(localStorage.getItem("xv26-guide-"+me.id)||0); }catch(e){ gs=(typeof GUIDE_MEM!=="undefined"&&GUIDE_MEM["xv26-guide-"+me.id])||3; } if(gs<3) return; } if(!["home","world","village"].includes(v)) return; if(document.querySelector(".ov.on")||(LIVE&&!GD.tutOK)){ if(n<20) setTimeout(()=>tutMaybe(n+1),600); else if(!document.querySelector(".ov.on")) tutOpen(); return; } tutOpen(); }catch(e){} }
+function tutDone(){ try{ if(me&&!LS.get(tutKey(),0)){ LS.set(tutKey(),1); if(!(GD.tut&&GD.tut.has(me.id))) postEv(me.id,"tut"); } }catch(e){} const o=document.getElementById("tut"); if(o){ o.classList.remove("on"); setTimeout(()=>o.remove(),300); } }
+function tutOpen(){ if(!me) return; const old=document.getElementById("tut"); if(old) old.remove(); const L=TUT_L[curLang()]||TUT_L.zh; let i=0;
+  const net=!!me.net&&treeOf(me)!=="friends", tn=net?((TREE_L[curLang()]||{})[treeOf(me)]||(TREES.find(t=>t.k===treeOf(me))||{}).n||""):"";
+  const o=document.createElement("div"); o.id="tut";
+  const draw=()=>{ const last=i===2; o.innerHTML=`<div class="tc"><div class="ti">${TUT_IC[i]}</div><div class="td">${[0,1,2].map(k=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><h3>${L.t[i]}</h3><p>${i===0&&net?L.bn(tn):L.b[i]}</p><div class="tb">${last?"":`<button class="ts">${L.skip}</button>`}<button class="tn">${last?L.go:L.next}</button></div></div>`;
+    const s=o.querySelector(".ts"); if(s) s.addEventListener("click",tutDone); o.querySelector(".tn").addEventListener("click",()=>{ if(i<2){ i++; draw(); } else tutDone(); }); };
+  draw(); app.appendChild(o); requestAnimationFrame(()=>o.classList.add("on")); }
+try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
+const BUILD="2026-12-17g";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
