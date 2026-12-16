@@ -1534,9 +1534,9 @@ function buildVillage(){
   const nmCls=(d)=>{ const t=nmLab(d); return t.includes("<br>")?" two":(!(isMy(d)&&d!==me)&&[...d.tag].reduce((a,c)=>a+(c.codePointAt(0)>0x2E80?1:.58),0)>7?" sm":""); };
   const ball=({d,idx})=>`<div class="o2${d===me?" mine":""}${isMy(d)&&d!==me?" pend":""}${d.lit?" glow":""}" data-i="${idx}">${baubleSVG(d,{lite:true,self:d===me,mine:d===me})}<span class="nm${nmCls(d)}">${nmLab(d)}</span></div>`;
   const tiersHTML=tiers.map((T_,ti)=>{ const wt=ti===0?0:Math.max(8,(T_.shape[0]-.9)/5.6*100), wb=Math.min(100,(T_.shape[Math.min(2,T_.rows.length-1)]+1)/5.6*100), id="tg"+ti;
-    const L_=50-wb/2, Rr=50+wb/2, arc=`M${L_} 86 A${wb/2} 14 0 0 0 ${Rr} 86`;
+    const L_=50-wb/2, Rr=50+wb/2, dx=Rr-(50+wt/2), k=.09, cxo=(dx*k).toFixed(2), cy1=(86+86*k).toFixed(2), cm=(wb*.276).toFixed(2), arc=`M${L_} 86 C${L_-cxo} ${cy1} ${50-cm} 100 50 100 C${50+ +cm} 100 ${Rr+ +cxo} ${cy1} ${Rr} 86`;
     return `<div class="tier${ti===0?" top":""}" style="z-index:${40-ti}"><svg class="tbg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#F3F3F5"/><stop offset=".8" stop-color="#D3D5DC"/><stop offset="1" stop-color="#B7BAC4"/></linearGradient></defs>
-      <path d="M${50-wt/2} 0 L${50+wt/2} 0 L${Rr} 86 A${wb/2} 14 0 0 1 ${L_} 86 Z" fill="url(#${id})"/>
+      <path d="M${50-wt/2} 0 L${50+wt/2} 0 L${Rr} 86 C${Rr+ +cxo} ${cy1} ${50+ +cm} 100 50 100 C${50-cm} 100 ${L_-cxo} ${cy1} ${L_} 86 Z" fill="url(#${id})"/>
       <path class="rim" d="${arc}" fill="none" stroke="#FFF3DD" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>${
       T_.rows.map(r=>`<div class="trow">${r.map(ball).join("")}</div>`).join("")}</div>`; }).join("");
   $("#village").innerHTML=`<div class="head"><div class="cap">XMAS FOREST · ${VI+1} / ${VIS.length}</div><div class="name vtname">${(TREE_L[curLang()]||{})[TR.k]||TR.n}</div></div>${cdsHTML()}
@@ -3027,7 +3027,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-17y";
+const BUILD="2026-12-17z";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
