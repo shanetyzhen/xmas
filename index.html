@@ -2963,6 +2963,7 @@ const gDay=()=>{ const d=now(), z=n=>String(n).padStart(2,"0"); return d.getFull
 const gPlaysK=()=>"xv26-game-plays-"+(me?me.id:"x")+"-"+gDay();
 const gPlays=()=>Math.max(+LS.get(gPlaysK(),0)||0,(LIVE&&me&&GD.plays&&GD.plays[me.id+"|"+gDay()])||0);
 const gLeft=()=>Math.max(0,GAME_MAX-gPlays());
+let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
 const gBests=()=>LS.get("xv26-game-best2",{})||{};
 const gMyBest=()=>+(gBests()[me.id]||0);
 function gKeepBest(s){ const m=gBests(); if(s>(+m[me.id]||0)){ m[me.id]=s; LS.set("xv26-game-best2",m); return true; } return false; }
