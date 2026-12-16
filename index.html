@@ -138,6 +138,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .nm{font-size:9px;letter-spacing:.03em;color:var(--gl);background:#24262D;border-radius:999px;padding:3.5px 6px;text-box:trim-both cap alphabetic;margin-top:-4px;white-space:nowrap;max-width:170%;overflow:hidden;text-overflow:ellipsis;justify-self:center}
 .o2.pend .nm{color:#C9D0E2}
+.o2{align-content:start}
 .nm.two{white-space:nowrap;text-align:center;line-height:1.35;border-radius:9px;padding:4px 7px;text-box:none}
 .nm.sm{font-size:8px;letter-spacing:0;padding:3.5px 5px;max-width:122%}
 
@@ -1515,10 +1516,10 @@ function buildVillage(){
   const litN=PEOPLE.filter(p=>p.lit).length, allLit=EVERY;
   const progHTML=`<div class="prog"><div class="pt">${progText()}</div><div class="pb"><i style="width:${(litN/PEOPLE.length*100).toFixed(1)}%"></i></div>${allLit?"":`<div class="ph">${now()>=NY?T().progHint.split(" ✦")[0]:T().progHint}</div>`}</div>${VIS.length>1?`<div class="vtdots">${VIS.map((x,k)=>`<button data-k="${x.k}" aria-label="${x.n}">${k===VI?"<b>●</b>":"○"}</button>`).join("")}</div>`:""}${LIST.length?"":`<div class="vtempty">這棵樹還在等第一個人</div>`}`;
   const nmLab=(d)=>{ if(isMy(d)&&d!==me) return T().mystery; const pre=d.id===SELF_ID?HOSTSTAR:"", ch=[...d.tag], wd=c=>c.codePointAt(0)>0x2E80?1:.58, w=ch.reduce((a,c)=>a+wd(c),0);
-    if(w<=5.2) return pre+esc(d.tag); let acc=0, cut=-1, sp=-1, bd=1e9;
-    ch.forEach((c,k)=>{ acc+=wd(c); if(c===" "&&Math.abs(acc-w/2)<bd){ bd=Math.abs(acc-w/2); sp=k; } if(cut<0&&acc>=w/2) cut=k+1; });
-    if(sp>0) return `${pre}${esc(ch.slice(0,sp).join(""))}<br>${esc(ch.slice(sp+1).join(""))}`;
-    if(ch.some(c=>wd(c)===1)) return `${pre}${esc(ch.slice(0,cut).join(""))}<br>${esc(ch.slice(cut).join(""))}`;
+    if(w<=5.2) return pre+esc(d.tag); const cj=c=>wd(c)===1; let acc=0, best=-1, bd=1e9, skip=0;
+    ch.forEach((c,k)=>{ if(k>0){ const sp=ch[k-1]===" ", bnd=!sp&&c!==" "&&cj(c)!==cj(ch[k-1]); if((sp||bnd)&&Math.abs(acc-w/2)<bd){ bd=Math.abs(acc-w/2); best=k; skip=sp?1:0; } } acc+=wd(c); });
+    if(best<0&&ch.some(cj)){ acc=0; for(let k=0;k<ch.length;k++){ acc+=wd(ch[k]); if(acc>=w/2){ best=k+1; break; } } }
+    if(best>0&&best<ch.length) return `${pre}${esc(ch.slice(0,best-skip).join(""))}<br>${esc(ch.slice(best).join(""))}`;
     return pre+esc(d.tag); };
   const nmCls=(d)=>{ const t=nmLab(d); return t.includes("<br>")?" two":(!(isMy(d)&&d!==me)&&[...d.tag].reduce((a,c)=>a+(c.codePointAt(0)>0x2E80?1:.58),0)>7?" sm":""); };
   const ball=({d,idx})=>`<div class="o2${d===me?" mine":""}${isMy(d)&&d!==me?" pend":""}${d.lit?" glow":""}" data-i="${idx}">${baubleSVG(d,{lite:true,self:d===me,mine:d===me})}<span class="nm${nmCls(d)}">${nmLab(d)}</span></div>`;
