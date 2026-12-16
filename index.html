@@ -683,7 +683,7 @@ body:not(.gaming) .gground{display:none}
 #tut p{font-size:13px;line-height:1.6;color:#E4E4EA;margin:0 0 4px}
 #tut ol{list-style:none;margin:2px 0 6px;padding:0;font-size:12px;line-height:1.6;color:#CFCFD6}#tut ol li{margin:2px 0;padding-left:12px;position:relative}#tut ol li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gl)}
 #tut .tb{display:flex;gap:10px;justify-content:flex-end;align-items:center}#tut .tb button{padding:8px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer}
-#tut .ts{border:1px solid rgba(243,221,176,.35);background:none;color:#CFCFD6}#tut .tn{border:1px solid var(--gl);background:var(--gl);color:#24262D}#tut .tl{border:0!important;background:none;color:#A3A3AB;padding:8px 6px!important;font-size:12px!important}
+#tut .tc.cjk .tb button{padding:7px 18px 9px}#tut .tc.cjk .tl{padding:7px 6px 9px!important}#tut .ts{border:1px solid rgba(243,221,176,.35);background:none;color:#CFCFD6}#tut .tn{border:1px solid var(--gl);background:var(--gl);color:#24262D}#tut .tl{border:0!important;background:none;color:#A3A3AB;padding:8px 6px!important;font-size:12px!important}
 </style></head><body>
 <div id="app">
   <div class="hall"><i></i><i></i><b></b></div><div class="gsnow"></div>
@@ -3000,12 +3000,12 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   ].filter(s=>s.el&&getComputedStyle(s.el).display!=="none");
   if(!steps.length) return;
   let i=0; const o=document.createElement("div"); o.id="tut"; o.innerHTML=`<div class="tc"></div>`;
-  let ring=null, busy=false; const card=o.querySelector(".tc");
+  let ring=null, busy=false; const card=o.querySelector(".tc"); if(/^(zh|ja)/.test(curLang())) card.classList.add("cjk");
   const place=(ro)=>{ const s=steps[i]; if(!s||!s.el.isConnected) return; const A=app.getBoundingClientRect(), r=s.el.getBoundingClientRect(), pad=s.round?6:16, px=s.round?6:12;
     let x=Math.max(4,r.left-A.left-px), y=r.top-A.top-pad, w=Math.min(A.width-4,r.right-A.left+px)-x, h=r.height+pad*2;
     if(ring) ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${s.round?"999px":"24px"}`; if(ro) return;
     const cw=card.offsetWidth, ch=card.offsetHeight, below=(y+h/2)<A.height/2;
-    let cx=Math.min(Math.max(12,x+w/2-cw/2),A.width-cw-12), cy=below?y+h+14:y-ch-14; cy=Math.min(Math.max(12,cy),A.height-ch-12);
+    let cx=Math.max(12,(A.width-cw)/2), cy=below?y+h+14:y-ch-14; cy=Math.min(Math.max(12,cy),A.height-ch-12);
     card.style.left=cx+"px"; card.style.top=cy+"px"; };
   tutPlace=place;
   const fill=()=>{ const s=steps[i], last=i===steps.length-1;
@@ -3015,7 +3015,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
       const rs=rr(pp), hs=rr(hh); if(rs.length&&hs.length){ const cs=getComputedStyle(pp), fs=parseFloat(cs.fontSize)||13, lh=parseFloat(cs.lineHeight)||fs*1.6, h0=rs[0].height, hc=getComputedStyle(hh), hlh=parseFloat(hc.lineHeight)||21, hr=hh.getBoundingClientRect(), pr=pp.getBoundingClientRect();
       const lead=(lh-h0)/2, hb=hr.bottom-(hlh-hs[0].height)/2, pt=pr.top+lead, G=Math.max(8,pt-hb)+Math.max(0,(h0-fs)/2)+2, n=Math.max(1,Math.round(pr.height/lh)), lastTop=pr.top+(n-1)*lh, ln=rs[rs.length-1];
       tb.style.marginTop="0px"; const b0=tb.firstElementChild.getBoundingClientRect(), b1=tb.lastElementChild.getBoundingClientRect(), bw=b1.right-b0.left, bt=b0.top;
-      const want=(n>1&&pr.right-ln.right>=bw+14)?lastTop-lead+G:pr.bottom-lead+G;
+      const want=(n>1&&pr.right-ln.right>=bw+14)?lastTop-lead+G-3:pr.bottom-lead+G+1;
       tb.style.marginTop=Math.round(want-bt)+"px"; } } }catch(_){}
     if(s.home&&ib){ ib.classList.remove("nudge"); void ib.offsetWidth; ib.classList.add("nudge"); }
     const sk=card.querySelector(".ts"); if(sk) sk.addEventListener("click",e=>{ e.stopPropagation(); try{ sBlip(); }catch(_){} tutDone(); });
@@ -3027,7 +3027,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-17w";
+const BUILD="2026-12-17x";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
