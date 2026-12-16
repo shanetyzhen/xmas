@@ -2960,9 +2960,11 @@ const GTR={
 };
 const GT=()=>GTR[curLang()]||GTR.zh;
 const gDay=()=>{ const d=now(), z=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); };
-const gPlaysK=()=>"xv26-game-plays-"+(me?me.id:"x")+"-"+gDay();
+const gPlaysK=()=>"xv26-gp2-"+(me?me.id:"x")+"-"+gDay();
 const gPlays=()=>Math.max(+LS.get(gPlaysK(),0)||0,(LIVE&&me&&GD.plays&&GD.plays[me.id+"|"+gDay()])||0);
 const gLeft=()=>Math.max(0,GAME_MAX-gPlays());
+const BUILD="2026-12-17b";
+(function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
 const gBests=()=>LS.get("xv26-game-best2",{})||{};
 const gMyBest=()=>+(gBests()[me.id]||0);
@@ -3179,7 +3181,7 @@ async function gBoard(){
   gToMine(s);
 }
 function gPlay(){
-  gStop(); LS.set(gPlaysK(),gPlays()+1); if(LIVE&&me&&!isDemo()) postEv(me.id,"p|"+gDay()); try{ ac(); }catch(e){}
+  gStop(); LS.set(gPlaysK(),(+LS.get(gPlaysK(),0)||0)+1); if(LIVE&&me&&!isDemo()) postEv(me.id,"p|"+gDay()); try{ ac(); }catch(e){}
   const f=$("#game .gfield"); $("#game .gscr").style.display="none";
   f.querySelectorAll(".ghud,.gcv,.gcd,.ghint").forEach(e=>e.remove());
   gGaming(true);
