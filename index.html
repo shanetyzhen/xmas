@@ -3011,8 +3011,12 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   const fill=()=>{ const s=steps[i], last=i===steps.length-1;
     const how=s.home?`<ol>${/Instagram|FBAN|FBAV/i.test(ua)?`<li>${L.ig}</li>`:""}<li>${/Android/i.test(ua)?L.and:L.ios}</li></ol>`:"";
     card.innerHTML=`<div class="td">${steps.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>${s.t?`<h3>${s.t}</h3>`:""}<p>${s.b}</p>${how}<div class="tb">${s.home?`<button class="ts tl">${L.later}</button><button class="tn">${L.done}</button>`:`${last?"":`<button class="ts">${L.skip}</button>`}<button class="tn">${last?L.go:L.next}</button>`}</div>`;
-    try{ const pp=card.querySelector("p"), tb=card.querySelector(".tb"); if(pp&&tb&&!how){ const rg=document.createRange(); rg.selectNodeContents(pp); const rs=[...rg.getClientRects()].filter(r=>r.width>0), ln=rs[rs.length-1], pr=pp.getBoundingClientRect(), b0=tb.firstElementChild.getBoundingClientRect(), b1=tb.lastElementChild.getBoundingClientRect(), bw=b1.right-b0.left, bh=b1.height, tr=tb.getBoundingClientRect();
-      if(ln&&pr.right-ln.right>=bw+14){ tb.style.marginTop=Math.round(ln.top-1-tr.top)+"px"; } } }catch(_){}
+    try{ const pp=card.querySelector("p"), tb=card.querySelector(".tb"), hh=card.querySelector("h3"); if(pp&&tb&&hh&&!how){ const rr=(el)=>{ const rg=document.createRange(); rg.selectNodeContents(el); return [...rg.getClientRects()].filter(r=>r.width>0&&r.height>0); };
+      const rs=rr(pp), hs=rr(hh); if(rs.length&&hs.length){ const ln=rs[rs.length-1], hb=Math.max(...hs.map(r=>r.bottom)), pt=Math.min(...rs.map(r=>r.top)), G=Math.max(8,pt-hb), pr=pp.getBoundingClientRect();
+      tb.style.marginTop="0px"; const b0=tb.firstElementChild.getBoundingClientRect(), b1=tb.lastElementChild.getBoundingClientRect(), bw=b1.right-b0.left, tr=tb.getBoundingClientRect(), bt=b0.top;
+      const above=rs.filter(r=>r.bottom<=ln.top+2), prevB=above.length?Math.max(...above.map(r=>r.bottom)):null;
+      const want=(prevB!=null&&pr.right-ln.right>=bw+14)?prevB+G:ln.bottom+G;
+      tb.style.marginTop=Math.round(want-bt)+"px"; } } }catch(_){}
     if(s.home&&ib){ ib.classList.remove("nudge"); void ib.offsetWidth; ib.classList.add("nudge"); }
     const sk=card.querySelector(".ts"); if(sk) sk.addEventListener("click",e=>{ e.stopPropagation(); try{ sBlip(); }catch(_){} tutDone(); });
     card.querySelector(".tn").addEventListener("click",e=>{ e.stopPropagation(); if(busy) return; try{ sBlip(); }catch(_){} if(i<steps.length-1){ i++; draw(); } else tutDone(); }); };
@@ -3023,7 +3027,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-17q";
+const BUILD="2026-12-17r";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
