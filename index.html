@@ -3108,7 +3108,7 @@ function gBoardHTML(){
     return `<div class="gbr${mine?" me":""}${k<3?" t"+(k+1):""}"><span class="gbk">${k+1}</span><span class="gbb">${baubleSVG(p,mine?{self:true,mine:true}:{})}</span><span class="gbn">${esc(hid?T().mystery:p.tag)}${mine?`<em>${L.you}</em>`:""}</span><span class="gbs">${r.s}</span></div>`; };
   return B.slice(0,10).map(row).join("")+(i>=10?`<div class="gbgap">· · ·</div>`+row(B[i],i):"");
 }
-const gRankLine=()=>{ const L=GT(), b=gMyBest(), i=GBOARD.findIndex(r=>r.id===me.id); if(isDemo()) return L.demo; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
+const gRankLine=()=>{ const L=GT(), b=gMyBest(), i=GBOARD.findIndex(r=>r.id===me.id); if(isDemo()) return GAME_BOARD?L.demo:""; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
 /* who this score would pass next: the lowest board score above it, not counting yourself */
 const gChase=s=>{ const L=GT(), B=GBOARD.filter(r=>r.id!==me.id); if(!B.length) return ""; const above=B.filter(r=>r.s>=s); if(!above.length) return L.top; const t=above[above.length-1]; return L.chase(t.s-s+1,GBOARD.indexOf(t)+1); };
 
@@ -3295,7 +3295,7 @@ async function gEnd(g){
   s.querySelector(".gplay").addEventListener("click",()=>{ if(gLeft()) gPlay(); });
   s.querySelector(".gbk2").addEventListener("click",()=>{ sBlip(); gHome(); });
   const big=s.querySelector(".gbig"), t0=performance.now(), dur=Math.min(1400,500+score*.6);
-  const up=t=>{ const k=Math.min(1,(t-t0)/dur); big.textContent=Math.round(score*(1-Math.pow(1-k,3))); if(k<1&&big.isConnected) requestAnimationFrame(up); }; requestAnimationFrame(up);
+  const up=t=>{ const k=Math.max(0,Math.min(1,(t-t0)/dur)); big.textContent=Math.round(score*(1-Math.pow(1-k,3))); if(k<1&&big.isConnected) requestAnimationFrame(up); }; requestAnimationFrame(up); setTimeout(()=>{ if(big.isConnected) big.textContent=score; },dur+120);
   if(isNew) setTimeout(()=>{ try{ sDing(); }catch(e){} },650);
   await gLoadBoard(); if(!s.isConnected) return;
   if(s.querySelector(".gbl")) s.querySelector(".gbl").innerHTML=gBoardHTML(); s.querySelector(".gmy").textContent=gRankLine();
