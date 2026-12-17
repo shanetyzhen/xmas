@@ -25,6 +25,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .night .hall i{background:rgba(255,255,255,.05);border-left:1px solid rgba(243,221,176,.15)}
 @keyframes br{50%{opacity:.45}}
 .view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}.view.on{opacity:1;pointer-events:auto}
+/* 12/18: pages not on screen stop painting after their fade-out, so their looping animations no longer cost anything */
+.view:not(.on){visibility:hidden;transition:opacity .5s,visibility 0s linear .5s}
 .view:not(.on),.view:not(.on) *{pointer-events:none!important}
 .head{position:absolute;top:6%;left:0;right:0;text-align:center;z-index:5}
 .cap{font-family:var(--disp);font-weight:400;font-size:10px;letter-spacing:.36em;color:#7E7F88}
@@ -2586,25 +2588,25 @@ const GTX={
  zh:{cat:["暖心","好笑","整人"],name:{cocoa:"熱可可",warmer:"暖暖包",flower:"一束花",firework:"一場煙火",kuai:"綠色乖乖",receipt:"統一發票",scratch:"刮刮樂",antler:"麋鹿角",chicken:"尖叫雞",snowball:"雪球",pigeon:"鴿子",cloud:"烏雲"},
   desc:{cocoa:"一杯熱可可，暖暖對方",warmer:"塞一包暖暖包給對方",flower:"對方的名牌會開花，收越多越華麗",firework:"在對方房間放一場煙火",kuai:"保佑對方一切順利",receipt:"說不定會中一千萬（其實並不會）",scratch:"刮開是銘謝惠顧",antler:"對方戴一整天，全村都看得到",chicken:"打開會尖叫",snowball:"砸在對方畫面上，要用手指擦掉",pigeon:"飛過去，在對方頭上留一坨，留一天",cloud:"對方頭上下一整天的雨"},
   quip:{cocoa:"暖一下，冬天就沒那麼長了",warmer:"放口袋，手就不冷了",flower:"名牌開花了",firework:"這場是為你放的",kuai:"乖乖保佑你一切順順利利",receipt:n=>`號碼 ${n}，這張沒中`,scratch:"心意有到就好",antler:"戴一整天，全村都看得到",chicken:"（尖叫）",snowball:"",pigeon:"祝福你有鳥屎運喔～",cloud:"這朵烏雲陪你一整天，點它會飄走一下"},
-  send:"送禮物",yourSent:"你送過",recv:n=>`收到過的禮物 ${n}/12`,numNote:n=>`右上角數字：你送過 ${n} 幾次`,to:n=>`送給 ${n}`,anon:"匿名送出（對方只看到「神秘村民」）",go:"送出",today:n=>`今天已經送過 ${n} 了，明天可以再送`,ok:n=>`送出了！${n} 下次打開房間就會看到`,pendNote:"卡片已寄出、還沒亮燈的人也能收，他們一進來就會看到",
+  send:"送禮物",yourSent:"你送過",recv:n=>`收到過的禮物 ${n}/12`,numNote:n=>`右上角數字：你送過 ${n} 幾次`,to:n=>`送給 ${n}`,anon:"匿名送出（對方只看到「神秘村民」）",go:"送出",today:n=>`今天已經送過 ${n} 了，明天可以再送`,waitOpen:n=>`等 ${n} 拆開你上一份禮物，才能再送`,ok:n=>`送出了！${n} 下次打開房間就會看到`,pendNote:"卡片已寄出、還沒亮燈的人也能收，他們一進來就會看到",
   myst:"神秘村民",wait:n=>`有 ${n} 份禮物在房間等你拆`,knock:n=>`這週 ${n} 個人來敲門`,gaveYou:(n,g)=>`${n} 送你${g}`,threw:n=>`${n} 丟了一顆雪球給你`,wipe:"用手指把雪擦掉 ✦",scratchHint:"用手指刮開 ✦",scratchRes:"銘謝惠顧",
   stCap:"MY STOCKING",stTitle:n=>`收到 ${n} 件禮物`,stFrom:n=>`來自 ${n} 個村民`,stSnow:n=>`雪球被砸 ${n} 次`,stEmpty:"還沒有禮物，村民們正在路上",stTap:"點一下可以再看一次",stClose:"收起聖誕襪",gotIt:"收下",lv:n=>`名牌 LV.${n}`},
  en:{cat:["Warm","Funny","Prank"],name:{cocoa:"Hot cocoa",warmer:"Hand warmer",flower:"Flowers",firework:"Fireworks",kuai:"Green Kuai Kuai",receipt:"Lottery receipt",scratch:"Scratch card",antler:"Antlers",chicken:"Screaming chicken",snowball:"Snowball",pigeon:"Pigeons",cloud:"Rain cloud"},
   desc:{cocoa:"A warm cup of cocoa",warmer:"Slip them a hand warmer",flower:"Their name tag blooms, more flowers, fancier tag",firework:"Set off fireworks in their room",kuai:"Taiwan's lucky snack: keeps everything running smoothly",receipt:"In Taiwan every receipt is a lottery ticket",scratch:"Scratch it… no luck",antler:"They wear them all day, the whole village sees",chicken:"It screams when opened",snowball:"Splats on their screen, they wipe it off",pigeon:"Fly over and leave a gift on their head for a day",cloud:"Rain over their head all day"},
   quip:{cocoa:"Winter feels shorter already",warmer:"Pocket it, warm hands",flower:"Your name tag is blooming",firework:"These are for you",kuai:"Taiwan's lucky snack: keeps everything running smoothly",receipt:n=>`No. ${n}, this one didn't win`,scratch:"It's the thought that counts",antler:"All day long, the whole village can see",chicken:"(screams)",snowball:"",pigeon:"Wishing you some bird poop luck~",cloud:"This cloud follows you all day. Tap it to blow it away for a bit"},
-  send:"Send a gift",yourSent:"You sent",recv:n=>`Gifts received ${n}/12`,numNote:n=>`Numbers show how many times you sent each one to ${n}`,to:n=>`To ${n}`,anon:"Send anonymously (they see “Mystery villager”)",go:"Send",today:n=>`You already sent ${n} a gift today. Try again tomorrow`,ok:n=>`Sent! ${n} will see it next time they open their room`,pendNote:"Villagers whose card is on its way can receive gifts too",
+  send:"Send a gift",yourSent:"You sent",recv:n=>`Gifts received ${n}/12`,numNote:n=>`Numbers show how many times you sent each one to ${n}`,to:n=>`To ${n}`,anon:"Send anonymously (they see “Mystery villager”)",go:"Send",today:n=>`You already sent ${n} a gift today. Try again tomorrow`,waitOpen:n=>`You can send again once ${n} opens your last gift`,ok:n=>`Sent! ${n} will see it next time they open their room`,pendNote:"Villagers whose card is on its way can receive gifts too",
   myst:"Mystery villager",wait:n=>`${n} gift${n>1?"s":""} waiting in your room`,knock:n=>`${n} knocked this week`,gaveYou:(n,g)=>`${n} sent you ${g}`,threw:n=>`${n} threw a snowball at you`,wipe:"Wipe the snow off ✦",scratchHint:"Scratch it ✦",scratchRes:"Better luck next time",
   stCap:"MY STOCKING",stTitle:n=>`${n} gift${n>1?"s":""}`,stFrom:n=>`from ${n} villager${n>1?"s":""}`,stSnow:n=>`hit by ${n} snowball${n>1?"s":""}`,stEmpty:"No gifts yet, they're on the way",stTap:"Tap one to see it again",stClose:"Close",gotIt:"Keep it",lv:n=>`Tag LV.${n}`},
  fr:{cat:["Douceur","Rigolo","Farce"],name:{cocoa:"Chocolat chaud",warmer:"Chauffe-mains",flower:"Bouquet",firework:"Feu d'artifice",kuai:"Kuai Kuai vert",receipt:"Reçu-loterie",scratch:"Ticket à gratter",antler:"Bois de renne",chicken:"Poulet hurleur",snowball:"Boule de neige",pigeon:"Pigeons",cloud:"Nuage de pluie"},
   desc:{cocoa:"Une tasse bien chaude",warmer:"Un chauffe-mains pour l'hiver",flower:"Son badge fleurit, plus il y en a, plus il est beau",firework:"Un feu d'artifice dans sa chambre",kuai:"Le snack porte-bonheur de Taïwan : tout roule",receipt:"À Taïwan, chaque reçu est un ticket de loterie",scratch:"On gratte… perdu",antler:"Toute la journée, tout le village les voit",chicken:"Il hurle à l'ouverture",snowball:"S'écrase sur son écran, il faut l'essuyer",pigeon:"Ils passent et laissent un souvenir sur sa tête pour la journée",cloud:"Il pleut sur sa tête toute la journée"},
   quip:{cocoa:"L'hiver paraît déjà plus court",warmer:"Dans la poche, mains au chaud",flower:"Ton badge fleurit",firework:"Celui-ci est pour toi",kuai:"Le snack porte-bonheur de Taïwan : tout roule",receipt:n=>`N° ${n}, celui-ci n'a pas gagné`,scratch:"C'est l'intention qui compte",antler:"Toute la journée, tout le village les voit",chicken:"(hurlement)",snowball:"",pigeon:"Il paraît que ça porte bonheur~",cloud:"Ce nuage te suit toute la journée. Touche-le pour l'éloigner un moment"},
-  send:"Offrir un cadeau",yourSent:"Déjà offert",recv:n=>`Cadeaux reçus ${n}/12`,numNote:n=>`Le chiffre : combien de fois tu l'as offert à ${n}`,to:n=>`Pour ${n}`,anon:"Envoyer anonymement (il verra « Villageois mystère »)",go:"Envoyer",today:n=>`Tu as déjà offert un cadeau à ${n} aujourd'hui. Reviens demain`,ok:n=>`Envoyé ! ${n} le verra en ouvrant sa chambre`,pendNote:"Les villageois dont la carte est en route peuvent aussi recevoir",
+  send:"Offrir un cadeau",yourSent:"Déjà offert",recv:n=>`Cadeaux reçus ${n}/12`,numNote:n=>`Le chiffre : combien de fois tu l'as offert à ${n}`,to:n=>`Pour ${n}`,anon:"Envoyer anonymement (il verra « Villageois mystère »)",go:"Envoyer",today:n=>`Tu as déjà offert un cadeau à ${n} aujourd'hui. Reviens demain`,waitOpen:n=>`Tu pourras renvoyer quand ${n} aura ouvert ton dernier cadeau`,ok:n=>`Envoyé ! ${n} le verra en ouvrant sa chambre`,pendNote:"Les villageois dont la carte est en route peuvent aussi recevoir",
   myst:"Villageois mystère",wait:n=>`${n} cadeau${n>1?"x":""} t'attend${n>1?"ent":""} dans ta chambre`,knock:n=>`${n} visite${n>1?"s":""} cette semaine`,gaveYou:(n,g)=>`${n} t'offre : ${g}`,threw:n=>`${n} t'a lancé une boule de neige`,wipe:"Essuie la neige avec ton doigt ✦",scratchHint:"Gratte ✦",scratchRes:"Perdu, merci d'avoir joué",
   stCap:"MY STOCKING",stTitle:n=>`${n} cadeau${n>1?"x":""}`,stFrom:n=>`de ${n} villageois`,stSnow:n=>`${n} boule${n>1?"s":""} de neige reçue${n>1?"s":""}`,stEmpty:"Pas encore de cadeaux, ils arrivent",stTap:"Touche-en un pour le revoir",stClose:"Fermer",gotIt:"Garder",lv:n=>`Badge LV.${n}`},
  ja:{cat:["ほっこり","おもしろ","いたずら"],name:{cocoa:"ホットココア",warmer:"カイロ",flower:"花束",firework:"花火",kuai:"緑のクワイクワイ",receipt:"統一発票",scratch:"スクラッチくじ",antler:"トナカイの角",chicken:"叫ぶチキン",snowball:"雪玉",pigeon:"ハト",cloud:"雨雲"},
   desc:{cocoa:"あったかいココアを一杯",warmer:"カイロをそっと渡す",flower:"名札に花が咲く。たくさんもらうほど華やかに",firework:"相手の部屋で花火を打ち上げる",kuai:"台湾の縁起物のお菓子。全部うまくいきますように",receipt:"台湾ではレシートが宝くじになる",scratch:"削ると、はずれ",antler:"一日中つけっぱなし、村のみんなに見える",chicken:"開けると叫ぶ",snowball:"相手の画面に命中、指でふき取る",pigeon:"飛んでいって頭に置き土産、一日そのまま",cloud:"一日中、相手の頭の上だけ雨"},
   quip:{cocoa:"冬が少し短くなった気がする",warmer:"ポケットに入れて、手ぽかぽか",flower:"名札に花が咲いた",firework:"この花火はあなたのため",kuai:"台湾の縁起物のお菓子。全部うまくいきますように",receipt:n=>`番号 ${n}、このレシートははずれ`,scratch:"気持ちが大事",antler:"一日中、村のみんなに見える",chicken:"（悲鳴）",snowball:"",pigeon:"ウンがつきますように～",cloud:"この雲は一日ついてくる。タップすると少しどいてくれる"},
-  send:"プレゼントを送る",yourSent:"送ったもの",recv:n=>`もらったもの ${n}/12`,numNote:n=>`右上の数字は ${n} に送った回数`,to:n=>`${n} へ`,anon:"匿名で送る（相手には「ナゾの村人」と表示）",go:"送る",today:n=>`今日はもう ${n} に送ったよ。また明日`,ok:n=>`送ったよ！${n} が次に部屋を開けたら届く`,pendNote:"カードが届く前の人にも送れる。入ったらすぐ見える",
+  send:"プレゼントを送る",yourSent:"送ったもの",recv:n=>`もらったもの ${n}/12`,numNote:n=>`右上の数字は ${n} に送った回数`,to:n=>`${n} へ`,anon:"匿名で送る（相手には「ナゾの村人」と表示）",go:"送る",today:n=>`今日はもう ${n} に送ったよ。また明日`,waitOpen:n=>`${n} が前のプレゼントを開けたら、また送れるよ`,ok:n=>`送ったよ！${n} が次に部屋を開けたら届く`,pendNote:"カードが届く前の人にも送れる。入ったらすぐ見える",
   myst:"ナゾの村人",wait:n=>`部屋にプレゼントが ${n} 個届いてる`,knock:n=>`今週 ${n} 人がノックした`,gaveYou:(n,g)=>`${n} から ${g}`,threw:n=>`${n} が雪玉を投げてきた`,wipe:"指で雪をふき取って ✦",scratchHint:"指で削って ✦",scratchRes:"はずれ",
   stCap:"MY STOCKING",stTitle:n=>`もらったプレゼント ${n} 個`,stFrom:n=>`${n} 人の村人から`,stSnow:n=>`雪玉 ${n} 回`,stEmpty:"まだ何もない。村人たちが向かってる",stTap:"タップでもう一度見られる",stClose:"しまう",gotIt:"もらう",lv:n=>`名札 LV.${n}`}
 };
@@ -2648,11 +2650,23 @@ function fromAcc(g){ const p=g.from&&personOf(g.from); return p?p.acc:"#C9CCD6";
 function todayKey(){ const d=now(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 function sentKey(){ return "xv26-sent-"+todayKey()+"-"+(me&&me.id); }
 function sentToday(to){ return LS.get(sentKey(),{})[to]; }
+/* which gifts to a person they have opened: the same matching their own room uses (each open takes the oldest unopened gift of that type) */
+function openedOf(id){ if(me&&id===me.id) return openedSet(); const s=new Set();
+  try{ const gs=giftsTo(id).map(g=>({g,t:gDate(g.t).getTime()})).sort((a,b)=>a.t-b.t), used=new Set();
+    opensOf(id).slice().sort((a,b)=>a.t-b.t).forEach(o=>{ const x=gs.find(x=>!used.has(x)&&x.g.type===o.type&&x.t<=o.t+12e4); if(x){ used.add(x); s.add(gKey(x.g)); } }); }catch(e){}
+  return s; }
+/* 12/18: you can send someone a new gift only after they have opened your last one (test visits are not held back) */
+function giftWait(to){ if(!me||isDemo()) return false;
+  const gs=giftsTo(to), mine=LS.get("xv26-mysent-"+me.id,[]).filter(x=>x.to===to&&x.t);
+  const last=mine.length?mine[mine.length-1]:null; let g=null;
+  if(last){ let best=null, bd=6e5; gs.forEach(x=>{ if(x.type!==last.type||(x.from&&x.from!==me.id)) return; const d=Math.abs(gDate(x.t).getTime()-last.t); if(d<bd){ bd=d; best=x; } }); if(!best) return true; g=best; }
+  else { const own=gs.filter(x=>x.from===me.id).sort((a,b)=>gDate(a.t)-gDate(b.t)); g=own.length?own[own.length-1]:null; }
+  return !!g&&!openedOf(to).has(gKey(g)); }
 function sentCounts(to){ const c={}; allGifts().filter(g=>g.to===to&&g.from&&me&&g.from===me.id).forEach(g=>c[g.type]=(c[g.type]||0)+1); LS.get("xv26-mysent-"+(me&&me.id),[]).filter(x=>x.to===to&&x.anon).forEach(x=>c[x.type]=(c[x.type]||0)+1); return c; }
 function postEv(id,ev){ if(isDemo()) return; try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
 function logVisit(id){ if(!GIFT_ON||!me||id===me.id) return; const k="xv26-knock-"+todayKey(), m=LS.get(k,{}); if(m[id]) return; m[id]=1; LS.set(k,m);
   if(LIVE) postEv(id,"v|"+me.id); else { const v=LS.get("xv26-dev-visits2",{}); (v[id]=v[id]||[]).push({t:now().getTime(),by:me.id}); LS.set("xv26-dev-visits2",v); } }
-function sendGift(to,type,anon){ const m=LS.get(sentKey(),{}); m[to.id]=type; LS.set(sentKey(),m); const ms=LS.get("xv26-mysent-"+me.id,[]); ms.push({to:to.id,type,anon:!!anon}); LS.set("xv26-mysent-"+me.id,ms);
+function sendGift(to,type,anon){ const m=LS.get(sentKey(),{}); m[to.id]=type; LS.set(sentKey(),m); const ms=LS.get("xv26-mysent-"+me.id,[]); ms.push({to:to.id,type,anon:!!anon,t:now().getTime()}); LS.set("xv26-mysent-"+me.id,ms);
   if(LIVE) postEv(to.id,`g|${type}|${me.id}|${me.net&&!anon?String(me.tag).replace(/[|\n\r]/g," ")+"|":""}${anon?1:0}`);
   else { const a=devGifts(); const d=now(); const p=n=>String(n).padStart(2,"0"); a.push({t:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`,to:to.id,type,from:anon?"":me.id}); LS.set("xv26-dev-gifts",a); } }
 
@@ -2726,12 +2740,12 @@ const GA=(()=>{ const G="#F3DDB0", S=`fill="none" stroke="${G}" stroke-width="1.
 })();
 
 /* ---------- sending ---------- */
-function openGiftSheet(d){ const L=gt(), done=sentToday(d.id); let sel=done?null:"snowball", anon=false;
+function openGiftSheet(d){ const L=gt(), today=sentToday(d.id), wait=!today&&giftWait(d.id), done=today||wait; let sel=done?null:"snowball", anon=false;
   let el=$("#gsheet"); if(!el){ el=document.createElement("div"); el.id="gsheet"; $("#app").appendChild(el); }
   const sc=sentCounts(d.id); const tile=k=>`<button class="gx-t${k===sel?" on":""}${done?" done":""}" data-k="${k}"${done?" disabled":""}>${sc[k]?`<em class="gx-n">${sc[k]}</em>`:""}${GA.icon(k,38)}<span>${L.name[k]}</span></button>`;
   const draw=()=>{ el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet"><div class="gx-cap">SEND A GIFT</div><div class="gx-ttl">${esc(L.to(d.tag))}</div>
     ${[0,1,2].map(c=>`<div class="gx-sec">${L.cat[c]}</div><div class="gx-grid">${GK.slice(c*4,c*4+4).map(tile).join("")}</div>`).join("")}
-    ${done?`<div class="gx-desc">${esc(L.today(d.tag))}</div>`:`<div class="gx-desc"><b>${L.name[sel]}</b>　${L.desc[sel]}</div>
+    ${done?`<div class="gx-desc">${esc(today?L.today(d.tag):L.waitOpen(d.tag))}</div>`:`<div class="gx-desc"><b>${L.name[sel]}</b>　${L.desc[sel]}</div>
     <label class="gx-row"><span>${L.anon}</span><span class="gx-sw${anon?" on":""}"><i></i></span></label>`}
     ${Object.keys(sc).length?`<div class="gx-note">${esc(L.numNote(d.tag))}</div>`:""}${d.lit?"":`<div class="gx-note">${L.pendNote}</div>`}${isDemo()?`<div class="gx-note">${isGuest()?DEMO_TX.giftG:DEMO_TX.giftT}</div>`:""}
     <div class="actions"><button class="gx-x">${WS.world}</button><button class="gx-go"${done?" disabled":""}>${L.go}</button></div></div>`;
@@ -3027,7 +3041,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18a";
+const BUILD="2026-12-18b";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
