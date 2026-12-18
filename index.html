@@ -2550,7 +2550,7 @@ function logEv(id,ev){ if(!LIVE||!id||id===SELF_ID||isDemo()) return;
   try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
 async function syncLive(){ if(!LIVE) return;
   try{ const rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); const ids=new Set(rows.map(r=>(r[0]||"").trim()));
-    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); GD.tut=new Set(rows.map(r=>(r[27]||"").trim()).filter(Boolean)); GD.tutOK=true; if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
+    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); earlySettle(); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); GD.tut=new Set(rows.map(r=>(r[27]||"").trim()).filter(Boolean)); GD.tutOK=true; if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
     let ch=false; /* 12/18: someone who signs in before their card is mailed shows right away ("early": revealed and lit, without the mailed badge) */ PEOPLE.forEach(p=>{ if(!ids.has(p.id)) return; if(p.state==="pending"){ p.state="early"; ch=true; } if(!p.lit){ p.lit=true; ch=true; } });
     try{ const seen=new Set(); rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; if(netUpsert(id,d,(r[17]||"").trim(),!!(r[18]||"").trim())) ch=true; }); NET_SYNCED=true;
       { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
@@ -2604,14 +2604,26 @@ if(GIFT_ON&&!LIVE&&!LS.get("xv26-mig2",0)){ try{ const rm=["antler","snowball"];
 if(GIFT_ON&&!LIVE&&!LS.get("xv26-mig1",0)){ try{ const a=devGifts().filter(g=>!["flower","chicken"].includes(g.type)); LS.set("xv26-dev-gifts",a); const ops=[];
   for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.indexOf("xv26-gopen-")===0){ const id=k.slice(11); LS.get(k,[]).forEach(key=>{ const g=a.find(x=>gKey(x)===key); if(g) ops.push({t:now().getTime(),id,type:g.type}); }); } }
   LS.set("xv26-dev-opens",ops); LS.set("xv26-mig1",1); }catch(e){} }
-function allGifts(){ return GIFT_ON&&!LIVE?(TEST_SNAP.gifts||[]).concat(devGifts()):GD.gifts; }
+/* 12/18: a phone notification carries its gift, because the published sheet is a few minutes behind. It shows at once and is swapped for the sheet's own row when that arrives.
+   It comes three ways: ?g= in the tapped link, a message from the service worker while the site is open, or the cache the service worker filled in the background */
+let EARLY=LIVE?LS.get("xv26-early",[]):[];
+function earlyAdd(g){ try{ if(!LIVE||!g||!/^[0-9a-f]{12}$/.test(g.to)||!GK.includes(g.type)||!/^([0-9a-f]{12})?$/.test(g.from||"")||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(g.t)) return false;
+  const x={t:g.t,to:g.to,type:g.type,from:g.from||""}, k=gKey(x), age=Date.now()-gDate(x.t).getTime(); if(age>2*36e5||age<-3e5||EARLY.some(e=>gKey(e)===k)) return false;
+  EARLY.push(x); LS.set("xv26-early",EARLY); return true; }catch(e){ return false; } }
+function earlySettle(){ if(!EARLY.length) return; const used=new Set(); const keep=EARLY.filter(e=>{ const et=gDate(e.t).getTime(), hit=GD.gifts.find(g=>!used.has(g)&&g.to===e.to&&g.type===e.type&&(g.from||"")===e.from&&Math.abs(gDate(g.t).getTime()-et)<=12e4);
+    if(hit){ used.add(hit); const ek=gKey(e), hk=gKey(hit); if(ek!==hk){ const lk="xv26-gopen-"+e.to, o=LS.get(lk,[]); if(o.includes(ek)&&!o.includes(hk)){ o.push(hk); LS.set(lk,o); } } return false; } return Date.now()-et<2*36e5; });
+  if(keep.length!==EARLY.length){ EARLY=keep; LS.set("xv26-early",EARLY); } }
+function earlyShow(){ try{ bellRefresh(); if($("#home.on")&&!$("#gfx.on")) decorateRoom(); }catch(e){} }
+async function earlyPull(){ if(!LIVE) return; let n=0; try{ const u=new URL(location.href), q=u.searchParams.get("g"); if(q){ const a=q.split("|"); if(earlyAdd({to:a[0],t:a[1],type:a[2],from:a[3]})) n++; u.searchParams.delete("g"); history.replaceState(null,"",u.pathname+u.search+u.hash); } }catch(e){}
+  try{ if(window.caches){ const c=await caches.open("xv-gifts"); for(const r of await c.keys()){ const g=await (await c.match(r)).json(); if(earlyAdd(g)) n++; await c.delete(r); } } }catch(e){} if(n) earlyShow(); }
+function allGifts(){ return GIFT_ON&&!LIVE?(TEST_SNAP.gifts||[]).concat(devGifts()):EARLY.length?GD.gifts.concat(EARLY):GD.gifts; }
 function guestGifts(){ const p=n=>String(n).padStart(2,"0"), tw=new Date(Date.now()+8*36e5), f=(dd,h,m)=>{ const d=new Date(Date.UTC(tw.getUTCFullYear(),tw.getUTCMonth(),tw.getUTCDate()-dd)); return `${d.getUTCFullYear()}-${p(d.getUTCMonth()+1)}-${p(d.getUTCDate())} ${p(h)}:${p(m)}:00`; };
   return [{t:f(1,21,40),to:GUEST_P.id,type:"cocoa",from:SELF_ID},{t:f(1,15,12),to:GUEST_P.id,type:"flower",from:""},{t:f(2,19,5),to:GUEST_P.id,type:"firework",from:SELF_ID}]; }
 function giftsTo(id){ if(id===GUEST_P.id||id===TESTER_P.id) return guestGifts().map(g=>Object.assign(g,{to:id})); return allGifts().filter(g=>g.to===id&&GK.includes(g.type)); }
 function visitsOf(id){ if(GIFT_ON&&!LIVE){ const v=LS.get("xv26-dev-visits2",{}); return new Set((v[id]||[]).filter(x=>now().getTime()-x.t<7*DAY).map(x=>x.by)).size+((TEST_SNAP.visits||{})[id]||0); } return GD.visits[id]||0; }
 function openedSet(){ const s=new Set(LS.get("xv26-gopen-"+(me&&me.id),[]));
   try{ if(LIVE&&me&&GD.opens&&GD.opens.length){ const gs=giftsTo(me.id).map(g=>({g,t:gDate(g.t).getTime()})).sort((a,b)=>a.t-b.t), used=new Set();
-    GD.opens.filter(o=>o.id===me.id).sort((a,b)=>a.t-b.t).forEach(o=>{ const x=gs.find(x=>!used.has(x)&&x.g.type===o.type&&x.t<=o.t+12e4); if(x){ used.add(x); s.add(gKey(x.g)); } }); } }catch(e){}
+    const own=new Set(s), fit=(x,o)=>!used.has(x)&&x.g.type===o.type&&x.t<=o.t+12e4; GD.opens.filter(o=>o.id===me.id).sort((a,b)=>a.t-b.t).forEach(o=>{ const x=gs.find(x=>own.has(gKey(x.g))&&fit(x,o))||gs.find(x=>fit(x,o)); if(x){ used.add(x); s.add(gKey(x.g)); } }); } }catch(e){}
   return s; }
 function markOpened(g){ const s=openedSet(); if(s.has(gKey(g))) return; s.add(gKey(g)); LS.set("xv26-gopen-"+me.id,[...s]);
   const o={t:now().getTime(),id:me.id,type:g.type}, k=(GIFT_ON&&!LIVE)?"xv26-dev-opens":"xv26-myopens", a=LS.get(k,[]); a.push(o); LS.set(k,a.filter(x=>now().getTime()-x.t<2*DAY||k==="xv26-dev-opens"));
@@ -2869,7 +2881,10 @@ function decorateVillage(){ if(!GIFT_ON) return; document.querySelectorAll("#vil
   if(s){ const v=document.createElement("div"); v.className="gx-vo"; v.innerHTML=`<svg viewBox="0 0 120 140" width="100%" style="overflow:visible;display:block">${s}</svg>`; o.appendChild(v); }
   const lv=flowerLv(d.id), nm=o.querySelector(".nm"); if(nm&&lv&&!nm.querySelector(".ftag")){ nm.classList.add("gx-fl"); nm.innerHTML=GA.ftag(d.tag,lv,10); } }); }
 
-syncLive(); setInterval(syncLive,180000);
+earlyPull(); syncLive(); setInterval(()=>{ if(!document.hidden) syncLive(); },60000);
+/* back from the background: look for new gifts right away instead of waiting for the next round */
+{ let last=Date.now(); document.addEventListener("visibilitychange",()=>{ if(document.hidden) return; earlyPull(); if(Date.now()-last>15e3){ last=Date.now(); syncLive(); } }); }
+try{ navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{ if(e.data&&e.data.xvGift&&earlyAdd(e.data.xvGift)) earlyShow(); }); navigator.serviceWorker&&navigator.serviceWorker.startMessages&&navigator.serviceWorker.startMessages(); }catch(e){}
 window.addEventListener("hashchange",start);
 setInterval(tick,20000); setInterval(tickText,250); window.addEventListener("resize",()=>{ if(fwRAF) sizeFW(); });
 
@@ -3027,7 +3042,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18i";
+const BUILD="2026-12-18j";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
