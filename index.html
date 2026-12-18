@@ -2434,7 +2434,7 @@ async function start(){
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
   try{ const old=localStorage.getItem("xv26-code")||""; if(!((found.guest||found.tester)&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} me=found; meIn=true; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
+  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} me=found; meIn=true; if(LIVE&&me.state==="pending") me.state="early"; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
   VK=treeOf(me);
@@ -2551,7 +2551,7 @@ function logEv(id,ev){ if(!LIVE||!id||id===SELF_ID||isDemo()) return;
 async function syncLive(){ if(!LIVE) return;
   try{ const rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); const ids=new Set(rows.map(r=>(r[0]||"").trim()));
     try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); GD.tut=new Set(rows.map(r=>(r[27]||"").trim()).filter(Boolean)); GD.tutOK=true; if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
-    let ch=false; PEOPLE.forEach(p=>{ if(!p.lit&&ids.has(p.id)){ p.lit=true; ch=true; } });
+    let ch=false; /* 12/18: someone who signs in before their card is mailed shows right away ("early": revealed and lit, without the mailed badge) */ PEOPLE.forEach(p=>{ if(!ids.has(p.id)) return; if(p.state==="pending"){ p.state="early"; ch=true; } if(!p.lit){ p.lit=true; ch=true; } });
     try{ const seen=new Set(); rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; if(netUpsert(id,d,(r[17]||"").trim(),!!(r[18]||"").trim())) ch=true; }); NET_SYNCED=true;
       { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
       if(NET_WAIT&&$("#entry.on")) start(); }catch(e){}
@@ -3027,7 +3027,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18h";
+const BUILD="2026-12-18i";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
