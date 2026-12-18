@@ -103,10 +103,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes floaty{50%{translate:0 -7px}}
 .room .iso{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .room .bi{position:absolute;inset:0}
-.room .me,.room .pet,.room .gift,.room .red{position:absolute}
+.room .me,.room .pet,.room .gift{position:absolute}
 .room .me{cursor:pointer;z-index:4}
-.room .me svg,.room .pet svg,.room .gift svg,.room .red svg{width:100%;height:auto;display:block;overflow:visible}
-.room .pet{z-index:4}.room .gift{z-index:6;cursor:pointer;transform-origin:50% 100%}.room .red{z-index:6;cursor:pointer;transform-origin:50% 100%}
+.room .me svg,.room .pet svg,.room .gift svg{width:100%;height:auto;display:block;overflow:visible}
+.room .pet{z-index:4}.room .gift{z-index:6;cursor:pointer;transform-origin:50% 100%}
 .tagname{position:absolute;left:50%;top:-2%;translate:-50% 0;font-family:var(--disp);font-weight:500;font-size:12px;color:#FFF8EC;background:#24262D;border:1px solid var(--gl);border-radius:999px;padding:5px 11px;text-box:trim-both cap alphabetic;white-space:nowrap;box-shadow:0 0 10px rgba(227,184,106,.5)}
 .say{position:absolute;left:50%;bottom:107%;translate:-50% 0;background:rgba(255,255,255,.96);border:1px solid var(--gl);font-size:13px;font-weight:400;padding:6px 13px;border-radius:14px;white-space:normal;width:max-content;max-width:210px;text-align:center;line-height:1.5;box-shadow:0 0 0 3px rgba(243,221,176,.3),0 8px 22px rgba(40,40,50,.2);opacity:0;transition:opacity .35s,translate .35s;pointer-events:none;z-index:6;color:#1F2026}
 .say::after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:6px solid transparent;border-top-color:rgba(255,255,255,.96);border-bottom:0}
@@ -115,11 +115,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .me.hop .f0 svg,.me.hop .f1 svg{animation:hop .9s ease-in-out}@keyframes hop{15%{transform:scale(1.04,.95)}45%{transform:translateY(-12%) scale(.98,1.03)}78%{transform:translateY(0) scale(1.03,.97)}}
 .gift.shake{animation:shake .5s}@keyframes shake{20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
 .build .bi{animation:rise .9s cubic-bezier(.3,1.3,.6,1) both}@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
-.build .gift,.build .pet,.build .me,.build .red{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
-.build .gift{animation-delay:.9s}.build .pet{animation-delay:1.05s}.build .me{animation-delay:1.25s}.build .red{animation-delay:1.15s}
+.build .gift,.build .pet,.build .me{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.build .gift{animation-delay:.9s}.build .pet{animation-delay:1.05s}.build .me{animation-delay:1.25s}
 @keyframes pop{from{opacity:0;transform:translateY(-40px) scale(.6)}to{opacity:1;transform:none}}
-.room .red.new{animation:redbob 1.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,120,140,.9))}
-@keyframes redbob{50%{transform:translateY(-12%) rotate(-5deg)}}
 /* village */
 .scroll{position:absolute;z-index:1;left:0;right:0;top:0;bottom:0;overflow-y:auto;padding:calc(max(620px,100dvh)*.23 + 4px) 5% 120px;-webkit-mask-image:linear-gradient(transparent 0,transparent 18%,#000 25%);mask-image:linear-gradient(transparent 0,transparent 18%,#000 25%);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .scroll::-webkit-scrollbar{display:none}.tree2{display:flex;flex-direction:column}
@@ -196,7 +194,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gclose{margin-top:16px;padding:10px 26px;border-radius:999px;border:0;background:#24262D;color:#FFF8EC;font-size:14px;letter-spacing:.1em;box-shadow:0 0 14px rgba(227,184,106,.5)}
 .gclose.ghost{background:transparent;color:#7A7B84;box-shadow:none;margin-top:6px}
 .gsave{display:block;margin:14px auto 0;padding:11px 30px;border-radius:999px;border:0;background:#24262D;color:#FFF8EC;font-size:14px;letter-spacing:.1em;box-shadow:0 0 14px rgba(227,184,106,.5)}
-.wicon.red{width:28%}.gcard.quick{animation-delay:.15s}
+
 .cwrap{width:66%;text-align:center}.cwrap img{width:100%;border-radius:22px;box-shadow:0 0 0 3px rgba(243,221,176,.6),0 20px 50px rgba(40,40,50,.25);display:block;-webkit-touch-callout:default;user-select:auto}
 .ctip{margin-top:12px;font-size:13px;color:#4E5058;letter-spacing:.08em}.cload{font-size:14px;color:#7A7B84}
 #toast{position:absolute;left:50%;bottom:20%;translate:-50% 10px;background:#24262D;color:#FFF8EC;font-size:13px;padding:9px 16px;border-radius:999px;border:1px solid var(--gl);opacity:0;transition:.3s;pointer-events:none;z-index:95;white-space:nowrap}
@@ -913,7 +911,7 @@ function extrude(pts,z0,h,o={}){
   return s;
 }
 
-/* ===== Frost art: room, baubles, gift, red envelope ===== */
+/* ===== Frost art: room, baubles, gift ===== */
 let UIDN=0; const uid=p=>p+(++UIDN);
 const f1=n=>(+n).toFixed(1);
 const P=(u,v,z=0)=>[500-320*u+320*v,360+185*u+185*v-z];
@@ -944,7 +942,7 @@ function actProp(act,acc){
 
 /* the room without the interactive bits (figure, pet, gift are laid over it) */
 const ROOM_VB=[150,60,700,760];
-const SPOT={me:[118,214,12], pet:[238,170,0], gift:[206,262,0], red:[150,304,0]};
+const SPOT={me:[118,214,12], pet:[238,170,0], gift:[206,262,0]};
 function ledFor(acc){ const r=parseInt(acc.substr(1,2),16),g=parseInt(acc.substr(3,2),16),b=parseInt(acc.substr(5,2),16), s=(Math.max(r,g,b)-Math.min(r,g,b))/255;
   return s<.3?["#F3DDB0","#E3B86A"]:[mix(acc,"#FFFFFF",.62),mix(acc,"#FFFFFF",.18)]; }
 function roomSVG(p,o={}){
@@ -1012,7 +1010,7 @@ function cone(X,Y,z,R,H,acc,u,xmas){
 function spot(k,w,ratio){ const [X,Y,z]=SPOT[k], q=Q(X,Y,z), [vx,vy,vw,vh]=ROOM_VB, h=w*ratio;
   return `left:${((q[0]-w/2-vx)/vw*100).toFixed(2)}%;top:${((q[1]-h*.985-vy)/vh*100).toFixed(2)}%;width:${(w/vw*100).toFixed(2)}%`; }
 
-/* gift box and red envelope */
+/* gift box */
 function giftSVG(acc){
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gbx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D0DE"/></linearGradient>${GWF}</defs>
   <ellipse cx="50" cy="92" rx="38" ry="7" fill="${GL2}" opacity=".45" filter="url(#gw)"/>
@@ -1020,13 +1018,6 @@ function giftSVG(acc){
   <rect x="44" y="30" width="12" height="62" fill="${acc}"/><rect x="16" y="62" width="68" height="3" fill="${GL}"/>
   <path d="M50 30 C36 10 22 18 30 28 C34 33 44 31 50 30 Z M50 30 C64 10 78 18 70 28 C66 33 56 31 50 30 Z" fill="${acc}"/><circle cx="50" cy="30" r="5" fill="${mix(acc,"#FFFFFF",.3)}"/>
   <path d="M22 50 Q22 82 28 88" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/></svg>`;
-}
-function redSVG(){
-  return `<svg viewBox="0 0 60 82" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A86"/><stop offset="1" stop-color="#D8324A"/></linearGradient>${GWF}</defs>
-  <rect x="6" y="4" width="48" height="72" rx="16" fill="#FF6A7A" opacity=".5" filter="url(#gw)"/><rect x="6" y="4" width="48" height="72" rx="16" fill="url(#rdg)"/>
-  <path d="M6 20 Q30 38 54 20" stroke="#FFD6DC" stroke-width="2" fill="none" opacity=".8"/>
-  <circle cx="30" cy="32" r="10" fill="#FFF3D6" stroke="#FFD27A" stroke-width="2"/><text x="30" y="36.5" text-anchor="middle" font-size="12" font-weight="500" fill="#C9743A" font-family="PingFang TC, Noto Sans TC, sans-serif">福</text>
-  <path d="M14 14 L14 64" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="6" y="4" width="48" height="72" rx="16" fill="none" stroke="#FFD6DC" stroke-width="1.5"/></svg>`;
 }
 
 /* glass bauble with the head and shoulders inside */
@@ -1175,11 +1166,6 @@ const isNight = () => { const h = now().getHours(); return h >= 18 || h < 6; };
 const isXmas = () => now() >= XMAS;
 const SNOW0 = new Date(2026,11,24,22,0,0), SNOW1 = new Date(2026,11,26,0,0,0), NY10 = new Date(NY.getTime()+600000), NY1 = new Date(2027,0,2,0,0,0);
 const isSnowing = () => { const n = now(); return n >= SNOW0 && n < SNOW1; };
-const RED0 = new Date(2027,1,5,0,0,0), RED1 = new Date(2027,1,11,0,0,0);
-const redKey = () => "xv26-red-" + me.id;
-const redClaimed = () => { try{ return localStorage.getItem(redKey()) === "1"; }catch(e){ return false; } };
-const redOpen = () => { const n = now(); return n >= RED0 && n < RED1; };
-const redShow = () => false; /* red packet dropped 11/26 */
 let boostUntil = 0;
 const fwLevel = () => { const n = now(); if (n < NY || n >= NY1) return 0; return (n < NY10 || performance.now() < boostUntil) ? 2 : 1; };
 const vw = (t) => [...String(t||"")].reduce((a,c)=>a+(/[\p{M}\u200b-\u200f\ufe00-\ufe0f]/u.test(c)?0:/[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef\u3000-\u303f\u3040-\u30ff]/.test(c)?1:0.55),0);
@@ -1190,7 +1176,7 @@ const esc = (t) => String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 const L = {
  zh:{xmas:"聖誕節",ny:"跨年",d:" 天後",h:" 小時 ",m:" 分後",s:" 秒",hintHome:"點點看小人和禮物",village:"聖誕村",save:"存成卡片",tapBall:"點一下玻璃球",findMe:"找到我",giftLabel:"禮物",gotCard:"你的球亮起來了 ✨",gotBadge:"已收到卡片",litBadge:"已點亮",mailBadge:"卡片寄出了 ✉",litMine:"你的燈亮了 ✨",prog:(a,b)=>`聖誕村亮了 <b>${a}</b> / ${b} 盞燈`,progHint:"全部亮起來，樹頂的星星會亮 ✦ 跨年夜記得回來",progAll:"全村都亮了 ✦ 跨年夜見",progAllNY:"全村都亮了 ✦ 新年快樂",mystery:"神秘小人",preparing:"這張卡片還沒寄出",later:"寄出後揭曉是誰，收到打開就會亮起來",back:"回我的小空間",
   giftWait:(d)=>`禮物 12/25 才能打開，再等 ${d} 天`,giftTomorrow:"禮物明天就能打開了",giftFor:(n)=>`2027 給 ${n}`,got:"收下了",making:"卡片製作中",saveImg:"儲存圖片",longPress:"長按圖片就能儲存",close:"關閉",saved:"存好了",
-  saveFail:"這裡存不了，請長按圖片或截圖",cardFail:"卡片沒做出來，再試一次",my2026:"我的 2026",withMe:"陪我過冬",for2027:"2027 預定",redTitle:"新年紅包",redBless:"羊年大吉",mascot:"本人就是吉祥物",
+  saveFail:"這裡存不了，請長按圖片或截圖",cardFail:"卡片沒做出來，再試一次",my2026:"我的 2026",withMe:"陪我過冬",for2027:"2027 預定",mascot:"本人就是吉祥物",
   weather:{sun:"自帶光環",rainbow:"苦盡甘來",snow:"歲月靜好",storm:"打不死的",fog:"迷路但很帥"},
   pets:{cat:"喵咪",dog:"狗勾",bunny:"兔兔",penguin:"企鵝本鵝",snowman:"雪人君",self:"我自己"},
   wishFun:{luck:"歐氣爆棚",money:"發大財",love:"戀愛順利",health:"百毒不侵",adventure:"說走就走",rest:"睡到自然醒",study:"逢考必過"},
@@ -1198,7 +1184,7 @@ const L = {
   bless:{luck:"願你 2027 走到哪都剛好遇到好事",money:"願你 2027 荷包跟心情一樣飽",love:"願你 2027 被好好喜歡著",health:"願你 2027 吃好睡好，身體聽話",adventure:"願你 2027 去到一直想去的地方",rest:"願你 2027 想休息就能休息",study:"願你 2027 逢考必過，申請全上"}},
  fr:{xmas:"Noël",ny:"Nouvel An",d:" j",h:" h ",m:" min",s:" s",hintHome:"Touche le personnage et le cadeau",village:"Le village",save:"Créer ma carte",tapBall:"Touche la boule",findMe:"Me trouver",giftLabel:"Cadeau",gotCard:"Ta boule s'est allumée ✨",gotBadge:"Carte reçue",litBadge:"Allumée",mailBadge:"Carte envoyée ✉",litMine:"Ta lumière est allumée ✨",prog:(a,b)=>`<b>${a}</b> / ${b} lumières allumées`,progHint:"Quand tout sera allumé, l'étoile brillera ✦ Reviens le soir du Nouvel An",progAll:"Tout le village brille ✦ Rendez-vous au Nouvel An",progAllNY:"Tout le village brille ✦ Bonne année",mystery:"Mystère",preparing:"Cette carte n'est pas encore partie",later:"Dévoilée à l'envoi, allumée à l'ouverture",back:"Retour chez moi",
   giftWait:(d)=>`Le cadeau s'ouvre le 25 décembre, encore ${d} jours`,giftTomorrow:"Le cadeau s'ouvre demain",giftFor:(n)=>`2027, pour ${n}`,got:"Merci",making:"Carte en cours",saveImg:"Enregistrer l'image",longPress:"Appui long sur l'image pour l'enregistrer",close:"Fermer",saved:"Enregistrée",
-  saveFail:"Impossible ici, fais un appui long ou une capture",cardFail:"La carte n'a pas marché, réessaie",my2026:"Mon 2026",withMe:"Mon compagnon",for2027:"Réservé pour 2027",redTitle:"Enveloppe du Nouvel An lunaire",redBless:"Bonne année de la Chèvre",mascot:"La mascotte, c'est moi",
+  saveFail:"Impossible ici, fais un appui long ou une capture",cardFail:"La carte n'a pas marché, réessaie",my2026:"Mon 2026",withMe:"Mon compagnon",for2027:"Réservé pour 2027",mascot:"La mascotte, c'est moi",
   weather:{sun:"Rayon de soleil",rainbow:"Après la pluie",snow:"Calme et paisible",storm:"Increvable",fog:"Perdu mais stylé"},
   pets:{cat:"Minou",dog:"Toutou",bunny:"Lapinou",penguin:"Pingouin",snowman:"M. Bonhomme",self:"Moi"},
   wishFun:{luck:"Chance insolente",money:"Jackpot",love:"Amour au beau fixe",health:"Santé de fer",adventure:"Prêt à partir",rest:"Grasse matinée",study:"Tout réussir"},
@@ -1206,7 +1192,7 @@ const L = {
   bless:{luck:"Que 2027 te réserve plein de belles surprises",money:"Que ton portefeuille soit aussi plein que ton cœur en 2027",love:"Que 2027 soit rempli d'amour",health:"Mange bien, dors bien, et que la santé suive en 2027",adventure:"Que 2027 t'emmène là où tu rêves d'aller",rest:"Que tu puisses te reposer quand tu veux en 2027",study:"Que tu réussisses tout ce que tu tentes en 2027"}},
  ja:{xmas:"クリスマス",ny:"年越し",d:" 日後",h:" 時間 ",m:" 分",s:" 秒",hintHome:"キャラとプレゼントをタップ",village:"クリスマス村",save:"カードを保存",tapBall:"ガラス玉をタップ",findMe:"自分を探す",giftLabel:"プレゼント",gotCard:"あなたのオーナメントが光ったよ ✨",gotBadge:"カード到着",litBadge:"点灯",mailBadge:"カードを送ったよ ✉",litMine:"あなたの灯りがついた ✨",prog:(a,b)=>`<b>${a}</b> / ${b} の灯りがついた`,progHint:"全部ついたら、てっぺんの星が光る ✦ 大晦日の夜にまた来てね",progAll:"村じゅうが光った ✦ 大晦日に会おう",progAllNY:"村じゅうが光った ✦ あけましておめでとう",mystery:"ひみつ",preparing:"このカードはまだ送っていません",later:"送ると誰かわかり、開くと光ります",back:"自分の部屋へ",
   giftWait:(d)=>`プレゼントは12/25に開きます。あと${d}日`,giftTomorrow:"プレゼントは明日開きます",giftFor:(n)=>`2027年、${n}へ`,got:"受け取りました",making:"カード作成中",saveImg:"画像を保存",longPress:"画像を長押しで保存",close:"閉じる",saved:"保存しました",
-  saveFail:"ここでは保存できません。長押しかスクショで",cardFail:"うまく作れませんでした。もう一度",my2026:"わたしの2026",withMe:"冬のおとも",for2027:"2027の予約",redTitle:"お年玉",redBless:"未年もよろしくね",mascot:"自分がマスコット",
+  saveFail:"ここでは保存できません。長押しかスクショで",cardFail:"うまく作れませんでした。もう一度",my2026:"わたしの2026",withMe:"冬のおとも",for2027:"2027の予約",mascot:"自分がマスコット",
   weather:{sun:"太陽みたいな人",rainbow:"雨のち虹",snow:"しずかな雪",storm:"打たれ強い",fog:"迷子でもおしゃれ"},
   pets:{cat:"にゃんこ",dog:"わんこ",bunny:"うさちゃん",penguin:"ペンギンさん",snowman:"雪だるまくん",self:"わたし"},
   wishFun:{luck:"強運",money:"金運爆上げ",love:"恋愛順調",health:"無病息災",adventure:"思い立ったら旅",rest:"好きなだけ寝る",study:"全部合格"},
@@ -1214,7 +1200,7 @@ const L = {
   bless:{luck:"2027年、行く先々でいいことがありますように",money:"2027年、お財布も心も満たされますように",love:"2027年、愛にあふれた一年になりますように",health:"2027年、よく食べてよく眠れますように",adventure:"2027年、ずっと行きたかった場所に行けますように",rest:"2027年、休みたいときに休めますように",study:"2027年、試験も出願も全部うまくいきますように"}},
  en:{xmas:"Xmas",ny:"New Year",d:" d",h:" h ",m:" min",s:" s",hintHome:"Tap the character and the gift",village:"The village",save:"Make my card",tapBall:"Tap the bauble",findMe:"Find me",giftLabel:"Gift",gotCard:"Your ornament is lit ✨",gotBadge:"Card received",litBadge:"Lit up",mailBadge:"Card sent ✉",litMine:"Your light is on ✨",prog:(a,b)=>`<b>${a}</b> / ${b} lights on`,progHint:"When every light is on, the star will shine ✦ Come back on New Year's Eve",progAll:"The whole village is lit ✦ See you on New Year's Eve",progAllNY:"The whole village is lit ✦ Happy New Year",mystery:"Mystery",preparing:"This card hasn't been sent yet",later:"Revealed when sent, glows when opened",back:"Back to my space",
   giftWait:(d)=>`The gift opens on Dec 25, ${d} more days`,giftTomorrow:"The gift opens tomorrow",giftFor:(n)=>`2027, for ${n}`,got:"Got it",making:"Making your card",saveImg:"Save image",longPress:"Long press the image to save",close:"Close",saved:"Saved",
-  saveFail:"Can't save here, long press or screenshot",cardFail:"The card didn't work, try again",my2026:"My 2026",withMe:"Winter buddy",for2027:"Booked for 2027",redTitle:"Lunar New Year envelope",redBless:"Happy Year of the Goat",mascot:"I am the mascot",
+  saveFail:"Can't save here, long press or screenshot",cardFail:"The card didn't work, try again",my2026:"My 2026",withMe:"Winter buddy",for2027:"Booked for 2027",mascot:"I am the mascot",
   weather:{sun:"Human sunshine",rainbow:"After the rain",snow:"Quiet and cozy",storm:"Unbreakable",fog:"Lost but stylish"},
   pets:{cat:"Kitty",dog:"Doggo",bunny:"Bun bun",penguin:"Penguin",snowman:"Mr. Snowman",self:"Myself"},
   wishFun:{luck:"Crazy lucky",money:"Big money",love:"Smooth romance",health:"Never sick",adventure:"Just go",rest:"Sleep in",study:"Pass everything"},
@@ -1308,9 +1294,9 @@ const PEOPLE=[
   {"id": "582d59dd15a4", "ig": "lclnu2", "tag": "Churara", "hair": "curly", "iris": "galaxy", "mo": "cat", "wink": false, "gl": "none", "weather": "rainbow", "act": "travel", "pet": "cat", "wish": "health", "say": "かわいい、なかよく、おもいやりの3つのハートを世界中に広めたい🌏", "state": "sent", "capE": "8Q/8U8wW+HxCAqpxqsqbRmTfCdnPEN/qq2dQAIc4G0d1P3jMHVHstPamjAATNPnbWeIzi34I5ukmYRx5wr1ggnSwWkePb23diSKv6gVSnYdxtlxPMkFlqkZa9A==", "lang": "ja", "sl": "ja", "tr": {"en": "I want to spread three hearts all over the world: being cute, getting along, and caring for others 🌏", "zh": "想把可愛、好好相處、體貼這三顆心散播到全世界🌏", "fr": "Je veux répandre trois cœurs dans le monde entier : être adorable, bien s'entendre et prendre soin des autres 🌏"},"acc":COL["咖啡"]}
 ];
 try{ if(!localStorage.getItem("xv26-litreset2")||(document.getElementById("dev")&&!localStorage.getItem("xv26-litreset3"))){ try{ localStorage.setItem("xv26-litreset3","1"); }catch(e){} for(let i=localStorage.length-1;i>=0;i--){ const k=localStorage.key(i); if(k&&k.startsWith("xv26-lit3-")&&k!=="xv26-lit3-fa01d76f29cf") localStorage.removeItem(k); } localStorage.setItem("xv26-litreset2","1"); } }catch(e){}
-PEOPLE.forEach(p=>{ p.web=!!p.web||p.tag==="神秘網友"; p.note2=p.note2||"新年快樂。這句之後會換成我過年想對你說的話。"; p.lit=p.state==="lit"; if(!p.lit){ try{ if(localStorage.getItem("xv26-lit3-"+p.id)) p.lit=true; }catch(e){} } p.note=p.note||"謝謝你今年也在。這句之後會換成我親手寫給你的話。"; });
-const GUEST_P={"id":"0ece2784eec7","guest":true,"ig":"guest","tag":"Guest","hair":"twin","iris":"rings","mo":"open","wink":false,"gl":"none","weather":"snow","act":"book","pet":"bunny","wish":"luck","say":"Just visiting ✦","state":"sent","lit":true,"sl":"en","lang":"en","acc":COL["紫"],"note":"Thanks for visiting Xmas World. Every friend finds a handwritten note from me right here.","note2":"Happy New Year. Friends find a second note from me here.","web":false};
-const TESTER_P={"id":"18e422de192f","tester":true,"ig":"tester","tag":"測試員","hair":"bob","iris":"eclipse","mo":"o","wink":false,"gl":"none","weather":"sun","act":"game","pet":"penguin","wish":"luck","say":"幫忙測試中 ✦","sl":"zh","tr":{"en":"Testing things out ✦","fr":"En plein test ✦","ja":"テスト中 ✦"},"state":"sent","lit":true,"acc":COL["黃"],"note":"謝謝你幫我測試！朋友們打開這裡，會看到我寫給他們的一句話。","note2":"新年快樂！朋友們過年時會在這裡收到我的第二句話。","web":false};
+PEOPLE.forEach(p=>{ p.web=!!p.web||p.tag==="神秘網友"; p.lit=p.state==="lit"; if(!p.lit){ try{ if(localStorage.getItem("xv26-lit3-"+p.id)) p.lit=true; }catch(e){} } p.note=p.note||"謝謝你今年也在。這句之後會換成我親手寫給你的話。"; });
+const GUEST_P={"id":"0ece2784eec7","guest":true,"ig":"guest","tag":"Guest","hair":"twin","iris":"rings","mo":"open","wink":false,"gl":"none","weather":"snow","act":"book","pet":"bunny","wish":"luck","say":"Just visiting ✦","state":"sent","lit":true,"sl":"en","lang":"en","acc":COL["紫"],"note":"Thanks for visiting Xmas World. Every friend finds a handwritten note from me right here.","web":false};
+const TESTER_P={"id":"18e422de192f","tester":true,"ig":"tester","tag":"測試員","hair":"bob","iris":"eclipse","mo":"o","wink":false,"gl":"none","weather":"sun","act":"game","pet":"penguin","wish":"luck","say":"幫忙測試中 ✦","sl":"zh","tr":{"en":"Testing things out ✦","fr":"En plein test ✦","ja":"テスト中 ✦"},"state":"sent","lit":true,"acc":COL["黃"],"note":"謝謝你幫我測試！朋友們打開這裡，會看到我寫給他們的一句話。","web":false};
 const isGuest=()=>!!(me&&me.guest); const isTester=()=>!!(me&&me.tester); const isDemo=()=>isGuest()||isTester();
 function guestDemo(){ PEOPLE.forEach(p=>{ if(!("_g0" in p)) p._g0=[p.state,p.lit]; if(p.id==="fa01d76f29cf"||p.lit) return; const r=parseInt(p.id.slice(0,6),16)%10; if(r<4){ p.state="sent"; p.lit=true; } else if(r<7){ p.state="sent"; } }); }
 function guestUndo(){ PEOPLE.forEach(p=>{ if("_g0" in p){ [p.state,p.lit]=p._g0; delete p._g0; } }); const k=PEOPLE.indexOf(TESTER_P); if(k>=0) PEOPLE.splice(k,1); } const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:id===TESTER_P.id?TESTER_P:null);
@@ -1323,13 +1309,13 @@ const treeOf=p=>!p.net?"friends":p.tree==="好朋朋樹"?"friends":(p.tree==="�
 let VK="friends";
 const visTrees=()=>TREES.filter(t=>t.k==="friends"||PEOPLE.some(p=>treeOf(p)===t.k)); /* 新朋朋樹 and 網友之樹 only show once someone lives there (a netizen who just joined here counts right away) */
 const curTree=()=>{ const v=visTrees(); return v.find(t=>t.k===VK)||v[0]; };
-const NET_NOTE="歡迎來到聖誕世界 ✦ 謝謝你來玩，祝你有一個溫暖的聖誕節。", NET_NOTE2="新年快樂 ✦ 謝謝你今年來過聖誕世界。";
-const NET_NOTE_L={en:["Welcome to Xmas World ✦ Thank you for coming to play, and I hope you have a warm Christmas.","Happy New Year ✦ Thank you for visiting Xmas World this year."],fr:["Bienvenue dans le Monde de Noël ✦ Merci d'être venu jouer, je te souhaite un Noël tout doux.","Bonne année ✦ Merci d'être passé au Monde de Noël cette année."],ja:["クリスマスワールドへようこそ ✦ 遊びに来てくれてありがとう。あたたかいクリスマスを。","あけましておめでとう ✦ 今年クリスマスワールドに来てくれてありがとう。"]};
+const NET_NOTE="歡迎來到聖誕世界 ✦ 謝謝你來玩，祝你有一個溫暖的聖誕節。";
+const NET_NOTE_L={en:["Welcome to Xmas World ✦ Thank you for coming to play, and I hope you have a warm Christmas."],fr:["Bienvenue dans le Monde de Noël ✦ Merci d'être venu jouer, je te souhaite un Noël tout doux."],ja:["クリスマスワールドへようこそ ✦ 遊びに来てくれてありがとう。あたたかいクリスマスを。"]};
 const NET_PETS=["cat","dog","bunny","penguin","snowman","self"], NET_WS=["sun","rainbow","snow","storm","fog"], NET_WI=["luck","money","love","health","adventure","rest","study"], NET_ACTS=["sleep","book","game","food","travel","tv"];
 function netClean(d){ if(!d||typeof d!=="object") return null; const tag=String(d.tag||"").replace(/\s+/g," ").trim().slice(0,10); if(!tag) return null;
   const pickIn=(v,arr,def)=>arr.includes(v)?v:def;
   return {tag,hair:pickIn(d.hair,HAIR_K,"long"),iris:pickIn(d.iris,IRIS_K,"star"),mo:pickIn(d.mo,MO_K,"smile"),acc:pickIn(d.acc,Object.values(COL),COL["藍"]),pet:pickIn(d.pet,NET_PETS,"cat"),weather:pickIn(d.weather,NET_WS,"snow"),wish:pickIn(d.wish,NET_WI,"luck"),act:pickIn(d.act,NET_ACTS,"sleep"),gl:pickIn(d.gl,["none","glasses","sun"],"none"),say:String(d.say||"").replace(/\s+/g," ").trim().slice(0,40),lang:pickIn(d.lang,["zh","en","fr","ja"],"zh")}; }
-function netObj(id,d,tree){ return {id,net:true,ig:d.tag,tag:d.tag,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:d.gl||"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,say:d.say,sl:d.lang||"zh",lang:d.lang||"zh",tr:{},state:"sent",lit:true,acc:d.acc,web:true,note:(NET_NOTE_L[d.lang]||[NET_NOTE])[0],note2:(NET_NOTE_L[d.lang]||[0,NET_NOTE2])[1],tree:tree||""}; }
+function netObj(id,d,tree){ return {id,net:true,ig:d.tag,tag:d.tag,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:d.gl||"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,say:d.say,sl:d.lang||"zh",lang:d.lang||"zh",tr:{},state:"sent",lit:true,acc:d.acc,web:true,note:(NET_NOTE_L[d.lang]||[NET_NOTE])[0],tree:tree||""}; }
 function netUpsert(id,d,tree,hidden){ const p=PEOPLE.find(x=>x.id===id);
   if(hidden){ if(p&&p.net&&p!==me){ PEOPLE.splice(PEOPLE.indexOf(p),1); return true; } return false; }
   if(p){ if(!p.net) return false; const t=tree||""; if(p.tree!==t){ p.tree=t; return true; } return false; }
@@ -1402,12 +1388,12 @@ $("#snowfx").innerHTML = Array.from({length:30},(_,i)=>`<i style="left:${(i*37)%
 let lastMode="";
 function tick(){
   tickText();
-  const mode=(isNight()?"n":"d")+(isXmas()?"x":"")+(now()>=NY?"y":"")+(fwLevel()>0?"f":"")+(redShow()?"r":"");
+  const mode=(isNight()?"n":"d")+(isXmas()?"x":"")+(now()>=NY?"y":"")+(fwLevel()>0?"f":"");
   if(mode!==lastMode){ lastMode=mode; app.classList.toggle("night",isNight()); try{ const c=isNight()?"#17181D":"#F8F8F9"; document.documentElement.style.setProperty("--sbg",c); document.documentElement.classList.toggle("nt",isNight()); document.querySelector('meta[name="theme-color"]').setAttribute("content",c); const sb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]'); if(sb) sb.setAttribute("content",isNight()?"black-translucent":"default"); }catch(e){} document.body.classList.toggle("xmas-on",isXmas()); renderHome(false); villageBuilt=false; }
   app.classList.toggle("snowing",isSnowing()); setFW(fwLevel());
 }
 function arm(){ clearTimeout(arm.t); const n=now();
-  const next=[SNOW0,XMAS,SNOW1,NY,NY10,NY1,RED0,RED1].map(d=>d-n).filter(x=>x>0).sort((p,q)=>p-q)[0];
+  const next=[SNOW0,XMAS,SNOW1,NY,NY10,NY1].map(d=>d-n).filter(x=>x>0).sort((p,q)=>p-q)[0];
   if(next&&next<2e9) arm.t=setTimeout(()=>{ tick(); arm(); },next+30); }
 
 /* home: the room floats, tilts with the finger, LEDs breathe */
@@ -1423,7 +1409,6 @@ function renderHome(build){
     <div class="stage"><div class="room${build?" build":""}">
       <div class="bi">${roomSVG(me,{night:isNight(),xmas:isXmas(),fw:fwLevel()>0})}</div>
       <div class="gift" role="button" aria-label="${T().giftLabel}" style="${spot("gift",58,1)}">${giftSVG(me.acc)}</div>
-      ${redShow()?`<div class="red${redClaimed()?"":" new"}" role="button" aria-label="${T().redTitle}" style="${spot("red",30,82/60)}">${redSVG()}</div>`:""}
       <div class="pet${big?" big":""}" style="${spot("pet",big?210:86,1)}">${petOf(me)}</div>
       <div class="me" role="button" aria-label="${esc(me.tag)}" style="${spot("me",150,2)}">${me.say?`${sayBubble(me.say)}`:""}<span class="tagname">${esc(me.tag)}</span><div class="f0">${figOf(me)}</div><div class="f1">${figOf(me,{joy:true})}</div></div>
     </div></div>
@@ -1433,7 +1418,6 @@ function renderHome(build){
   m.addEventListener("click",()=>{ sBlip(); m.classList.remove("hop","joy"); void m.offsetWidth; m.classList.add("hop","joy"); clearTimeout(m._j); clearTimeout(m._k); m._k=setTimeout(()=>m.classList.remove("joy"),620); m._j=setTimeout(()=>m.classList.remove("hop"),950); const b=m.querySelector(".say"); if(b){ const i=b.querySelector(".mqi"); if(i&&!b.classList.contains("on")){ i.style.animation="none"; void i.offsetWidth; i.style.animation=""; } b.classList.add("on"); clearTimeout(m._t); let ms=3000; if(i){ const D=parseFloat(b.style.getPropertyValue("--mqd"))*1000, W=i.offsetWidth, P=i.parentNode.offsetWidth; ms=W?D*Math.max(0,W-P)/W+900:D; }
     b.style.transition=""; m._t=setTimeout(()=>{ if(i) b.style.transition="opacity 1.4s ease, translate 1.4s ease"; b.classList.remove("on"); },ms);} });
   $("#home .gift").addEventListener("click",openGift);
-  const rd=$("#home .red"); if(rd) rd.addEventListener("click",()=>openRed(rd));
   $("#toVillage").addEventListener("click",()=>openWorld());
 
   $("#saveCard").addEventListener("click",()=>{ if(!isXmas()){ sLock(); toast(WS.saveWait); return; } saveCard(); });
@@ -1618,14 +1602,6 @@ function openGift(){
   o.innerHTML=`<div class="gstage"><div class="beam"></div><div class="gbox">${giftSVG(me.acc)}</div><div class="conf">${conf}</div>
     <div class="gcard"><div class="cap">${esc(T().giftFor(me.tag))}</div><div class="wicon">${wishIcon(me.wish)}</div><div class="wname">${label}</div><div class="wbless">${bless}</div>
     <div class="gnote">${esc(me.note)}<span>Shanety</span></div><button class="gclose">${T().got}</button></div></div>`;
-  o.classList.add("on"); o.querySelector(".gclose").addEventListener("click",()=>o.classList.remove("on"));
-}
-function openRed(el){
-  const first=!redClaimed(); try{ localStorage.setItem(redKey(),"1"); }catch(e){} el.classList.remove("new");
-  const cols=["#FF7A86","#FFE39A","#FFD6DC","#FFFFFF"], o=$("#giftov"); if(first) sPop(); else sBlip();
-  const conf=first?Array.from({length:36},(_,i)=>{const a=Math.random()*Math.PI*2, r=90+Math.random()*180; return `<i style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r-60).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;background:${cols[i%4]};animation-delay:${(.2+Math.random()*.15).toFixed(2)}s"></i>`}).join(""):"";
-  o.innerHTML=`<div class="gstage"><div class="conf">${conf}</div><div class="gcard quick"><div class="cap">${esc(T().redTitle)}</div><div class="wicon red">${redSVG()}</div><div class="wname">${esc(T().redBless)}</div>
-    <div class="gnote">${esc(me.note2)}<span>Shanety</span></div><button class="gclose">${T().got}</button></div></div>`;
   o.classList.add("on"); o.querySelector(".gclose").addEventListener("click",()=>o.classList.remove("on"));
 }
 
@@ -3048,7 +3024,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18e";
+const BUILD="2026-12-18f";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
