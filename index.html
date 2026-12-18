@@ -124,7 +124,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes pop{from{opacity:0;transform:translateY(-40px) scale(.6)}to{opacity:1;transform:none}}
 /* village */
 .scroll{position:absolute;z-index:1;left:0;right:0;top:0;bottom:0;overflow-y:auto;padding:calc(max(620px,100dvh)*.23 + 4px) 5% 120px;-webkit-mask-image:linear-gradient(transparent 0,transparent 18%,#000 25%);mask-image:linear-gradient(transparent 0,transparent 18%,#000 25%);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.scroll::-webkit-scrollbar{display:none}.tree2{display:flex;flex-direction:column}
+.scroll::-webkit-scrollbar{display:none}.tree2{position:relative;display:flex;flex-direction:column}
 .tstar{width:58px;margin:0 auto -16px;position:relative;z-index:60;overflow:visible}
 .sglow{transform-box:fill-box;transform-origin:center;animation:sg 3s ease-in-out infinite}.sglow.on,.xmas-on .tstar .sglow{animation-duration:2.2s}
 @keyframes sg{50%{opacity:.55;transform:scale(.88)}}
@@ -140,11 +140,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .o2 svg,.o2 img{width:100%;height:auto;display:block;pointer-events:none}
 .o2.glow>svg,.o2.glow>img{filter:drop-shadow(0 0 6px #FFF1CF) drop-shadow(0 0 14px rgba(255,205,120,.95)) drop-shadow(0 0 28px rgba(227,184,106,.75))}
 
-.nm{font-size:9px;letter-spacing:.03em;color:var(--gl);background:#24262D;border-radius:999px;padding:3.5px 6px;text-box:trim-both cap alphabetic;margin-top:-4px;white-space:nowrap;max-width:170%;overflow:hidden;text-overflow:ellipsis;justify-self:center}
+.nm{font-size:10px;letter-spacing:.03em;color:var(--gl);background:#24262D;border-radius:999px;padding:5.5px 8px;text-box:trim-both cap alphabetic;margin-top:-4px;white-space:nowrap;max-width:170%;overflow:hidden;text-overflow:ellipsis;justify-self:center}
 .o2.pend .nm{color:#C9D0E2}
 .o2{align-content:start}
 .nm.two{white-space:nowrap;text-align:center;line-height:1.35;border-radius:9px;padding:4px 7px;text-box:none}
-.nm.long{letter-spacing:0;padding:3.5px 5px;max-width:none;justify-self:center}
+.nm.long{letter-spacing:0;padding:5.5px 5px;max-width:none;justify-self:center}.nm.xl{font-size:9.5px;padding:5.7px 2.5px}
 
 .o2.ping{animation:ping 1.2s ease-out 2}@keyframes ping{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}
 .base{position:relative;height:56px;margin:-4px -2% 0}
@@ -236,6 +236,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wf-ta:focus{border-color:var(--gl);box-shadow:0 0 12px rgba(227,184,106,.35)}.wf-ta::placeholder{color:#8E8F98}
 .wf .actions{position:static;margin:18px 0 22px;padding:0;background:none}
 .capin{display:flex;align-items:center;gap:8px;height:1.8em}.capl{flex:1;min-width:0}.capw{flex:none;padding:5px 12px!important;border-radius:999px;border:1px solid var(--gl)!important;font-size:11.5px;letter-spacing:.04em;line-height:1.3;cursor:pointer}.capw.done{border:0!important;color:var(--gl2);padding:5px 0!important}#gsheet.on{pointer-events:auto}
+.gwbtn{position:absolute;right:46px;top:-14px;width:64px;z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;background:none;border:0;font:inherit;cursor:pointer}.gwbtn i{width:48px;height:48px;border-radius:50%;border:1px solid var(--gl);background:#24262D;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(227,184,106,.4)}.gwbtn span{font-size:11.5px;letter-spacing:.08em;color:#5C5A55;white-space:nowrap}.night .gwbtn span{color:#F2F0EA}
+.gwl{margin:14px 0 0}.gwl .gbr{height:47px;padding:0 10px}.gwl .gbs small{font-weight:400;font-size:11px;margin-left:4px;color:#A3A3AB;font-family:inherit}.gwl .gbr.me{background:rgba(227,184,106,.18)}.gwyou{text-align:center;text-wrap:balance;font-size:13px;line-height:1.6;margin-top:14px;color:#F3DDB0}.gwsub{text-align:center;text-wrap:balance;font-size:12px;color:#A3A3AB;margin-top:6px;letter-spacing:.04em}.gwcr{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:#E3B86A;margin-top:8px}.gwcr svg{flex:none}
+.gwchamp{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:4}.o2 .gwchamp svg{width:100%!important;filter:drop-shadow(0 1px 3px rgba(90,10,20,.5))!important}
+.gx-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.gx-card .gx-acts .gsave{margin:16px 0 0;padding:11px 22px;white-space:nowrap}.gx-rep{border:1px solid var(--gl)!important;background:#24262D!important;color:#FFF8EC!important;box-shadow:0 0 14px rgba(227,184,106,.45)}.gx-rep.off{opacity:.45;box-shadow:none}.gx-rn{font-size:12px;line-height:1.6;color:#A3A3AB;margin-top:10px}.gx-rn.hit{color:#F3DDB0;animation:gxrn .4s}@keyframes gxrn{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .gx-dim{position:absolute;inset:0;background:rgba(10,10,14,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}#gsheet.on .gx-dim{opacity:1}
 .gx-sheet{position:absolute;left:0;right:0;bottom:0;background:rgba(26,27,33,.97);border-top:1px solid var(--gl);border-radius:30px 30px 0 0;padding:20px 18px 0;color:#FFF8EC;box-shadow:0 -10px 40px rgba(227,184,106,.35);transform:translateY(105%);transition:transform .42s cubic-bezier(.2,1,.3,1);max-height:92%;overflow:auto}#gsheet.on .gx-sheet{transform:none}
 .gx-sheet .actions{position:sticky;bottom:0;padding:14px 0 18px;background:linear-gradient(transparent,rgba(26,27,33,.97) 30%)}
@@ -365,6 +369,8 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .wcapglow{position:absolute;left:50%;top:150px;translate:-50% 0;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(243,221,176,.3),transparent 65%)}
 .wcapobj{position:absolute;left:50%;top:150px;translate:-50% 0;z-index:2;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));animation:floatyC 6s ease-in-out infinite}@keyframes floatyC{0%,100%{translate:-50% 0}50%{translate:-50% -7px}}
 
+.say.lg,.say.md{max-width:230px;text-wrap:balance}.letter+.actions{bottom:24px!important}.saymore{display:block;margin:2px auto -2px;padding:7px 16px;border:0;background:none;font:inherit;font-size:12px;color:#8A6A2C;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.say.lg.on,.say.lg.on .saymore{pointer-events:auto}
+.letter{position:absolute;left:50%;top:46%;translate:-50% -50%;width:82%;max-width:360px;max-height:70%;display:flex;flex-direction:column;background:linear-gradient(170deg,#FFFDF8,#F7F0E2);color:#2B2A33;border-radius:18px;padding:26px 0 18px;box-shadow:0 0 0 1px var(--gl),0 0 0 6px rgba(243,221,176,.16),0 18px 50px rgba(0,0,0,.45);animation:pop .4s}.lts{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 26px;min-height:0}.lts p{margin:0 0 14px;font-size:15px;line-height:1.95;letter-spacing:.03em}.ltf{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 24px 0;margin:4px 0 0;border-top:1px solid #E9DDC4;font-size:13px;color:#6B6350}.ltav{width:34px;height:34px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--a) 22%,#fff)}.ltav svg{width:100%;height:100%;display:block}
 .say.mq{width:190px;max-width:190px;white-space:nowrap;overflow:visible;padding:6px 0}
 .say.mq .mqw{display:block;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .say.mq .mqi{display:inline-block;padding-left:100%;animation:mq var(--mqd,9s) linear infinite}
@@ -1357,7 +1363,7 @@ let lastPt=null; document.addEventListener("pointerdown",e=>{ lastPt=[e.clientX,
 function trStagger(v){ const els=(v.id==="world"?[...v.querySelectorAll(".whd,.wcds,.wpd")]:[...(v.querySelector(".wsc")||v).children].filter(e=>!e.classList.contains("whall"))).slice(0,10);
   const E="cubic-bezier(.2,.8,.2,1)"; els.forEach((el,i)=>{ if(getComputedStyle(el).transform!=="none") { el.animate([{opacity:0},{opacity:1}],{duration:480,delay:90+i*70,easing:E,fill:"backwards"}); return; }
     el.animate([{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"translateY(0)"}],{duration:560,delay:90+i*70,easing:E,fill:"backwards"}); }); }
-const HOSTSTAR=`<svg viewBox="-10 -10 20 20" style="width:9px;height:9px;display:inline-block;vertical-align:-1.3px;margin-right:4px"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#E3B86A"/></svg>`;
+const HOSTSTAR=`<svg viewBox="-10 -10 20 20" style="width:9px;height:9px;display:inline-block;vertical-align:-1.3px;margin-right:2px"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#E3B86A"/></svg>`;
 function runTr(a,b){ if(!a||!b||a===b||!a.animate) return; try{ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; }catch(e){}
   const ar=app.getBoundingClientRect(), back=b.id==="world"&&a.id!=="entry"&&a.id!=="intro"; let o=null;
   if(back){ const pd=document.querySelector(`#world .wpd[data-go="${a.id}"]`); if(pd){ const r=pd.getBoundingClientRect(); if(r.width) o=[r.left+r.width/2-ar.left,r.top+r.height*.4-ar.top]; } }
@@ -1425,8 +1431,9 @@ function renderHome(build){
     <div class="hint">${T().hintHome}</div>
     <div class="actions"><button id="toVillage">${WS.world}</button><button id="saveCard">${T().save}</button></div>`;
   const m=$("#home .me");
-  m.addEventListener("click",()=>{ sBlip(); m.classList.remove("hop","joy"); void m.offsetWidth; m.classList.add("hop","joy"); clearTimeout(m._j); clearTimeout(m._k); m._k=setTimeout(()=>m.classList.remove("joy"),620); m._j=setTimeout(()=>m.classList.remove("hop"),950); const b=m.querySelector(".say"); if(b){ const i=b.querySelector(".mqi"); if(i&&!b.classList.contains("on")){ i.style.animation="none"; void i.offsetWidth; i.style.animation=""; } b.classList.add("on"); clearTimeout(m._t); let ms=3000; if(i){ const D=parseFloat(b.style.getPropertyValue("--mqd"))*1000, W=i.offsetWidth, P=i.parentNode.offsetWidth; ms=W?D*Math.max(0,W-P)/W+900:D; }
+  m.addEventListener("click",()=>{ sBlip(); m.classList.remove("hop","joy"); void m.offsetWidth; m.classList.add("hop","joy"); clearTimeout(m._j); clearTimeout(m._k); m._k=setTimeout(()=>m.classList.remove("joy"),620); m._j=setTimeout(()=>m.classList.remove("hop"),950); const b=m.querySelector(".say"); if(b){ const i=b.querySelector(".mqi"); if(i&&!b.classList.contains("on")){ i.style.animation="none"; void i.offsetWidth; i.style.animation=""; } if(!i) hugText(b); b.classList.add("on"); clearTimeout(m._t); let ms=b.classList.contains("lg")?7000:b.classList.contains("md")?5500:3000; if(i){ const D=parseFloat(b.style.getPropertyValue("--mqd"))*1000, W=i.offsetWidth, P=i.parentNode.offsetWidth; ms=W?D*Math.max(0,W-P)/W+900:D; }
     b.style.transition=""; m._t=setTimeout(()=>{ if(i) b.style.transition="opacity 1.4s ease, translate 1.4s ease"; b.classList.remove("on"); },ms);} });
+  { const sm=m.querySelector(".saymore"); if(sm) sm.addEventListener("click",e=>{ e.stopPropagation(); openLetter(me); }); }
   $("#home .gift").addEventListener("click",openGift);
   $("#toVillage").addEventListener("click",()=>openWorld());
 
@@ -1534,7 +1541,7 @@ function buildVillage(){
     if(best<0&&ch.some(cj)){ acc=0; for(let k=0;k<ch.length;k++){ acc+=wd(ch[k]); if(acc>=w/2){ best=k+1; break; } } }
     if(best>0&&best<ch.length) return `${pre}${esc(ch.slice(0,best-skip).join(""))}<br>${esc(ch.slice(best).join(""))}`;
     return pre+esc(d.tag); };
-  const nmCls=(d)=>{ const t=nmLab(d); return t.includes("<br>")?" two":(!(isMy(d)&&d!==me)&&[...d.tag].reduce((a,c)=>a+(c.codePointAt(0)>0x2E80?1:.58),0)>5.4?" long":""); };
+  const nmCls=(d)=>{ const t=nmLab(d); return t.includes("<br>")?" two":(!(isMy(d)&&d!==me)?(w=>w>7?" long xl":w>4.4?" long":"")([...d.tag].reduce((a,c)=>a+(c.codePointAt(0)>0x2E80?1:.58),0)):""); };
   const ball=({d,idx})=>`<div class="o2${d===me?" mine":""}${isMy(d)&&d!==me?" pend":""}${d.lit?" glow":""}" data-i="${idx}">${baubleSVG(d,{lite:true,self:d===me,mine:d===me})}<span class="nm${nmCls(d)}">${nmLab(d)}</span></div>`;
   const tiersHTML=tiers.map((T_,ti)=>{ const wt=ti===0?0:Math.max(8,(T_.shape[0]-.9)/5.6*100), wb=Math.min(100,(T_.shape[Math.min(2,T_.rows.length-1)]+1)/5.6*100), id="tg"+ti;
     const L_=50-wb/2, Rr=50+wb/2, ci=(wb*.12).toFixed(2), cm=(wb*.28).toFixed(2), bot=`C${L_+ +ci} 96 ${50-cm} 100 50 100 C${50+ +cm} 100 ${Rr-ci} 96 ${Rr} 86`, arc=`M${L_} 86 ${bot}`;
@@ -1544,13 +1551,13 @@ function buildVillage(){
       T_.rows.map(r=>`<div class="trow">${r.map(ball).join("")}</div>`).join("")}</div>`; }).join("");
   $("#village").innerHTML=`<div class="head"><div class="cap">XMAS FOREST · ${VI+1} / ${VIS.length}</div><div class="name vtname">${(TREE_L[curLang()]||{})[TR.k]||TR.n}</div></div>${cdsHTML()}
     <div class="scroll">${progHTML}<div class="tree2${EVERY?" alllit":""}"><svg class="tstar" viewBox="-30 -30 60 60"><defs><radialGradient id="vsg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="${GL}" stop-opacity=".6"/><stop offset="1" stop-color="${GL2}" stop-opacity="0"/></radialGradient></defs><g class="rays">${[...Array(12)].map((_,k)=>{const a=k*30*Math.PI/180, r0=17, r1=k%2?24:30; return `<line x1="${(Math.cos(a)*r0).toFixed(1)}" y1="${(Math.sin(a)*r0).toFixed(1)}" x2="${(Math.cos(a)*r1).toFixed(1)}" y2="${(Math.sin(a)*r1).toFixed(1)}" stroke="${GL}" stroke-width="${k%2?.8:1.2}" stroke-linecap="round"/>`}).join("")}</g><circle class="sglow" r="28" fill="url(#vsg)"/><path class="tw" d="${star4p(0,0,15)}" fill="#fff" stroke="${GL}" stroke-width="1.2"/></svg>
-      ${tiersHTML}<div class="base"><i></i></div></div></div>
+      ${GIFT_ON?`<button class="gwbtn" id="gwBtn"><i>${GW_GIFT}</i><span>${GW().btn}</span></button>`:""}${tiersHTML}<div class="base"><i></i></div></div></div>
     <div class="actions solid"><button id="toHome">${WS.world}</button><button id="findMe">${isGuest()?WS.myRoom:T().findMe}</button></div>`;
   const token=buildVillage.token=(buildVillage.token||0)+1;
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("lit"); }),{root:$("#village .scroll"),threshold:.45});
   document.querySelectorAll("#village .tier").forEach(el=>io.observe(el));
   nmFit(); setTimeout(()=>upgradeHQ(token),60); decorateVillage(); gCrownVillage();
-  $("#toHome").addEventListener("click",()=>openWorld());
+  $("#toHome").addEventListener("click",()=>openWorld()); { const gb=$("#gwBtn"); if(gb) gb.addEventListener("click",e=>{ e.stopPropagation(); openGiftBoard(); }); }
   const goTree=(k,dir)=>{ const v=visTrees(); if(v.length<2) return; const i=((v.findIndex(t=>t.k===curTree().k)+k)%v.length+v.length)%v.length; VK=v[i].k; villageBuilt=false; buildVillage(); requestAnimationFrame(fixTops); sBlip();
     const ins=["#village .tree2","#village .vtname","#village .prog"].map(q=>$(q)).filter(Boolean); ins.forEach(e=>{ e.style.transition="none"; e.style.transform=`translateX(${dir>0?70:-70}px)`; e.style.opacity="0"; }); requestAnimationFrame(()=>requestAnimationFrame(()=>ins.forEach(e=>{ e.style.transition="transform .42s cubic-bezier(.2,.8,.2,1),opacity .42s ease"; e.style.transform=""; e.style.opacity=""; }))); };
   VT_GO=goTree;
@@ -1582,7 +1589,7 @@ function gotFlash(el,msg,goHome){ const tier=el.closest(".tier"), z0=tier?tier.s
 /* zoom card for a bauble */
 function openZoom(d){
     const pend=isMy(d); const z=$("#zoom");
-    z.innerHTML=`<div class="zcard${pend?" locked":""}"><div class="zcap">${pend?"LOCKED":d.id===SELF_ID?`<svg viewBox="-10 -10 20 20" style="width:10px;height:10px;display:inline-block;vertical-align:-1px;margin-right:4px"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#F3DDB0"/></svg>THE HOST`:"XMAS VILLAGE 2026"}</div><div class="zorn">${pend?baubleSVG(d):`<div class="zbust" style="--a:${d.acc}">${bustSVG(d)}</div>`}</div><div class="zname">${pend?T().mystery:esc(d.tag)}</div>${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&GBOARD[0]&&GBOARD[0].id===d.id?`<div class="zcrn">${G_CROWN_S()}<span>${esc((GTR[curLang()]||GTR.zh).zcr)}</span></div>`:""}${pend?"":stageBadge(d)}${pend&&d.hide&&d.state!=="pending"?`${stageBadge(d)}<div class="zsay">${WS.hiddenNote}</div>`:pend?`<div class="zsay">${T().preparing}</div><div class="zlater">${T().later}</div>`:(d.say?`<div class="zsay">${esc(clipW(d.say.replace(/\s+/g," "),26))}</div>${vw(d.say)>26?`<div class="zlater">${WS.sayMore}</div>`:""}`:"")}</div>`;
+    z.innerHTML=`<div class="zcard${pend?" locked":""}"><div class="zcap">${pend?"LOCKED":d.id===SELF_ID?`<svg viewBox="-10 -10 20 20" style="width:10px;height:10px;display:inline-block;vertical-align:-1px;margin-right:4px"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#F3DDB0"/></svg>THE HOST`:"XMAS VILLAGE 2026"}</div><div class="zorn">${pend?baubleSVG(d):`<div class="zbust" style="--a:${d.acc}">${bustSVG(d)}</div>`}</div><div class="zname">${pend?T().mystery:esc(d.tag)}</div>${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&GBOARD[0]&&GBOARD[0].id===d.id?`<div class="zcrn">${G_CROWN_S()}<span>${esc((GTR[curLang()]||GTR.zh).zcr)}</span></div>`:""}${!pend&&GIFT_ON&&(gwBoard()[0]||{}).id===d.id?`<div class="zcrn">${GW_ICON(16)}<span>${esc(GW().zcr)}</span></div>`:""}${pend?"":stageBadge(d)}${pend&&d.hide&&d.state!=="pending"?`${stageBadge(d)}<div class="zsay">${WS.hiddenNote}</div>`:pend?`<div class="zsay">${T().preparing}</div><div class="zlater">${T().later}</div>`:(d.say?`<div class="zsay">${esc(clipW(d.say.replace(/\s+/g," "),26))}</div>${vw(d.say)>26?`<div class="zlater">${WS.sayMore}</div>`:""}`:"")}</div>`;
     const zp=z.querySelector(".zphoto"); if(zp) zp.addEventListener("click",(e)=>{ e.stopPropagation(); z.classList.remove("on"); openBooth(d.id); });
     if(GIFT_ON&&me&&d!==me&&(d.state!=="pending"||!LIVE)){ const zc=z.querySelector(".zcard"), b=document.createElement("button"); b.className="gx-zbtn"; b.innerHTML=`${GA.icon("cocoa",18)}<span>${gt().send}</span>`; zc.appendChild(b); b.addEventListener("click",e=>{ e.stopPropagation(); z.classList.remove("on"); openGiftSheet(d); }); }
     if(GIFT_ON&&me){ const zc=z.querySelector(".zcard"), got=new Set(giftsTo(d.id).map(g=>g.type)), ks=GK.filter(k=>got.has(k)); if(ks.length){ const r=document.createElement("div"); r.className="gx-zs"; r.innerHTML=`<span>${gt().recv(ks.length)}</span>${ks.map(k=>`<i>${GA.icon(k,20)}</i>`).join("")}`; zc.appendChild(r); }
@@ -1594,10 +1601,11 @@ function openZoom(d){
       if(activeFx(d.id,"snowball")) zsv.insertAdjacentHTML("beforeend",`<g transform="translate(10 70) scale(${(1/.2632).toFixed(4)}) translate(-10 -21)">${GA.snowOnBall()}</g>`);
       let o=""; const eg=eggOf(d.id); if(eg){ zb.style.background="radial-gradient(circle at 38% 30%,#FFF6D0,#F0C862 55%,#B8862E)"; zb.style.boxShadow="0 0 0 4px #E8C060,0 0 32px 8px rgba(255,205,90,.7)"; o+=sparks([[26,190,1.6],[376,210,1.3],[34,440,1.1],[368,430,1.6],[200,122,1.9]]); if(eg===2) o+=eggBadge(330,440,32); }
       if(activeFx(d.id,"pigeon")) o+=`<svg x="${POOP_F[0]-34}" y="${POOP_F[1]-25}" width="68" height="50" viewBox="0 0 30 22" style="overflow:visible">${GA.poopIn()}</svg>`;
+      if(activeFx(d.id,"antler")) zb.parentNode.style.marginTop="54px";
       if(activeFx(d.id,"antler")) o+=`<g transform="translate(200 176) scale(.733) translate(-200 -190)">${GA.antler()}</g>`;
       if(activeFx(d.id,"cloud")) o+=`<svg x="135" y="72" width="130" height="119" viewBox="0 0 120 110" class="gx-vcl" style="overflow:visible">${GA.cloud()}</svg>`;
       if(o){ const zo=z.querySelector(".zorn"); zo.style.position="relative"; const ov=document.createElement("div"); ov.className="gx-zov"; ov.style.cssText=`left:${zb.offsetLeft}px;top:${zb.offsetTop}px;width:${zb.offsetWidth}px;height:${zb.offsetHeight}px`; ov.innerHTML=`<svg viewBox="20 130 360 360" width="100%" height="100%" style="overflow:visible">${o}</svg>`; zo.appendChild(ov); } } }
-    z.classList.toggle("pend",pend); if(pend) sLock(); else sBlip(); z.classList.add("on"); }
+    z.classList.toggle("pend",pend); if(pend) sLock(); else sBlip(); z.classList.add("on"); z.querySelectorAll(".zsay").forEach(e=>hugText(e,true)); }
 /* swap the light placeholders for the real busts, one by one, as cached PNGs */
 function upgradeHQ(token){ const els=[...document.querySelectorAll("#village .o2:not(.pend)")]; const mine=els.findIndex(e=>e.classList.contains("mine")); if(mine>0) els.unshift(els.splice(mine,1)[0]); let k=0;
   const next=()=>{ if(token!==buildVillage.token||k>=els.length) return; const el=els[k++], d=PEOPLE[+el.dataset.i], old=el.querySelector("svg"); if(!old){ next(); return; }
@@ -2069,9 +2077,23 @@ function openCapsule(){
 }
 
 /* ---------- today's word (snow globe) ---------- */
+/* a wrapped text box keeps its full max width; pull it in to the widest line, without adding a line */
+/* keep: hold the lines exactly as they break now */
+function hugText(el,keep){ if(!el||!el.offsetHeight) return; const run=()=>{ el.style.width="";
+    if(keep){ const r=document.createRange(); r.selectNodeContents(el); const q=[...r.getClientRects()].filter(b=>b.width>0); if(new Set(q.map(b=>Math.round(b.top))).size<2) return; const k=el.getBoundingClientRect().width/el.offsetWidth||1, c=getComputedStyle(el), px=["paddingLeft","paddingRight","borderLeftWidth","borderRightWidth"].reduce((a,n)=>a+parseFloat(c[n]),0), w=Math.ceil((Math.max(...q.map(b=>b.right))-Math.min(...q.map(b=>b.left)))/k+px)+1; if(w<el.offsetWidth){ el.style.boxSizing="border-box"; el.style.width=w+"px"; } return; }
+    const h=el.offsetHeight; let hi=el.offsetWidth, lo=40; if(!h||hi<60) return; const set=w=>{ el.style.boxSizing="border-box"; el.style.width=w+"px"; }; set(hi); if(el.offsetHeight>h){ el.style.width=""; return; }
+    while(hi-lo>1){ const m=(hi+lo)>>1; set(m); if(el.offsetHeight>h||el.scrollWidth>el.clientWidth+1) lo=m; else hi=m; } set(hi+1); };
+  run(); try{ if(document.fonts&&document.fonts.status!=="loaded") document.fonts.ready.then(()=>{ if(el.isConnected) run(); }); }catch(e){} }
 function sayBubble(t){ const a=[...String(t||"").trim()]; if(!a.length) return ""; const txt=esc(clip(t,80));
   if(a.length<=13) return `<span class="say">${txt}</span>`;
-  return `<span class="say mq" style="--mqd:${Math.max(5,Math.round(a.length*.28))}s"><span class="mqw"><span class="mqi">${txt}</span></span></span>`; }
+  const full=String(t).trim(); if(vw(full)<=46&&full.split(/\n+/).length<=3) return `<span class="say md">${full.split(/\n+/).map(esc).join("<br>")}</span>`;
+  /* opening: up to the last pause that fits two lines */
+  const f1=full.split("\n")[0]; let cut="", k=""; for(const c of f1){ if(vw(k+c)>25) break; k+=c; if("，。；！？、,.;!?".includes(c)) cut=k; } if(vw(cut)<7) cut=k; cut=cut.replace(/[，。；、,.;]$/,"");
+  return `<span class="say lg"><span>${esc(cut)}…</span><button type="button" class="saymore">${LETTER_TX()[0]}</button></span>`; }
+const LETTER_TX=()=>({zh:["看全文","收起來"],en:["Read all","Close"],fr:["Tout lire","Fermer"],ja:["全文を読む","閉じる"]})[curLang()]||["Read all","Close"];
+function openLetter(p){ const el=gfxLayer(), close=()=>{ el.className=""; el.innerHTML=""; el.onclick=null; };
+  el.innerHTML=`<div class="letter" style="--a:${p.acc}"><div class="lts">${String(p.say).trim().split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join("")}</div><div class="ltf"><span class="ltav">${bustSVG(p)}</span>${esc(p.tag)}</div></div><div class="actions"><button class="ltx">${LETTER_TX()[1]}</button></div>`;
+  el.className="on box"; sBlip(); el.querySelector(".ltx").addEventListener("click",close); setTimeout(()=>{ el.onclick=e=>{ if(!e.target.closest(".letter")) close(); }; },0); }
 /* 今日一句: friends in fixed hash order, netizens appended in join order, so a newcomer never shifts anyone's place; start point depends only on the friends count */
 const GB_DAY0=Math.floor(Date.UTC(2026,11,18)/86400000);
 const globePool=()=>{ const L=PEOPLE.filter(p=>p!==me&&p.say&&String(p.say).trim()), f=L.filter(p=>!p.net).sort((a,b)=>hashStr(a.id)-hashStr(b.id)); return {L:f.concat(L.filter(p=>p.net)),F:f.length}; };
@@ -2586,25 +2608,25 @@ const GTX={
  zh:{cat:["暖心","好笑","整人"],name:{cocoa:"熱可可",warmer:"暖暖包",flower:"一束花",firework:"一場煙火",kuai:"綠色乖乖",receipt:"統一發票",scratch:"刮刮樂",antler:"麋鹿角",chicken:"尖叫雞",snowball:"雪球",pigeon:"鴿子",cloud:"烏雲"},
   desc:{cocoa:"一杯熱可可，暖暖對方",warmer:"塞一包暖暖包給對方",flower:"對方的名牌會開花，收越多越華麗",firework:"在對方房間放一場煙火",kuai:"保佑對方一切順利",receipt:"說不定會中一千萬（其實並不會）",scratch:"刮開是銘謝惠顧",antler:"對方戴一整天，全村都看得到",chicken:"打開會尖叫",snowball:"砸在對方畫面上，要用手指擦掉",pigeon:"飛過去，在對方頭上留一坨，留一天",cloud:"對方頭上下一整天的雨"},
   quip:{cocoa:"暖一下，冬天就沒那麼長了",warmer:"放口袋，手就不冷了",flower:"名牌開花了",firework:"這場是為你放的",kuai:"乖乖保佑你一切順順利利",receipt:n=>`號碼 ${n}，這張沒中`,scratch:"心意有到就好",antler:"戴一整天，全村都看得到",chicken:"（尖叫）",snowball:"",pigeon:"祝福你有鳥屎運喔～",cloud:"這朵烏雲陪你一整天，點它會飄走一下"},
-  send:"送禮物",yourSent:"你送過",recv:n=>`收到過的禮物 ${n}/12`,numNote:n=>`右上角數字：你送過 ${n} 幾次`,to:n=>`送給 ${n}`,anon:"匿名送出（對方只看到「神秘村民」）",go:"送出",today:n=>`今天已經送過 ${n} 了，明天可以再送`,waitOpen:n=>`等 ${n} 拆開你上一份禮物，才能再送`,ok:n=>`送出了！${n} 下次打開房間就會看到`,pendNote:"卡片已寄出、還沒亮燈的人也能收，他們一進來就會看到",
+  send:"送禮物",yourSent:"你送過",recv:n=>`收到過的禮物 ${n}/12`,numNote:n=>`右上角數字：你送過 ${n} 幾次`,to:n=>`送給 ${n}`,anon:"匿名送出（顯示「神秘村民」，不列入送禮榜）",go:"送出",today:n=>`今天已經送過 ${n} 了，明天可以再送`,waitOpen:n=>`等 ${n} 拆開你上一份禮物，才能再送`,ok:n=>`送出了！${n} 下次打開房間就會看到`,pendNote:"卡片已寄出、還沒亮燈的人也能收，他們一進來就會看到",
   myst:"神秘村民",wait:n=>`有 ${n} 份禮物在房間等你拆`,knock:n=>`這週 ${n} 個人來敲門`,gaveYou:(n,g)=>`${n} 送你${g}`,threw:n=>`${n} 丟了一顆雪球給你`,wipe:"用手指把雪擦掉 ✦",scratchHint:"用手指刮開 ✦",scratchRes:"銘謝惠顧",
   stCap:"MY STOCKING",stTitle:n=>`收到 ${n} 件禮物`,stFrom:n=>`來自 ${n} 個村民`,stSnow:n=>`雪球被砸 ${n} 次`,stEmpty:"還沒有禮物，村民們正在路上",stTap:"點一下可以再看一次",stClose:"收起聖誕襪",gotIt:"收下",lv:n=>`名牌 LV.${n}`},
  en:{cat:["Warm","Funny","Prank"],name:{cocoa:"Hot cocoa",warmer:"Hand warmer",flower:"Flowers",firework:"Fireworks",kuai:"Green Kuai Kuai",receipt:"Lottery receipt",scratch:"Scratch card",antler:"Antlers",chicken:"Screaming chicken",snowball:"Snowball",pigeon:"Pigeons",cloud:"Rain cloud"},
   desc:{cocoa:"A warm cup of cocoa",warmer:"Slip them a hand warmer",flower:"Their name tag blooms, more flowers, fancier tag",firework:"Set off fireworks in their room",kuai:"Taiwan's lucky snack: keeps everything running smoothly",receipt:"In Taiwan every receipt is a lottery ticket",scratch:"Scratch it… no luck",antler:"They wear them all day, the whole village sees",chicken:"It screams when opened",snowball:"Splats on their screen, they wipe it off",pigeon:"Fly over and leave a gift on their head for a day",cloud:"Rain over their head all day"},
   quip:{cocoa:"Winter feels shorter already",warmer:"Pocket it, warm hands",flower:"Your name tag is blooming",firework:"These are for you",kuai:"Taiwan's lucky snack: keeps everything running smoothly",receipt:n=>`No. ${n}, this one didn't win`,scratch:"It's the thought that counts",antler:"All day long, the whole village can see",chicken:"(screams)",snowball:"",pigeon:"Wishing you some bird poop luck~",cloud:"This cloud follows you all day. Tap it to blow it away for a bit"},
-  send:"Send a gift",yourSent:"You sent",recv:n=>`Gifts received ${n}/12`,numNote:n=>`Numbers show how many times you sent each one to ${n}`,to:n=>`To ${n}`,anon:"Send anonymously (they see “Mystery villager”)",go:"Send",today:n=>`You already sent ${n} a gift today. Try again tomorrow`,waitOpen:n=>`You can send again once ${n} opens your last gift`,ok:n=>`Sent! ${n} will see it next time they open their room`,pendNote:"Villagers whose card is on its way can receive gifts too",
+  send:"Send a gift",yourSent:"You sent",recv:n=>`Gifts received ${n}/12`,numNote:n=>`Numbers show how many times you sent each one to ${n}`,to:n=>`To ${n}`,anon:"Send anonymously (as “Mystery villager”, not ranked)",go:"Send",today:n=>`You already sent ${n} a gift today. Try again tomorrow`,waitOpen:n=>`You can send again once ${n} opens your last gift`,ok:n=>`Sent! ${n} will see it next time they open their room`,pendNote:"Villagers whose card is on its way can receive gifts too",
   myst:"Mystery villager",wait:n=>`${n} gift${n>1?"s":""} waiting in your room`,knock:n=>`${n} knocked this week`,gaveYou:(n,g)=>`${n} sent you ${g}`,threw:n=>`${n} threw a snowball at you`,wipe:"Wipe the snow off ✦",scratchHint:"Scratch it ✦",scratchRes:"Better luck next time",
   stCap:"MY STOCKING",stTitle:n=>`${n} gift${n>1?"s":""}`,stFrom:n=>`from ${n} villager${n>1?"s":""}`,stSnow:n=>`hit by ${n} snowball${n>1?"s":""}`,stEmpty:"No gifts yet, they're on the way",stTap:"Tap one to see it again",stClose:"Close",gotIt:"Keep it",lv:n=>`Tag LV.${n}`},
  fr:{cat:["Douceur","Rigolo","Farce"],name:{cocoa:"Chocolat chaud",warmer:"Chauffe-mains",flower:"Bouquet",firework:"Feu d'artifice",kuai:"Kuai Kuai vert",receipt:"Reçu-loterie",scratch:"Ticket à gratter",antler:"Bois de renne",chicken:"Poulet hurleur",snowball:"Boule de neige",pigeon:"Pigeons",cloud:"Nuage de pluie"},
   desc:{cocoa:"Une tasse bien chaude",warmer:"Un chauffe-mains pour l'hiver",flower:"Son badge fleurit, plus il y en a, plus il est beau",firework:"Un feu d'artifice dans sa chambre",kuai:"Le snack porte-bonheur de Taïwan : tout roule",receipt:"À Taïwan, chaque reçu est un ticket de loterie",scratch:"On gratte… perdu",antler:"Toute la journée, tout le village les voit",chicken:"Il hurle à l'ouverture",snowball:"S'écrase sur son écran, il faut l'essuyer",pigeon:"Ils passent et laissent un souvenir sur sa tête pour la journée",cloud:"Il pleut sur sa tête toute la journée"},
   quip:{cocoa:"L'hiver paraît déjà plus court",warmer:"Dans la poche, mains au chaud",flower:"Ton badge fleurit",firework:"Celui-ci est pour toi",kuai:"Le snack porte-bonheur de Taïwan : tout roule",receipt:n=>`N° ${n}, celui-ci n'a pas gagné`,scratch:"C'est l'intention qui compte",antler:"Toute la journée, tout le village les voit",chicken:"(hurlement)",snowball:"",pigeon:"Il paraît que ça porte bonheur~",cloud:"Ce nuage te suit toute la journée. Touche-le pour l'éloigner un moment"},
-  send:"Offrir un cadeau",yourSent:"Déjà offert",recv:n=>`Cadeaux reçus ${n}/12`,numNote:n=>`Le chiffre : combien de fois tu l'as offert à ${n}`,to:n=>`Pour ${n}`,anon:"Envoyer anonymement (il verra « Villageois mystère »)",go:"Envoyer",today:n=>`Tu as déjà offert un cadeau à ${n} aujourd'hui. Reviens demain`,waitOpen:n=>`Tu pourras renvoyer quand ${n} aura ouvert ton dernier cadeau`,ok:n=>`Envoyé ! ${n} le verra en ouvrant sa chambre`,pendNote:"Les villageois dont la carte est en route peuvent aussi recevoir",
+  send:"Offrir un cadeau",yourSent:"Déjà offert",recv:n=>`Cadeaux reçus ${n}/12`,numNote:n=>`Le chiffre : combien de fois tu l'as offert à ${n}`,to:n=>`Pour ${n}`,anon:"Envoyer anonymement (« Villageois mystère », hors classement)",go:"Envoyer",today:n=>`Tu as déjà offert un cadeau à ${n} aujourd'hui. Reviens demain`,waitOpen:n=>`Tu pourras renvoyer quand ${n} aura ouvert ton dernier cadeau`,ok:n=>`Envoyé ! ${n} le verra en ouvrant sa chambre`,pendNote:"Les villageois dont la carte est en route peuvent aussi recevoir",
   myst:"Villageois mystère",wait:n=>`${n} cadeau${n>1?"x":""} t'attend${n>1?"ent":""} dans ta chambre`,knock:n=>`${n} visite${n>1?"s":""} cette semaine`,gaveYou:(n,g)=>`${n} t'offre : ${g}`,threw:n=>`${n} t'a lancé une boule de neige`,wipe:"Essuie la neige avec ton doigt ✦",scratchHint:"Gratte ✦",scratchRes:"Perdu, merci d'avoir joué",
   stCap:"MY STOCKING",stTitle:n=>`${n} cadeau${n>1?"x":""}`,stFrom:n=>`de ${n} villageois`,stSnow:n=>`${n} boule${n>1?"s":""} de neige reçue${n>1?"s":""}`,stEmpty:"Pas encore de cadeaux, ils arrivent",stTap:"Touche-en un pour le revoir",stClose:"Fermer",gotIt:"Garder",lv:n=>`Badge LV.${n}`},
  ja:{cat:["ほっこり","おもしろ","いたずら"],name:{cocoa:"ホットココア",warmer:"カイロ",flower:"花束",firework:"花火",kuai:"緑のクワイクワイ",receipt:"統一発票",scratch:"スクラッチくじ",antler:"トナカイの角",chicken:"叫ぶチキン",snowball:"雪玉",pigeon:"ハト",cloud:"雨雲"},
   desc:{cocoa:"あったかいココアを一杯",warmer:"カイロをそっと渡す",flower:"名札に花が咲く。たくさんもらうほど華やかに",firework:"相手の部屋で花火を打ち上げる",kuai:"台湾の縁起物のお菓子。全部うまくいきますように",receipt:"台湾ではレシートが宝くじになる",scratch:"削ると、はずれ",antler:"一日中つけっぱなし、村のみんなに見える",chicken:"開けると叫ぶ",snowball:"相手の画面に命中、指でふき取る",pigeon:"飛んでいって頭に置き土産、一日そのまま",cloud:"一日中、相手の頭の上だけ雨"},
   quip:{cocoa:"冬が少し短くなった気がする",warmer:"ポケットに入れて、手ぽかぽか",flower:"名札に花が咲いた",firework:"この花火はあなたのため",kuai:"台湾の縁起物のお菓子。全部うまくいきますように",receipt:n=>`番号 ${n}、このレシートははずれ`,scratch:"気持ちが大事",antler:"一日中、村のみんなに見える",chicken:"（悲鳴）",snowball:"",pigeon:"ウンがつきますように～",cloud:"この雲は一日ついてくる。タップすると少しどいてくれる"},
-  send:"プレゼントを送る",yourSent:"送ったもの",recv:n=>`もらったもの ${n}/12`,numNote:n=>`右上の数字は ${n} に送った回数`,to:n=>`${n} へ`,anon:"匿名で送る（相手には「ナゾの村人」と表示）",go:"送る",today:n=>`今日はもう ${n} に送ったよ。また明日`,waitOpen:n=>`${n} が前のプレゼントを開けたら、また送れるよ`,ok:n=>`送ったよ！${n} が次に部屋を開けたら届く`,pendNote:"カードが届く前の人にも送れる。入ったらすぐ見える",
+  send:"プレゼントを送る",yourSent:"送ったもの",recv:n=>`もらったもの ${n}/12`,numNote:n=>`右上の数字は ${n} に送った回数`,to:n=>`${n} へ`,anon:"匿名で送る（「ナゾの村人」と表示、番付の対象外）",go:"送る",today:n=>`今日はもう ${n} に送ったよ。また明日`,waitOpen:n=>`${n} が前のプレゼントを開けたら、また送れるよ`,ok:n=>`送ったよ！${n} が次に部屋を開けたら届く`,pendNote:"カードが届く前の人にも送れる。入ったらすぐ見える",
   myst:"ナゾの村人",wait:n=>`部屋にプレゼントが ${n} 個届いてる`,knock:n=>`今週 ${n} 人がノックした`,gaveYou:(n,g)=>`${n} から ${g}`,threw:n=>`${n} が雪玉を投げてきた`,wipe:"指で雪をふき取って ✦",scratchHint:"指で削って ✦",scratchRes:"はずれ",
   stCap:"MY STOCKING",stTitle:n=>`もらったプレゼント ${n} 個`,stFrom:n=>`${n} 人の村人から`,stSnow:n=>`雪玉 ${n} 回`,stEmpty:"まだ何もない。村人たちが向かってる",stTap:"タップでもう一度見られる",stClose:"しまう",gotIt:"もらう",lv:n=>`名札 LV.${n}`}
 };
@@ -2641,7 +2663,7 @@ async function liveFeed(){ if(!LIVE||liveBusy||document.hidden) return; liveBusy
     L.forEach(e=>{ if(e.k==="g") earlyAdd(e); else if(e.k==="in"){ const p=PEOPLE.find(p=>p.id===e.id); if(p){ if(p.state==="pending"){ p.state="early"; vil=true; } if(!p.lit){ p.lit=true; vil=true; } } } else if(e.k==="s"&&e.s>(LSCORE[e.id]||0)) LSCORE[e.id]=e.s; });
     LOPENS=L.filter(e=>e.k==="o").map(e=>({id:e.id,type:e.type,t:gDate(e.t).getTime(),live:true})); earlySettle(); liveOpens();
     if(vil){ villageBuilt=false; if($("#village.on")){ buildVillage(); requestAnimationFrame(fixTops); } }
-    if(sig()!==s0){ earlyShow(); if($("#village.on")) decorateVillage();
+    if(sig()!==s0){ earlyShow(); gwRefresh(); if($("#village.on")) decorateVillage();
       const gb=document.querySelector("#game.on .gbl"); if(gb){ await gLoadBoard(); if(gb.isConnected){ gb.innerHTML=gBoardHTML(); const gm=document.querySelector("#game .gmy"); if(gm) gm.textContent=gRankLine(); } } else if($("#village.on")) gCrownVillage(); }
   }catch(e){} liveBusy=false; }
 function earlyShow(){ try{ bellRefresh(); if($("#home.on")&&!$("#gfx.on")) decorateRoom(); }catch(e){} }
@@ -2726,10 +2748,10 @@ const GA=(()=>{ const G="#F3DDB0", S=`fill="none" stroke="${G}" stroke-width="1.
  const ftag=(el,lv,k=1)=>{ if(!el||+el.dataset.lv===lv) return; el.dataset.lv=lv; el.querySelectorAll(".ftag").forEach(e=>e.remove()); el.classList.remove("gx-fl","lv3","lv4"); if(!lv) return;
    el.classList.add("gx-fl"); if(lv>=3) el.classList.add(lv>=4?"lv4":"lv3");
    const at=(x,y,g)=>`<svg x="${x}" y="${y}" style="overflow:visible">${g}</svg>`, L="0%",R="100%",B="100%";
-   let d=at(L,B,leaf(-2*k,-1*k,4.4*k,-60)+flw(0,-2.5*k,5.6*k,P[0]));
-   if(lv>=2) d+=at(R,B,leaf(2*k,-1*k,4.4*k,60)+flw(0,-2.5*k,5.6*k,P[2]));
-   if(lv>=3) for(let i=1;i<6;i++) d+=at((i/6*100).toFixed(1)+"%",B,leaf(-3.4*k,.6*k,2.8*k,90)+flw(0,.6*k,(2.5+(i%2)*.7)*k,P[i%4]));
-   if(lv>=4) d+=at(L,"0%",flw(-3.4*k,3*k,4.2*k,P[3]))+at(R,"0%",flw(3.4*k,3*k,4.2*k,P[1]));
+   let d=at(L,B,leaf(-2*k,-2*k,6*k,-60)+flw(1*k,-6*k,8*k,P[0]));
+   if(lv>=2) d+=at(R,B,leaf(2*k,-2*k,6*k,60)+flw(-1*k,-6*k,8*k,P[2]));
+   if(lv>=3) for(let i=1;i<6;i++) d+=at((i/6*100).toFixed(1)+"%",B,leaf(-5*k,1*k,4*k,90)+flw(0,1*k,(3.6+(i%2))*k,P[i%4]));
+   if(lv>=4) d+=at(L,"0%",flw(-6*k,8*k,6*k,P[3]))+at(R,"0%",flw(6*k,8*k,6*k,P[1]))+at(L,B,flw(-3*k,2*k,5*k,P[2]))+at(R,B,flw(3*k,2*k,5*k,P[0]));
    el.insertAdjacentHTML("beforeend",`<svg class="ftag" width="100%" height="100%" aria-hidden="true">${fdefs}${d}</svg>`); };
  const stocking=(acc,w)=>{ const leg="M30 34 C30 34 70 34 72 34 C72 60 74 78 76 88 C92 92 106 100 108 114 C110 130 96 140 80 138 C64 136 50 130 38 126 C22 122 16 108 22 96 C26 86 30 74 30 34 Z";
    const knit=[40,48,56,64].map(x=>`<path d="M${x} 40 C${x} 62 ${x-2} 82 ${x-6} 100" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="2" fill="none"/>`).join("")+[100,108,116,124].map(y=>`<path d="M${26+(y-100)*.3} ${y} C50 ${y+6} 80 ${y+4} ${104-(y-100)*.4} ${y-6}" stroke="#000" stroke-opacity=".08" stroke-width="1.6" fill="none"/>`).join("");
@@ -2763,7 +2785,7 @@ const GA=(()=>{ const G="#F3DDB0", S=`fill="none" stroke="${G}" stroke-width="1.
 })();
 
 /* ---------- sending ---------- */
-function openGiftSheet(d){ const L=gt(), today=sentToday(d.id), wait=!today&&giftWait(d.id), done=today||wait; let sel=done?null:"snowball", anon=false;
+function openGiftSheet(d,backTx){ const L=gt(), today=sentToday(d.id), wait=!today&&giftWait(d.id), done=today||wait; let sel=done?null:"snowball", anon=false;
   let el=$("#gsheet"); if(!el){ el=document.createElement("div"); el.id="gsheet"; $("#app").appendChild(el); }
   const sc=sentCounts(d.id); const tile=k=>`<button class="gx-t${k===sel?" on":""}${done?" done":""}" data-k="${k}"${done?" disabled":""}>${sc[k]?`<em class="gx-n">${sc[k]}</em>`:""}${GA.icon(k,38)}<span>${L.name[k]}</span></button>`;
   const draw=()=>{ el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet"><div class="gx-cap">SEND A GIFT</div><div class="gx-ttl">${esc(L.to(d.tag))}</div>
@@ -2771,7 +2793,7 @@ function openGiftSheet(d){ const L=gt(), today=sentToday(d.id), wait=!today&&gif
     ${done?`<div class="gx-desc">${esc(today?L.today(d.tag):L.waitOpen(d.tag))}</div>`:`<div class="gx-desc"><b>${L.name[sel]}</b>　${L.desc[sel]}</div>
     <label class="gx-row"><span>${L.anon}</span><span class="gx-sw${anon?" on":""}"><i></i></span></label>`}
     ${Object.keys(sc).length?`<div class="gx-note">${esc(L.numNote(d.tag))}</div>`:""}${d.lit?"":`<div class="gx-note">${L.pendNote}</div>`}${isDemo()?`<div class="gx-note">${isGuest()?DEMO_TX.giftG:DEMO_TX.giftT}</div>`:""}
-    <div class="actions"><button class="gx-x">${WS.world}</button><button class="gx-go"${done?" disabled":""}>${L.go}</button></div></div>`;
+    <div class="actions"><button class="gx-x">${backTx||WS.world}</button><button class="gx-go"${done?" disabled":""}>${L.go}</button></div></div>`;
     el.querySelectorAll(".gx-t").forEach(b=>b.addEventListener("click",()=>{ sel=b.dataset.k; sBlip(); draw(); }));
     const sw=el.querySelector(".gx-row"); if(sw) sw.addEventListener("click",()=>{ anon=!anon; sBlip(); draw(); });
     el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close);
@@ -2779,7 +2801,7 @@ function openGiftSheet(d){ const L=gt(), today=sentToday(d.id), wait=!today&&gif
   const close=()=>{ el.classList.remove("on"); };
   draw(); requestAnimationFrame(()=>el.classList.add("on"));
   /* still waiting on their last gift: pull the newest opens right away instead of waiting for the 3-minute sync */
-  if(wait&&LIVE) syncLive().then(()=>{ if(el.classList.contains("on")&&!giftWait(d.id)) openGiftSheet(d); }).catch(()=>{}); }
+  if(wait&&LIVE) syncLive().then(()=>{ if(el.classList.contains("on")&&!giftWait(d.id)) openGiftSheet(d,backTx); }).catch(()=>{}); }
 
 /* ---------- room ---------- */
 const GSPOT=[[9,44],[25,56],[60,60],[42,66],[72,52]], POOP_F=[230,146];
@@ -2796,7 +2818,7 @@ function decorateRoom(){ if(!GIFT_ON||!me) return; const room=$("#home .room"); 
     if(on("pigeon")) m.querySelectorAll(".f0 svg,.f1 svg").forEach(s=>s.insertAdjacentHTML("beforeend",`<svg class="gx-poop2" x="${POOP_F[0]-34}" y="${POOP_F[1]-25}" width="68" height="50" viewBox="0 0 30 22" style="overflow:visible">${GA.poopIn()}</svg>`));
     if(on("cloud")){ const c=document.createElement("div"); c.className="gx-cloud"; c.innerHTML=`<svg viewBox="0 0 120 110" width="100%">${GA.cloud()}</svg>`; c.addEventListener("click",e=>{ e.stopPropagation(); if(c.classList.contains("away")) return; c.classList.add("away"); sBlip(); setTimeout(()=>c.classList.remove("away"),1300); }); m.appendChild(c); }
     if(eggOf(me.id)){ m.style.filter="drop-shadow(0 0 6px #FFD76A) drop-shadow(0 0 16px rgba(255,200,80,.75))"; const eg=document.createElement("div"); eg.className="gx-egg"; eg.innerHTML=`<svg viewBox="0 0 100 200" width="100%" height="100%" style="overflow:visible">${sparks([[6,52,.75],[94,70,.6],[10,128,.5],[90,146,.75],[24,18,.45],[78,26,.55]])}</svg>`; m.appendChild(eg); }
-    const lv=flowerLv(me.id), tn=m.querySelector(".tagname"); GA.ftag(tn,lv,1.35); }
+    const lv=flowerLv(me.id), tn=m.querySelector(".tagname"); GA.ftag(tn,lv,.92); }
   const stg=$("#home .stage"); if(stg){ stg.querySelectorAll(".gx-knock").forEach(e=>e.remove()); const n=visitsOf(me.id); if(n){ const k=document.createElement("div"); k.className="gx-knock"; k.innerHTML=`<svg width="20" height="12" viewBox="0 0 22 14"><ellipse cx="5" cy="9" rx="3" ry="4" fill="#F3DDB0"/><ellipse cx="15" cy="5" rx="3" ry="4" fill="#F3DDB0" opacity=".7"/></svg>${L.knock(n)}`; stg.appendChild(k); } }
   if(unopened.length&&!decorateRoom.told){ decorateRoom.told=true; setTimeout(()=>toast(L.wait(unopened.length)),1600); } }
 
@@ -2809,13 +2831,19 @@ function sQueak(){ const a=ac(); if(!a) return; const t=a.currentTime, o=a.creat
   o.connect(g); g.connect(a.destination); o.start(t); v.start(t); o.stop(t+.9); v.stop(t+.9); }
 function giftCard(g,extra=""){ const L=gt(), q=L.quip[g.type], rn=String(Math.abs(gKey(g).split("").reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7))%1e8).padStart(8,"0");
   const gd=gDate(g.t), pm=gd.getMonth()+1-((gd.getMonth()+1)%2===0?1:0), per=g.type==="receipt"?(curLang()==="zh"?`${gd.getFullYear()-1911} 年 ${pm}-${pm+1} 月`:`${gd.getFullYear()} · ${String(pm).padStart(2,"0")}/${String(pm+1).padStart(2,"0")}`):"";
-  return `<div class="gx-card"><div class="gx-cap">${esc(fromName(g))}</div><div class="gx-big gx-${g.type}">${GA.icon(g.type,96)}</div><div class="gx-ttl">${esc(L.gaveYou(fromName(g),L.name[g.type]))}</div>${extra}${per?`<div class="gx-per">${per}</div>`:""}<div class="gx-q">${typeof q==="function"?q(rn):q}${g.type==="flower"&&flowerLv(me.id)?`<br><b>${L.lv(flowerLv(me.id))}</b>`:""}</div><button class="gsave gx-ok">${L.gotIt}</button></div>`; }
+  return `<div class="gx-card"><div class="gx-cap">${esc(fromName(g))}</div><div class="gx-big gx-${g.type}">${GA.icon(g.type,96)}</div><div class="gx-ttl">${esc(L.gaveYou(fromName(g),L.name[g.type]))}</div>${extra}${per?`<div class="gx-per">${per}</div>`:""}<div class="gx-q">${typeof q==="function"?q(rn):q}${g.type==="flower"&&flowerLv(me.id)?`<br><b>${L.lv(flowerLv(me.id))}</b>`:""}</div>${(()=>{ const p=repTo(g), b=p&&repBlock(p); return `<div class="gx-acts"><button class="gsave gx-ok">${L.gotIt}</button>${p?`<button class="gsave gx-rep${b?" off":""}">${GW().rep}</button>`:""}</div>${b?`<div class="gx-rn">${esc(b)}</div>`:""}`; })()}</div>`; }
+/* send one back: not for anonymous gifts. Already sent today, or the last one is still unopened: the button stays, says why, and does not go further */
+function repTo(g){ const p=g.from&&me&&g.from!==me.id&&personOf(g.from); return p||null; }
+function repBlock(p){ const L=gt(); return sentToday(p.id)?L.today(p.tag):giftWait(p.id)?L.waitOpen(p.tag):""; }
 function openGiftFx(g,isNew){ const L=gt(), el=gfxLayer();
   const finish=()=>{ el.className=""; el.innerHTML=""; el.onclick=null; if(isNew){ markOpened(g); renderHome(false); } else openStocking(); };
-  const card=(extra)=>{ el.innerHTML=giftCard(g,extra); el.className="on card"; el.querySelector(".gx-ok").addEventListener("click",finish); setTimeout(()=>{ el.onclick=e=>{ if(!e.target.closest(".gx-card")) finish(); }; },0); };
-  if(g.type==="snowball") return wipeFx(g,finish);
+  const bind=()=>{ el.querySelector(".gx-ok").addEventListener("click",finish); const r=el.querySelector(".gx-rep"); if(r) r.addEventListener("click",()=>{ const p=repTo(g), b=repBlock(p); let n=el.querySelector(".gx-rn");
+    if(b){ if(!n){ n=document.createElement("div"); n.className="gx-rn"; el.querySelector(".gx-acts").after(n); } n.textContent=b; r.classList.add("off"); n.classList.remove("hit"); void n.offsetWidth; n.classList.add("hit"); sBlip(); return; }
+    if(isNew) finish(); else { el.className=""; el.innerHTML=""; el.onclick=null; } openGiftSheet(p,GW().back); }); };
+  const card=(extra)=>{ el.innerHTML=giftCard(g,extra); el.className="on card"; bind(); setTimeout(()=>{ el.onclick=e=>{ if(!e.target.closest(".gx-card")) finish(); }; },0); };
+  if(g.type==="snowball") return wipeFx(g,()=>repTo(g)?card():finish());
   if(g.type==="chicken"){ card(); sQueak(); el.querySelector(".gx-big").classList.add("shake"); return; }
-  if(g.type==="firework"){ el.className="on fw"; el.onclick=null; el.innerHTML=`<canvas></canvas>`; fireworkFx(el.querySelector("canvas"),()=>{ el.insertAdjacentHTML("beforeend",giftCard(g)); el.className="on card fw"; el.querySelector(".gx-ok").addEventListener("click",finish); el.onclick=e=>{ if(!e.target.closest(".gx-card")) finish(); }; }); return; }
+  if(g.type==="firework"){ el.className="on fw"; el.onclick=null; el.innerHTML=`<canvas></canvas>`; fireworkFx(el.querySelector("canvas"),()=>{ el.insertAdjacentHTML("beforeend",giftCard(g)); el.className="on card fw"; bind(); el.onclick=e=>{ if(!e.target.closest(".gx-card")) finish(); }; }); return; }
   if(g.type==="pigeon"){ el.className="on"; el.innerHTML=`<div class="gx-pg">${[0,1,2].map(i=>`<span style="--d:${i*.18}s;top:${18+i*7}%">${GA.icon("pigeon",54)}</span>`).join("")}</div>`; sBlip(); setTimeout(()=>card(),1700); return; }
   if(g.type==="scratch"){ card(`<div class="gx-scr"><div class="gx-scr-res">${L.scratchRes}</div><canvas></canvas><div class="gx-scr-h">${L.scratchHint}</div></div>`); scratchFx(el.querySelector(".gx-scr")); el.querySelector(".gx-q").style.opacity=0; el.querySelector(".gx-scr").addEventListener("scratched",()=>el.querySelector(".gx-q").style.opacity=1); return; }
   card(); sDing(); }
@@ -2895,8 +2923,32 @@ const G_CROWN=()=>`<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"
  <g transform="translate(74 3) rotate(16 19 16)"><path d="M1 30 L1 9 L10 17 L19 1 L28 17 L37 9 L37 30 Z" fill="url(#gcrw)" stroke="#FFF3D6" stroke-width="1.4" stroke-linejoin="round"/>
  <rect x="1" y="26" width="36" height="4" fill="#C99A45" opacity=".55"/><circle cx="1" cy="9" r="2.6" fill="#FFFFFF"/><circle cx="19" cy="1" r="2.8" fill="#FFFFFF"/><circle cx="37" cy="9" r="2.6" fill="#FFFFFF"/>
  <text x="19" y="25.5" text-anchor="middle" font-size="15" font-weight="700" fill="#7A5418" font-family="Space Grotesk, sans-serif">1</text></g></svg>`;
+/* weekly gift board: how many gifts someone has sent since Monday (Taipei time); same number: more different people first. Anonymous gifts and Shanety are left out */
+const GWN=5; /* how many places the board shows */
+const GWX={
+ zh:{btn:"送禮榜",title:"本週送禮榜",sub:"這週送禮次數最多的前五名，每週一重新開始",champ:"第一名在聖誕樹上的小人，會掛上紅色禮物盒",zcr:"本週送禮次數第一名",ppl:n=>`${n} 次`,none:"這週還沒有人上榜，送一份就是第一名",host:"你是村長，不列入排名",demo:"測試身分不會上榜",on:n=>`你這週送了 ${n} 次禮物`,more:(n,k)=>(n?`你這週送了 ${n} 次禮物，`:"你這週還沒送禮物，")+`再送 ${k} 次就上榜`,anon:"匿名禮物不列入次數計算",back:"返回",rep:"回送禮物"},
+ en:{btn:"Top givers",title:"Top givers this week",sub:"The five who sent the most gifts. Starts over every Monday",champ:"No. 1 gets a red gift box next to their face on the tree",zcr:"Most gifts sent this week",ppl:n=>`${n} ${n===1?"gift":"gifts"}`,none:"No one here yet this week. One gift puts you on top",host:"You're the host, so you're not ranked",demo:"Test visits aren't ranked",on:n=>`You sent ${n} ${n===1?"gift":"gifts"} this week`,more:(n,k)=>(n?`You sent ${n} ${n===1?"gift":"gifts"}. `:"You haven't sent a gift this week. ")+`${k} more to make the top 5`,anon:"Anonymous gifts don't count",back:"Back",rep:"Send one back"},
+ fr:{btn:"Cadeaux",title:"Top cadeaux de la semaine",sub:"Les cinq qui ont offert le plus de cadeaux. Ça repart à zéro chaque lundi",champ:"Sur l'arbre, le n°1 porte un cadeau rouge",zcr:"Le plus de cadeaux offerts cette semaine",ppl:n=>`${n} cadeau${n>1?"x":""}`,none:"Personne cette semaine. Un seul cadeau et tu es premier",host:"Tu es l'hôte, tu n'es pas classé",demo:"Les visites test ne sont pas classées",on:n=>`Tu as offert ${n} cadeau${n>1?"x":""} cette semaine`,more:(n,k)=>(n?`Tu as offert ${n} cadeau${n>1?"x":""}. `:"Tu n'as rien offert cette semaine. ")+`Encore ${k} pour le top 5`,anon:"Les cadeaux anonymes ne comptent pas",back:"Retour",rep:"Offrir en retour"},
+ ja:{btn:"ギフト番付",title:"今週のギフト番付",sub:"今週いちばん多く贈ったトップ5。毎週月曜にリセット",champ:"1位の人は、ツリーの自分のキャラに赤いギフトボックスがつきます",zcr:"今週のギフト回数 1位",ppl:n=>`${n} 回`,none:"今週はまだ誰もいません。ひとつ贈れば1位",host:"あなたは村長なので、ランキング対象外です",demo:"テスト用の入場はランキングに載りません",on:n=>`今週 ${n} 回贈りました`,more:(n,k)=>(n?`今週 ${n} 回贈りました。`:"今週はまだ贈っていません。")+`あと ${k} 回でランクイン`,anon:"匿名のギフトは回数に入りません",back:"戻る",rep:"お返しする"}};
+const GW=()=>GWX[curLang()]||GWX.en;
+function gwStart(){ const t=new Date(now().getTime()+288e5); return Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()-(t.getUTCDay()+6)%7)-288e5; }
+function gwBoard(){ const a=gwStart(), b=a+7*DAY, m=new Map();
+  allGifts().forEach(g=>{ if(!g.from||g.from===SELF_ID||g.from===g.to) return; const t=gDate(g.t).getTime(); if(!(t>=a&&t<b)) return; let r=m.get(g.from); if(!r) m.set(g.from,r={id:g.from,to:new Set(),n:0,last:0}); r.n++; r.to.add(g.to); r.last=Math.max(r.last,t); });
+  return [...m.values()].map(r=>({id:r.id,s:r.n,n:r.to.size,last:r.last,p:PEOPLE.find(p=>p.id===r.id)})).filter(r=>r.p&&!r.p.guest&&!r.p.tester).sort((x,y)=>y.s-x.s||y.n-x.n||x.last-y.last||(x.id<y.id?-1:1)); }
+const GW_BOX=`<defs><linearGradient id="gwr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0667A"/><stop offset=".55" stop-color="#C92F48"/><stop offset="1" stop-color="#8E1A30"/></linearGradient><linearGradient id="gwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".5" stop-color="#F0C862"/><stop offset="1" stop-color="#B8862E"/></linearGradient></defs><path d="M18 11C13 1 3 2 5 8c1 3 8 4 13 3zM18 11c5-10 15-9 13-3-1 3-8 4-13 3z" fill="url(#gwg)" stroke="#FFF3D6" stroke-width="1"/><rect x="3" y="18" width="30" height="20" rx="2.5" fill="url(#gwr)"/><rect x="1" y="11" width="34" height="8.5" rx="2.5" fill="url(#gwr)" stroke="#FFD9DE" stroke-opacity=".55" stroke-width=".8"/><path d="M15.4 11h5.2v27h-5.2z" fill="url(#gwg)"/><circle cx="18" cy="27" r="7.6" fill="#FFF8E6" stroke="#E3B86A" stroke-width="1.2"/><text x="18" y="31.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A0243A" font-family="Space Grotesk, sans-serif">1</text>`;
+const GW_GIFT=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#F3DDB0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12v8h15v-8M3 8h18v4H3zM12 8v12M12 8C10 3.5 6 3.5 6.5 6.2 6.8 7.6 9.5 8 12 8zM12 8c2-4.5 6-4.5 5.5-1.8C17.2 7.600 14.5 8 12 8z"/></svg>`;
+const GW_ICON=(w=17)=>`<svg viewBox="-1 -1 38 41" width="${w}" height="${Math.round(w*1.08)}" aria-hidden="true">${GW_BOX}</svg>`;
+function gwChamp(){ document.querySelectorAll("#village .gwchamp").forEach(e=>e.remove()); if(!GIFT_ON) return; const t=gwBoard()[0]; if(!t) return;
+  const o=document.querySelector(`#village .o2[data-i="${PEOPLE.indexOf(t.p)}"]`); if(!o) return; const c=document.createElement("div"); c.className="gwchamp"; c.innerHTML=`<svg viewBox="0 0 120 140" style="overflow:visible"><g transform="translate(6 10) rotate(-14 18 19)">${GW_BOX}</g></svg>`; o.appendChild(c); }
+function gwHTML(){ const L=GW(), B=gwBoard(), i=B.findIndex(r=>r.id===me.id), mine=i>=0?B[i].s:0;
+  const you=isDemo()?L.demo:me.id===SELF_ID?L.host:i>=0&&i<GWN?L.on(mine):B.length<GWN?(mine?L.on(mine):L.more(0,1)):L.more(mine,Math.max(1,B[GWN-1].s-mine+1));
+  return `<div class="gwl">${B.length?B.slice(0,GWN).map((r,k)=>{ const m=r.id===me.id, hid=!m&&isMy(r.p); return `<div class="gbr${m?" me":""} t${k+1}"><span class="gbk">${k+1}</span><span class="gbb">${baubleSVG(r.p,m?{self:true,mine:true}:{})}</span><span class="gbn">${esc(hid?T().mystery:r.p.tag)}${m?`<em>${GT().you}</em>`:""}</span><span class="gbs">${L.ppl(r.s)}</span></div>`; }).join(""):`<div class="gbe">${L.none}</div>`}</div><div class="gwyou">${you}</div>`; }
+function openGiftBoard(){ const L=GW(); let el=$("#gsheet"); if(!el){ el=document.createElement("div"); el.id="gsheet"; $("#app").appendChild(el); } const close=()=>el.classList.remove("on");
+  el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet"><div class="gx-cap">TOP GIVERS</div><div class="gx-ttl">${L.title}</div><div class="gwsub">${L.sub}</div><div class="gwcr">${GW_ICON(16)}<span>${L.champ}</span></div><div class="gwb">${gwHTML()}</div><div class="gx-note">${L.anon}</div><div class="actions"><button class="gx-x">${L.back}</button></div></div>`;
+  el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close); sBlip(); requestAnimationFrame(()=>el.classList.add("on")); }
+function gwRefresh(){ const b=document.querySelector("#gsheet.on .gwb"); if(b) b.innerHTML=gwHTML(); if($("#village.on")) gwChamp(); }
 async function gCrownVillage(){
-  if(!GAME_ON) return;
+  gwChamp(); if(!GAME_ON) return;
   try{ await gLoadBoard(); }catch(e){ return; }
   document.querySelectorAll("#village .gcrown").forEach(e=>e.remove());
   const top=GBOARD[0]; if(!top) return;
@@ -2914,7 +2966,7 @@ function decorateVillage(){ if(!GIFT_ON) return; document.querySelectorAll("#vil
   if(activeFx(d.id,"antler")) s+=`<g transform="translate(60 49) scale(.193) translate(-200 -190)">${GA.antler()}</g>`;
   if(activeFx(d.id,"cloud")) s+=`<svg x="11" y="-42" width="98" height="90" viewBox="0 0 120 110" class="gx-vcl">${GA.cloud()}</svg>`;
   if(s){ const v=document.createElement("div"); v.className="gx-vo"; v.innerHTML=`<svg viewBox="0 0 120 140" width="100%" style="overflow:visible;display:block">${s}</svg>`; o.appendChild(v); }
-  const lv=flowerLv(d.id), nm=o.querySelector(".nm"); GA.ftag(nm,lv); }); }
+  const lv=flowerLv(d.id), nm=o.querySelector(".nm"); GA.ftag(nm,lv,nm&&nm.classList.contains("long")?.64:.77); }); nmFit(); }
 
 earlyPull(); syncLive(); setInterval(()=>{ if(!document.hidden&&!GAMING) syncLive(); },180000);
 liveFeed(); setInterval(()=>{ if(!document.hidden&&!GAMING&&Date.now()-liveAt>(REST?115e3:19e3)) liveFeed(); },5000); /* every 20 s while in use, every 2 min while resting */
@@ -3033,7 +3085,7 @@ function gCombo(g,c,dark){ const n=g.combo; if(n<2) return; const W=GF_W,H=GF_H,
   if(m>1){ const a=x-17,b=y+23; c.fillStyle="#E3B86A"; c.beginPath(); c.moveTo(a+10,b); c.arcTo(a+34,b,a+34,b+20,10); c.arcTo(a+34,b+20,a,b+20,10); c.arcTo(a,b+20,a,b,10); c.arcTo(a,b,a+34,b,10); c.fill(); c.fillStyle="#24262D"; c.font=`600 14px ${g.font}`; c.fillText("x"+m,x,y+38); }
   if(next&&(m>1||next-n<=5)){ c.fillStyle=col; c.font=`500 11px ${g.font}`; c.fillText(`x${m+1} · ${next-n}`,x,y+(m>1?59:32)); } c.globalAlpha=1; }
 const GTR={
- zh:{zcr:"接禮物全村最高分",crown:"歷史最高分的第一名，村裡的球會戴上金冠",hub:"接禮物",title:"接禮物",sub:"拖著你的小人左右跑，接住掉下來的東西",start:"開始",again:"再玩一次",left:n=>`今天還可以玩 ${n} 次`,none:"今天的 15 次玩完了，明天再來",board:"排行榜",boardSub:"每個人的歷史最高分",you:"你",yourBest:n=>`你的最佳 ${n} 分`,rankOf:n=>`第 ${n} 名`,newBest:"新紀錄",gift:"禮物",flake:"雪花",coal:"煤炭",gold:"金禮物",magnet:"吸過來",sec:n=>`${n} 秒`,back:"返回",demo:"測試身分的分數不會上榜",test:"測試版：排行榜是假資料，加上這台裝置玩過的分數",empty:"還沒有人上榜，你來當第一個",reset:"重置今天次數（測試用）",hint:"手指按住，左右拖",rule1:"連續接住",rule2:"分數到門檻就加 8 秒，越來越快；漏接禮物會斷連擊",chase:(d,n)=>`再 ${d} 分就超過第 ${n} 名`,top:"你是第 1 名",lvl:n=>`第 ${n} 級`,maxc:n=>`最高連擊 ${n}`},
+ zh:{zcr:"接禮物全村最高分",crown:"歷史最高分第一名，在聖誕樹上的小人會戴上金冠",hub:"接禮物",title:"接禮物",sub:"拖著你的小人左右跑，接住掉下來的東西",start:"開始",again:"再玩一次",left:n=>`今天還可以玩 ${n} 次`,none:"今天的 15 次玩完了，明天再來",board:"排行榜",boardSub:"每個人的歷史最高分",you:"你",yourBest:n=>`你的最佳 ${n} 分`,rankOf:n=>`第 ${n} 名`,newBest:"新紀錄",gift:"禮物",flake:"雪花",coal:"煤炭",gold:"金禮物",magnet:"吸過來",sec:n=>`${n} 秒`,back:"返回",demo:"測試身分的分數不會上榜",test:"測試版：排行榜是假資料，加上這台裝置玩過的分數",empty:"還沒有人上榜，你來當第一個",reset:"重置今天次數（測試用）",hint:"手指按住，左右拖",rule1:"連續接住",rule2:"分數到門檻就加 8 秒，越來越快；漏接禮物會斷連擊",chase:(d,n)=>`再 ${d} 分就超過第 ${n} 名`,top:"你是第 1 名",lvl:n=>`第 ${n} 級`,maxc:n=>`最高連擊 ${n}`},
  en:{zcr:"Top score in the village",crown:"The all-time No.1 wears a gold crown on their bauble in the village",hub:"Catch the Gifts",title:"Catch the Gifts",sub:"Drag your figure left and right to catch what falls",start:"Start",again:"Play again",left:n=>`${n} ${n===1?"play":"plays"} left today`,none:"That's all 15 plays for today. Come back tomorrow",board:"Leaderboard",boardSub:"Everyone's best score so far",you:"You",yourBest:n=>`Your best: ${n}`,rankOf:n=>`Rank ${n}`,newBest:"New best",gift:"Gift",flake:"Snowflake",coal:"Coal",gold:"Gold gift",magnet:"Pulls in",sec:n=>`${n}s`,back:"Back",demo:"Scores from a test visit don't go on the board",test:"Test version: mock board plus scores played on this device",empty:"No one on the board yet. Be the first",reset:"Reset today's plays (test)",hint:"Hold and drag left or right",rule1:"Combo",rule2:"Hit each goal for +8s. It gets faster. A missed gift breaks the combo",chase:(d,n)=>`${d} more to pass rank ${n}`,top:"You're number 1",lvl:n=>`Level ${n}`,maxc:n=>`Best combo ${n}`},
  fr:{zcr:"Meilleur score du village",crown:"Le n°1 de tous les temps porte une couronne d'or sur sa boule au village",hub:"Attrape les cadeaux",title:"Attrape les cadeaux",sub:"Fais glisser ton perso pour attraper ce qui tombe",start:"Jouer",again:"Rejouer",left:n=>`Encore ${n} ${n===1?"partie":"parties"} aujourd'hui`,none:"Les 15 parties du jour sont jouées. Reviens demain",board:"Classement",boardSub:"Le meilleur score de chacun",you:"Toi",yourBest:n=>`Ton record : ${n}`,rankOf:n=>`${n}${n===1?"er":"e"}`,newBest:"Nouveau record",gift:"Cadeau",flake:"Flocon",coal:"Charbon",gold:"Cadeau doré",magnet:"Attire tout",sec:n=>`${n} s`,back:"Retour",demo:"Les scores d'une visite test ne sont pas classés",test:"Version test : classement fictif plus les scores joués ici",empty:"Personne au classement. Sois le premier",reset:"Remettre les parties à zéro (test)",hint:"Maintiens et glisse",rule1:"Enchaîne",rule2:"Chaque palier : +8 s, et ça accélère. Un cadeau raté casse l’enchaînement",chase:(d,n)=>`Encore ${d} points pour passer le ${n}${n===1?"er":"e"}`,top:"Tu es premier",lvl:n=>`Niveau ${n}`,maxc:n=>`Meilleur combo ${n}`},
  ja:{zcr:"プレゼントキャッチ 村でいちばん",crown:"歴代1位の人は、村のオーナメントに金の王冠がつきます",hub:"プレゼントキャッチ",title:"プレゼントキャッチ",sub:"自分のキャラを左右に動かして、落ちてくるものをキャッチ",start:"スタート",again:"もう一回",left:n=>`今日はあと ${n} 回`,none:"今日の 15 回はおしまい。また明日",board:"ランキング",boardSub:"みんなの最高スコア",you:"あなた",yourBest:n=>`ベスト ${n}`,rankOf:n=>`${n} 位`,newBest:"ベスト更新",gift:"プレゼント",flake:"雪",coal:"石炭",gold:"金のプレゼント",magnet:"引き寄せ",sec:n=>`${n} 秒`,back:"戻る",demo:"テスト用の入場ではランキングに載りません",test:"テスト版：仮のランキングと、この端末で遊んだスコア",empty:"まだ誰もいません。一番乗りしよう",reset:"今日の回数をリセット（テスト用）",hint:"押したまま左右に",rule1:"連続キャッチ",rule2:"目標スコアごとに +8 秒、どんどん速く。取り逃すとコンボが切れる",chase:(d,n)=>`あと ${d} 点で ${n} 位を抜ける`,top:"あなたが 1 位",lvl:n=>`レベル ${n}`,maxc:n=>`最高コンボ ${n}`}
@@ -3096,7 +3148,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18u";
+const BUILD="2026-12-18v";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
