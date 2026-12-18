@@ -3195,7 +3195,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-19a";
+const BUILD="2026-12-19b";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
@@ -3374,7 +3374,7 @@ function gBoardHTML(){
   if(!B.length) return `<div class="gbe">${L.empty}</div>`;
   const row=(r,k)=>{ const p=r.p, mine=r.id===me.id, hid=!mine&&isMy(p);
     return `<div class="gbr${mine?" me":""}${k<3?" t"+(k+1):""}"><span class="gbk">${k+1}</span><span class="gbb">${baubleSVG(p,mine?{self:true,mine:true}:{})}</span><span class="gbn">${esc(hid?T().mystery:p.tag)}${mine?`<em>${L.you}</em>`:""}</span><span class="gbs">${r.s}</span></div>`; };
-  return B.slice(0,10).map(row).join("")+(i>=10?`<div class="gbgap">· · ·</div>`+row(B[i],i):"");
+  return B.slice(0,15).map(row).join("")+(i>=15?`<div class="gbgap">· · ·</div>`+row(B[i],i):"");
 }
 const gRankLine=()=>{ const L=GT(), b=gMyBest(), i=GBOARD.findIndex(r=>r.id===me.id); if(isDemo()) return GAME_BOARD?L.demo:""; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
 /* who this score would pass next: the lowest board score above it, not counting yourself */
