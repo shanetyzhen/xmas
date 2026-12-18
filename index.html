@@ -1332,8 +1332,8 @@ let NET_WAIT="", NET_SYNCED=false;
 const netUrl=id=>location.origin+location.pathname+"#n"+id+netKey(id);
 let me=PEOPLE[0], meIn=false; const GUIDE_MEM={};
 const isMy=p=>p.state==="pending"||!!p.hide;
-/* one badge only, the latest stage: card mailed, then lit up, then card received (state "got", friends only, set from the list sheet). Netizens only ever show lit up */
-const stageBadge=d=>{ const friend=!d.web&&!d.net&&!d.guest&&!d.tester, t=friend&&d.state==="got"?T().gotBadge:d.lit?T().litBadge:friend&&d.state==="sent"?T().mailBadge:""; return t?`<div class="zgot">${t}</div>`:""; };
+/* one badge only, whatever happened last: card mailed or lit up, and card received (state "got") is final. "late":1 marks a friend who signed in before the card was mailed, so mailed is the newer news. Netizens only ever show lit up */
+const stageBadge=d=>{ const friend=!d.web&&!d.net&&!d.guest&&!d.tester, t=friend&&d.state==="got"?T().gotBadge:friend&&d.state==="sent"&&d.late?T().mailBadge:d.lit?T().litBadge:friend&&d.state==="sent"?T().mailBadge:""; return t?`<div class="zgot">${t}</div>`:""; };
 const petOf=(p)=>pet(p.pet==="self"?"mirror":p.pet,p.acc,{mascot:(L[p.lang]||L.zh).mascot,fig:{hair:p.hair,iris:p.iris,mo:p.mo,gl:p.gl||"none"}});
 
 /* ===== views ===== */
@@ -3087,7 +3087,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18p";
+const BUILD="2026-12-18q";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
