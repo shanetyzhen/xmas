@@ -27,6 +27,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}.view.on{opacity:1;pointer-events:auto}
 /* 12/18: pages not on screen stop painting after their fade-out, so their looping animations no longer cost anything */
 .view:not(.on){visibility:hidden;transition:opacity .5s,visibility 0s linear .5s}
+/* battery: pages in the background hold still, and everything rests after 20 s without a touch (body.rest) */
+.view:not(.on),.view:not(.on) *,.view:not(.on) *::before,.view:not(.on) *::after,body.rest *,body.rest *::before,body.rest *::after{animation-play-state:paused!important}
 .view:not(.on),.view:not(.on) *{pointer-events:none!important}
 .head{position:absolute;top:6%;left:0;right:0;text-align:center;z-index:5}
 .cap{font-family:var(--disp);font-weight:400;font-size:10px;letter-spacing:.36em;color:#7E7F88}
@@ -100,6 +102,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* home */
 .stage{position:absolute;left:2%;right:2%;top:22.5%;perspective:900px;--rx:0deg;--ry:0deg}
 .room{position:relative;width:100%;aspect-ratio:700/760;will-change:transform;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.3,1);animation:floaty 6s ease-in-out infinite}
+@property --rx{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --ry{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes floaty{50%{translate:0 -7px}}
 .room .iso{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .room .bi{position:absolute;inset:0}
@@ -302,7 +306,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gsnow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .gsnow svg{position:absolute;width:var(--s);height:var(--s);transform:rotate(var(--r));opacity:.55;animation:gtw 5s ease-in-out infinite;animation-delay:var(--l)}
 .gsnow svg path{stroke:#E3B86A}
-@keyframes gtw{0%,100%{opacity:.35}50%{opacity:.9;filter:drop-shadow(0 0 4px rgba(227,184,106,.9))}}
+@keyframes gtw{0%,100%{opacity:.35}50%{opacity:.9}}
 .night .gsnow svg path{stroke:#F3DDB0}
 @media (prefers-reduced-motion:reduce){.gsnow svg{animation:none;opacity:.5}}
 
@@ -1210,8 +1214,9 @@ const T = () => L[curLang()] || L.zh;
 const WEATHER = L.zh.weather, PETS = L.zh.pets, WISH = L.zh.wishName;
 /* ===== sound, all synthesized ===== */
 let AC=null, muted=false;
-document.addEventListener("visibilitychange",()=>{ try{ if(!document.hidden&&AC&&AC.state!=="running") AC.resume().catch(()=>{}); }catch(e){} });
-function ac(){ if(muted) return null; try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=="running") AC.resume().catch(()=>{}); }catch(e){ return null; } return AC; }
+let acAt=0; setInterval(()=>{ try{ if(AC&&AC.state==="running"&&Date.now()-acAt>12000) AC.suspend().catch(()=>{}); }catch(e){} },4000);
+document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden&&AC&&AC.state==="running") AC.suspend().catch(()=>{}); }catch(e){} });
+function ac(){ if(muted) return null; acAt=Date.now(); try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state!=="running") AC.resume().catch(()=>{}); }catch(e){ return null; } return AC; }
 function tone(f,at,dur,type="sine",vol=.15){ const a=ac(); if(!a) return; const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+at;
   o.type=type; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05); }
@@ -1433,11 +1438,18 @@ function renderHome(build){
   tickText();  decorateRoom();
 }
 /* tilt: mouse, finger drag, or tilting the phone; idles with a slow sway */
+/* battery: rest after 20 s without a touch; any touch wakes it. Never rests during the game, a gift opening or fireworks */
+let REST=false, restAt=Date.now();
+function wake(){ restAt=Date.now(); if(REST){ REST=false; document.body.classList.remove("rest"); document.querySelectorAll("svg").forEach(v=>{ if(v.querySelector("animate,animateTransform")) try{ v.unpauseAnimations(); }catch(e){} }); } }
+["pointerdown","pointermove","touchstart","touchmove","click","keydown","wheel"].forEach(k=>window.addEventListener(k,wake,{passive:true,capture:true}));
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) wake(); });
+setInterval(()=>{ if(document.hidden) return; const busy=GAMING||fwOn||document.querySelector("#gfx.on,.magic,#tut"); if(busy){ wake(); return; }
+  if(!REST&&Date.now()-restAt>20000){ REST=true; document.body.classList.add("rest"); document.querySelectorAll("svg").forEach(v=>{ if(v.querySelector("animate,animateTransform")) try{ v.pauseAnimations(); }catch(e){} }); } },2000);
 const TILT={x:0,y:0,src:"idle",t:0};
 (function(){ const h=$("#home"); let raf=0;
-  let fr=0; const loop=(ts)=>{ if(!h.classList.contains("on")||document.hidden){ raf=0; setTimeout(()=>{ raf=requestAnimationFrame(loop); },400); return; } if((fr++)&1){ raf=requestAnimationFrame(loop); return; } let x=TILT.x, y=TILT.y;
+  let fr=0, lx="", ly=""; const loop=(ts)=>{ if(!h.classList.contains("on")||document.hidden||REST){ raf=0; setTimeout(()=>{ raf=requestAnimationFrame(loop); },400); return; } if((fr++)%(TILT.src==="idle"?3:2)){ raf=requestAnimationFrame(loop); return; } let x=TILT.x, y=TILT.y;
     if(TILT.src==="idle"||performance.now()-TILT.t>2500){ TILT.src="idle"; x=Math.sin(ts/2600)*.35; y=Math.sin(ts/3400)*.18; }
-    const st=h.querySelector(".stage"); if(st&&h.classList.contains("on")){ st.style.setProperty("--ry",(x*9).toFixed(2)+"deg"); st.style.setProperty("--rx",(-y*6).toFixed(2)+"deg"); }
+    const st=h.querySelector(".room"), ny=(x*9).toFixed(1)+"deg", nx=(-y*6).toFixed(1)+"deg"; if(st&&(nx!==lx||ny!==ly||!st.style.getPropertyValue("--ry"))){ lx=nx; ly=ny; st.style.setProperty("--ry",ny); st.style.setProperty("--rx",nx); }
     raf=requestAnimationFrame(loop); };
   raf=requestAnimationFrame(loop);
   const fromPoint=(cx,cy)=>{ const r=h.getBoundingClientRect(); TILT.x=Math.max(-1,Math.min(1,((cx-r.left)/r.width-.5)*2)); TILT.y=Math.max(-1,Math.min(1,((cy-r.top)/r.height-.5)*2)); TILT.src="touch"; TILT.t=performance.now(); };
@@ -1456,7 +1468,7 @@ function bigCount(){ const left=NY-now(), big=$("#big");
   else if(big.dataset.n){ big.dataset.n=""; big.className=""; } }
 function progText(){ const A=PEOPLE, litN=A.filter(p=>p.lit).length, ny=now()>=NY; return litN===A.length?(ny?T().progAllNY:T().progAll):T().prog(litN,A.length); }
 function progUpd(){ const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE, litN=L_.filter(p=>p.lit).length, allLit=litN===L_.length, ny=now()>=NY; const t=progText(); const pb=document.querySelector(".prog .pb i"); if(pb) pb.style.width=(litN/L_.length*100).toFixed(1)+"%"; if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
-function tickText(){ if(GAMING) return; bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>el.innerHTML=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027")); }
+function tickText(){ if(GAMING||document.hidden) return; bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>{ const v=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027"); if(el._v!==v){ el._v=v; el.innerHTML=v; } }); }
 
 /* intro: own bauble, power on, burst */
 /* code accepted: digits gather into one light, it blooms, the bauble drifts down out of it */
@@ -2108,10 +2120,10 @@ function snowGlobe(cv){
   const d=Math.min(2,window.devicePixelRatio||1), W=220, H=220; cv.width=W*d; cv.height=H*d; const c=cv.getContext("2d"); c.setTransform(d,0,0,d,0,0);
   const P=[...Array(90)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,vx:0,vy:.15+Math.random()*.35,g:Math.random()<.18,ph:Math.random()*6}));
   let raf=0, t0=performance.now(), boost=0, api={onShake:null};
-  const vw=cv.closest(".view"); const loop=(t)=>{ if((vw&&!vw.classList.contains("on"))||document.hidden){ t0=t; raf=0; api._w=setTimeout(()=>{ raf=requestAnimationFrame(loop); },500); return; } const dt=Math.min(40,t-t0)/16.7; t0=t; c.clearRect(0,0,W,H); boost*=.992;
+  const vw=cv.closest(".view"); const loop=(t)=>{ if((vw&&!vw.classList.contains("on"))||document.hidden||REST){ t0=t; raf=0; api._w=setTimeout(()=>{ raf=requestAnimationFrame(loop); },500); return; } if(t-t0<30){ raf=requestAnimationFrame(loop); return; } const dt=Math.min(60,t-t0)/16.7; t0=t; c.clearRect(0,0,W,H); boost*=Math.pow(.992,dt);
     for(const p of P){ const dx=p.x-W/2, dy=p.y-H/2;
-      if(boost>.05){ p.vx+=(-dy*.0025-dx*.0006)*boost; p.vy+=(dx*.0025-dy*.0006)*boost-.02*boost; }
-      p.vx*=.96; p.vy=p.vy*.96+(.2+p.r*.06)*.04; p.x+=(p.vx+Math.sin(t/900+p.ph)*.12)*dt; p.y+=p.vy*dt;
+      if(boost>.05){ p.vx+=(-dy*.0025-dx*.0006)*boost*dt; p.vy+=((dx*.0025-dy*.0006)*boost-.02*boost)*dt; }
+      { const k=Math.pow(.96,dt); p.vx*=k; p.vy=p.vy*k+(.2+p.r*.06)*(1-k); } p.x+=(p.vx+Math.sin(t/900+p.ph)*.12)*dt; p.y+=p.vy*dt;
       if(p.y>H-8){ p.y=H-8-Math.random()*3; p.vy=0; if(Math.random()<.004){ p.y=-4; p.x=Math.random()*W; p.vy=.2; } }
       if(p.x<0) p.x+=W; if(p.x>W) p.x-=W; if(p.y<-6) p.y=H-8;
       const tw=p.g?(.55+.45*Math.sin(t/300+p.ph)):1; c.beginPath(); c.arc(p.x,p.y,p.r,0,7);
@@ -2550,7 +2562,7 @@ function logEv(id,ev){ if(!LIVE||!id||id===SELF_ID||isDemo()) return;
   try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
 async function syncLive(){ if(!LIVE) return;
   try{ const rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); const ids=new Set(rows.map(r=>(r[0]||"").trim()));
-    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); earlySettle(); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); GD.tut=new Set(rows.map(r=>(r[27]||"").trim()).filter(Boolean)); GD.tutOK=true; if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
+    try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); earlySettle(); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); liveOpens(); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); GD.tut=new Set(rows.map(r=>(r[27]||"").trim()).filter(Boolean)); GD.tutOK=true; if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){}
     let ch=false; /* 12/18: someone who signs in before their card is mailed shows right away ("early": revealed and lit, without the mailed badge) */ PEOPLE.forEach(p=>{ if(!ids.has(p.id)) return; if(p.state==="pending"){ p.state="early"; ch=true; } if(!p.lit){ p.lit=true; ch=true; } });
     try{ const seen=new Set(); rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; if(netUpsert(id,d,(r[17]||"").trim(),!!(r[18]||"").trim())) ch=true; }); NET_SYNCED=true;
       { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
@@ -2613,6 +2625,18 @@ function earlyAdd(g){ try{ if(!LIVE||!g||!/^[0-9a-f]{12}$/.test(g.to)||!GK.inclu
 function earlySettle(){ if(!EARLY.length) return; const used=new Set(); const keep=EARLY.filter(e=>{ const et=gDate(e.t).getTime(), hit=GD.gifts.find(g=>!used.has(g)&&g.to===e.to&&g.type===e.type&&(g.from||"")===e.from&&Math.abs(gDate(g.t).getTime()-et)<=12e4);
     if(hit){ used.add(hit); const ek=gKey(e), hk=gKey(hit); if(ek!==hk){ const lk="xv26-gopen-"+e.to, o=LS.get(lk,[]); if(o.includes(ek)&&!o.includes(hk)){ o.push(hk); LS.set(lk,o); } } return false; } return Date.now()-et<2*36e5; });
   if(keep.length!==EARLY.length){ EARLY=keep; LS.set("xv26-early",EARLY); } }
+/* 12/18: live list from Apps Script (last 30 minutes of gifts, openings, sign-ins and game scores). The published sheet stays the record; this only fills its delay */
+const LIVE_URL="https://script.google.com/macros/s/AKfycbwv7NbJX2AZaCFFgtkkxiCiY29IWvFo8dlF2txmtA1pX3CdiIaJMa2LUVBB9XagEt3OKw/exec";
+let LOPENS=[], LSCORE={}, liveBusy=false, liveAt=0;
+function liveOpens(){ const used=new Set(); const add=LOPENS.filter(e=>{ const h=GD.opens.find(o=>!o.live&&!used.has(o)&&o.id===e.id&&o.type===e.type&&Math.abs(o.t-e.t)<=12e4); if(h){ used.add(h); return false; } return true; }); GD.opens=GD.opens.filter(o=>!o.live).concat(add); }
+async function liveFeed(){ if(!LIVE||liveBusy||document.hidden) return; liveBusy=true; liveAt=Date.now();
+  try{ const L=((await (await fetch(LIVE_URL,{credentials:"omit"})).json())||{}).e||[]; const sig=()=>EARLY.map(gKey).join()+"#"+GD.opens.length+"#"+JSON.stringify(LSCORE), s0=sig(), top0=GBOARD[0]&&GBOARD[0].id; let vil=false;
+    L.forEach(e=>{ if(e.k==="g") earlyAdd(e); else if(e.k==="in"){ const p=PEOPLE.find(p=>p.id===e.id); if(p){ if(p.state==="pending"){ p.state="early"; vil=true; } if(!p.lit){ p.lit=true; vil=true; } } } else if(e.k==="s"&&e.s>(LSCORE[e.id]||0)) LSCORE[e.id]=e.s; });
+    LOPENS=L.filter(e=>e.k==="o").map(e=>({id:e.id,type:e.type,t:gDate(e.t).getTime(),live:true})); earlySettle(); liveOpens();
+    if(vil){ villageBuilt=false; if($("#village.on")){ buildVillage(); requestAnimationFrame(fixTops); } }
+    if(sig()!==s0){ earlyShow(); if($("#village.on")) decorateVillage();
+      const gb=document.querySelector("#game.on .gbl"); if(gb){ await gLoadBoard(); if(gb.isConnected){ gb.innerHTML=gBoardHTML(); const gm=document.querySelector("#game .gmy"); if(gm) gm.textContent=gRankLine(); } } else if($("#village.on")) gCrownVillage(); }
+  }catch(e){} liveBusy=false; }
 function earlyShow(){ try{ bellRefresh(); if($("#home.on")&&!$("#gfx.on")) decorateRoom(); }catch(e){} }
 async function earlyPull(){ if(!LIVE) return; let n=0; try{ const u=new URL(location.href), q=u.searchParams.get("g"); if(q){ const a=q.split("|"); if(earlyAdd({to:a[0],t:a[1],type:a[2],from:a[3]})) n++; u.searchParams.delete("g"); history.replaceState(null,"",u.pathname+u.search+u.hash); } }catch(e){}
   try{ if(window.caches){ const c=await caches.open("xv-gifts"); for(const r of await c.keys()){ const g=await (await c.match(r)).json(); if(earlyAdd(g)) n++; await c.delete(r); } } }catch(e){} if(n) earlyShow(); }
@@ -2881,9 +2905,10 @@ function decorateVillage(){ if(!GIFT_ON) return; document.querySelectorAll("#vil
   if(s){ const v=document.createElement("div"); v.className="gx-vo"; v.innerHTML=`<svg viewBox="0 0 120 140" width="100%" style="overflow:visible;display:block">${s}</svg>`; o.appendChild(v); }
   const lv=flowerLv(d.id), nm=o.querySelector(".nm"); if(nm&&lv&&!nm.querySelector(".ftag")){ nm.classList.add("gx-fl"); nm.innerHTML=GA.ftag(d.tag,lv,10); } }); }
 
-earlyPull(); syncLive(); setInterval(()=>{ if(!document.hidden) syncLive(); },60000);
+earlyPull(); syncLive(); setInterval(()=>{ if(!document.hidden&&!GAMING) syncLive(); },180000);
+liveFeed(); setInterval(()=>{ if(!document.hidden&&!GAMING&&Date.now()-liveAt>(REST?115e3:19e3)) liveFeed(); },5000); /* every 20 s while in use, every 2 min while resting */
 /* back from the background: look for new gifts right away instead of waiting for the next round */
-{ let last=Date.now(); document.addEventListener("visibilitychange",()=>{ if(document.hidden) return; earlyPull(); if(Date.now()-last>15e3){ last=Date.now(); syncLive(); } }); }
+{ let last=Date.now(); document.addEventListener("visibilitychange",()=>{ if(document.hidden) return; earlyPull(); liveFeed(); if(Date.now()-last>15e3){ last=Date.now(); syncLive(); } }); }
 try{ navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{ if(e.data&&e.data.xvGift&&earlyAdd(e.data.xvGift)) earlyShow(); }); navigator.serviceWorker&&navigator.serviceWorker.startMessages&&navigator.serviceWorker.startMessages(); }catch(e){}
 window.addEventListener("hashchange",start);
 setInterval(tick,20000); setInterval(tickText,250); window.addEventListener("resize",()=>{ if(fwRAF) sizeFW(); });
@@ -3042,9 +3067,16 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18j";
+const BUILD="2026-12-18k";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
-(function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
+/* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
+(function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
+  const free=()=>{ const a=document.activeElement, typing=[...document.querySelectorAll("textarea,input:not([type=hidden])")].some(e=>e.offsetParent&&(e===a||e.value)); return !G&&!GAMING&&!typing&&!document.querySelector("#gfx.on,.magic,#tut,#maker.on,#giftov.on"); };
+  const go=()=>{ if(fresh&&!document.hidden&&free()) location.reload(); };
+  const chk=async()=>{ if(busy||fresh||G||document.hidden) return; busy=true;
+    try{ const h=await fetch(location.pathname,{method:"HEAD",cache:"no-store"}), tag=h.headers.get("etag")||h.headers.get("last-modified")||""; if(!tag||tag!==tag0){ const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text(), m=t.match(/const BUILD="([^"]+)"/); tag0=tag; if(m&&m[1]!==BUILD) fresh=true; } }catch(e){} busy=false; };
+  let hid=0; document.addEventListener("visibilitychange",async()=>{ if(document.hidden){ hid=Date.now(); return; } const away=Date.now()-hid; await chk(); if(away>60e3) go(); });
+  setInterval(()=>{ if(REST) go(); },5000); setInterval(chk,180000); setTimeout(async()=>{ await chk(); if($("#entry.on")||$("#intro.on")) go(); },4000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
 const gBests=()=>LS.get("xv26-game-best2",{})||{};
 const gMyBest=()=>+(gBests()[me.id]||0);
@@ -3198,7 +3230,7 @@ async function gLoadBoard(){
   let rows=[]; gResend();
   if(LIVE&&GAME_CSV){ try{ rows=csvRows(await (await fetch(GAME_CSV+"&t="+Date.now())).text()).slice(1).map(r=>({id:(r[GAME_COL]||"").trim(),s:Math.round(+r[GAME_COL+1]||0)})).filter(r=>r.s<=GAME_CAP); }catch(e){} }
   else if(!LIVE){ rows=PEOPLE.map(p=>{ const h=hashStr(p.id+"|game"); return (p.state!=="pending"&&h%10<6)?{id:p.id,s:120+(h>>>4)%60*25}:null; }).filter(Boolean); }
-  const m=new Map(); rows.forEach(r=>{ if(/^[0-9a-f]{12}$/.test(r.id)&&r.s>(m.get(r.id)||0)) m.set(r.id,r.s); });
+  const m=new Map(); rows.forEach(r=>{ if(/^[0-9a-f]{12}$/.test(r.id)&&r.s>(m.get(r.id)||0)) m.set(r.id,r.s); }); if(LIVE) Object.keys(LSCORE).forEach(id=>{ if(LSCORE[id]>(m.get(id)||0)) m.set(id,LSCORE[id]); });
   const loc=gBests(); Object.keys(loc).forEach(id=>{ if(!LIVE||id===me.id){ const s=+loc[id]||0; if(s>(m.get(id)||0)) m.set(id,s); } });
   GBOARD=[...m].map(([id,s])=>({id,s,p:PEOPLE.find(x=>x.id===id)})).filter(r=>r.p&&!r.p.guest&&!r.p.tester&&r.s>0).sort((a,b)=>b.s-a.s||(a.id<b.id?-1:1));
 }
