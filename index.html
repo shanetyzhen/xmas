@@ -1786,7 +1786,12 @@ const SQZ={msg:1,same:1}; let curW="";
 function fitWorld(id){ id=id||curW; const r=app.getBoundingClientRect(); app.style.setProperty("--wk", Math.min(r.width/390, r.height/844).toFixed(4));
   const st=id&&document.querySelector("#"+id+" .wsc"); if(!st) return; const hs=SQZ[id]?Math.max(744,Math.min(844,r.height*390/r.width)):844;
   st.style.setProperty("--wh",hs.toFixed(0)+"px"); st.style.setProperty("--wk",Math.min(r.width/390, r.height/hs).toFixed(4)); squeeze(id); }
-window.addEventListener("resize",()=>fitWorld());
+/* iPhone home screen app: fixed layouts can stop one status bar short of the bottom; stretch to the real screen bottom */
+function fillScreen(){ try{ if(navigator.standalone!==true) return; const port=innerHeight>=innerWidth, H=port?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);
+  if(H>innerHeight+8){ app.style.bottom="auto"; app.style.height=`calc(${H}px - env(safe-area-inset-top, 0px))`; } else { app.style.bottom=""; app.style.height=""; } }catch(e){} }
+fillScreen();
+window.addEventListener("resize",()=>{ fillScreen(); fitWorld(); });
+window.addEventListener("orientationchange",()=>setTimeout(()=>{ fillScreen(); fitWorld(); },300));
 const wv = (inner) => `<div class="wsc">${inner}</div>`;
 const backBtn = (extra="") => `<div class="wacts"><button class="toWorld">${WS.world}</button>${extra}</div>`;
 function wireBack(root){ root.querySelectorAll(".toWorld").forEach(b=>b.addEventListener("click",()=>openWorld())); }
@@ -3197,7 +3202,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-19e";
+const BUILD="2026-12-19f";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
