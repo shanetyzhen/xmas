@@ -1485,7 +1485,7 @@ function renderEntry(){ meIn=false; try{ bellRefresh(); const bp=$("#bellp"); if
   const inp=$("#entry input"), bx=[...document.querySelectorAll("#entry .eboxes i")], err=$("#entry .eerr");
   const draw=()=>{ const v=inp.value.replace(/[^0-9]/g,"").slice(0,N); inp.value=v; bx.forEach((b,i)=>{ b.textContent=v[i]||""; b.classList.toggle("cur",i===Math.min(v.length,N-1)); }); err.textContent=""; };
   const go=async()=>{ const v=inp.value; if(v.length<N){ err.textContent=W.codeShort; return; }
-    const pid=await sha12(v); if(findCode(pid)){ inp.blur(); inp.disabled=true; magicEnter(v,bx); }
+    const pid=await codeId(v); if(findCode(pid)){ inp.blur(); inp.disabled=true; magicEnter(v,bx); }
     else { sLock(); const e=$("#entry .eboxes"); e.classList.remove("bad"); void e.offsetWidth; e.classList.add("bad"); err.textContent=W.codeBad; } };
   inp.addEventListener("input",draw); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
   $("#entry .ego").addEventListener("click",go); $("#entry .emkb").addEventListener("click",()=>{ sBlip(); openMaker(); });
@@ -2414,6 +2414,9 @@ function openPeople(){
 }
 
 async function sha12(t){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,12); }
+/* 12/18: the test code is locked for everyone. It opens only on a device that has a pass: one that entered the unlock code, or was already signed in as the tester */
+const TPASS_ID="48adfc1e5515", tPass=()=>{ if(!LIVE) return true; try{ return localStorage.getItem("xv26-tkey")==="1"; }catch(e){ return false; } }, tPassOn=()=>{ try{ localStorage.setItem("xv26-tkey","1"); }catch(e){} };
+async function codeId(c,stored){ const id=await sha12(c); if(id===TPASS_ID){ tPassOn(); return TESTER_P.id; } if(id===TESTER_P.id&&!tPass()){ if(stored){ tPassOn(); return id; } return ""; } return id; }
 async function decCap(e,code){ const raw=Uint8Array.from(atob(e),c=>c.charCodeAt(0)), kb=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("xv26cap:"+code));
   const k=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]); const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12)); return new TextDecoder().decode(pt); }
 async function start(){
@@ -2427,7 +2430,7 @@ async function start(){
   h=h.replace(/[^0-9]/g,"");
   let fromStore=false;
   if(!h){ try{ h=localStorage.getItem("xv26-code")||""; fromStore=!!h; }catch(e){} }
-  let pid=""; if(h){ try{ pid=await sha12(h); }catch(e){} }
+  let pid=""; if(h){ try{ pid=await codeId(h,fromStore); if(!pid&&!fromStore){ h=localStorage.getItem("xv26-code")||""; fromStore=!!h; if(location.hash) history.replaceState(null,"",location.pathname+location.search); if(h) pid=await codeId(h,true); } }catch(e){} }
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
   try{ const old=localStorage.getItem("xv26-code")||""; if(!((found.guest||found.tester)&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
@@ -3024,7 +3027,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18f";
+const BUILD="2026-12-18g";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false; const chk=()=>{ if(busy||G||document.hidden) return; busy=true; fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD="([^"]+)"/); if(m&&m[1]!==BUILD&&!G) location.reload(); }).catch(()=>{}).finally(()=>{ busy=false; }); }; document.addEventListener("visibilitychange",()=>{ if(!document.hidden) setTimeout(chk,800); }); setInterval(chk,180000); setTimeout(chk,5000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; const L=GT(), left=gLeft(); document.querySelectorAll("#game .gleft").forEach(e=>{ e.textContent=left?L.left(left):L.none; }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!left; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
