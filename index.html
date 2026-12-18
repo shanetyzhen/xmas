@@ -329,7 +329,7 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .wcap{font-family:var(--disp);font-size:10px;letter-spacing:.42em;color:#A0844F}.night .wcap{color:var(--gl)}
 .wttl{font-size:24px;font-weight:400;letter-spacing:.14em;margin-top:6px}
 .wbig{font-family:var(--disp);font-weight:500;font-size:30px;margin-top:4px}
-.wsub{font-size:12px;color:#8E8F98;margin-top:6px;letter-spacing:.06em}.night .wsub{color:#A3A3AB}
+.wsub{text-wrap:balance;font-size:12px;color:#8E8F98;margin-top:6px;letter-spacing:.06em}.night .wsub{color:#A3A3AB}
 .wcds{top:126px!important}
 .whall{position:absolute;inset:0;pointer-events:none}.whall i{position:absolute;top:0;height:352px;width:22px;background:rgba(255,255,255,.04);border-left:1px solid rgba(243,221,176,.15)}
 .whall i::after{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:var(--gl);box-shadow:0 0 10px var(--gl2);animation:br 4s ease-in-out infinite}
@@ -2057,7 +2057,7 @@ function openMsg(keep){
 /* ---------- capsule ---------- */
 function openCapsule(){
   const open=now()>=CAP_OPEN, days=Math.max(0,Math.ceil((CAP_OPEN-now())/86400000)), n=isNight();
-  $("#capsule").innerHTML=wv(`${wHead("TIME CAPSULE",WS.capsule,isGuest()?DEMO_TX.capG:isTester()?DEMO_TX.capT:open?WS.capTitle:`<span style="display:block;padding:0 34px;line-height:1.6">${WS.capWhat}</span>`)}
+  $("#capsule").innerHTML=wv(`${wHead("TIME CAPSULE",WS.capsule,isGuest()?DEMO_TX.capG:isTester()?DEMO_TX.capT:open?WS.capTitle:`<span style="display:block;padding:0 34px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance">${WS.capWhat}</span>`)}
     <div class="wcapglow"></div><div class="wcapobj${open?" open":""}">${W_CAP(190,open)}</div><div style="position:absolute;left:50%;top:328px;translate:-50% 0">${pedSVG(230,n)}</div>
     ${open?`<div class="capcol"><div class="wglass wletter" style="position:relative;left:auto;right:auto"><div class="wcap">${WS.capOpened}</div><div class="wmsgt">${esc(me.cap||WS.capEmpty)}</div>
       <div class="wrow"><span>${WS.capWeather}</span><b>${T().weather[me.weather]||""}</b></div><div class="wrow"><span>${WS.capWish}</span><b>${T().wishName[me.wish]||""}</b></div></div>
@@ -3096,7 +3096,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18s";
+const BUILD="2026-12-18t";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
