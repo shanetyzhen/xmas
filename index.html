@@ -3005,11 +3005,29 @@ const GPTS={gift:10,flake:5,pet:30,gold:50};
 const G_COAL_SEC=4, G_GOLD_SEC=3, G_LV_SEC=8, G_MAG_SEC=3, G_X2=10, G_X3=25;
 const gThr=lv=>{ let s=0; for(let i=1;i<=lv;i++) s+=120+i*80; return s; }; /* score needed to reach level lv+1: 200, 480, 840, 1280 ... */
 const gMult=c=>c>=G_X3?3:c>=G_X2?2:1;
+/* combo you can feel: each catch in a row plays the next note up a five-note scale, the number and its ring grow toward the next multiplier */
+const G_SCALE=[0,2,4,7,9,12,14,16,19,21,24], gNote=c=>523.25*Math.pow(2,G_SCALE[c<=11?c-1:6+(c-12)%5]/12);
+function gEdge(g){ if(g.edge) return g.edge; const e=document.createElement("canvas"); e.width=GF_W/2; e.height=GF_H/2; const x=e.getContext("2d"); const bar=(x0,y0,x1,y1)=>{ const l=x.createLinearGradient(x0,y0,x1,y1); l.addColorStop(0,"rgba(240,200,98,.55)"); l.addColorStop(1,"rgba(240,200,98,0)"); x.fillStyle=l; x.fillRect(0,0,e.width,e.height); };
+  bar(0,0,26,0); bar(e.width,0,e.width-26,0); bar(0,e.height,0,e.height-34); return g.edge=e; }
+function gBreak(g){ if(g.combo>=5) gFx(g,{type:"brk",s:String(g.combo),life:.7}); g.combo=0; }
+function gCombo(g,c,dark){ const n=g.combo; if(n<2) return; const W=GF_W,H=GF_H,m=gMult(n),p=Math.max(0,g.cbT)/.22,next=m===1?G_X2:m===2?G_X3:0,from=m===1?0:G_X2,k=next?(n-from)/(next-from):1,top=H+2-GP_H;
+  const col=m===3?(dark?"#FFE9B0":"#8A6420"):m===2?(dark?"#F0C862":"#946E28"):(dark?"#D9D6DE":"#7A7B84"), a0=n<4?.6:1;
+  /* the ground line fills toward the next multiplier */
+  const y0=H-12, ex=20+(W-40)*k, line=(x1,w,s)=>{ c.lineWidth=w; c.strokeStyle=s; c.beginPath(); c.moveTo(20,y0); c.lineTo(x1,y0); c.stroke(); }, lw=m===3?6:5;
+  c.lineCap="round"; c.globalAlpha=a0; line(W-20,lw,dark?"rgba(243,221,176,.2)":"rgba(160,132,79,.22)"); line(ex,lw,m>1?"#E3B86A":col);
+  if(m>1){ c.globalAlpha=.3+p*.35; line(ex,14+p*6,"#E3B86A"); } c.lineCap="butt";
+  if(next){ c.globalAlpha=.5+p*.5; c.fillStyle=dark?"#FFF3D6":"#B8862E"; c.beginPath(); c.arc(ex,y0,4+p*3,0,7); c.fill(); }
+  /* the count runs beside the figure, on the side with room */
+  if(g.side==null) g.side=1; if(g.px>W-118) g.side=-1; else if(g.px<118) g.side=1; g.sx=g.sx==null?g.px+g.side*84:g.sx+(g.px+g.side*84-g.sx)*.25; const x=Math.max(38,Math.min(W-38,g.sx)), y=top+38;
+  if(m>1&&g.spr&&g.spr.aura){ const R=m===3?58:46; c.globalAlpha=(m===3?.8:.45)*(dark?1:.5); c.drawImage(g.spr.aura,x-R,y-12-R,R*2,R*2); }
+  c.globalAlpha=a0; c.textAlign="center"; c.save(); c.translate(x,y); c.scale(1+p*.4,1+p*.4); c.fillStyle=col; c.font=`500 ${n>99?32:40}px ${g.font}`; c.fillText(n,0,0); c.restore(); c.fillStyle=col; c.font=`500 9px ${g.font}`; c.fillText("C O M B O",x,y+14);
+  if(m>1){ const a=x-17,b=y+23; c.fillStyle="#E3B86A"; c.beginPath(); c.moveTo(a+10,b); c.arcTo(a+34,b,a+34,b+20,10); c.arcTo(a+34,b+20,a,b+20,10); c.arcTo(a,b+20,a,b,10); c.arcTo(a,b,a+34,b,10); c.fill(); c.fillStyle="#24262D"; c.font=`600 14px ${g.font}`; c.fillText("x"+m,x,y+38); }
+  if(next&&(m>1||next-n<=5)){ c.fillStyle=col; c.font=`500 11px ${g.font}`; c.fillText(`x${m+1} · ${next-n}`,x,y+(m>1?59:32)); } c.globalAlpha=1; }
 const GTR={
- zh:{zcr:"接禮物全村最高分",crown:"歷史最高分的第一名，村裡的球會戴上金冠",hub:"接禮物",title:"接禮物",sub:"拖著你的小人左右跑，接住掉下來的東西",start:"開始",again:"再玩一次",left:n=>`今天還可以玩 ${n} 次`,none:"今天的 15 次玩完了，明天再來",board:"排行榜",boardSub:"每個人的歷史最高分",you:"你",yourBest:n=>`你的最佳 ${n} 分`,rankOf:n=>`第 ${n} 名`,newBest:"新紀錄",gift:"禮物",flake:"雪花",coal:"煤炭",gold:"金禮物",magnet:"吸過來",sec:n=>`${n} 秒`,back:"返回",demo:"測試身分的分數不會上榜",test:"測試版：排行榜是假資料，加上這台裝置玩過的分數",empty:"還沒有人上榜，你來當第一個",reset:"重置今天次數（測試用）",hint:"手指按住，左右拖",rule1:"連續接住",rule2:"分數到門檻就加 8 秒，越來越快；漏接禮物會斷連擊",chase:(d,n)=>`再 ${d} 分就超過第 ${n} 名`,top:"你是第 1 名",lvl:n=>`第 ${n} 級`},
- en:{zcr:"Top score in the village",crown:"The all-time No.1 wears a gold crown on their bauble in the village",hub:"Catch the Gifts",title:"Catch the Gifts",sub:"Drag your figure left and right to catch what falls",start:"Start",again:"Play again",left:n=>`${n} ${n===1?"play":"plays"} left today`,none:"That's all 15 plays for today. Come back tomorrow",board:"Leaderboard",boardSub:"Everyone's best score so far",you:"You",yourBest:n=>`Your best: ${n}`,rankOf:n=>`Rank ${n}`,newBest:"New best",gift:"Gift",flake:"Snowflake",coal:"Coal",gold:"Gold gift",magnet:"Pulls in",sec:n=>`${n}s`,back:"Back",demo:"Scores from a test visit don't go on the board",test:"Test version: mock board plus scores played on this device",empty:"No one on the board yet. Be the first",reset:"Reset today's plays (test)",hint:"Hold and drag left or right",rule1:"Combo",rule2:"Hit each goal for +8s. It gets faster. A missed gift breaks the combo",chase:(d,n)=>`${d} more to pass rank ${n}`,top:"You're number 1",lvl:n=>`Level ${n}`},
- fr:{zcr:"Meilleur score du village",crown:"Le n°1 de tous les temps porte une couronne d'or sur sa boule au village",hub:"Attrape les cadeaux",title:"Attrape les cadeaux",sub:"Fais glisser ton perso pour attraper ce qui tombe",start:"Jouer",again:"Rejouer",left:n=>`Encore ${n} ${n===1?"partie":"parties"} aujourd'hui`,none:"Les 15 parties du jour sont jouées. Reviens demain",board:"Classement",boardSub:"Le meilleur score de chacun",you:"Toi",yourBest:n=>`Ton record : ${n}`,rankOf:n=>`${n}${n===1?"er":"e"}`,newBest:"Nouveau record",gift:"Cadeau",flake:"Flocon",coal:"Charbon",gold:"Cadeau doré",magnet:"Attire tout",sec:n=>`${n} s`,back:"Retour",demo:"Les scores d'une visite test ne sont pas classés",test:"Version test : classement fictif plus les scores joués ici",empty:"Personne au classement. Sois le premier",reset:"Remettre les parties à zéro (test)",hint:"Maintiens et glisse",rule1:"Enchaîne",rule2:"Chaque palier : +8 s, et ça accélère. Un cadeau raté casse l’enchaînement",chase:(d,n)=>`Encore ${d} points pour passer le ${n}${n===1?"er":"e"}`,top:"Tu es premier",lvl:n=>`Niveau ${n}`},
- ja:{zcr:"プレゼントキャッチ 村でいちばん",crown:"歴代1位の人は、村のオーナメントに金の王冠がつきます",hub:"プレゼントキャッチ",title:"プレゼントキャッチ",sub:"自分のキャラを左右に動かして、落ちてくるものをキャッチ",start:"スタート",again:"もう一回",left:n=>`今日はあと ${n} 回`,none:"今日の 15 回はおしまい。また明日",board:"ランキング",boardSub:"みんなの最高スコア",you:"あなた",yourBest:n=>`ベスト ${n}`,rankOf:n=>`${n} 位`,newBest:"ベスト更新",gift:"プレゼント",flake:"雪",coal:"石炭",gold:"金のプレゼント",magnet:"引き寄せ",sec:n=>`${n} 秒`,back:"戻る",demo:"テスト用の入場ではランキングに載りません",test:"テスト版：仮のランキングと、この端末で遊んだスコア",empty:"まだ誰もいません。一番乗りしよう",reset:"今日の回数をリセット（テスト用）",hint:"押したまま左右に",rule1:"連続キャッチ",rule2:"目標スコアごとに +8 秒、どんどん速く。取り逃すとコンボが切れる",chase:(d,n)=>`あと ${d} 点で ${n} 位を抜ける`,top:"あなたが 1 位",lvl:n=>`レベル ${n}`}
+ zh:{zcr:"接禮物全村最高分",crown:"歷史最高分的第一名，村裡的球會戴上金冠",hub:"接禮物",title:"接禮物",sub:"拖著你的小人左右跑，接住掉下來的東西",start:"開始",again:"再玩一次",left:n=>`今天還可以玩 ${n} 次`,none:"今天的 15 次玩完了，明天再來",board:"排行榜",boardSub:"每個人的歷史最高分",you:"你",yourBest:n=>`你的最佳 ${n} 分`,rankOf:n=>`第 ${n} 名`,newBest:"新紀錄",gift:"禮物",flake:"雪花",coal:"煤炭",gold:"金禮物",magnet:"吸過來",sec:n=>`${n} 秒`,back:"返回",demo:"測試身分的分數不會上榜",test:"測試版：排行榜是假資料，加上這台裝置玩過的分數",empty:"還沒有人上榜，你來當第一個",reset:"重置今天次數（測試用）",hint:"手指按住，左右拖",rule1:"連續接住",rule2:"分數到門檻就加 8 秒，越來越快；漏接禮物會斷連擊",chase:(d,n)=>`再 ${d} 分就超過第 ${n} 名`,top:"你是第 1 名",lvl:n=>`第 ${n} 級`,maxc:n=>`最高連擊 ${n}`},
+ en:{zcr:"Top score in the village",crown:"The all-time No.1 wears a gold crown on their bauble in the village",hub:"Catch the Gifts",title:"Catch the Gifts",sub:"Drag your figure left and right to catch what falls",start:"Start",again:"Play again",left:n=>`${n} ${n===1?"play":"plays"} left today`,none:"That's all 15 plays for today. Come back tomorrow",board:"Leaderboard",boardSub:"Everyone's best score so far",you:"You",yourBest:n=>`Your best: ${n}`,rankOf:n=>`Rank ${n}`,newBest:"New best",gift:"Gift",flake:"Snowflake",coal:"Coal",gold:"Gold gift",magnet:"Pulls in",sec:n=>`${n}s`,back:"Back",demo:"Scores from a test visit don't go on the board",test:"Test version: mock board plus scores played on this device",empty:"No one on the board yet. Be the first",reset:"Reset today's plays (test)",hint:"Hold and drag left or right",rule1:"Combo",rule2:"Hit each goal for +8s. It gets faster. A missed gift breaks the combo",chase:(d,n)=>`${d} more to pass rank ${n}`,top:"You're number 1",lvl:n=>`Level ${n}`,maxc:n=>`Best combo ${n}`},
+ fr:{zcr:"Meilleur score du village",crown:"Le n°1 de tous les temps porte une couronne d'or sur sa boule au village",hub:"Attrape les cadeaux",title:"Attrape les cadeaux",sub:"Fais glisser ton perso pour attraper ce qui tombe",start:"Jouer",again:"Rejouer",left:n=>`Encore ${n} ${n===1?"partie":"parties"} aujourd'hui`,none:"Les 15 parties du jour sont jouées. Reviens demain",board:"Classement",boardSub:"Le meilleur score de chacun",you:"Toi",yourBest:n=>`Ton record : ${n}`,rankOf:n=>`${n}${n===1?"er":"e"}`,newBest:"Nouveau record",gift:"Cadeau",flake:"Flocon",coal:"Charbon",gold:"Cadeau doré",magnet:"Attire tout",sec:n=>`${n} s`,back:"Retour",demo:"Les scores d'une visite test ne sont pas classés",test:"Version test : classement fictif plus les scores joués ici",empty:"Personne au classement. Sois le premier",reset:"Remettre les parties à zéro (test)",hint:"Maintiens et glisse",rule1:"Enchaîne",rule2:"Chaque palier : +8 s, et ça accélère. Un cadeau raté casse l’enchaînement",chase:(d,n)=>`Encore ${d} points pour passer le ${n}${n===1?"er":"e"}`,top:"Tu es premier",lvl:n=>`Niveau ${n}`,maxc:n=>`Meilleur combo ${n}`},
+ ja:{zcr:"プレゼントキャッチ 村でいちばん",crown:"歴代1位の人は、村のオーナメントに金の王冠がつきます",hub:"プレゼントキャッチ",title:"プレゼントキャッチ",sub:"自分のキャラを左右に動かして、落ちてくるものをキャッチ",start:"スタート",again:"もう一回",left:n=>`今日はあと ${n} 回`,none:"今日の 15 回はおしまい。また明日",board:"ランキング",boardSub:"みんなの最高スコア",you:"あなた",yourBest:n=>`ベスト ${n}`,rankOf:n=>`${n} 位`,newBest:"ベスト更新",gift:"プレゼント",flake:"雪",coal:"石炭",gold:"金のプレゼント",magnet:"引き寄せ",sec:n=>`${n} 秒`,back:"戻る",demo:"テスト用の入場ではランキングに載りません",test:"テスト版：仮のランキングと、この端末で遊んだスコア",empty:"まだ誰もいません。一番乗りしよう",reset:"今日の回数をリセット（テスト用）",hint:"押したまま左右に",rule1:"連続キャッチ",rule2:"目標スコアごとに +8 秒、どんどん速く。取り逃すとコンボが切れる",chase:(d,n)=>`あと ${d} 点で ${n} 位を抜ける`,top:"あなたが 1 位",lvl:n=>`レベル ${n}`,maxc:n=>`最高コンボ ${n}`}
 };
 const GT=()=>GTR[curLang()]||GTR.zh;
 const gDay=()=>{ const d=now(), z=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); };
@@ -3069,7 +3087,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-18o";
+const BUILD="2026-12-18p";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
@@ -3303,7 +3321,7 @@ function gPlay(){
   const cvs=f.querySelectorAll(".gcv"), bv=cvs[0], cv=cvs[1], dpr=gDpr(); [bv,cv].forEach(c=>{ c.width=Math.round(GF_W*dpr); c.height=Math.round(GF_H*dpr); });
   const cx=cv.getContext("2d"), bx=bv.getContext("2d"); cx.setTransform(dpr,0,0,dpr,0,0); if(bx) bx.setTransform(dpr,0,0,dpr,0,0);
   const night=isNight();
-  G={run:false,raf:0,t:0,rem:GAME_SEC,last:0,next:400,items:[],fx:[],score:0,lv:1,combo:0,mag:0,petCd:6,goldCd:5,flash:0,lvT:0,hurt:0,px:GF_W/2,tx:GF_W/2,f,cv,cx,bx,dpr,night,dusk:0,bgLv:0,view:$("#game"),hint:true,barK:-1,
+  G={run:false,raf:0,t:0,rem:GAME_SEC,last:0,next:400,items:[],fx:[],score:0,lv:1,combo:0,maxc:0,cbT:0,mag:0,petCd:6,goldCd:5,flash:0,lvT:0,hurt:0,px:GF_W/2,tx:GF_W/2,f,cv,cx,bx,dpr,night,dusk:0,bgLv:0,view:$("#game"),hint:true,barK:-1,
     snow:[...Array(70)].map(()=>({x:Math.random()*GF_W,y:Math.random()*GF_H,r:.6+Math.random()*1.6,v:14+Math.random()*26,ph:Math.random()*6,k:Math.random()})),
     sc:f.querySelector(".gsc"),mul:f.querySelector(".gmul"),bar:f.querySelector(".gtm i"),sec:f.querySelector(".gsec"),shown:{s:-1,sec:-1,m:-1},
     font:(getComputedStyle(f).getPropertyValue("--disp")||'"Space Grotesk",sans-serif').trim()};
@@ -3333,16 +3351,18 @@ function gSpawn(g){
 const gFx=(g,o)=>g.fx.push(Object.assign({t:0},o));
 function gCatch(g,it,x,y){
   if(it.k==="coal"){
-    g.rem=Math.max(0,g.rem-G_COAL_SEC); const lost=g.combo>=8; g.combo=0; g.hurt=.35;
+    g.rem=Math.max(0,g.rem-G_COAL_SEC); const lost=g.combo>=5; gBreak(g); g.hurt=.35;
     gFx(g,{type:"txt",x,y,s:"−"+GT().sec(G_COAL_SEC),c:"#E0455A",life:.8});
     tone(196,0,.22,"triangle",.12); tone(147,.08,.25,"triangle",.1); if(lost) tone(110,.15,.3,"triangle",.08);
     g.f.classList.remove("hit"); void g.f.offsetWidth; g.f.classList.add("hit"); return; }
-  g.combo++; const m=gMult(g.combo), pts=GPTS[it.k]*m; g.score+=pts;
+  g.combo++; g.cbT=.22; if(g.combo>g.maxc) g.maxc=g.combo; const m=gMult(g.combo), pts=GPTS[it.k]*m; g.score+=pts;
   gFx(g,{type:"txt",x,y,s:"+"+pts,c:m>1?"#E3B86A":(g.night?"#F3DDB0":"#A0844F"),big:m>1||it.k==="gold"||it.k==="pet",life:.75});
   gFx(g,{type:"ring",x,y:y+10,life:.4,c:it.k==="gold"?"#F0C862":"#F3DDB0"});
   if(it.k==="gold"){ g.rem+=G_GOLD_SEC; g.flash=.5; gFx(g,{type:"txt",x,y:y-24,s:"+"+GT().sec(G_GOLD_SEC),c:"#E3B86A",life:.9}); [1318.5,1568,2093].forEach((h,j)=>tone(h,j*.05,.22,"sine",.07)); }
   else if(it.k==="pet"){ g.mag=G_MAG_SEC; [784,988,1175,1568].forEach((h,j)=>tone(h,j*.06,.25,"sine",.07)); }
-  else tone((it.k==="gift"?1046.5:1318.5)*(m===3?1.26:m===2?1.12:1),0,.12,"sine",.07);
+  else { const h=gNote(g.combo); tone(h,0,.14,"sine",.075); if(m>1) tone(h*1.5,.02,.14,"sine",.03); if(m>2) tone(h*2,.04,.16,"sine",.022); }
+  if(m>1) for(let i=0,n=m===3?7:4;i<n;i++){ const a=-Math.PI*(.12+.76*Math.random()), v=70+Math.random()*90; gFx(g,{type:"spk",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:m===3?5.5:4.2,life:.45+Math.random()*.25}); }
+  if(g.combo>G_X3&&g.combo%25===0){ g.flash=.4; gFx(g,{type:"big",s:g.combo+" COMBO",sm:1,life:1}); [880,1174.7,1568].forEach((h,j)=>tone(h,j*.06,.2,"triangle",.06)); }
   if(g.combo===G_X2||g.combo===G_X3){ g.flash=.4; gFx(g,{type:"big",s:"x"+gMult(g.combo),life:.9}); [659.3,880,1174.7].forEach((h,j)=>tone(h,j*.06,.18,"triangle",.06)); }
   /* level up */
   while(g.score>=gThr(g.lv)){ g.lv++; g.rem+=G_LV_SEC; g.flash=.7; g.lvT=1.4; [523.3,659.3,784,1046.5,1318.5].forEach((h,j)=>tone(h,j*.07,.3,"triangle",.07)); }
@@ -3352,7 +3372,7 @@ function gLoop(ts){
   if(!g.view.classList.contains("on")){ gStop(); return; }
   const dt=Math.min(.04,(ts-g.last)/1000); g.last=ts; g.t+=dt; g.rem-=dt;
   if(g.rem<=0){ g.rem=0; gHud(g); gEnd(g); return; }
-  g.goldCd-=dt; g.petCd-=dt; g.mag=Math.max(0,g.mag-dt); g.flash=Math.max(0,g.flash-dt); g.lvT=Math.max(0,g.lvT-dt); g.hurt=Math.max(0,g.hurt-dt);
+  g.goldCd-=dt; g.petCd-=dt; g.mag=Math.max(0,g.mag-dt); g.flash=Math.max(0,g.flash-dt); g.lvT=Math.max(0,g.lvT-dt); g.hurt=Math.max(0,g.hurt-dt); g.cbT=Math.max(0,g.cbT-dt);
   if(gKeys.ArrowLeft) g.tx-=520*dt; if(gKeys.ArrowRight) g.tx+=520*dt;
   g.next-=dt*1000; if(g.next<=0) gSpawn(g);
   g.tx=Math.max(GP_W/2-6,Math.min(GF_W-GP_W/2+6,g.tx));
@@ -3365,7 +3385,7 @@ function gLoop(ts){
     const x=it.x+(it.k==="flake"?Math.sin(g.t*2.2+it.ph)*14:0); it.dx=x;
     const cy=it.y+it.sz/2;
     if(cy>=catchY&&cy<=catchY+GP_H*.42&&Math.abs(x-g.px)<GP_HIT+(it.k==="coal"?40:it.sz)*.3){ g.items.splice(i,1); gCatch(g,it,x,catchY-10); continue; }
-    if(it.y>GF_H+10){ g.items.splice(i,1); if((it.k==="gift"||it.k==="gold")&&g.combo){ const lost=g.combo>=G_X2; g.combo=0; if(lost){ tone(330,0,.14,"triangle",.05); gFx(g,{type:"txt",x:Math.max(30,Math.min(GF_W-30,x)),y:GF_H-24,s:"×",c:"#E0455A",life:.6}); } } }
+    if(it.y>GF_H+10){ g.items.splice(i,1); if((it.k==="gift"||it.k==="gold")&&g.combo){ const lost=g.combo>=5; gBreak(g); if(lost){ tone(330,0,.14,"triangle",.05); gFx(g,{type:"txt",x:Math.max(30,Math.min(GF_W-30,x)),y:GF_H-24,s:"×",c:"#E0455A",life:.6}); } } }
   }
   for(let i=g.fx.length-1;i>=0;i--){ const e=g.fx[i]; e.t+=dt; if(e.t>=e.life) g.fx.splice(i,1); }
   const snowV=1+(g.lv-1)*.25;
@@ -3391,7 +3411,10 @@ function gDraw(g){
   for(let pass=0;pass<2;pass++){ c.globalAlpha=(dark?.7:.55)*(pass?.95:.5); c.beginPath();
     for(let i=pass;i<sn;i+=2){ const s=g.snow[i], x=s.x+Math.sin(g.t*1.3+s.ph)*6; c.moveTo(x+s.r,s.y); c.arc(x,s.y,s.r,0,7); } c.fill(); }
   c.globalAlpha=1;
+  if(g.combo>=G_X2){ const q=Math.max(0,g.cbT)/.22; c.globalAlpha=Math.min(1,(g.combo>=G_X3?.5:.14+.2*(g.combo-G_X2)/(G_X3-G_X2))+q*.4); c.drawImage(gEdge(g),0,0,W,H); c.globalAlpha=1; }
+  gCombo(g,c,g.night);
   const top=H+2-GP_H;
+  if(g.combo>=G_X2&&g.mag<=0&&g.spr&&g.spr.aura){ c.globalAlpha=g.combo>=G_X3?.8:.45; const q=g.combo>=G_X3?104:88; c.drawImage(g.spr.aura,g.px-q,top+GP_H*.5-q,q*2,q*2); c.globalAlpha=1; }
   if(g.mag>0&&g.spr&&g.spr.aura){ const a=Math.min(1,g.mag/.6), r=58+Math.sin(g.t*10)*4, cy=top+GP_H*.5;
     c.globalAlpha=a; c.drawImage(g.spr.aura,g.px-92,cy-92,184,184); c.globalAlpha=1;
     c.strokeStyle=`rgba(227,184,106,${.7*a})`; c.lineWidth=1.4; c.setLineDash([3,6]); c.lineDashOffset=-g.t*30; c.beginPath(); c.arc(g.px,cy,r,0,7); c.stroke(); c.setLineDash([]); }
@@ -3408,7 +3431,9 @@ function gDraw(g){
   for(const e of g.fx){ const k=e.t/e.life;
     if(e.type==="txt"){ c.globalAlpha=1-k*k; c.fillStyle=e.c; c.font=`600 ${e.big?22:18}px ${g.font}`; c.textAlign="center"; c.fillText(e.s,e.x,e.y-k*34); }
     else if(e.type==="ring"){ c.globalAlpha=1-k; c.strokeStyle=e.c; c.lineWidth=2; c.beginPath(); c.arc(e.x,e.y,10+k*26,0,7); c.stroke(); }
-    else if(e.type==="big"){ c.globalAlpha=k<.2?k/.2:1-(k-.2)/.8; c.fillStyle="#E3B86A"; c.font=`600 ${56+k*12}px ${g.font}`; c.textAlign="center"; c.fillText(e.s,W/2,H*.62); }
+    else if(e.type==="spk"){ const z=e.r*(1-k), px=e.x+e.vx*e.t, py=e.y+e.vy*e.t+130*e.t*e.t; c.globalAlpha=1-k; c.fillStyle=dark?"#FFE3A0":"#D9A441"; c.beginPath(); c.moveTo(px,py-z); c.quadraticCurveTo(px,py,px+z,py); c.quadraticCurveTo(px,py,px,py+z); c.quadraticCurveTo(px,py,px-z,py); c.quadraticCurveTo(px,py,px,py-z); c.fill(); }
+    else if(e.type==="brk"){ c.globalAlpha=(1-k)*.8; c.fillStyle="#E0455A"; c.textAlign="center"; c.font=`500 36px ${g.font}`; c.fillText(e.s,Math.max(38,Math.min(W-38,g.sx||W/2)),H+2-GP_H+38+k*k*70); }
+    else if(e.type==="big"){ c.globalAlpha=k<.2?k/.2:1-(k-.2)/.8; c.fillStyle="#E3B86A"; c.font=`600 ${(e.sm?34:56)+k*12}px ${g.font}`; c.textAlign="center"; c.fillText(e.s,W/2,H*.62); }
   } c.globalAlpha=1;
   if(g.lvT>0){ const k=1-g.lvT/1.4, a=k<.15?k/.15:k>.7?(1-k)/.3:1; c.globalAlpha=a; c.textAlign="center";
     c.fillStyle="#E3B86A"; c.font=`500 13px ${g.font}`; c.fillText("LEVEL UP",W/2,H*.36);
@@ -3418,12 +3443,12 @@ function gDraw(g){
 }
 async function gEnd(g){
   g.run=false; cancelAnimationFrame(g.raf); g.items=[]; g.fx=[]; gGaming(false);
-  const score=g.score, lv=g.lv, demo=isDemo(), isNew=!demo&&gKeepBest(score);
+  const score=g.score, lv=g.lv, maxc=g.maxc, demo=isDemo(), isNew=!demo&&gKeepBest(score);
   if(LIVE&&GAME_CSV&&!demo&&score>0&&score<=GAME_CAP){ postEv(me.id,"s|"+score); gSent(score); }
   [523.3,659.3,784,1046.5].forEach((h,j)=>tone(h,j*.09,.35,"triangle",.07));
   g.f.querySelectorAll(".ghud,.gcv,.ghint,.gcd").forEach(e=>e.remove()); G=null;
   const L=GT(), left=gLeft();
-  const s=gScr(`<div class="wcap" style="margin-top:4px">TIME'S UP</div><div class="gbig">0</div><div class="glv">${esc(L.lvl(lv))}</div>${isNew?`<div class="gnew">${L.newBest}</div>`:""}
+  const s=gScr(`<div class="wcap" style="margin-top:4px">TIME'S UP</div><div class="gbig">0</div><div class="glv">${esc(L.lvl(lv))}${maxc>1?" · "+esc(L.maxc(maxc)):""}</div>${isNew?`<div class="gnew">${L.newBest}</div>`:""}
     <div class="gchase"></div><div class="gmy"></div>${GAME_BOARD?`<div class="gbl"><div class="gbe">…</div></div>`:""}
     <div class="gleft">${left?L.left(left):L.none}</div><div class="gbtns"><button class="gbtn2 gbk2">${L.back}</button><button class="gbtn gplay"${left?"":" disabled"}>${L.again}</button></div>`);
   s.classList.add("res"); if(!GAME_BOARD) s.classList.add("nb");
