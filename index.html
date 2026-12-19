@@ -239,6 +239,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #app{text-wrap:balance}#app textarea,#app input{text-wrap:wrap}
 .gwbtn{position:absolute;right:46px;top:-14px;width:64px;z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;background:none;border:0;font:inherit;cursor:pointer}.gwbtn i{width:48px;height:48px;border-radius:50%;border:1px solid var(--gl);background:#24262D;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(227,184,106,.4)}.gwbtn span{font-size:11.5px;letter-spacing:.08em;color:#5C5A55;white-space:nowrap}.night .gwbtn span{color:#F2F0EA}
 .gwl{margin:14px 0 0;max-height:min(345px,50vh);overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.gwl::-webkit-scrollbar{display:none}.gwl.more{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}.gwl .gbr{height:46px;padding:0 10px}.gwl .gbs small{font-weight:400;font-size:11px;margin-left:4px;color:#A3A3AB;font-family:inherit}.gwl .gbr.me{background:rgba(227,184,106,.18)}.gwyou{text-align:center;text-wrap:balance;font-size:13px;line-height:1.6;margin-top:14px;color:#F3DDB0}.gwsub{text-align:center;text-wrap:balance;font-size:12px;color:#A3A3AB;margin-top:6px;letter-spacing:.04em}.gwcr{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:#E3B86A;margin-top:8px}.gwcr svg{flex:none}
+.gwbtn.gmb{right:auto;left:46px}.gwbtn.gmb.on i{background:#F3DDB0;box-shadow:0 0 20px rgba(243,221,176,.75)}.gwbtn.gmb.on svg{stroke:#24262D}
+#village .o2{transition:transform .2s,opacity .35s}#village.gmode .o2:not(.can){opacity:.22}#village.gmode .o2:not(.can)>svg,#village.gmode .o2:not(.can)>img{filter:grayscale(.7)}#village.gmode .prog .pb{visibility:hidden}
 .gwchamp{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:4}.o2 .gwchamp svg{width:100%!important;filter:drop-shadow(0 1px 3px rgba(90,10,20,.5))!important}
 .gx-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.gx-card .gx-acts .gsave{margin:16px 0 0;padding:11px 22px;white-space:nowrap}.pnud .gx-ttl{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;margin-top:8px}.pnud .gx-q{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}.pnud svg{margin:2px auto 0;display:block}.gx-rep{border:1px solid var(--gl)!important;background:#24262D!important;color:#FFF8EC!important;box-shadow:0 0 14px rgba(227,184,106,.45)}.gx-rep.off{opacity:.45;box-shadow:none}.gx-rn{font-size:12px;line-height:1.6;color:#A3A3AB;margin-top:10px}.gx-rn.hit{color:#F3DDB0;animation:gxrn .4s}@keyframes gxrn{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .gx-dim{position:absolute;inset:0;background:rgba(10,10,14,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}#gsheet.on .gx-dim{opacity:1}
@@ -1384,7 +1386,7 @@ function runTr(a,b){ if(!a||!b||a===b||!a.animate) return; try{ if(matchMedia("(
 function trChip(){ if(!me||me.id!==SELF_ID||document.getElementById("trchip")) return; const c=document.createElement("button"); c.id="trchip"; c.textContent="轉場 "+TRM;
   c.style.cssText="position:absolute;left:10px;top:10px;z-index:96;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gl);background:rgba(36,38,45,.85);color:var(--gl);font-size:12px;letter-spacing:.08em";
   c.addEventListener("click",()=>{ TRM=TRM%4+1; c.textContent="轉場 "+TRM; try{ localStorage.setItem("xv26-trm",TRM); }catch(e){} }); app.appendChild(c); }
-function show(id){ try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600); }catch(e){} }
+function show(id){ if(GM&&id!=="village") gmSet(false); try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600); }catch(e){} }
 function fmt(ms,done){ if(ms<=0) return `<em>${done}</em>`; const m=Math.floor(ms/60000); if(ms<60000) return `${Math.ceil(ms/1000)}<small>${T().s}</small>`;
   if(m>=1440) return `${Math.ceil(ms/86400000)}<small>${T().d}</small>`; return `${Math.floor(m/60)}<small>${T().h}</small>${String(m%60).padStart(2,"0")}<small>${T().m}</small>`; }
 const cdsHTML=()=>`<div class="cds"><div class="cd"><span class="k">${T().xmas}</span><span class="v" data-to="x"></span></div><div class="cd"><span class="k">${T().ny}</span><span class="v" data-to="n"></span></div></div>`;
@@ -1482,7 +1484,7 @@ function bigCount(){ const left=NY-now(), big=$("#big");
   else if(left<=0&&left>-3000){ if(big.dataset.n!=="go"){ big.dataset.n="go"; big.textContent="2027"; big.className=""; void big.offsetWidth; big.className="on go"; tick(); } }
   else if(big.dataset.n){ big.dataset.n=""; big.className=""; } }
 function progText(){ const A=PEOPLE, litN=A.filter(p=>p.lit).length, ny=now()>=NY; return litN===A.length?(ny?T().progAllNY:T().progAll):T().prog(litN,A.length); }
-function progUpd(){ const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE, litN=L_.filter(p=>p.lit).length, allLit=litN===L_.length, ny=now()>=NY; const t=progText(); const pb=document.querySelector(".prog .pb i"); if(pb) pb.style.width=(litN/L_.length*100).toFixed(1)+"%"; if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
+function progUpd(){ if(GM) return; const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE, litN=L_.filter(p=>p.lit).length, allLit=litN===L_.length, ny=now()>=NY; const t=progText(); const pb=document.querySelector(".prog .pb i"); if(pb) pb.style.width=(litN/L_.length*100).toFixed(1)+"%"; if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
 function tickText(){ if(GAMING||document.hidden) return; bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>{ const v=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027"); if(el._v!==v){ el._v=v; el.innerHTML=v; } }); }
 
 /* intro: own bauble, power on, burst */
@@ -1557,13 +1559,13 @@ function buildVillage(){
       T_.rows.map(r=>`<div class="trow">${r.map(ball).join("")}</div>`).join("")}</div>`; }).join("");
   $("#village").innerHTML=`<div class="head"><div class="cap">XMAS FOREST · ${VI+1} / ${VIS.length}</div><div class="name vtname">${(TREE_L[curLang()]||{})[TR.k]||TR.n}</div></div>${cdsHTML()}
     <div class="scroll">${progHTML}<div class="tree2${EVERY?" alllit":""}"><svg class="tstar" viewBox="-30 -30 60 60"><defs><radialGradient id="vsg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="${GL}" stop-opacity=".6"/><stop offset="1" stop-color="${GL2}" stop-opacity="0"/></radialGradient></defs><g class="rays">${[...Array(12)].map((_,k)=>{const a=k*30*Math.PI/180, r0=17, r1=k%2?24:30; return `<line x1="${(Math.cos(a)*r0).toFixed(1)}" y1="${(Math.sin(a)*r0).toFixed(1)}" x2="${(Math.cos(a)*r1).toFixed(1)}" y2="${(Math.sin(a)*r1).toFixed(1)}" stroke="${GL}" stroke-width="${k%2?.8:1.2}" stroke-linecap="round"/>`}).join("")}</g><circle class="sglow" r="28" fill="url(#vsg)"/><path class="tw" d="${star4p(0,0,15)}" fill="#fff" stroke="${GL}" stroke-width="1.2"/></svg>
-      ${GIFT_ON?`<button class="gwbtn" id="gwBtn"><i>${GW_GIFT}</i><span>${GW().btn}</span></button>`:""}${tiersHTML}<div class="base"><i></i></div></div></div>
+      ${GIFT_ON?`<button class="gwbtn gmb" id="gmBtn"><i>${GM_ICON}</i><span></span></button><button class="gwbtn" id="gwBtn"><i>${GW_GIFT}</i><span>${GW().btn}</span></button>`:""}${tiersHTML}<div class="base"><i></i></div></div></div>
     <div class="actions solid"><button id="toHome">${WS.world}</button><button id="findMe">${isGuest()?WS.myRoom:T().findMe}</button></div>`;
   const token=buildVillage.token=(buildVillage.token||0)+1;
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("lit"); }),{root:$("#village .scroll"),threshold:.45});
   document.querySelectorAll("#village .tier").forEach(el=>io.observe(el));
   nmFit(); setTimeout(()=>upgradeHQ(token),60); decorateVillage(); gCrownVillage();
-  $("#toHome").addEventListener("click",()=>openWorld()); { const gb=$("#gwBtn"); if(gb) gb.addEventListener("click",e=>{ e.stopPropagation(); openGiftBoard(); }); }
+  $("#toHome").addEventListener("click",()=>openWorld()); { const mb=$("#gmBtn"); if(mb) mb.addEventListener("click",e=>{ e.stopPropagation(); sBlip(); gmSet(!GM); }); $("#village")._gm=0; gmApply(); } { const gb=$("#gwBtn"); if(gb) gb.addEventListener("click",e=>{ e.stopPropagation(); openGiftBoard(); }); }
   const goTree=(k,dir)=>{ const v=visTrees(); if(v.length<2) return; const i=((v.findIndex(t=>t.k===curTree().k)+k)%v.length+v.length)%v.length; VK=v[i].k; villageBuilt=false; buildVillage(); requestAnimationFrame(fixTops); sBlip();
     const ins=["#village .tree2","#village .vtname","#village .prog"].map(q=>$(q)).filter(Boolean); ins.forEach(e=>{ e.style.transition="none"; e.style.transform=`translateX(${dir>0?70:-70}px)`; e.style.opacity="0"; }); requestAnimationFrame(()=>requestAnimationFrame(()=>ins.forEach(e=>{ e.style.transition="transform .42s cubic-bezier(.2,.8,.2,1),opacity .42s ease"; e.style.transform=""; e.style.opacity=""; }))); };
   VT_GO=goTree;
@@ -1585,6 +1587,7 @@ function buildVillage(){
       if(d.lit&&!el.classList.contains("got")){ gotFlash(el,d.web?T().litMine:T().gotCard,true); }
       else if(!d.lit) show("home");
       return; }
+    if(GM&&gmCan(d)){ sBlip(); if((!isMy(d)||!LIVE)) logVisit(d.id); openGiftSheet(d,GW().back); return; }
     openZoom(d); });
   if(selfLight) setTimeout(()=>{ const mine=$("#village .o2.mine"); if(!mine) return; mine.scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>gotFlash(mine,T().litMine,false),700); },500);
   tickText();
@@ -2722,7 +2725,7 @@ function fromName(g){ const p=g.from&&personOf(g.from); return p?p.tag:gt().myst
 function fromAcc(g){ const p=g.from&&personOf(g.from); return p?p.acc:"#C9CCD6"; }
 function todayKey(){ const d=now(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 function sentKey(){ return "xv26-sent-"+todayKey()+"-"+(me&&me.id); }
-function sentToday(to){ return LS.get(sentKey(),{})[to]; }
+function sentToday(to){ if(LS.get(sentKey(),{})[to]) return true; if(!me||isDemo()) return false; const k=d=>d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(), td=k(now()); return allGifts().some(g=>g.to===to&&g.from===me.id&&k(gDate(g.t))===td); } /* also counts a gift sent today from another device */
 /* which gifts to a person they have opened: the same matching their own room uses (each open takes the oldest unopened gift of that type) */
 function openedOf(id){ if(me&&id===me.id) return openedSet(); const s=new Set();
   try{ const gs=giftsTo(id).map(g=>({g,t:gDate(g.t).getTime()})).sort((a,b)=>a.t-b.t), used=new Set();
@@ -2826,7 +2829,7 @@ function openGiftSheet(d,backTx){ const L=gt(), today=sentToday(d.id), wait=!tod
     el.querySelectorAll(".gx-t").forEach(b=>b.addEventListener("click",()=>{ sel=b.dataset.k; sBlip(); draw(); }));
     const sw=el.querySelector(".gx-row"); if(sw) sw.addEventListener("click",()=>{ anon=!anon; sBlip(); draw(); });
     el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close);
-    el.querySelector(".gx-go").addEventListener("click",()=>{ if(done||!sel) return; const b0=gBonus(); sendGift(d,sel,anon); const up=GAME_ON&&gBonus()>b0; sDing(); close(); toast(up&&!isDemo()?GT().got:isGuest()?"Sent! Guest gifts stay on this device only":isTester()?"送出了！測試角色的禮物只留在這台裝置":L.ok(d.tag)); if(!LIVE) villageBuilt=false; }); };
+    el.querySelector(".gx-go").addEventListener("click",()=>{ if(done||!sel) return; const b0=gBonus(); sendGift(d,sel,anon); const up=GAME_ON&&gBonus()>b0; sDing(); close(); if(GM) gmApply(); toast(up&&!isDemo()?GT().got:isGuest()?"Sent! Guest gifts stay on this device only":isTester()?"送出了！測試角色的禮物只留在這台裝置":L.ok(d.tag)); if(!LIVE) villageBuilt=false; }); };
   const close=()=>{ el.classList.remove("on"); if(backTx) pushNudge(); };
   draw(); requestAnimationFrame(()=>el.classList.add("on"));
   /* still waiting on their last gift: pull the newest opens right away instead of waiting for the 3-minute sync */
@@ -2952,6 +2955,21 @@ const G_CROWN=()=>`<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"
  <g transform="translate(74 3) rotate(16 19 16)"><path d="M1 30 L1 9 L10 17 L19 1 L28 17 L37 9 L37 30 Z" fill="url(#gcrw)" stroke="#FFF3D6" stroke-width="1.4" stroke-linejoin="round"/>
  <rect x="1" y="26" width="36" height="4" fill="#C99A45" opacity=".55"/><circle cx="1" cy="9" r="2.6" fill="#FFFFFF"/><circle cx="19" cy="1" r="2.8" fill="#FFFFFF"/><circle cx="37" cy="9" r="2.6" fill="#FFFFFF"/>
  <text x="19" y="25.5" text-anchor="middle" font-size="15" font-weight="700" fill="#7A5418" font-family="Space Grotesk, sans-serif">1</text></g></svg>`;
+/* "who can I send to" view of the tree: people who can get a gift right now stay bright, everyone else fades */
+let GM=false;
+const GMX={
+ zh:{on:"可以送誰",off:"看全部",n:n=>`現在可以送 ${n} 個人`,t:n=>`這棵樹有 ${n} 個，點亮著的人就能送`,z:"這棵樹都送過了，滑到別棵看看",a:"現在都送過了",w:"等他們拆開禮物，就能再送"},
+ en:{on:"Who to gift",off:"Show all",n:n=>`You can send to ${n} ${n===1?"person":"people"} now`,t:n=>`${n} on this tree. Tap a bright one to send`,z:"All done on this tree. Swipe to another one",a:"You've sent to everyone for now",w:"You can send again once they open your gift"},
+ fr:{on:"À qui offrir",off:"Tout voir",n:n=>`${n} ${n===1?"personne peut":"personnes peuvent"} recevoir`,t:n=>`${n} sur ce sapin. Touche une boule allumée`,z:"Tout est offert ici. Glisse vers un autre sapin",a:"Tout le monde a eu son cadeau",w:"Tu pourras renvoyer quand ils l'auront ouvert"},
+ ja:{on:"贈れる人",off:"全員を見る",n:n=>`いま ${n} 人に贈れます`,t:n=>`この木に ${n} 人。明るい人をタップ`,z:"この木は全員に贈ったよ。ほかの木も見てみて",a:"いまは全員に贈ったよ",w:"開けてもらえたら、また贈れます"}};
+const GM_ICON=`<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#F3DDB0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 3.500L10 14M20.500 3.500l-6.300 17-4.200-6.500-6.500-4.200z"/></svg>`;
+const gmCan=d=>!!me&&d!==me&&d.id!==me.id&&d.state!=="pending"&&!sentToday(d.id)&&!giftWait(d.id);
+function gmApply(){ const v=$("#village"), b=$("#gmBtn"); if(!v||!b) return; const X=GMX[curLang()]||GMX.en; v.classList.toggle("gmode",GM); b.classList.toggle("on",GM); b.querySelector("span").textContent=GM?X.off:X.on;
+  const pt=v.querySelector(".prog .pt"); let ph=v.querySelector(".prog .ph"); if(!GM){ if(v._gm){ v._gm=0; pt.innerHTML=progText(); if(ph) ph.textContent=now()>=NY?T().progHint.split(" ✦")[0]:T().progHint; } return; } if(!v._gm){ const pg=v.querySelector(".prog"); pg.style.minHeight=pg.offsetHeight+"px"; } v._gm=1;
+  const all=PEOPLE.filter(gmCan), ids=new Set(all.map(d=>d.id)); let n=0; v.querySelectorAll(".o2").forEach(o=>{ const d=PEOPLE[+o.dataset.i], c=!!d&&ids.has(d.id); o.classList.toggle("can",c); if(c) n++; });
+  if(!ph){ ph=document.createElement("div"); ph.className="ph"; v.querySelector(".prog").appendChild(ph); }
+  pt.innerHTML=all.length?X.n(all.length).replace(/\d+/,"<b>$&</b>"):X.a; ph.textContent=!all.length?X.w:n?X.t(n):X.z; }
+function gmSet(on){ GM=on; gmApply(); }
 /* weekly gift board: how many gifts someone has sent since Monday (Taipei time); same number: more different people first. Anonymous gifts and Shanety are left out */
 const GWN=7; /* how many places the board shows */
 const GWX={
@@ -2977,7 +2995,7 @@ function openGiftBoard(){ const L=GW(); let el=$("#gsheet"); if(!el){ el=documen
   el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close); sBlip(); requestAnimationFrame(()=>el.classList.add("on")); gwFit(true); }
 /* the list scrolls past about seven people; opens with your own row in sight, and fades at the bottom while there is more */
 function gwFit(first,top){ const l=document.querySelector("#gsheet .gwl"); if(!l) return; const f=()=>l.classList.toggle("more",l.scrollHeight-l.clientHeight-l.scrollTop>6); if(first){ const m=l.querySelector(".gbr.me"); if(m&&m.offsetTop+m.offsetHeight>l.offsetTop+l.clientHeight) l.scrollTop=m.offsetTop-l.offsetTop-l.clientHeight+m.offsetHeight+30; } else l.scrollTop=top||0; l.addEventListener("scroll",f,{passive:true}); f(); }
-function gwRefresh(){ const b=document.querySelector("#gsheet.on .gwb"); if(b){ const l=b.querySelector(".gwl"), y=l?l.scrollTop:0; b.innerHTML=gwHTML(); gwFit(false,y); } if($("#village.on")) gwChamp(); }
+function gwRefresh(){ const b=document.querySelector("#gsheet.on .gwb"); if(b){ const l=b.querySelector(".gwl"), y=l?l.scrollTop:0; b.innerHTML=gwHTML(); gwFit(false,y); } if($("#village.on")){ gwChamp(); if(GM) gmApply(); } }
 async function gCrownVillage(){
   gwChamp(); if(!GAME_ON) return;
   try{ await gLoadBoard(); }catch(e){ return; }
@@ -3159,7 +3177,7 @@ const gMore=()=>GAME_BONUS-gBonus();
 const gLeft=()=>Math.max(0,gBase()+gBonus()-gPlays());
 const gLeftTx=()=>{ const L=GT(), n=gLeft(), k=gMore(); return n?esc(L.left(n))+(k?`<small>${esc(L.more(k))}</small>`:""):esc(k?L.out:L.none(gBase()+gBonus())); };
 const gBtn=tx=>{ const n=gLeft(), L=GT(); return `<button class="gbtn gplay" data-tx="${esc(tx)}"${n||gMore()?"":" disabled"}>${esc(n?tx:gMore()?L.give:tx)}</button>`; };
-function gGo(){ if(gLeft()) return gPlay(); if(!gMore()) return; sBlip(); villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); }
+function gGo(){ if(gLeft()) return gPlay(); if(!gMore()) return; sBlip(); GM=true; villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); }
 /* ===== first-visit tutorial: 3 cards, once per code (synced through xv lit AB) ===== */
 const TUT_L={
  zh:{village:"你的球掛在這棵樹上，一進來就亮了。點朋友的球，可以送禮物給對方。",villageN:t=>`你的球掛在${t}，一進來就亮了。點別人的球，可以送禮物給對方。`,msg:"掛一句話在樹上，大家都看得到，完全匿名。也可以寫悄悄話給開發者 shanety，只有她看得到。",capsule:"寫一段話給明年的自己，封起來，2027 年聖誕節才打得開。",game:"一天可以玩{n}次，送禮物能再多玩，最多加五次。拿下全村最高分，你在聖誕村樹上的雪球會有獨一無二的金冠造型。",bellT:"通知",bell:"誰送你禮物都會出現在這裡，禮物放在你的房間等你拆。多送禮、多拆禮物，說不定會遇到彩蛋 ✦",homeT:"加到主畫面",home:"下次從桌面一點就打開，像 App 一樣。",ios:"點分享按鈕（方框加向上箭頭），往下滑點「加入主畫面」",and:"點瀏覽器右上角 ⋮，再點「加到主畫面」",ig:"在 IG 裡打開的話，先點右上角 ⋯ 選「在外部瀏覽器開啟」",done:"我加好了",later:"之後再加",skip:"略過",next:"下一步",go:"開始逛"},
@@ -3213,7 +3231,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-20a";
+const BUILD="2026-12-20b";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
