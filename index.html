@@ -48,6 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #village .eggline{width:100vw;max-width:none;margin:-4px 0 18px 50%;translate:-50% 0}body.rest #village .eggline span{animation:none!important;transform:translateX(26px)}
 #world .eggline.cast{position:absolute;left:0;right:0;width:100%;top:118px;z-index:30;animation:egin .5s both;transition:opacity .5s}#world .eggline.cast.out{opacity:0}
 @media (prefers-reduced-motion:reduce){.eggline span{transform:none!important;animation:none!important;padding-left:24px}}
+.rlw{position:relative;width:min(62vw,250px);aspect-ratio:1;margin:34px auto 34px}.rlb{position:absolute;left:24%;top:17%;width:52%}.rlb>svg{display:block;width:100%;height:auto;overflow:visible}.rlc{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(243,221,176,.32);background:rgba(36,38,45,.85)}.rlc.on{width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:16px;border-color:#F3CB62;background:#2D2718;box-shadow:0 0 0 3px rgba(243,203,98,.22),0 0 22px rgba(255,205,90,.6);animation:rlon 1s .9s cubic-bezier(.3,1.5,.5,1) both}@keyframes rlon{from{opacity:0;transform:scale(2.2) rotate(-18deg)}}.rlk{color:#B08A45}.night .rlk{color:var(--gl)}.rlr small{display:block;margin-top:2px}
 /* battery: pages in the background hold still, and everything rests after 20 s without a touch (body.rest) */
 .view:not(.on),.view:not(.on) *,.view:not(.on) *::before,.view:not(.on) *::after,body.rest *,body.rest *::before,body.rest *::after{animation-play-state:paused!important}
 .view:not(.on),.view:not(.on) *{pointer-events:none!important}
@@ -528,7 +529,7 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .rhub{position:absolute;left:50%;top:738px;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:9px 20px!important;border-radius:999px;border:1px solid rgba(227,184,106,.6)!important;background:rgba(36,38,45,.85)!important;color:#FFF8EC!important;font-size:13px;letter-spacing:.12em;box-shadow:0 0 18px rgba(227,184,106,.25);cursor:pointer;white-space:nowrap}
 .rhub .en{font-family:var(--disp);font-size:9px;letter-spacing:.32em;color:var(--gl)}
 .rhub small{font-family:var(--disp);font-size:10px;color:#8E8F98;letter-spacing:.1em}
-.rprog{position:absolute;top:22px;left:84px;right:84px;display:flex;gap:4px}
+.rprog{position:absolute;z-index:3;top:4px;left:14px;right:14px;display:flex;gap:4px;pointer-events:none}@media (display-mode: standalone){.rprog{top:53px;left:54px;right:96px}} /* on the home screen iOS blurs the top, so the bars sit level with the buttons there */
 .rprog i{flex:1;height:2px;border-radius:2px;background:rgba(243,221,176,.2)}
 .rprog i.done{background:rgba(243,221,176,.7)}.rprog i.on{background:var(--gl);box-shadow:0 0 6px rgba(243,221,176,.8)}
 .rstage{position:absolute;left:0;right:0;top:60px;bottom:100px;cursor:pointer}
@@ -558,7 +559,15 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .rport{margin-top:56px;display:flex;flex-direction:column;gap:0;text-align:left}
 .rprow{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;padding:24px 4px;border-top:1px solid rgba(243,221,176,.2);font-size:13px}
 .rpk{color:#A3A3AB;font-size:11px;letter-spacing:.1em}.rpv{color:#FFF8EC;font-size:15px;display:flex;align-items:center;gap:6px}.rpp{color:var(--gl);font-family:var(--disp);text-align:right}
-.rfinal{padding-top:6px}.rcard{display:block;margin:0 auto;height:640px;border-radius:16px;box-shadow:0 0 30px rgba(243,221,176,.25)}
+.rx .rcat{text-wrap:balance}.rxhead .rcount{font-size:96px;margin-top:44px}.rxhead .rl{margin-top:8px}.rxsub{margin-top:8px;font-size:13px;color:#A3A3AB}.rxsub b{color:var(--gl);font-family:var(--disp)}
+.rxrow{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid rgba(243,221,176,.22);background:rgba(255,255,255,.04)}
+.rx>.rxrow{margin-top:34px}.rxrows{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.rxi{width:42px;display:flex;justify-content:center;flex:none}.rxq{width:36px;height:36px;border-radius:50%;border:1px solid var(--gl);color:var(--gl);display:flex;align-items:center;justify-content:center;font-family:var(--disp)}
+.rxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.rxt small{font-size:11px;letter-spacing:.08em;color:#A3A3AB}.rxt b{font-size:15px;font-weight:500;color:#FFF8EC;text-wrap:balance}
+.rxrow em{font-style:normal;font-size:13px;color:var(--gl);white-space:nowrap}.rxfl{margin-top:26px;max-width:100%}.rxl{margin-top:14px}.rxfl+.rxl{margin-top:6px}
+.rxpair{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:34px}.rxpair.sm{margin-top:26px}.rxb{display:block;flex:none}.rxb svg{width:100%;height:auto;display:block;overflow:visible}.rxvs{font-family:var(--disp);font-size:14px;letter-spacing:.2em;color:var(--gl)}.rxn{margin-top:10px}
+#app:not(.night) .rxt b{color:#24262D}#app:not(.night) .rxsub,#app:not(.night) .rxt small{color:#5E6070}#app:not(.night) .rxrow{border-color:rgba(160,132,79,.35);background:rgba(255,255,255,.5)}#app:not(.night) .rxrow em,#app:not(.night) .rxsub b,#app:not(.night) .rxvs,#app:not(.night) .rxq{color:#9A7838}#app:not(.night) .rxq{border-color:#B08A45}#app:not(.night) .rx [class="rxi"] svg path,#app:not(.night) .rx .rxi>svg *[stroke="#F3DDB0"]{stroke:#A0844F}
+.rfinal{padding:6px 0 0}.rcard{display:block;margin:0 auto;height:640px;border-radius:16px;box-shadow:0 0 30px rgba(243,221,176,.25)}
 
 #app:not(.night) .rbigt,#app:not(.night) .rl,#app:not(.night) .rcat,#app:not(.night) .rline,#app:not(.night) .rpv,#app:not(.night) .rrow.me{color:#24262D}
 #app:not(.night) .rcount{color:#B08A45;text-shadow:none}
@@ -1491,7 +1500,7 @@ function wake(){ restAt=Date.now(); if(REST){ REST=false; document.body.classLis
 ["pointerdown","pointermove","touchstart","touchmove","click","keydown","wheel"].forEach(k=>window.addEventListener(k,wake,{passive:true,capture:true}));
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) wake(); });
 setInterval(()=>{ if(document.hidden) return; smil(); const busy=GAMING||fwOn||document.querySelector("#gfx.on,.magic,#tut"); if(busy){ wake(); return; }
-  if(!REST&&Date.now()-restAt>20000){ REST=true; document.body.classList.add("rest"); smil(); } },2000);
+  if(!REST&&Date.now()-restAt>(document.querySelector("#recap.on")?120000:20000)){ REST=true; document.body.classList.add("rest"); smil(); } },2000);
 const TILT={x:0,y:0,src:"idle",t:0};
 (function(){ const h=$("#home"); let raf=0;
   let fr=0, lx="", ly=""; const loop=(ts)=>{ if(!h.classList.contains("on")||document.hidden||REST){ raf=0; setTimeout(()=>{ raf=requestAnimationFrame(loop); },400); return; } if((fr++)%(TILT.src==="idle"?3:2)){ raf=requestAnimationFrame(loop); return; } let x=TILT.x, y=TILT.y;
@@ -1684,7 +1693,6 @@ function cardSVG(p){
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
   <defs><linearGradient id="cbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K.bg0}"/><stop offset="1" stop-color="${K.bg1}"/></linearGradient>${GWF}</defs>
   <rect width="1080" height="1920" fill="url(#cbg)"/>
-  ${[150,930].map(x=>`<rect x="${x-30}" y="0" width="60" height="1920" fill="#FFFFFF" opacity="${K.bar}"/><rect x="${x-2}" y="0" width="4" height="1920" fill="${GL}"/>`).join("")}
   ${[[80,80,26],[1000,110,20],[300,60,14],[790,200,16],[60,340,18],[1020,330,24],[110,560,12],[985,700,14],[70,1330,22],[1010,1290,16],[90,1760,18],[990,1820,24],[400,1395,10],[690,1400,12],[250,1890,12],[830,1740,12]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) rotate(${(i*37)%60}) scale(${r/10})" stroke="${i%3?GL2:GL}" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="${i%2?.75:.95}"><path d="M0 -10V10M-8.7 -5L8.7 5M-8.7 5L8.7 -5M0 -10l-2.5 -2.5M0 -10l2.5 -2.5M0 10l-2.5 2.5M0 10l2.5 2.5"/></g>`).join("")}
   <text x="540" y="150" text-anchor="middle" font-family="${sans}" font-size="28" letter-spacing="14" fill="${K.cap}">XMAS VILLAGE 2026</text>
   <text x="540" y="270" text-anchor="middle" font-family="${sans}" font-size="104" font-weight="500" fill="${K.ttl}">${esc(p.tag)}</text>
@@ -1960,6 +1968,93 @@ function rcStats(k){
   return {n,rows,mine,k1,pc,tier};
 }
 const rcSwatch = (k,v,size=14) => k==="acc" ? `<i class="rsw" style="width:${size}px;height:${size}px;background:${COL[v]||"#888"}"></i>` : "";
+
+/* ---------- recap, the part with other people: gifts, the person you swap most with, the catch game. Only data the site already has.
+   Anonymous gifts are counted but never named; a gift still unopened never gives away what it is. ---------- */
+const RX_L={
+ zh:{gCat:"今年收到的禮物",gUnit:"份禮物",from:(n,a)=>n?`來自 <b>${n}</b> 個村民${a?"，還有神秘村民":""}`:"全都來自神秘村民",first:"第一份禮物",fOpen:(n,g)=>`${n} 送的${g}`,fWait:n=>`${n} 送的，還在等你拆`,fl:n=>`收到 <b>${n}</b> 束花，你的卡片也開花了`,sent:n=>`你也送出了 <b>${n}</b> 份禮物`,
+  bCat:"今年最有緣的人",both:n=>`你們之間有 <b>${n}</b> 份禮物`,onlyS:n=>`你送了 <b>${n}</b> 份禮物過去`,onlyR:n=>`對方送了你 <b>${n}</b> 份禮物`,top:"你最常送",topR:"最常送你",x:n=>`${n} 份`,
+  pCat:"接禮物最高分",pts:"分",rank:(i,n)=>`玩過的 ${n} 個人裡，你是第 <b>${i}</b> 名`,first1:n=>`玩過的 ${n} 個人裡，你是<b>第一名</b>`,riv:"分數最接近的對手",up:d=>`再 ${d} 分就追上`,down:d=>`你領先 ${d} 分`,tie:"同分",
+  pkG:i=>i===1?"拿過送禮榜<b>第一名</b>":`送禮榜最高到第 <b>${i}</b> 名`,pkP:i=>i===1?"曾經拿過<b>第一名</b>":`曾經最高到第 <b>${i}</b> 名`,nP:i=>`最高第 ${i} 名`,tW:"送禮榜最高",tS:"送出的禮物",mine:"你送過去的",their:"對方送你的",one:"今年有想到你的人",oneL:"在這麼多人裡，送了你一份禮物",play:n=>`今年有 <b>${n}</b> 個人玩過，你也在裡面`,tO:"有想到你的人",tB:"最有緣的人",tG:"收到的禮物",tP:"接禮物最高分",nG:n=>`${n} 份`,nR:i=>`第 ${i} 名`},
+ en:{gCat:"Gifts you got",gUnit:"gifts",from:(n,a)=>n?`from <b>${n}</b> villager${n>1?"s":""}${a?", and a mystery one":""}`:"all from mystery villagers",first:"Your first gift",fOpen:(n,g)=>`${g} from ${n}`,fWait:n=>`From ${n}, still unopened`,fl:n=>`<b>${n}</b> bouquet${n>1?"s":""}, so your card bloomed too`,sent:n=>`You sent <b>${n}</b> gift${n>1?"s":""} too`,
+  bCat:"Your closest match",both:n=>`<b>${n}</b> gifts between you two`,onlyS:n=>`You sent them <b>${n}</b> gift${n>1?"s":""}`,onlyR:n=>`They sent you <b>${n}</b> gift${n>1?"s":""}`,top:"You sent most to",topR:"Sent you the most",x:n=>`${n} gift${n>1?"s":""}`,
+  pCat:"Gift catch best",pts:"points",rank:(i,n)=>`No. <b>${i}</b> of ${n} players`,first1:n=>`<b>No. 1</b> of ${n} players`,riv:"Your closest rival",up:d=>`${d} points to catch up`,down:d=>`You lead by ${d}`,tie:"Tied",
+  pkG:i=>i===1?"You reached <b>No. 1</b> in Top givers":`Best place in Top givers: <b>${i}</b>`,pkP:i=>i===1?"You have been <b>No. 1</b>":`Best place so far: <b>${i}</b>`,nP:i=>`Best: No. ${i}`,tW:"Top givers best",tS:"Gifts sent",mine:"From you",their:"From them",one:"Someone thought of you",oneL:"Out of everyone, they sent you a gift",play:n=>`<b>${n}</b> people played this year, and you are one`,tO:"Thought of you",tB:"Closest match",tG:"Gifts received",tP:"Gift catch best",nG:n=>`${n}`,nR:i=>`No. ${i}`},
+ fr:{gCat:"Tes cadeaux reçus",gUnit:"cadeaux",from:(n,a)=>n?`de la part de <b>${n}</b> villageois${a?" et d'un mystère":""}`:"tous de villageois mystère",first:"Ton premier cadeau",fOpen:(n,g)=>`${g}, de ${n}`,fWait:n=>`De ${n}, pas encore ouvert`,fl:n=>`<b>${n}</b> bouquet${n>1?"s":""} : ta carte a fleuri aussi`,sent:n=>`Tu as aussi offert <b>${n}</b> cadeau${n>1?"x":""}`,
+  bCat:"Ton duo de l'année",both:n=>`<b>${n}</b> cadeaux entre vous deux`,onlyS:n=>`Tu lui as offert <b>${n}</b> cadeau${n>1?"x":""}`,onlyR:n=>`<b>${n}</b> cadeau${n>1?"x":""} de sa part`,top:"Tu as le plus offert à",topR:"T'a le plus offert",x:n=>`${n} cadeau${n>1?"x":""}`,
+  pCat:"Record au jeu",pts:"points",rank:(i,n)=>`<b>${i}e</b> sur ${n} joueurs`,first1:n=>`<b>1re place</b> sur ${n} joueurs`,riv:"Rival le plus proche",up:d=>`${d} pts à rattraper`,down:d=>`+${d} pts pour toi`,tie:"Égalité",
+  pkG:i=>i===1?"Tu as été <b>n°1</b> des cadeaux offerts":`Ta meilleure place aux cadeaux : <b>${i}e</b>`,pkP:i=>i===1?"Tu as déjà été <b>n°1</b>":`Ta meilleure place : <b>${i}e</b>`,nP:i=>i===1?"Déjà n°1":`Au mieux ${i}e`,tW:"Top cadeaux",tS:"Cadeaux offerts",mine:"De ta part",their:"De sa part",one:"Quelqu’un a pensé à toi",oneL:"Parmi tout le monde, un cadeau pour toi",play:n=>`<b>${n}</b> personnes ont joué cette année, dont toi`,tO:"A pensé à toi",tB:"Duo de l'année",tG:"Cadeaux reçus",tP:"Record au jeu",nG:n=>`${n}`,nR:i=>i===1?"1re place":`${i}e place`},
+ ja:{gCat:"今年もらったプレゼント",gUnit:"個のプレゼント",from:(n,a)=>n?`<b>${n}</b> 人の村人から${a?"、ナゾの村人からも":""}`:"ぜんぶナゾの村人から",first:"最初のプレゼント",fOpen:(n,g)=>`${n} からの${g}`,fWait:n=>`${n} から（未開封）`,fl:n=>`花束 <b>${n}</b> つ、カードにも花が咲いた`,sent:n=>`あなたも <b>${n}</b> 個送ったよ`,
+  bCat:"今年いちばん縁のある人",both:n=>`ふたりの間にプレゼント <b>${n}</b> 個`,onlyS:n=>`あなたから <b>${n}</b> 個送ったよ`,onlyR:n=>`相手から <b>${n}</b> 個届いたよ`,top:"いちばん送った相手",topR:"いちばんくれた人",x:n=>`${n} 個`,
+  pCat:"ゲームのベストスコア",pts:"点",rank:(i,n)=>`遊んだ ${n} 人のうち <b>${i}</b> 位`,first1:n=>`遊んだ ${n} 人のうち <b>1 位</b>`,riv:"いちばん近いライバル",up:d=>`あと ${d} 点で追いつく`,down:d=>`${d} 点リード`,tie:"同点",
+  pkG:i=>i===1?"ギフト番付で<b>1 位</b>になった":`ギフト番付の最高は <b>${i}</b> 位`,pkP:i=>i===1?"<b>1 位</b>になったことがある":`これまでの最高は <b>${i}</b> 位`,nP:i=>`最高 ${i} 位`,tW:"番付の最高",tS:"贈った数",mine:"あなたから",their:"相手から",one:"あなたを思い出した人",oneL:"大勢の中から、あなたにプレゼント",play:n=>`今年は <b>${n}</b> 人が遊んだよ、あなたもそのひとり`,tO:"思い出した人",tB:"縁のある人",tG:"もらった数",tP:"ベストスコア",nG:n=>`${n} 個`,nR:i=>`${i} 位`}};
+const RX=()=>RX_L[curLang()]||RX_L.en;
+/* best place ever on the game board, from the score log (the site itself only gets the current bests). Refresh right before Christmas: see the handover doc */
+const GPEAK=/*PEAK*/{"cbff3c1e79a0": 1, "fa01d76f29cf": 1, "9e0dcae31005": 3, "0c6d90bd2ced": 5, "b343cfe8162e": 1, "4af8ecb45f13": 2, "e02cea230f1f": 5, "a83325c077c1": 8, "48c659a965b2": 6, "145715c42952": 9, "f811110aa353": 8, "8e6f763b5874": 10, "b7e07ab97252": 5, "90ff39ee04cc": 15, "1e9f449de935": 9, "b04e3ec1a12a": 8}/*END*/;
+/* best place ever on the weekly gift board, replayed from the gifts; counts once three people are on the board */
+function gwPeak(id){ if(id===SELF_ID) return 0; const W={}; let best=0; const ok=new Set(PEOPLE.filter(p=>!p.guest&&!p.tester).map(p=>p.id));
+  allGifts().map(g=>({...g,w:gDate(g.t).getTime()})).filter(g=>g.from&&g.from!==SELF_ID&&g.from!==g.to&&ok.has(g.from)).sort((a,b)=>a.w-b.w).forEach(g=>{ const k=Math.floor((g.w+288e5-4*DAY)/(7*DAY)), m=W[k]=W[k]||{}; const r=m[g.from]=m[g.from]||{n:0,to:new Set()}; r.n++; r.to.add(g.to);
+    if(g.from!==id) return; const V=Object.values(m); if(V.length<3) return; const i=1+V.filter(x=>x!==r&&(x.n>r.n||x.n===r.n&&x.to.size>=r.to.size)).length; if(!best||i<best) best=i; }); return best; }
+function rcSocial(){
+  const t=g=>gDate(g.t).getTime(), seen=id=>{ const p=id&&id!==me.id&&personOf(id); return p&&!isMy(p)&&!p.guest&&!p.tester?p:null; };
+  const got=giftsTo(me.id).slice().sort((a,b)=>t(a)-t(b)), op=openedSet(), isOp=g=>isDemo()||op.has(gKey(g));
+  const sent=isDemo()?[]:allGifts().filter(g=>g.from===me.id&&g.to!==me.id&&GK.includes(g.type));
+  const m=new Map(), at=(id,k,w)=>{ if(!seen(id)) return; const r=m.get(id)||{p:personOf(id),s:0,r:0,last:0}; r[k]++; r.last=Math.max(r.last,w); m.set(id,r); };
+  sent.forEach(g=>at(g.to,"s",t(g))); got.forEach(g=>at(g.from,"r",t(g)));
+  const R=[...m.values()];
+  /* closest = how big a part of each one's gifts went to the other, so people who send to everybody do not win every time.
+     The host sends to everybody, so she only counts for the one person she swaps most with */
+  const tot={}, withHost={}; allGifts().forEach(g=>{ if(!g.from||g.from===g.to) return; tot[g.from]=(tot[g.from]||0)+1; if(g.from===SELF_ID) withHost[g.to]=(withHost[g.to]||0)+1; else if(g.to===SELF_ID) withHost[g.from]=(withHost[g.from]||0)+1; });
+  const hostTop=Object.keys(withHost).sort((a,b)=>withHost[b]-withHost[a])[0], host=me.id===SELF_ID;
+  const pool0=R.filter(r=>r.p.id!==SELF_ID||me.id===hostTop), pool=pool0.length?pool0:R;
+  const near=r=>host||r.p.id===SELF_ID?100+r.s+r.r:(r.s/Math.sqrt(Math.max(1,tot[me.id]||0))+r.r/Math.sqrt(Math.max(3,tot[r.p.id]||0)))*(r.s&&r.r?1.5:1);
+  const best=f=>pool.filter(f).sort((a,b)=>f(b)-f(a)||near(b)-near(a)||b.last-a.last)[0]||null;
+  const bond=pool.slice().sort((a,b)=>near(b)-near(a)||b.last-a.last)[0]||null, one=!!(bond&&bond.s+bond.r<2);
+  const named=new Set(got.map(g=>g.from).filter(id=>id&&personOf(id)));
+  let game=null; const i=isDemo()?-1:GBOARD.findIndex(r=>r.id===me.id);
+  if(i>=0){ const s=GBOARD[i].s, riv=GBOARD.filter(r=>r.id!==me.id&&!isMy(r.p)).sort((a,b)=>Math.abs(a.s-s)-Math.abs(b.s-s)||b.s-a.s)[0]||null; game={s,i:i+1,n:GBOARD.length,riv,pk:Math.min(i+1,GPEAK[me.id]||99)}; }
+  return {got,from:named.size,anon:got.some(g=>!g.from||!personOf(g.from)),first:got[0]||null,firstOpen:!!got[0]&&isOp(got[0]),flowers:got.filter(g=>g.type==="flower"&&isOp(g)).length,sent:sent.length,bond,one,top:best(r=>r.s),topR:best(r=>r.r),game,gp:isDemo()?0:gwPeak(me.id)};
+}
+/* one small bunch of flowers; each bouquet opened this year adds one to the card */
+const rcBunch=(x,y,k,a,j)=>{ const P=GA.P, c=i=>P[(i+j)%P.length];
+  return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${GA.leaf(-34,6,20,-68)}${GA.leaf(34,8,20,68)}${GA.leaf(0,-32,17,0)}${GA.flw(-20,8,21,c(1))}${GA.flw(21,9,19,c(2))}${GA.flw(0,-8,27,c(0))}</g>`; };
+const RC_SPOT=[[376,566,1.5,-38],[704,566,1.5,38],[84,1836,1.75,-135],[996,1836,1.75,135],[996,84,1.6,45],[84,84,1.6,-45],[60,700,1.05,-90],[1020,700,1.05,90],[60,1350,1.05,-90],[1020,1350,1.05,90],[60,380,.95,-90],[1020,380,.95,90]];
+const rcGarden=n=>n?GA.fdefs+RC_SPOT.slice(0,n).map(([x,y,k,a],j)=>rcBunch(x,y,k,a,j)).join(""):"";
+const rcFace=(p,s=96)=>`<span class="rxb" style="width:${s}px">${baubleSVG(p,p===me?{self:true,mine:true}:{})}</span>`;
+function rcSocialSlides(){
+  const L=RC(), X=RX(), D=rcSocial(), S=[];
+  if(D.got.length){ const g=D.first, d=gDate(g.t);
+    S.push(`<div class="rslide rx"><div class="wcap">${L.en}</div><div class="rcat">${X.gCat}</div>
+      <div class="rxhead"><div class="rcount" data-to="${D.got.length}">0</div><div class="rl">${X.gUnit}</div><div class="rxsub">${X.from(D.from,D.anon)}</div></div>
+      <div class="rxrow"><span class="rxi">${D.firstOpen?GA.icon(g.type,40):`<span class="rxq">?</span>`}</span><span class="rxt"><small>${X.first} · ${d.getMonth()+1}/${d.getDate()}</small><b>${esc(D.firstOpen?X.fOpen(fromName(g),gName(g.type)):X.fWait(fromName(g)))}</b></span></div>
+      <div>${D.flowers?`<svg class="rxfl" viewBox="0 0 ${Math.min(D.flowers,10)*30} 34" height="34">${GA.fdefs}${[...Array(Math.min(D.flowers,10))].map((_,i)=>GA.leaf(15+i*30-8,22,6,-60)+GA.leaf(15+i*30+8,22,6,60)+GA.flw(15+i*30,16,12,GA.P[i%4])).join("")}</svg><div class="rline rxl">${X.fl(D.flowers)}</div>`:""}${D.sent?`<div class="rline rxl">${X.sent(D.sent)}</div>`:""}${D.gp&&D.gp<=GWN?`<div class="rline rxl">${X.pkG(D.gp)}</div>`:""}</div></div>`); }
+  S.push(...rcLastSlide());
+  if(D.bond){ const b=D.bond, row=(k,r,n)=>r?`<div class="rxrow"><span class="rxi">${rcFace(r.p,38)}</span><span class="rxt"><small>${k}</small><b>${esc(r.p.tag)}</b></span><em>${X.x(n)}</em></div>`:"", half=(p,k,n)=>`<div class="rxrow"><span class="rxi">${rcFace(p,38)}</span><span class="rxt"><b>${k}</b></span><em>${X.x(n)}</em></div>`;
+    S.push(`<div class="rslide rx"><div class="wcap">${L.en}</div><div class="rcat">${D.one&&D.bond.r?X.one:X.bCat}</div>
+      <div class="rxpair">${rcFace(me,118)}<svg viewBox="-12 -12 24 24" width="26"><path d="${SPK}" fill="#E3B86A"/></svg>${rcFace(b.p,118)}</div>
+      <div class="ryou rxn"><b>${esc(b.p.tag)}</b></div><div class="rline rxl">${D.one&&b.r?X.oneL:b.s&&b.r?X.both(b.s+b.r):b.s?X.onlyS(b.s):X.onlyR(b.r)}</div>
+      <div class="rxrows">${D.one?"":D.top&&D.topR&&D.top.p===b.p&&D.topR.p===b.p?half(me,X.mine,b.s)+half(b.p,X.their,b.r):row(X.top,D.top,D.top&&D.top.s)+row(X.topR,D.topR,D.topR&&D.topR.r)}</div></div>`); }
+  if(D.game){ const q=D.game, v=q.riv, df=v?v.s-q.s:0;
+    S.push(`<div class="rslide rx"><div class="wcap">${L.en}</div><div class="rcat">${X.pCat}</div>
+      <div class="rxhead"><div class="rcount" data-to="${q.s}">0</div><div class="rl">${X.pts}</div></div>
+      <div class="rline rxl">${q.i===1?X.first1(q.n):q.i<=10?X.rank(q.i,q.n):X.play(q.n)}</div>${q.pk<q.i&&q.pk<=10?`<div class="rline rxl rxpk">${X.pkP(q.pk)}</div>`:""}
+      ${v?`<div class="rxpair sm">${rcFace(me,92)}<span class="rxvs">VS</span>${rcFace(v.p,92)}</div><div class="rxrows"><div class="rxrow"><span class="rxt"><small>${X.riv}</small><b>${esc(v.p.tag)}</b></span><em>${df>0?X.up(df):df<0?X.down(-df):X.tie}</em></div></div>`:""}</div>`); }
+  return S;
+}
+/* everyone who opened all 12 kinds: who sent the last missing piece. Anonymous stays a mystery villager */
+const RL_L={
+ zh:{cat:"收齊了 12 種禮物",k:"最後一片拼圖",who:n=>`<b>${n}</b> 幫你補上了`,g:g=>`最後一種是${g}`},
+ en:{cat:"All 12 gifts collected",k:"The last piece",who:n=>`<b>${n}</b> completed your set`,g:g=>`The last one: ${g}`},
+ fr:{cat:"Les 12 cadeaux réunis",k:"La dernière pièce",who:n=>`<b>${n}</b> a complété ta collection`,g:g=>`Le dernier : ${g}`},
+ ja:{cat:"12 種類ぜんぶそろった",k:"最後のピース",who:n=>`<b>${n}</b> がそろえてくれた`,g:g=>`最後のひとつは${g}`}};
+function rcLast(){ const f={}; opensOf(me.id).forEach(o=>{ if(GK.includes(o.type)&&(!f[o.type]||o.t<f[o.type])) f[o.type]=o.t; }); const K=Object.keys(f); if(K.length<GK.length) return null;
+  const type=K.sort((a,b)=>f[b]-f[a])[0], g=giftsTo(me.id).filter(g=>g.type===type&&gDate(g.t).getTime()<=f[type]+12e4).sort((a,b)=>gDate(a.t)-gDate(b.t))[0]; return g?{g,type,t:f[type]}:null; }
+function rcLastSlide(){ if(isDemo()) return []; const D=rcLast(); if(!D) return []; const L=RC(), X=RL_L[curLang()]||RL_L.en, p=D.g.from&&D.g.from!==me.id&&personOf(D.g.from), ok=p&&!isMy(p), d=new Date(D.t);
+  const S=160, cell=GK.map((k,i)=>{ const a=(i+.5)/12*Math.PI*2, on=k===D.type; return `<span class="rlc${on?" on":""}" style="left:${(50+50*Math.sin(a)).toFixed(2)}%;top:${(50-50*Math.cos(a)).toFixed(2)}%">${GA.icon(k,on?30:20)}</span>`; }).join("");
+  return [`<div class="rslide rx"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div>
+    <div class="rlw"><div class="rlb">${baubleSVG(me,{self:true,mine:true})}${goldRim()}</div>${cell}</div>
+    <div class="rline rxl rlk">${X.k} · ${d.getMonth()+1}/${d.getDate()}</div>
+    <div class="rxrow rlr"><span class="rxi">${ok?rcFace(p,44):`<span class="rxq">?</span>`}</span><span class="rxt"><b>${X.who(esc(fromName(D.g)))}</b><small>${esc(X.g(gName(D.type)))}</small></span></div></div>`]; }
 let RCI=0;
 function rcSlides(){
   const L=RC(), n=PEOPLE.length, S=[];
@@ -1972,6 +2067,7 @@ function rcSlides(){
       <div class="rline">${L.same(Math.max(0,s.k1-1),s.n,s.pc)}</div><div class="radj">${L.adj[s.tier]}</div></div>`); });
   S.push(`<div class="rslide"><div class="wcap">${L.en}</div><div class="rcat">${L.portrait}</div><div class="rsub" style="margin-top:6px">${L.portraitSub}</div>
     <div class="rport">${RC_K.map(k=>{ const s=rcStats(k), [v,c]=s.rows[0]||["",0]; return `<div class="rprow"><span class="rpk">${L.cats[k]}</span><span class="rpv">${rcSwatch(k,v)}${esc(rcLabel(k,v))}</span><span class="rpp">${s.n?Math.round(c/s.n*100):0}%</span></div>`; }).join("")}</div></div>`);
+  S.push(...rcSocialSlides());
   const svg=rcCardSVG(), src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   S.push(`<div class="rslide rfinal"><img class="rcard" alt="" src="${src}"></div>`);
   return S;
@@ -1979,14 +2075,25 @@ function rcSlides(){
 function rcCardSVG(){
   const L=RC(), W=1080, H=1920, gl="#F3DDB0", gl2="#E3B86A";
   const bust=nestAt(bustSVG(me),340,250,400,400);
-  const rows=RC_K.map((k,i)=>{ const s=rcStats(k), y=900+i*170;
-    const sw=k==="acc"?`<circle cx="166" cy="${y+90}" r="16" fill="${COL[s.mine]||"#888"}"/>`:"";
+  const X=RX(), D=rcSocial(), tiles=[], wide=t=>[...String(t)].reduce((n,c)=>n+(/[\u0000-\u024f]/.test(c)?.6:1),0), fit=(t,z,w)=>Math.min(z,Math.floor(w/Math.max(1,wide(t))));
+  if(D.bond) tiles.push({k:D.one&&D.bond.r?X.tO:X.tB,face:D.bond.p,v:D.bond.p.tag});
+  if(D.got.length) tiles.push({k:X.tG,icon:"gift",v:X.nG(D.got.length)});
+  if(D.game) tiles.push({k:X.tP,icon:"star",v:D.game.s+"",sub:D.game.pk<=10?X.nP(D.game.pk):""});
+  if(me.id===SELF_ID) tiles.push({k:X.tS,icon:"send",v:X.nG(D.sent)}); else if(D.gp&&D.gp<=GWN) tiles.push({k:X.tW,icon:"cup",v:X.nR(D.gp)});
+  const soc=tiles.length>0, RH=soc?112:170;
+  const rows=RC_K.map((k,i)=>{ const s=rcStats(k), y=(soc?870:900)+i*RH, y1=soc?34:38, y2=soc?84:106, z=soc?38:46;
+    const sw=k==="acc"?`<circle cx="166" cy="${y+y2-14}" r="${soc?14:16}" fill="${COL[s.mine]||"#888"}"/>`:"";
     const vx=k==="acc"?196:150;
     return `<line x1="150" y1="${y}" x2="930" y2="${y}" stroke="${gl}" stroke-opacity=".25" stroke-width="2"/>
-      <text x="150" y="${y+38}" font-size="24" letter-spacing="3" fill="#A3A3AB" font-family="${SANS}">${esc(L.cats[k])}</text>
-      ${sw}<text x="${vx}" y="${y+106}" font-size="46" font-weight="500" fill="#FFF8EC" font-family="${SANS}">${esc(rcLabel(k,s.mine))}</text>
-      <text x="930" y="${y+76}" text-anchor="end" font-size="44" font-weight="500" fill="${gl}" font-family="${SANS}">${s.pc}%</text>
-      <text x="930" y="${y+116}" text-anchor="end" font-size="26" fill="${gl2}" font-family="${SANS}">${esc(L.adjS[s.tier])}</text>`; }).join("");
+      <text x="150" y="${y+y1}" font-size="${soc?22:24}" letter-spacing="3" fill="#A3A3AB" font-family="${SANS}">${esc(L.cats[k])}</text>
+      ${sw}<text x="${vx}" y="${y+y2}" font-size="${z}" font-weight="500" fill="#FFF8EC" font-family="${SANS}">${esc(rcLabel(k,s.mine))}</text>
+      <text x="930" y="${y+(soc?52:76)}" text-anchor="end" font-size="${soc?38:44}" font-weight="500" fill="${gl}" font-family="${SANS}">${s.pc}%</text>
+      <text x="930" y="${y+(soc?88:116)}" text-anchor="end" font-size="${soc?24:26}" fill="${gl2}" font-family="${SANS}">${esc(L.adjS[s.tier])}</text>`; }).join("");
+  const tw=780/Math.max(1,tiles.length), ty=1430;
+  const social=!soc?"":`<line x1="150" y1="${ty}" x2="930" y2="${ty}" stroke="${gl}" stroke-opacity=".25" stroke-width="2"/>`+tiles.map((q,i)=>{ const cx=150+tw*(i+.5), cy=ty+92;
+    const pic=q.face?`<circle cx="${cx}" cy="${cy}" r="62" fill="#ECEAF2" stroke="${gl}" stroke-width="4"/><clipPath id="rcf"><circle cx="${cx}" cy="${cy}" r="60"/></clipPath><g clip-path="url(#rcf)">${nestAt(bustSVG(q.face),cx-62,cy-62,124,124)}</g>`
+      :`<circle cx="${cx}" cy="${cy}" r="62" fill="${gl}" fill-opacity=".08" stroke="${gl}" stroke-width="4"/>`+(q.icon==="cup"?`<g transform="translate(${cx} ${cy}) scale(1.25)" fill="none" stroke="${gl}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-22H14V-6a14 14 0 0 1-28 0zM-14-17H-24c0 10 4 14 11 15M14-17H24c0 10-4 14-11 15M0 8V17M-11 22H11M-7 17H7"/></g>`:q.icon==="send"?`<g transform="translate(${cx-3} ${cy+3}) scale(1.25)" fill="none" stroke="${gl}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24-22L-22-4L-4 4L4 22ZM24-22L-4 4"/></g>`:q.icon==="gift"?`<g transform="translate(${cx} ${cy}) scale(1.25)" fill="none" stroke="${gl}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-12" width="48" height="13" rx="3"/><path d="M-20 1V24H20V1M0-12V24M0-12C-8-30-26-24-16-12M0-12C8-30 26-24 16-12"/></g>`:`<g transform="translate(${cx} ${cy}) scale(3.4)"><path d="${SPK}" fill="${gl}"/></g>`);
+    return `${pic}<text x="${cx}" y="${cy+104}" text-anchor="middle" font-size="${fit(q.k,22,tw-16)}" fill="#A3A3AB" font-family="${SANS}">${esc(q.k)}</text><text x="${cx}" y="${cy+148}" text-anchor="middle" font-size="${fit(q.v,34,tw-24)}" font-weight="500" fill="#FFF8EC" font-family="${SANS}">${esc(q.v)}</text>${q.sub?`<text x="${cx}" y="${cy+184}" text-anchor="middle" font-size="${fit(q.sub,22,tw-16)}" fill="${gl2}" font-family="${SANS}">${esc(q.sub)}</text>`:""}`; }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
    <defs><radialGradient id="rbg" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#2E3038"/><stop offset="1" stop-color="#17181D"/></radialGradient>
    <radialGradient id="rgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${gl}" stop-opacity=".35"/><stop offset="1" stop-color="${gl}" stop-opacity="0"/></radialGradient></defs>
@@ -1998,19 +2105,20 @@ function rcCardSVG(){
    <circle cx="540" cy="450" r="200" fill="#ECEAF2" stroke="${gl}" stroke-width="6"/>
    <clipPath id="rcl"><circle cx="540" cy="450" r="197"/></clipPath><g clip-path="url(#rcl)">${bust}</g>
    <text x="540" y="755" text-anchor="middle" font-size="64" font-weight="500" fill="#FFF8EC" font-family="${SANS}">${esc(me.tag)}</text>
-   <text x="540" y="815" text-anchor="middle" font-size="28" letter-spacing="6" fill="#A3A3AB" font-family="${SANS}">${esc(L.final)} · ${PEOPLE.indexOf(me)+1} / ${PEOPLE.length}</text>
-   ${rows}
+   <text x="540" y="815" text-anchor="middle" font-size="28" letter-spacing="6" fill="#A3A3AB" font-family="${SANS}">${esc(L.final)}${PEOPLE.includes(me)?` · ${PEOPLE.indexOf(me)+1} / ${PEOPLE.length}`:""}</text>
+   ${rows}${social}
+   ${rcGarden(D.flowers)}
    <text x="540" y="1790" text-anchor="middle" font-size="24" letter-spacing="10" fill="#8E8F98" font-family="${SANS}">MERRY CHRISTMAS ✦ HAPPY 2027</text>
   </svg>`;
 }
 function openRecap(){
   if(now()<XMAS||!RECAP_OPEN){ toast(RC().lock); return; }
-  RCI=0; renderRecap(); go("recap");
+  RCI=0; const go1=()=>{ renderRecap(); go("recap"); }; if(!GBOARD.length||!LIVE){ Promise.race([gLoadBoard0(),new Promise(r=>setTimeout(r,2500))]).then(go1,go1); } else go1();
 }
 function renderRecap(){
   const L=RC(), S=rcSlides(), last=S.length-1, i=Math.max(0,Math.min(RCI,last));
   const bars=S.map((_,j)=>`<i class="${j<i?"done":j===i?"on":""}"></i>`).join("");
-  $("#recap").innerHTML=wv(`<div class="rprog">${bars}</div><div class="rstage">${S[i]}</div>
+  $("#recap").innerHTML=`<div class="rprog">${bars}</div>`+wv(`<div class="rstage">${S[i]}</div>
     <div class="wacts"><button class="toWorld">${WS.world}</button>${i<last?`<button class="rnext">${L.next}</button>`:`<button class="rsave">${L.save}</button>`}</div>`);
   wireBack($("#recap"));
   const nx=$("#recap .rnext"); if(nx) nx.addEventListener("click",()=>{ sBlip(); RCI++; renderRecap(); });
@@ -2887,7 +2995,7 @@ const GA=(()=>{ const G="#F3DDB0", S=`fill="none" stroke="${G}" stroke-width="1.
      <g mask="url(#${id}m)">${C.filter(c=>c[2]>6*S).map(([x,y,r])=>`<ellipse cx="${(x-r*.25).toFixed(1)}" cy="${(y-r*.3).toFixed(1)}" rx="${(r*.45).toFixed(1)}" ry="${(r*.3).toFixed(1)}" fill="#fff" opacity=".6" filter="url(#${id}f)"/><path d="M${(x-r*.7).toFixed(1)} ${(y+r*.5).toFixed(1)} Q${x.toFixed(1)} ${(y+r*.95).toFixed(1)} ${(x+r*.7).toFixed(1)} ${(y+r*.45).toFixed(1)}" stroke="#8E97B0" stroke-width="${(.6+th*.25).toFixed(2)}" fill="none" opacity=".35" filter="url(#${id}f)"/>`).join("")}</g>
      <g fill="#FFFFFF" opacity=".95">${flecks}</g></g></g>`; };
  snowOnBall.n=0;
- return {icon,antler,cloud,poop,poopIn,ftag,stocking,snowOnBall};
+ return {icon,antler,cloud,poop,poopIn,ftag,stocking,snowOnBall,flw,leaf,fdefs,P};
 })();
 
 /* ---------- sending ---------- */
@@ -3330,7 +3438,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-21i";
+const BUILD="2026-12-21k";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
