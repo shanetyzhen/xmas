@@ -27,6 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}.view.on{opacity:1;pointer-events:auto}
 /* 12/18: pages not on screen stop painting after their fade-out, so their looping animations no longer cost anything */
 .view:not(.on){visibility:hidden;transition:opacity .5s,visibility 0s linear .5s}
+@keyframes wfk{from{transform:translateY(var(--a))}to{transform:translateY(var(--b))}}
 /* battery: pages in the background hold still, and everything rests after 20 s without a touch (body.rest) */
 .view:not(.on),.view:not(.on) *,.view:not(.on) *::before,.view:not(.on) *::after,body.rest *,body.rest *::before,body.rest *::after{animation-play-state:paused!important}
 .view:not(.on),.view:not(.on) *{pointer-events:none!important}
@@ -986,7 +987,7 @@ function roomInner(p,o={}){
   [[back[0],edge[0]],[back[back.length-1],edge[edge.length-1]]].forEach(([a,b])=>{s+=`<polygon points="${pl([scr(a,0),scr(b,0),scr(b,H),scr(a,H)])}" fill="${n?"#4A4D58":"#EEEFF2"}" stroke="${n?"#5A5D68":"#DDDFE4"}"/>`});
   s+=`<g class="ld">${led(back,H-66,2.6,all)}${led(back,H-26,2.6,all)}${led(back,16,2.2,all)}</g>`;
   /* window with fog and @you, snow or fireworks outside */
-  const flakes=[...Array(12)].map((_,i)=>`<circle cx="${96+(i*41)%110}" cy="-230" r="${1.5+i%3}" fill="#fff"><animate attributeName="cy" values="-236;-70" dur="${4+(i%4)}s" begin="${-(i*.7)}s" repeatCount="indefinite"/></circle>`).join("");
+  const flakes=[...Array(12)].map((_,i)=>{ const d=4+(i%4), p=((i*.7)%d)/d*166; return `<circle class="wfk" cx="${96+(i*41)%110}" cy="${f1(p-236)}" r="${1.5+i%3}" fill="#fff" style="--a:${f1(-p)}px;--b:${f1(166-p)}px;animation:wfk ${d}s linear ${f1(-(i*.7))}s infinite"/>`; }).join("");
   const fw=o.fw?[[120,-190,"#FF9CCB",0],[176,-170,"#FFD86B",.7],[150,-206,"#9FE0FA",1.3]].map(([x,y,c,b])=>`<g transform="translate(${x} ${y})"><g stroke="${c}" stroke-width="2.4" stroke-linecap="round" opacity="0">${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<line x1="${f1(Math.cos(a)*5)}" y1="${f1(Math.sin(a)*5)}" x2="${f1(Math.cos(a)*15)}" y2="${f1(Math.sin(a)*15)}"/>`}).join("")}<animateTransform attributeName="transform" type="scale" values="0;1;1.15" dur="1.6s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.6s" begin="${b}s" repeatCount="indefinite"/></g></g>`).join(""):"";
   s+=`<g transform="${LW}"><rect x="86" y="-232" width="132" height="162" rx="50" fill="#FFFFFF" stroke="${GL}" stroke-width="3"/>
    <g clip-path="url(#${u}win)"><rect x="80" y="-240" width="150" height="180" fill="url(#${u}sky)"/>${n?`<circle cx="182" cy="-196" r="11" fill="#FFF6D6"/><circle cx="178" cy="-199" r="9" fill="#0C1434"/>`:`<circle cx="182" cy="-196" r="13" fill="#fff"/>`}
@@ -1388,7 +1389,7 @@ function runTr(a,b){ if(!a||!b||a===b||!a.animate) return; try{ if(matchMedia("(
 function trChip(){ if(!me||me.id!==SELF_ID||document.getElementById("trchip")) return; const c=document.createElement("button"); c.id="trchip"; c.textContent="轉場 "+TRM;
   c.style.cssText="position:absolute;left:10px;top:10px;z-index:96;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gl);background:rgba(36,38,45,.85);color:var(--gl);font-size:12px;letter-spacing:.08em";
   c.addEventListener("click",()=>{ TRM=TRM%4+1; c.textContent="轉場 "+TRM; try{ localStorage.setItem("xv26-trm",TRM); }catch(e){} }); app.appendChild(c); }
-function show(id){ if(GM&&id!=="village") gmSet(false); try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600); }catch(e){} }
+function show(id){ if(GM&&id!=="village") gmSet(false); try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); requestAnimationFrame(()=>smil()); app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600); }catch(e){} }
 function fmt(ms,done){ if(ms<=0) return `<em>${done}</em>`; const m=Math.floor(ms/60000); if(ms<60000) return `${Math.ceil(ms/1000)}<small>${T().s}</small>`;
   if(m>=1440) return `${Math.ceil(ms/86400000)}<small>${T().d}</small>`; return `${Math.floor(m/60)}<small>${T().h}</small>${String(m%60).padStart(2,"0")}<small>${T().m}</small>`; }
 const cdsHTML=()=>`<div class="cds"><div class="cd"><span class="k">${T().xmas}</span><span class="v" data-to="x"></span></div><div class="cd"><span class="k">${T().ny}</span><span class="v" data-to="n"></span></div></div>`;
@@ -1459,11 +1460,13 @@ function renderHome(build){
 /* tilt: mouse, finger drag, or tilting the phone; idles with a slow sway */
 /* battery: rest after 20 s without a touch; any touch wakes it. Never rests during the game, a gift opening or fireworks */
 let REST=false, restAt=Date.now();
-function wake(){ restAt=Date.now(); if(REST){ REST=false; document.body.classList.remove("rest"); document.querySelectorAll("svg").forEach(v=>{ if(v.querySelector("animate,animateTransform")) try{ v.unpauseAnimations(); }catch(e){} }); } }
+/* SVG animate tags ignore animation-play-state, so stop their clock by hand: at rest, and in every page that is not showing */
+function smil(){ const S=new Set(); document.querySelectorAll("animate,animateTransform").forEach(e=>{ let v=e.ownerSVGElement; while(v&&v.ownerSVGElement) v=v.ownerSVGElement; if(v) S.add(v); }); S.forEach(v=>{ const w=v.closest(".view"), on=!REST&&(!w||w.classList.contains("on")); try{ if(on===v.animationsPaused()) v[on?"unpauseAnimations":"pauseAnimations"](); }catch(e){} }); }
+function wake(){ restAt=Date.now(); if(REST){ REST=false; document.body.classList.remove("rest"); smil(); } }
 ["pointerdown","pointermove","touchstart","touchmove","click","keydown","wheel"].forEach(k=>window.addEventListener(k,wake,{passive:true,capture:true}));
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) wake(); });
-setInterval(()=>{ if(document.hidden) return; const busy=GAMING||fwOn||document.querySelector("#gfx.on,.magic,#tut"); if(busy){ wake(); return; }
-  if(!REST&&Date.now()-restAt>20000){ REST=true; document.body.classList.add("rest"); document.querySelectorAll("svg").forEach(v=>{ if(v.querySelector("animate,animateTransform")) try{ v.pauseAnimations(); }catch(e){} }); } },2000);
+setInterval(()=>{ if(document.hidden) return; smil(); const busy=GAMING||fwOn||document.querySelector("#gfx.on,.magic,#tut"); if(busy){ wake(); return; }
+  if(!REST&&Date.now()-restAt>20000){ REST=true; document.body.classList.add("rest"); smil(); } },2000);
 const TILT={x:0,y:0,src:"idle",t:0};
 (function(){ const h=$("#home"); let raf=0;
   let fr=0, lx="", ly=""; const loop=(ts)=>{ if(!h.classList.contains("on")||document.hidden||REST){ raf=0; setTimeout(()=>{ raf=requestAnimationFrame(loop); },400); return; } if((fr++)%(TILT.src==="idle"?3:2)){ raf=requestAnimationFrame(loop); return; } let x=TILT.x, y=TILT.y;
@@ -3257,7 +3260,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-20s";
+const BUILD="2026-12-20t";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
