@@ -2926,7 +2926,7 @@ function decorateRoom(){ if(!GIFT_ON||!me) return; const room=$("#home .room"); 
     if(eggOf(me.id)){ m.style.filter="drop-shadow(0 0 6px #FFD76A) drop-shadow(0 0 16px rgba(255,200,80,.75))"; const eg=document.createElement("div"); eg.className="gx-egg"; eg.innerHTML=`<svg viewBox="0 0 100 200" width="100%" height="100%" style="overflow:visible">${sparks([[6,52,.75],[94,70,.6],[10,128,.5],[90,146,.75],[24,18,.45],[78,26,.55]])}</svg>`; m.appendChild(eg); }
     const lv=flowerLv(me.id), tn=m.querySelector(".tagname"); GA.ftag(tn,lv,.92); }
   const stg=$("#home .stage"); if(stg){ stg.querySelectorAll(".gx-knock").forEach(e=>e.remove()); const n=visitsOf(me.id); if(n){ const k=document.createElement("div"); k.className="gx-knock"; k.innerHTML=`<svg width="20" height="12" viewBox="0 0 22 14"><ellipse cx="5" cy="9" rx="3" ry="4" fill="#F3DDB0"/><ellipse cx="15" cy="5" rx="3" ry="4" fill="#F3DDB0" opacity=".7"/></svg>${L.knock(n)}`; stg.appendChild(k); } }
-  if(!VIEW&&!isDemo()&&eggOf(me.id)&&!LS.get("xv26-eggseen-"+me.id,0)&&!decorateRoom.egg){ decorateRoom.egg=true; setTimeout(()=>{ if($("#home.on")&&!document.querySelector("#gfx.on,#gsheet.on,#tut,#instov.on")) eggShow(); else decorateRoom.egg=false; },1500); }
+  if(!(typeof VIEW!=="undefined"&&VIEW)&&!isDemo()&&eggOf(me.id)&&!LS.get("xv26-eggseen-"+me.id,0)&&!decorateRoom.egg){ decorateRoom.egg=true; setTimeout(()=>{ if($("#home.on")&&!document.querySelector("#gfx.on,#gsheet.on,#tut,#instov.on")) eggShow(); else decorateRoom.egg=false; },1500); }
   if(unopened.length&&!decorateRoom.told){ decorateRoom.told=true; setTimeout(()=>toast(L.wait(unopened.length)),1600); } }
 
 /* ---------- opening gifts ---------- */
@@ -3330,7 +3330,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-21h";
+const BUILD="2026-12-21i";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
