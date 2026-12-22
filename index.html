@@ -331,6 +331,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #gfx.box .actions{position:absolute;left:0;right:0;bottom:0}
 .gx-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}.gx-stats span{font-size:11.5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(243,221,176,.35);color:#E8E5EC}
 .gx-items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.gx-stcol{text-align:center;margin:16px auto 0;padding:12px 10px 10px;max-width:262px;border-radius:16px;border:1px solid rgba(243,221,176,.18);background:rgba(255,255,255,.03)}.gx-stcol .gx-col{margin:0 auto}
 .gx-it{display:grid;justify-items:center;gap:2px;padding:12px 4px 10px;border-radius:18px;border:1px solid rgba(243,221,176,.25);background:rgba(255,255,255,.04);font:inherit;color:inherit;cursor:pointer}
 .gx-it .n{font-size:12px}.gx-it .f{font-size:10.5px}.gx-it .d{font-family:var(--disp);font-size:9.5px;color:#8E8F98;letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.room,.build .bi,.build .me,.build .pet,.build .gift,#intro .ball,.ld,.tw,.orb,#snowfx i{animation:none}}
@@ -2880,6 +2881,8 @@ function goldRim(){ const star=(x,y,k,d)=>`<div class="xst" style="left:${x-k/2}
 function eggAt(id){ const m={}; opensOf(id).forEach(o=>{ if(GK.includes(o.type)&&(!m[o.type]||o.t<m[o.type])) m[o.type]=o.t; }); const v=Object.values(m); return v.length>=GK.length?Math.max(...v):0; }
 function eggRow(g){ if(!me) return ""; const t=new Set(opensOf(me.id).map(o=>o.type).filter(k=>GK.includes(k))); const was=t.has(g.type); t.add(g.type); const n=t.size;
   return `<div class="gx-col">${GK.map(k=>`<i class="${t.has(k)?"on":""}${k===g.type&&!was?" new":""}${n===11&&!t.has(k)?" next":""}">${t.has(k)?GA.icon(k,21):"?"}</i>`).join("")}</div><div class="gx-cn${n===11?" last":""}">${n===11?EG().last:EG().col(n)}</div>`; }
+function stColRow(){ if(!me) return ""; const t=new Set(opensOf(me.id).map(o=>o.type).filter(k=>GK.includes(k))), n=t.size;
+  return `<div class="gx-stcol"><div class="gx-col">${GK.map(k=>`<i class="${t.has(k)?"on":""}${n===11&&!t.has(k)?" next":""}">${t.has(k)?GA.icon(k,21):"?"}</i>`).join("")}</div><div class="gx-cn${n===11?" last":""}">${n===11?EG().last:EG().col(n)}</div></div>`; }
 function eggGo(id){ const p=personOf(id); if(!p) return; VK=treeOf(p); villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops);
   setTimeout(()=>{ const o=document.querySelector(`#village .o2[data-i="${PEOPLE.indexOf(p)}"]`); if(o){ o.scrollIntoView({block:"center",behavior:"smooth"}); o.classList.remove("ping"); void o.offsetWidth; o.classList.add("ping"); } },500); }
 /* the status bar goes dark with the overlay, and comes back as it was */
@@ -3125,7 +3128,8 @@ function wipeFx(g,finish){ const L=gt(), el=gfxLayer(); el.className="on wipe"; 
 function openStocking(){ const L=gt(), el=gfxLayer(), op=openedSet(), got=giftsTo(me.id).filter(g=>op.has(gKey(g))).sort((a,b)=>gDate(b.t)-gDate(a.t));
   const froms=new Set(got.map(g=>g.from||"?"+g.t)).size, sn=got.filter(g=>g.type==="snowball").length, md=t=>{ const d=gDate(t); return (d.getMonth()+1)+"/"+d.getDate(); };
   el.className="on box"; el.innerHTML=`<div class="gx-boxin"><div class="gx-cap">${L.stCap}</div><div class="gx-ttl big">${got.length?L.stTitle(got.length):L.stEmpty}</div>
-   ${got.length?`<div class="gx-stats"><span>${L.stFrom(froms)}</span>${sn?`<span>${L.stSnow(sn)}</span>`:""}</div><div class="gx-items">${got.map((g,i)=>`<button class="gx-it" data-i="${i}">${GA.icon(g.type,38)}<span class="n">${L.name[g.type]}</span><span class="f" style="color:${fromAcc(g)}">${esc(fromName(g))}</span><span class="d">${md(g.t)}</span></button>`).join("")}</div><div class="gx-note">${L.stTap}</div>`:""}</div>
+   ${got.length?`<div class="gx-stats"><span>${L.stFrom(froms)}</span>${sn?`<span>${L.stSnow(sn)}</span>`:""}</div>`:""}${stColRow()}
+   ${got.length?`<div class="gx-items">${got.map((g,i)=>`<button class="gx-it" data-i="${i}">${GA.icon(g.type,38)}<span class="n">${L.name[g.type]}</span><span class="f" style="color:${fromAcc(g)}">${esc(fromName(g))}</span><span class="d">${md(g.t)}</span></button>`).join("")}</div><div class="gx-note">${L.stTap}</div>`:""}</div>
    <div class="actions"><button class="gx-w">${WS.world}</button></div>`;
   el.querySelectorAll(".gx-it").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); openGiftFx(got[+b.dataset.i],false); }));
   setTimeout(()=>{ el.onclick=e=>{ if(!e.target.closest(".gx-it,.actions button")){ el.className=""; el.innerHTML=""; el.onclick=null; } }; },0);
@@ -3445,7 +3449,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-22c";
+const BUILD="2026-12-22d";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
