@@ -605,6 +605,11 @@ b,strong{font-weight:500}
 #maker .mttl{font-size:22px;font-weight:300;letter-spacing:.14em;margin-top:6px}
 #maker .mpv{position:absolute;left:50%;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.10),rgba(255,255,255,0) 65%)}
 #maker .mpv svg{width:100%;height:100%;display:block}
+/* iPhone web page only: home screen note above the figure. Note + figure share one fixed box, so nothing below ever moves */
+#maker .mtop{position:absolute;left:24px;right:24px;top:106px;height:220px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#maker .mhs{flex:none;box-sizing:border-box;width:100%;padding:8px 12px 9px;border-radius:14px;border:1px solid rgba(243,221,176,.45);background:rgba(243,221,176,.07);font-size:12px;line-height:1.55;letter-spacing:.02em;color:#E9E4D8;text-align:left;text-wrap:wrap}
+#maker .mhs button{display:inline-block;vertical-align:middle;margin:0 0 0 6px;padding:3px 11px;border-radius:999px;border:1px solid var(--gl);background:#24262D;color:#FFF8EC;font:inherit;font-size:12px;line-height:1.4;letter-spacing:.04em;white-space:nowrap;cursor:pointer}
+#maker .mtop .mpv{position:relative;left:auto;translate:none;flex:1 1 0;min-height:0;width:200px;border-radius:0;background:radial-gradient(circle closest-side at 50% 50%,rgba(255,255,255,.10),rgba(255,255,255,0))}#maker .mtop .mpv svg{position:absolute;inset:0}
 #maker .mtag{position:absolute;left:50%;translate:-50% 0;padding:5px 14px;border-radius:999px;border:1px solid rgba(243,221,176,.6);font-size:12px;letter-spacing:.08em;background:rgba(36,38,45,.9);white-space:nowrap}
 #maker .mlbl{position:absolute;left:30px;font-size:11px;letter-spacing:.2em;color:#A3A3AB}
 #maker .mfield{position:absolute;left:28px;right:28px;height:42px;border-radius:14px;border:1px solid rgba(243,221,176,.45);background:rgba(255,255,255,.04);display:flex;align-items:center;padding:0 14px;box-sizing:border-box}
@@ -2675,12 +2680,18 @@ const MK_DESC={q:{weather:{zh:"選擇你今年的天氣",en:"Pick your weather t
 function mkDesc(t,k){ if(ELANG==="zh") return (MK_DESC.form[t]||{})[k]||""; const lb=(RC_L[ELANG]||RC_L.en).labels||{}; return ((t==="pet"?lb.pet:lb.weather)||{})[k]||""; }
 /* nickname length for new characters: 5 Chinese / Japanese characters or 8 letters, so every name fits one line on the tree. Names made before keep theirs */
 const nickUse=t=>[...t].reduce((a,c)=>a+(c.codePointAt(0)>0x2E80?8:5),0), nickCut=t=>{ let o="",u=0; for(const c of t){ u+=c.codePointAt(0)>0x2E80?8:5; if(u>40) break; o+=c; } return o; };
+/* 12/22: a character lives in this browser's storage and the iPhone home screen app has its own, so say it before they start. Only iPhone + web page */
+const MK_HS={zh:["你現在是用網頁開的 ✦ 想把聖誕世界放到手機主畫面的話，請先放好，再從主畫面打開來捏小人。網頁捏的小人不會跟過去喔","怎麼加"],
+  en:["You're on the web page right now ✦ Want Xmas World on your home screen? Add it first, then open it from there to make your character. One made here won't move over","Show me how"],
+  fr:["Tu es sur la page web ✦ Tu veux Xmas World sur ton écran d'accueil ? Ajoute-le d'abord, puis ouvre-le de là pour créer ton personnage. Celui créé ici ne suivra pas","Montre-moi"],
+  ja:["いまはウェブページで開いているよ ✦ ホーム画面に置きたいときは、先に追加して、そこから開いてキャラをつくってね。ここでつくったキャラは引きつがれないよ","追加のしかた"]};
+function mkWeb(){ if(!/iPhone|iPod/.test(navigator.userAgent||"")) return false; try{ return !(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches); }catch(e){ return navigator.standalone!==true; } }
 function renderMaker(){ const v=$("#maker"), d=MK.d, M=MK_L[ELANG]||MK_L.zh;
   if(MK.step===1){
     const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="gl"?NET_GL.map(k=>[k,bustSVG(mkFig({gl:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,k==="self"?`<span class="mme">${({zh:"我",en:"me",fr:"moi",ja:"自分"})[ELANG]||"我"}</span>`:pet(k,d.acc)]):NET_WS.map(k=>[k,`<svg viewBox="-15 -15 30 30" class="wx">${weatherIcon(k)}</svg>`]);
     const cur=d[MK.tab];
     v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">${M.t1}</div></div>
-      <div class="mpv" style="top:116px;width:200px;height:200px">${bustSVG(mkFig())}</div>
+      ${mkWeb()?(H=>`<div class="mtop"><div class="mhs">${H[0]} <button type="button">${H[1]}</button></div><div class="mpv">${bustSVG(mkFig())}</div></div>`)(MK_HS[ELANG]||MK_HS.zh):`<div class="mpv" style="top:116px;width:200px;height:200px">${bustSVG(mkFig())}</div>`}
       <div class="mlbl" style="top:334px">${M.nick}</div>
       <div class="mfield" style="top:354px"><input maxlength="16" autocomplete="off" spellcheck="false" placeholder="${M.nickPh}" value="${esc(d.tag)}"><small${nickUse(d.tag)>=36?` style="color:#E3B86A"`:""}>${M.nickLim}</small></div>
       <div class="mtabs${/^(en|fr)$/.test(ELANG)?" lat":""}" style="top:414px">${MK_TABS.map(([k,n])=>`<button data-t="${k}" class="${k===MK.tab?"on":""}">${M.tabs[k]||n}</button>`).join("")}</div>
@@ -2689,6 +2700,7 @@ function renderMaker(){ const v=$("#maker"), d=MK.d, M=MK_L[ELANG]||MK_L.zh;
       <div class="mdots" style="top:676px">● ○ ○</div>
       <div class="mbar"><button class="mb">${M.back}</button><button class="mn">${M.next}</button></div>`;
     { const g=v.querySelector(".mgrid"), ds=v.querySelector(".mdesc"); if(g&&ds&&g.offsetHeight) ds.style.top=(g.offsetTop+g.offsetHeight+16)+"px"; }
+    { const hb=v.querySelector(".mhs button"); if(hb) hb.addEventListener("click",()=>{ const a=document.activeElement; if(a&&a.blur) a.blur(); const b=$("#inst"); if(b) b.click(); }); }
     const inp=v.querySelector("input"); const nk=e=>{ if(e&&e.isComposing) return; const t=nickCut(inp.value); if(t!==inp.value) inp.value=t; d.tag=t; v.querySelector(".mfield small").style.color=nickUse(t)>=36?"#E3B86A":""; }; inp.addEventListener("input",nk); inp.addEventListener("compositionend",()=>nk()); inp.addEventListener("blur",()=>nk());
     v.querySelectorAll(".mtabs button").forEach(b=>b.addEventListener("click",()=>{ MK.tab=b.dataset.t; sBlip(); renderMaker(); }));
     v.querySelectorAll(".mgrid button").forEach(b=>b.addEventListener("click",()=>{ d[MK.tab]=b.dataset.v; sBlip(); const sc=v.querySelector(".mgrid").scrollTop; renderMaker(); v.querySelector(".mgrid").scrollTop=sc; }));
@@ -3457,7 +3469,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-22f";
+const BUILD="2026-12-22g";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
