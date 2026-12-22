@@ -1634,7 +1634,6 @@ function buildVillage(){
       if(d.lit&&!el.classList.contains("got")){ gotFlash(el,d.web?T().litMine:T().gotCard,true); }
       else if(!d.lit) show("home");
       return; }
-    if(GM&&gmCan(d)){ sBlip(); if((!isMy(d)||!LIVE)) logVisit(d.id); openGiftSheet(d,GW().back); return; }
     openZoom(d); });
   if(selfLight) setTimeout(()=>{ const mine=$("#village .o2.mine"); if(!mine) return; mine.scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>gotFlash(mine,T().litMine,false),700); },500);
   tickText();
@@ -3446,7 +3445,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-22b";
+const BUILD="2026-12-22c";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
