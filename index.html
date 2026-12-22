@@ -1388,6 +1388,10 @@ function netLocal(){ try{ const o=JSON.parse(localStorage.getItem("xv26-netme")|
 const netKey=id=>{ try{ const k=localStorage.getItem("xv26-netkey-"+id)||""; if(/^[0-9a-f]{8}$/.test(k)) return k; }catch(e){} const m=netLocal(); return m&&m.id===id?m.k:""; };
 (()=>{ const m=netLocal(); if(m&&!PEOPLE.find(p=>p.id===m.id)) PEOPLE.push(netObj(m.id,m.d,"")); })();
 let NET_WAIT="", NET_SYNCED=false;
+/* 12/22: a netizen who was given a 6-digit code (hash of the code: netizen id). Same way in as the personal link */
+const NET_CODES={"3502a5fa3330":"bf599876fb47"}, netHas=id=>!!PEOPLE.find(x=>x.id===id&&x.net);
+/* netizens arrive with the sheet, so on a fresh phone wait for the first sync before saying not found */
+async function netReady(id){ const t0=Date.now(); if(LIVE&&!NET_SYNCED&&!netHas(id)) syncLive(); while(LIVE&&!netHas(id)&&!NET_SYNCED&&Date.now()-t0<15e3) await new Promise(r=>setTimeout(r,150)); return netHas(id); }
 const netUrl=id=>location.origin+location.pathname+"#n"+id+netKey(id);
 let me=PEOPLE[0], meIn=false; const GUIDE_MEM={};
 const isMy=p=>p.state==="pending"||!!p.hide;
@@ -1567,7 +1571,8 @@ function renderEntry(){ meIn=false; try{ bellRefresh(); const bp=$("#bellp"); if
   const inp=$("#entry input"), bx=[...document.querySelectorAll("#entry .eboxes i")], err=$("#entry .eerr");
   const draw=()=>{ const v=inp.value.replace(/[^0-9]/g,"").slice(0,N); inp.value=v; bx.forEach((b,i)=>{ b.textContent=v[i]||""; b.classList.toggle("cur",i===Math.min(v.length,N-1)); }); err.textContent=""; };
   const go=async()=>{ const v=inp.value; if(v.length<N){ err.textContent=W.codeShort; return; }
-    const pid=await codeId(v); if(findCode(pid)){ inp.blur(); inp.disabled=true; magicEnter(v,bx); }
+    const pid=await codeId(v); let nc=false; if(NET_CODES[pid]){ if(inp._w) return; inp._w=true; const F=MK_L[ELANG]||MK_L.zh; err.textContent=F.finding; nc=await netReady(NET_CODES[pid]); inp._w=false; if(!inp.isConnected||inp.disabled||inp.value!==v) return; err.textContent=nc?"":F.notFound; if(!nc) return; }
+    if(nc||findCode(pid)){ inp.blur(); inp.disabled=true; magicEnter(v,bx); }
     else { sLock(); const e=$("#entry .eboxes"); e.classList.remove("bad"); void e.offsetWidth; e.classList.add("bad"); err.textContent=W.codeBad; } };
   inp.addEventListener("input",draw); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
   $("#entry .ego").addEventListener("click",go); $("#entry .emkb").addEventListener("click",()=>{ sBlip(); openMaker(); });
@@ -2649,11 +2654,12 @@ async function decCap(e,code){ const raw=Uint8Array.from(atob(e),c=>c.charCodeAt
   const k=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]); const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12)); return new TextDecoder().decode(pt); }
 async function start(){
   let h=""; try{ h=decodeURIComponent(location.hash.slice(1)).trim(); }catch(e){}
-  { const NRX=/^n([0-9a-f]{12})([0-9a-f]{8})?$/; let mm=h.match(NRX), nid=mm?mm[1]:"", fromS=false; if(mm&&mm[2]){ try{ localStorage.setItem("xv26-netkey-"+nid,mm[2]); }catch(e){} }
+  { const NRX=/^n([0-9a-f]{12})([0-9a-f]{8})?$/; let mm=h.match(NRX), nid=mm?mm[1]:"", fromS=false, byCode=false; if(mm&&mm[2]){ try{ localStorage.setItem("xv26-netkey-"+nid,mm[2]); }catch(e){} }
+    if(h&&!nid){ try{ const q=NET_CODES[await sha12(h.replace(/[^0-9]/g,""))]; if(q){ nid=q; byCode=true; } }catch(e){} }
     if(!h&&!nid){ try{ const c=localStorage.getItem("xv26-code")||"", m2=c.match(NRX); if(m2){ nid=m2[1]; fromS=true; } }catch(e){} }
     if(nid){ const p=PEOPLE.find(x=>x.id===nid&&x.net);
       if(!p){ NET_WAIT=nid; renderEntry(); show("entry"); const er=$("#entry .eerr"); if(er) er.textContent=NET_SYNCED||!LIVE?(MK_L[ELANG]||MK_L.zh).notFound:(MK_L[ELANG]||MK_L.zh).finding; return; }
-      NET_WAIT=""; try{ const old=localStorage.getItem("xv26-code")||""; if(!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+nid+netKey(nid)); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+      NET_WAIT=""; try{ const old=localStorage.getItem("xv26-code")||""; if(byCode||!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+nid+netKey(nid)); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
       netEnter(p,fromS?"open":"enter","intro"); return; } }
   h=h.replace(/[^0-9]/g,"");
   let fromStore=false;
@@ -3471,7 +3477,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-22h";
+const BUILD="2026-12-22i";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
