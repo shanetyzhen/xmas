@@ -606,7 +606,7 @@ b,strong{font-weight:500}
 #maker .mpv{position:absolute;left:50%;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.10),rgba(255,255,255,0) 65%)}
 #maker .mpv svg{width:100%;height:100%;display:block}
 /* iPhone web page only: home screen note above the figure. Note + figure share one fixed box, so nothing below ever moves */
-#maker .mtop{position:absolute;left:24px;right:24px;top:106px;height:220px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#maker .mtop{position:absolute;left:24px;right:24px;top:calc(106px - var(--c));height:calc(220px - .3125*var(--s) + var(--c));display:flex;flex-direction:column;align-items:center;gap:6px}
 #maker .mhs{flex:none;box-sizing:border-box;width:100%;padding:8px 12px 9px;border-radius:14px;border:1px solid rgba(243,221,176,.45);background:rgba(243,221,176,.07);font-size:12px;line-height:1.55;letter-spacing:.02em;color:#E9E4D8;text-align:left;text-wrap:wrap}
 #maker .mhs button{display:inline-block;vertical-align:middle;margin:0 0 0 6px;padding:3px 11px;border-radius:999px;border:1px solid var(--gl);background:#24262D;color:#FFF8EC;font:inherit;font-size:12px;line-height:1.4;letter-spacing:.04em;white-space:nowrap;cursor:pointer}
 #maker .mtop .mpv{position:relative;left:auto;translate:none;flex:1 1 0;min-height:0;width:200px;border-radius:0;background:radial-gradient(circle closest-side at 50% 50%,rgba(255,255,255,.10),rgba(255,255,255,0))}#maker .mtop .mpv svg{position:absolute;inset:0}
@@ -627,7 +627,9 @@ b,strong{font-weight:500}
 #maker .mgrid.g6{grid-template-columns:repeat(6,1fr);gap:9px}#maker .mgrid .mme{font-size:17px;letter-spacing:.04em;color:#E3B86A}
 #maker .mdesc{position:absolute;left:24px;right:24px;text-align:center;font-size:11.5px;letter-spacing:.08em;color:#A3A3AB;line-height:1.5}#maker .mdesc b{display:block;margin-top:3px;font-weight:400;font-size:14px;letter-spacing:.06em;color:#E3B86A}
 #maker .mdots{position:absolute;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.3em;color:#8E8F98}
-#maker .mbar{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:10px}
+/* 12/22: short screens (iPhone with the browser bars showing). --s is how much height is missing below 780px, 0 on taller screens, so those look exactly as before. Rows move up and the figure gives up the space, so the bottom buttons never cover the options */
+#maker{--s:clamp(0px,calc(780px - 100%),160px);--c:0px;--gt:calc(460px - .4*var(--s))}@media (max-height:720px){#maker{--c:20px}#maker .mcap{display:none}#maker .mttl{margin-top:0}}
+#maker .mbar{position:absolute;left:0;right:0;bottom:calc(5% - .106*var(--s));display:flex;justify-content:center;gap:10px}
 #maker .mbar button{padding:11px 22px;border-radius:999px;border:1px solid var(--gl);background:rgba(255,255,255,.85);font:inherit;font-size:14px;letter-spacing:.08em;color:#1F2026}
 #maker .mbar button:last-child{background:#24262D;color:#FFF8EC;box-shadow:0 0 16px rgba(227,184,106,.45)}
 #maker .mta{position:absolute;left:28px;right:28px;height:96px;border-radius:16px;border:1px solid rgba(243,221,176,.45);background:rgba(255,255,255,.04);padding:12px 14px 22px;box-sizing:border-box}
@@ -2691,15 +2693,15 @@ function renderMaker(){ const v=$("#maker"), d=MK.d, M=MK_L[ELANG]||MK_L.zh;
     const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="gl"?NET_GL.map(k=>[k,bustSVG(mkFig({gl:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,k==="self"?`<span class="mme">${({zh:"我",en:"me",fr:"moi",ja:"自分"})[ELANG]||"我"}</span>`:pet(k,d.acc)]):NET_WS.map(k=>[k,`<svg viewBox="-15 -15 30 30" class="wx">${weatherIcon(k)}</svg>`]);
     const cur=d[MK.tab];
     v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">${M.t1}</div></div>
-      ${mkWeb()?(H=>`<div class="mtop"><div class="mhs">${H[0]} <button type="button">${H[1]}</button></div><div class="mpv">${bustSVG(mkFig())}</div></div>`)(MK_HS[ELANG]||MK_HS.zh):`<div class="mpv" style="top:116px;width:200px;height:200px">${bustSVG(mkFig())}</div>`}
-      <div class="mlbl" style="top:334px">${M.nick}</div>
-      <div class="mfield" style="top:354px"><input maxlength="16" autocomplete="off" spellcheck="false" placeholder="${M.nickPh}" value="${esc(d.tag)}"><small${nickUse(d.tag)>=36?` style="color:#E3B86A"`:""}>${M.nickLim}</small></div>
-      <div class="mtabs${/^(en|fr)$/.test(ELANG)?" lat":""}" style="top:414px">${MK_TABS.map(([k,n])=>`<button data-t="${k}" class="${k===MK.tab?"on":""}">${M.tabs[k]||n}</button>`).join("")}</div>
-      <div class="mgrid${MK.tab==="pet"?" g6":""}" style="top:460px">${opts.map(([k,h])=>`<button data-v="${esc(k)}" class="${k===cur?"on":""}${MK.tab==="pet"?" pt":""}">${h}</button>`).join("")}</div>
+      ${mkWeb()?(H=>`<div class="mtop"><div class="mhs">${H[0]} <button type="button">${H[1]}</button></div><div class="mpv">${bustSVG(mkFig())}</div></div>`)(MK_HS[ELANG]||MK_HS.zh):`<div class="mpv" style="top:calc(116px - var(--c));width:200px;height:calc(200px - .3125*var(--s) + var(--c))">${bustSVG(mkFig())}</div>`}
+      <div class="mlbl" style="top:calc(334px - .3125*var(--s))">${M.nick}</div>
+      <div class="mfield" style="top:calc(354px - .325*var(--s))"><input maxlength="16" autocomplete="off" spellcheck="false" placeholder="${M.nickPh}" value="${esc(d.tag)}"><small${nickUse(d.tag)>=36?` style="color:#E3B86A"`:""}>${M.nickLim}</small></div>
+      <div class="mtabs${/^(en|fr)$/.test(ELANG)?" lat":""}" style="top:calc(414px - .36*var(--s))">${MK_TABS.map(([k,n])=>`<button data-t="${k}" class="${k===MK.tab?"on":""}">${M.tabs[k]||n}</button>`).join("")}</div>
+      <div class="mgrid${MK.tab==="pet"?" g6":""}" style="top:var(--gt)">${opts.map(([k,h])=>`<button data-v="${esc(k)}" class="${k===cur?"on":""}${MK.tab==="pet"?" pt":""}">${h}</button>`).join("")}</div>
       ${MK.tab==="weather"||MK.tab==="pet"?`<div class="mdesc" style="top:${(()=>{ const cols=MK.tab==="pet"?6:5, cw=(346-(cols-1)*9)/cols, rows=Math.ceil(opts.length/cols); return Math.round(460+rows*cw+(rows-1)*9+18); })()}px"><div>${MK_DESC.q[MK.tab][ELANG]||MK_DESC.q[MK.tab].zh}</div><b>${esc(mkDesc(MK.tab,cur))}</b></div>`:""}
-      <div class="mdots" style="top:676px">● ○ ○</div>
+      <div class="mdots" style="top:min(676px,calc(95% + .106*var(--s) - 65px))">● ○ ○</div>
       <div class="mbar"><button class="mb">${M.back}</button><button class="mn">${M.next}</button></div>`;
-    { const g=v.querySelector(".mgrid"), ds=v.querySelector(".mdesc"); if(g&&ds&&g.offsetHeight) ds.style.top=(g.offsetTop+g.offsetHeight+16)+"px"; }
+    { const g=v.querySelector(".mgrid"), ds=v.querySelector(".mdesc"); if(g&&ds&&g.offsetHeight) ds.style.top="calc(var(--gt) + "+(g.offsetHeight+16)+"px)"; }
     { const hb=v.querySelector(".mhs button"); if(hb) hb.addEventListener("click",()=>{ const a=document.activeElement; if(a&&a.blur) a.blur(); const b=$("#inst"); if(b) b.click(); }); }
     const inp=v.querySelector("input"); const nk=e=>{ if(e&&e.isComposing) return; const t=nickCut(inp.value); if(t!==inp.value) inp.value=t; d.tag=t; v.querySelector(".mfield small").style.color=nickUse(t)>=36?"#E3B86A":""; }; inp.addEventListener("input",nk); inp.addEventListener("compositionend",()=>nk()); inp.addEventListener("blur",()=>nk());
     v.querySelectorAll(".mtabs button").forEach(b=>b.addEventListener("click",()=>{ MK.tab=b.dataset.t; sBlip(); renderMaker(); }));
@@ -2708,13 +2710,13 @@ function renderMaker(){ const v=$("#maker"), d=MK.d, M=MK_L[ELANG]||MK_L.zh;
     v.querySelector(".mn").addEventListener("click",()=>{ nk(); d.tag=d.tag.replace(/\s+/g," ").trim(); if(!d.tag){ toast(M.needNick); inp.focus(); return; } sBlip(); MK.step=2; renderMaker(); });
   } else if(MK.step===2){
     v.innerHTML=`<div class="mhd"><div class="mcap">MAKE YOUR OWN</div><div class="mttl">${M.t2}</div></div>
-      <div class="mpv" style="top:108px;width:150px;height:150px">${bustSVG(mkFig())}</div>
-      <div class="mtag" style="top:264px">${esc(d.tag)}</div>
-      <div class="mta" style="top:316px"><textarea maxlength="40" placeholder="${M.sayPh}">${esc(d.say)}</textarea><small>${[...d.say].length} / 40</small></div>
-      <div class="mlbl" style="top:436px">${M.wishL}</div>
-      <div class="mchips" style="top:456px">${NET_WI.map(k=>`<button data-w="${k}" class="${k===d.wish?"on":""}">${esc((M.wish||L.zh.wishName)[k])}</button>`).join("")}</div>
-      <div class="mnote" style="top:578px">${M.note2}</div>
-      <div class="mdots" style="top:676px">○ ○ ●</div>
+      <div class="mpv" style="top:calc(108px - var(--c));width:150px;height:calc(150px - .52*var(--s) + var(--c))">${bustSVG(mkFig())}</div>
+      <div class="mtag" style="top:calc(264px - .52*var(--s))">${esc(d.tag)}</div>
+      <div class="mta" style="top:calc(316px - .52*var(--s))"><textarea maxlength="40" placeholder="${M.sayPh}">${esc(d.say)}</textarea><small>${[...d.say].length} / 40</small></div>
+      <div class="mlbl" style="top:calc(436px - .52*var(--s))">${M.wishL}</div>
+      <div class="mchips" style="top:calc(456px - .52*var(--s))">${NET_WI.map(k=>`<button data-w="${k}" class="${k===d.wish?"on":""}">${esc((M.wish||L.zh.wishName)[k])}</button>`).join("")}</div>
+      <div class="mnote" style="top:calc(578px - .52*var(--s))">${M.note2}</div>
+      <div class="mdots" style="top:min(676px,calc(95% + .106*var(--s) - 65px))">○ ○ ●</div>
       <div class="mbar"><button class="mb">${M.prev}</button><button class="mn">${M.fin}</button></div>`;
     const ta=v.querySelector("textarea"); ta.addEventListener("input",()=>{ d.say=[...ta.value.replace(/\n/g," ")].slice(0,40).join(""); v.querySelector(".mta small").textContent=[...d.say].length+" / 40"; });
     v.querySelectorAll(".mchips button").forEach(b=>b.addEventListener("click",()=>{ d.wish=b.dataset.w; v.querySelectorAll(".mchips button").forEach(x=>x.classList.toggle("on",x===b)); sBlip(); }));
@@ -3469,7 +3471,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-22g";
+const BUILD="2026-12-22h";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
