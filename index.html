@@ -2740,10 +2740,10 @@ function mkDesc(t,k){ if(ELANG==="zh") return (MK_DESC.form[t]||{})[k]||""; cons
 /* nickname length for new characters: 5 Chinese / Japanese characters or 8 letters, so every name fits one line on the tree. Names made before keep theirs */
 const nickUse=t=>[...t].reduce((a,c)=>a+(c.codePointAt(0)>0x2E80?8:5),0), nickCut=t=>{ let o="",u=0; for(const c of t){ u+=c.codePointAt(0)>0x2E80?8:5; if(u>40) break; o+=c; } return o; };
 /* 12/22: a character lives in this browser's storage and the iPhone home screen app has its own, so say it before they start. Only iPhone + web page */
-const MK_HS={zh:["你現在是用網頁開的 ✦ 想把聖誕世界放到手機主畫面的話，請先放好，再從主畫面打開來捏小人。網頁捏的小人不會跟過去喔","怎麼加"],
-  en:["You're on the web page right now ✦ Want Xmas World on your home screen? Add it first, then open it from there to make your character. One made here won't move over","Show me how"],
-  fr:["Tu es sur la page web ✦ Tu veux Xmas World sur ton écran d'accueil ? Ajoute-le d'abord, puis ouvre-le de là pour créer ton personnage. Celui créé ici ne suivra pas","Montre-moi"],
-  ja:["いまはウェブページで開いているよ ✦ ホーム画面に置きたいときは、先に追加して、そこから開いてキャラをつくってね。ここでつくったキャラは引きつがれないよ","追加のしかた"]};
+const MK_HS={zh:["聖誕世界可以變成手機上的 App ✦ 先加到主畫面，再打開 App 捏小人，不然之後要重捏一次喔","怎麼加"],
+  en:["Xmas World can be an app on your phone ✦ Add it to your home screen, then make your character in the app, or you'll have to make it again later","Show me how"],
+  fr:["Xmas World peut devenir une app sur ton téléphone ✦ Ajoute-la à l'écran d'accueil, puis crée ton personnage dans l'app, sinon il faudra le refaire plus tard","Montre-moi"],
+  ja:["Xmas World はスマホのアプリになるよ ✦ 先にホーム画面に追加して、アプリを開いてからキャラをつくってね。あとからだと、つくり直しになるよ","追加のしかた"]};
 function mkWeb(){ if(!/iPhone|iPod/.test(navigator.userAgent||"")) return false; try{ return !(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches); }catch(e){ return navigator.standalone!==true; } }
 function renderMaker(){ const v=$("#maker"), d=MK.d, M=MK_L[ELANG]||MK_L.zh;
   if(MK.step===1){
@@ -3536,7 +3536,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-23d";
+const BUILD="2026-12-23e";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
