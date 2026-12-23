@@ -1387,15 +1387,15 @@ const curTree=()=>{ const v=visTrees(); return v.find(t=>t.k===VK)||v[0]; };
    An empty line falls back to Chinese. To change the words, only this table changes */
 const GIFT_NOTE={
  friend:{
-  zh:"謝謝你今年也在。這句之後會換成我親手寫給你的話。",
-  ja:"",
-  fr:"",
-  en:""},
+  zh:"聖誕快樂！今年除了設計卡片，我還試著做了這個小世界，希望你玩得開心～這裡會持續更新各種小驚喜 & 限定禮物直到元旦，有空就多上來逛逛吧 ✦",
+  ja:"メリークリスマス！今年はカードのデザインに加えて、この小さな世界も作ってみました。楽しんでもらえたらうれしいな～元日まで、ちょっとしたサプライズや限定プレゼントを追加していくので、時間があるときにまた遊びに来てね ✦",
+  fr:"Joyeux Noël ! Cette année, en plus de la carte, j'ai essayé de créer ce petit monde, et j'espère que tu t'y amuses bien. Jusqu'au jour de l'An, j'y ajoute de petites surprises et des cadeaux en édition limitée, alors reviens faire un tour ✦",
+  en:"Merry Christmas! Besides designing the cards this year, I also tried making this little world, and I hope you have fun here. I'll keep adding little surprises and limited gifts until New Year's Day, so drop by whenever you have time ✦"},
  net:{
-  zh:"歡迎來到聖誕世界 ✦ 謝謝你來玩，祝你有一個溫暖的聖誕節。",
-  ja:"クリスマスワールドへようこそ ✦ 遊びに来てくれてありがとう。あたたかいクリスマスを。",
-  fr:"Bienvenue dans le Monde de Noël ✦ Merci d'être venu jouer, je te souhaite un Noël tout doux.",
-  en:"Welcome to Xmas World ✦ Thank you for coming to play, and I hope you have a warm Christmas."}};
+  zh:"聖誕快樂！謝謝你來捏了一個小人。這是我今年試著做的小世界，希望你玩得開心～這裡會持續更新各種小驚喜 & 限定禮物直到元旦，有空就多上來逛逛吧 ✦",
+  ja:"メリークリスマス！キャラクターを作ってくれてありがとう。ここは今年わたしが作ってみた小さな世界です。楽しんでもらえたらうれしいな～元日まで、ちょっとしたサプライズや限定プレゼントを追加していくので、時間があるときにまた遊びに来てね ✦",
+  fr:"Joyeux Noël ! Merci d'avoir créé ton petit personnage. J'ai essayé de créer ce petit monde cette année, et j'espère que tu t'y amuses bien. Jusqu'au jour de l'An, j'y ajoute de petites surprises et des cadeaux en édition limitée, alors reviens faire un tour ✦",
+  en:"Merry Christmas! Thanks for making your own little character. This is a little world I tried making this year, and I hope you have fun here. I'll keep adding little surprises and limited gifts until New Year's Day, so drop by whenever you have time ✦"}};
 const noteOf=p=>{ if(p.note) return p.note; const N=GIFT_NOTE[p.net?"net":"friend"]; return N[p.lang||"zh"]||N.zh; }; /* a person's own note, if one is ever written for them, comes first */
 const NET_PETS=["cat","dog","bunny","penguin","snowman","self"], NET_WS=["sun","rainbow","snow","storm","fog"], NET_WI=["luck","money","love","health","adventure","rest","study"], NET_ACTS=["sleep","book","game","food","travel","tv"];
 function netClean(d){ if(!d||typeof d!=="object") return null; const tag=String(d.tag||"").replace(/\s+/g," ").trim().slice(0,10); if(!tag) return null;
@@ -3709,7 +3709,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24b";
+const BUILD="2026-12-24c";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
