@@ -1709,7 +1709,7 @@ function openZoom(d){
       if(activeFx(d.id,"cloud")) o+=`<svg x="135" y="72" width="130" height="119" viewBox="0 0 120 110" class="gx-vcl" style="overflow:visible">${GA.cloud()}</svg>`;
       { const x=xtraBall(d.id,1); if(x) o+=`<g transform="translate(10 70) scale(3.7994) translate(-10 -21)">${x}</g>`; }
       if(o){ const zo=z.querySelector(".zorn"); zo.style.position="relative"; const ov=document.createElement("div"); ov.className="gx-zov"; ov.style.cssText=`left:${zb.offsetLeft}px;top:${zb.offsetTop}px;width:${zb.offsetWidth}px;height:${zb.offsetHeight}px`; ov.innerHTML=`<svg viewBox="20 130 360 360" width="100%" height="100%" style="overflow:visible">${o}</svg>`; zo.appendChild(ov); } } }
-    z.classList.toggle("pend",pend); if(pend) sLock(); else if(hasBell(d.id)){ sRing(); setTimeout(()=>ringPush(z.querySelector(".rgbig"),80),160); } else sBlip(); z.classList.add("on"); z.querySelectorAll(".zsay").forEach(e=>hugText(e,true)); }
+    z.classList.toggle("pend",pend); if(pend) sLock(); else { sBlip(); if(hasBell(d.id)) setTimeout(()=>ringPush(z.querySelector(".rgbig"),80),160); } z.classList.add("on"); z.querySelectorAll(".zsay").forEach(e=>hugText(e,true)); }
 /* swap the light placeholders for the real busts, one by one, as cached PNGs */
 const HQ=new Map(), hqSVG=d=>{ const n=UIDN; UIDN=0; UFIX="qfix0"; try{ return baubleSVG(d,{self:d===me,mine:d===me}).replace("<svg ",'<svg width="240" height="280" '); }finally{ UIDN=n; UFIX=""; } }, hqKey=s=>{ let x=7; for(let i=0;i<s.length;i++) x=(Math.imul(x,31)+s.charCodeAt(i))|0; return s.length+"."+x; };
 function hqGet(d){ if((isMy(d)&&d!==me)||!HQ.has(d.id+(d===me))) return ""; const c=HQ.get(d.id+(d===me)); return c.k===hqKey(hqSVG(d))?`<img alt="" src="${c.u}">`:""; }
@@ -1720,7 +1720,7 @@ function upgradeHQ(token){ const els=[...document.querySelectorAll("#village .o2
       c.toBlob(b=>{ if(b&&token===buildVillage.token&&old.parentNode){ const im=document.createElement("img"); im.alt=""; im.onload=()=>{ if(old.parentNode) old.replaceWith(im); }; const hk=d.id+(d===me), was=HQ.get(hk), u=URL.createObjectURL(b); HQ.set(hk,{k:hqKey(svg),u}); if(was) setTimeout(()=>URL.revokeObjectURL(was.u),4000); im.src=u; } setTimeout(next,30); }); }catch(e){ setTimeout(next,30); } };
     img.onerror=()=>setTimeout(next,30); img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); };
   setTimeout(next,300); }
-$("#zoom").addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".rgbig"); if(b){ sRing(); ringPush(b); return; } $("#zoom").classList.remove("on"); });
+$("#zoom").addEventListener("click",e=>{ const b=$("#zoom .rgbig"), q=b&&b.getBoundingClientRect(); /* a finger is wider than the bell */ if(b&&e.clientX>q.left-8&&e.clientX<q.right+8&&e.clientY>q.top-8&&e.clientY<q.bottom+6){ sRing(); ringPush(b); return; } $("#zoom").classList.remove("on"); });
 
 /* ===== gift ===== */
 function openGift(){
@@ -3709,7 +3709,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24a";
+const BUILD="2026-12-24b";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
