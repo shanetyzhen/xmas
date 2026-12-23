@@ -143,7 +143,7 @@ body.rest .eggline.cast{animation:none!important}body.rest .eggline.cast span{an
 .say::after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:6px solid transparent;border-top-color:rgba(255,255,255,.96);border-bottom:0}
 .say.on{opacity:1;translate:-50% -8px}
 .me .f1{position:absolute;left:0;top:0;width:100%;opacity:0}.me.joy .f1{opacity:1}.me.joy .f0{opacity:0}
-.me.hop .f0 svg,.me.hop .f1 svg{animation:hop .9s ease-in-out}@keyframes hop{15%{transform:scale(1.04,.95)}45%{transform:translateY(-12%) scale(.98,1.03)}78%{transform:translateY(0) scale(1.03,.97)}}
+.me.hop .f0>svg,.me.hop .f1>svg{animation:hop .9s ease-in-out}@keyframes hop{15%{transform:scale(1.04,.95)}45%{transform:translateY(-12%) scale(.98,1.03)}78%{transform:translateY(0) scale(1.03,.97)}}
 .gift.shake{animation:shake .5s}@keyframes shake{20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
 .build .bi{animation:rise .9s cubic-bezier(.3,1.3,.6,1) both}@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
 .build .gift,.build .pet,.build .me{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
@@ -3106,10 +3106,11 @@ function decorateRoom(){ if(!GIFT_ON||!me) return; const room=$("#home .room"); 
     b.innerHTML=`${giftSVG(c)}<span class="gx-from" style="border-color:${c}">${esc(fromName(g))}</span>`; b.addEventListener("click",e=>{ e.stopPropagation(); openGiftFx(g,true); }); room.appendChild(b); });
   const st=document.createElement("div"); st.className="gx-stk"; st.innerHTML=GA.stocking(me.acc)+(opened.length?`<span class="gx-badge">${opened.length}</span>`:""); st.addEventListener("click",e=>{ e.stopPropagation(); sBlip(); openStocking(); }); room.appendChild(st);
   /* figure effects (after opening, for a day) */
-  const m=room.querySelector(".me"); if(m){ m.querySelectorAll(".gx-ant,.gx-poop,.gx-cloud").forEach(e=>e.remove());
+  const m=room.querySelector(".me"); if(m){ m.querySelectorAll(".gx-ant,.gx-poop2,.gx-cloud,.gx-egg").forEach(e=>e.remove()); m.style.filter="";
     const on=t=>activeFx(me.id,t);
-    if(on("antler")){ m.querySelectorAll(".f0 svg,.f1 svg").forEach(s=>s.insertAdjacentHTML("beforeend",GA.antler())); const tn=m.querySelector(".tagname"); if(tn) tn.style.top="-12%"; }
-    if(on("pigeon")) m.querySelectorAll(".f0 svg,.f1 svg").forEach(s=>s.insertAdjacentHTML("beforeend",`<svg class="gx-poop2" x="${POOP_F[0]-34}" y="${POOP_F[1]-25}" width="68" height="50" viewBox="0 0 30 22" style="overflow:visible">${GA.poopIn()}</svg>`));
+    const fig=m.querySelectorAll(".f0>svg,.f1>svg"), tg=m.querySelector(".tagname"); if(tg) tg.style.top=on("antler")?"-12%":"";
+    if(on("antler")) fig.forEach(s=>s.insertAdjacentHTML("beforeend",GA.antler()));
+    if(on("pigeon")) fig.forEach(s=>s.insertAdjacentHTML("beforeend",`<svg class="gx-poop2" x="${POOP_F[0]-34}" y="${POOP_F[1]-25}" width="68" height="50" viewBox="0 0 30 22" style="overflow:visible">${GA.poopIn()}</svg>`));
     if(on("cloud")){ const c=document.createElement("div"); c.className="gx-cloud"; c.innerHTML=`<svg viewBox="0 0 120 110" width="100%">${GA.cloud()}</svg>`; c.addEventListener("click",e=>{ e.stopPropagation(); if(c.classList.contains("away")) return; c.classList.add("away"); sBlip(); setTimeout(()=>c.classList.remove("away"),1300); }); m.appendChild(c); }
     if(eggOf(me.id)){ m.style.filter="drop-shadow(0 0 6px #FFD76A) drop-shadow(0 0 16px rgba(255,200,80,.75))"; const eg=document.createElement("div"); eg.className="gx-egg"; eg.innerHTML=`<svg viewBox="0 0 100 200" width="100%" height="100%" style="overflow:visible">${sparks([[6,52,.75],[94,70,.6],[10,128,.5],[90,146,.75],[24,18,.45],[78,26,.55]])}</svg>`; m.appendChild(eg); }
     const lv=flowerLv(me.id), tn=m.querySelector(".tagname"); GA.ftag(tn,lv,.92); }
@@ -3520,7 +3521,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-23b";
+const BUILD="2026-12-23c";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
