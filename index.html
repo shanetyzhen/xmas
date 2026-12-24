@@ -2217,23 +2217,19 @@ function rcVillageSlide(){ const L=RC(), X=RV_L[curLang()]||RV_L.en, V=rcVillage
   return [`<div class="rslide rx rvil"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div>
     <div class="rxhead"><div class="rcount" data-to="${V.n}">0</div><div class="rl">${X.unit}</div></div>
     <div class="rxrows">${R.join("")}</div><div class="rxsub">${X.tz}</div></div>`]; }
-/* limited gifts: one cell per kind. Opened ones are lit with who gave them, the others are faint with how many villagers have one, and a kind whose day has not come stays a question mark.
-   A gift still unopened keeps its kind to itself. The page is drawn from today's date each time, so it fills up until the end of the year */
+/* limited gifts: one cell per kind. Only the ones this person has opened show, with who gave them; every other cell is a question mark.
+   A gift still unopened keeps its kind to itself. Drawn from the gifts as they stand, so it fills up until the end of the year */
 const RM_L={
- zh:{cat:"限定禮物收藏",n:n=>`你收到了 <b>${n}</b> 種`,z:"第一份還在路上",by:n=>`${n} 送的`,has:n=>n?`${n} 人有了`:"還沒人有",wait:n=>`還有 ${n} 份在房間等你拆`,sent:n=>`你也送出了 <b>${n}</b> 份`,more:n=>`還有 ${n} 種沒公開，過幾天再回來看`,all:"今年的限定禮物都在這裡了"},
- en:{cat:"Limited gifts",n:n=>`<b>${n}</b> kind${n>1?"s":""} in your collection`,z:"Your first one is on its way",by:n=>`from ${n}`,has:n=>n?`${n} ha${n>1?"ve":"s"} it`:"no one yet",wait:n=>`${n} more waiting in your room`,sent:n=>`You gave away <b>${n}</b>`,more:n=>`${n} still secret, come back in a few days`,all:"All of this year's limited gifts"},
- fr:{cat:"Cadeaux limités",n:n=>`<b>${n}</b> dans ta collection`,z:"Le premier est en route",by:n=>`par ${n}`,has:n=>n?`${n} l'${n>1?"ont":"a"}`:"personne encore",wait:n=>`${n} de plus à ouvrir dans ta chambre`,sent:n=>`Tu en as offert <b>${n}</b>`,more:n=>`Encore ${n} secret${n>1?"s":""}, reviens dans quelques jours`,all:"Tous les cadeaux limités de l'année"},
- ja:{cat:"限定ギフトコレクション",n:n=>`<b>${n}</b> 種類もらったよ`,z:"最初のひとつは配達中",by:n=>`${n} から`,has:n=>n?`${n} 人がゲット`:"まだ誰も",wait:n=>`部屋にあと ${n} 個、開けるのを待ってる`,sent:n=>`あなたも <b>${n}</b> 個贈ったよ`,more:n=>`まだ秘密が ${n} つ、また見に来てね`,all:"今年の限定ギフトがぜんぶそろった"}};
-const rcLimOut=k=>gDay()>=(Object.keys(LKPLAN).find(d=>LKPLAN[d]===k)||"2026-12-28")&&(!LIVE||LKOK.includes(k));
+ zh:{cat:"限定禮物收藏",n:n=>`你收到了 <b>${n}</b> 種`,z:"第一份還在路上",by:n=>`${n} 送的`,wait:n=>`有 ${n} 份在房間等你拆`,sent:n=>`你也送出了 <b>${n}</b> 份`,more:n=>`還有 ${n} 格等著亮起來`,all:"今年的限定禮物全部收齊了"},
+ en:{cat:"Limited gifts",n:n=>`<b>${n}</b> kind${n>1?"s":""} in your collection`,z:"Your first one is on its way",by:n=>`from ${n}`,wait:n=>`${n} waiting in your room`,sent:n=>`You gave away <b>${n}</b>`,more:n=>`${n} more to discover`,all:"You collected every limited gift this year"},
+ fr:{cat:"Cadeaux limités",n:n=>`<b>${n}</b> dans ta collection`,z:"Le premier est en route",by:n=>`par ${n}`,wait:n=>`${n} à ouvrir dans ta chambre`,sent:n=>`Tu en as offert <b>${n}</b>`,more:n=>`Encore ${n} à découvrir`,all:"Tu as réuni tous les cadeaux limités de l'année"},
+ ja:{cat:"限定ギフトコレクション",n:n=>`<b>${n}</b> 種類もらったよ`,z:"最初のひとつは配達中",by:n=>`${n} から`,wait:n=>`部屋で ${n} 個が開けるのを待ってる`,sent:n=>`あなたも <b>${n}</b> 個贈ったよ`,more:n=>`あと ${n} マス、光るのを待ってる`,all:"今年の限定ギフトをぜんぶ集めたよ"}};
 function rcLimSlide(){ if(gDay()<LK0) return []; const L=RC(), X=RM_L[curLang()]||RM_L.en, demo=isDemo(), A=allGifts().filter(g=>LK.includes(g.type)&&lkFirst(g)), got=demo?[]:lkGot(me.id), mine=k=>A.filter(g=>g.type===k&&g.to===me.id).sort((a,b)=>gDate(a.t)-gDate(b.t))[0];
-  let hid=0; const wait=demo?0:LK.filter(k=>!got.includes(k)&&mine(k)).length, sent=demo?0:A.filter(g=>g.from===me.id&&g.to!==me.id).length;
-  const cells=LK.map(k=>{ const on=got.includes(k); if(!on&&!rcLimOut(k)){ hid++; return `<div class="rmc q"><i>?</i></div>`; }
-    const g=on&&mine(k), n=new Set(A.filter(g=>g.type===k).map(g=>g.to)).size; return `<div class="rmc${on?" on":""}"><i>${GA.icon(k,44)}</i><b>${esc(lkUp(k))}</b><small>${on&&g?X.by(fromHTML(g,1)):X.has(n)}</small></div>`; });
-  /* open ones first, secrets last */
-  cells.sort((a,b)=>a.includes('"rmc q"')-b.includes('"rmc q"'));
+  const rest=LK.length-got.length, wait=demo?0:LK.filter(k=>!got.includes(k)&&mine(k)).length, sent=demo?0:A.filter(g=>g.from===me.id&&g.to!==me.id).length;
+  const cells=got.map(k=>{ const g=mine(k); return `<div class="rmc on"><i>${GA.icon(k,44)}</i><b>${esc(lkUp(k))}</b>${g?`<small>${X.by(fromHTML(g,1))}</small>`:""}</div>`; }).concat(Array(rest).fill(`<div class="rmc q"><i>?</i></div>`));
   return [`<div class="rslide rx rlim"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div><div class="rxsub">${got.length?X.n(got.length):X.z}</div>
     <div class="rmg">${cells.join("")}</div>
-    <div>${wait?`<div class="rline rxl">${X.wait(wait)}</div>`:""}${sent?`<div class="rline rxl">${X.sent(sent)}</div>`:""}<div class="rxsub">${hid?X.more(hid):X.all}</div></div></div>`]; }
+    <div>${wait?`<div class="rline rxl">${X.wait(wait)}</div>`:""}${sent?`<div class="rline rxl">${X.sent(sent)}</div>`:""}<div class="rxsub">${rest?X.more(rest):X.all}</div></div></div>`]; }
 let RCI=0;
 function rcSlides(){
   const L=RC(), n=PEOPLE.length, S=[];
@@ -4226,7 +4222,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24n";
+const BUILD="2026-12-24o";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
