@@ -2114,7 +2114,7 @@ const RX_L={
   pkG:i=>i===1?"ギフト番付で<b>1 位</b>になった":`ギフト番付の最高は <b>${i}</b> 位`,pkP:i=>i===1?"<b>1 位</b>になったことがある":`これまでの最高は <b>${i}</b> 位`,nP:i=>`最高 ${i} 位`,tW:"番付の最高",tS:"贈った数",mine:"あなたから",their:"相手から",one:"あなたを思い出した人",oneL:"大勢の中から、あなたにプレゼント",play:n=>`今年は <b>${n}</b> 人が遊んだよ、あなたもそのひとり`,tO:"思い出した人",tB:"縁のある人",tG:"もらった数",tP:"ベストスコア",nG:n=>`${n} 個`,nR:i=>`${i} 位`}};
 const RX=()=>RX_L[curLang()]||RX_L.en;
 /* best place ever on the game board, from the score log (the site itself only gets the current bests). Refresh right before Christmas: see the handover doc */
-const GPEAK=/*PEAK*/{"cbff3c1e79a0": 1, "fa01d76f29cf": 1, "9e0dcae31005": 3, "0c6d90bd2ced": 5, "b343cfe8162e": 1, "4af8ecb45f13": 2, "e02cea230f1f": 5, "a83325c077c1": 8, "48c659a965b2": 6, "145715c42952": 9, "f811110aa353": 8, "8e6f763b5874": 10, "b7e07ab97252": 5, "90ff39ee04cc": 15, "1e9f449de935": 9, "b04e3ec1a12a": 8}/*END*/;
+const GPEAK=/*PEAK*/{"cbff3c1e79a0": 1, "fa01d76f29cf": 1, "9e0dcae31005": 3, "0c6d90bd2ced": 5, "b343cfe8162e": 1, "4af8ecb45f13": 1, "e02cea230f1f": 4, "a83325c077c1": 8, "48c659a965b2": 6, "145715c42952": 9, "f811110aa353": 8, "8e6f763b5874": 10, "b7e07ab97252": 5, "90ff39ee04cc": 15, "1e9f449de935": 9, "b04e3ec1a12a": 8, "2a576e4e9e5c": 5, "2520b65f2467": 19, "0d10149c8aae": 13, "9693b0e1c2e4": 10, "98f6075b3acf": 9, "bf599876fb47": 13, "9329b63faa6e": 6, "1202900bc73a": 8, "555045727b37": 19, "c43a97bb6ff1": 17, "eeee3fc83276": 2}/*END*/;
 /* best place ever on the weekly gift board, replayed from the gifts; counts once three people are on the board */
 function gwPeak(id){ if(id===SELF_ID) return 0; const W={}; let best=0; const ok=new Set(PEOPLE.filter(p=>!p.guest&&!p.tester).map(p=>p.id));
   allGifts().map(g=>({...g,w:gDate(g.t).getTime()})).filter(g=>g.from&&g.from!==SELF_ID&&g.from!==g.to&&ok.has(g.from)).sort((a,b)=>a.w-b.w).forEach(g=>{ const k=Math.floor((g.w+288e5-4*DAY)/(7*DAY)), m=W[k]=W[k]||{}; const r=m[g.from]=m[g.from]||{n:0,to:new Set()}; r.n++; r.to.add(g.to);
@@ -4242,7 +4242,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24r";
+const BUILD="2026-12-24u";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
