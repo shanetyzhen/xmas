@@ -3344,7 +3344,7 @@ const lkTill=l=>{ const e=lkEnd(), n=now(), h=e.getHours(), m=e.getMinutes(), td
 const lkSeen=()=>lkUTC(now().getTime())>LK0||now()>=new Date(LK0+"T08:00:00")||!LIVE&&gDay()>=LK0, lkRcv=d=>!!me&&d.id!==me.id&&d.state!=="pending"&&!d.guest&&!d.tester;
 /* today's kind: everyone goes through the kinds in an order of their own, the same on all their phones, never the same two days running; one that nobody can receive any more is skipped */
 /* her plan (24 Dec 01:16): one kind a day first, then any of them at random so late comers can still get each one. LKOK = kinds she has seen and allowed; a day whose kind isn't in it falls back to the ones that are */
-const LKPLAN={"2026-12-24":"sweater","2026-12-25":"sleigh","2026-12-26":"gingerman","2026-12-27":"lights"}, LKOK=["sweater","sleigh"];
+const LKPLAN={"2026-12-24":"sweater","2026-12-25":"sleigh","2026-12-26":"gingerman","2026-12-27":"lights"}, LKOK=LK.slice();
 /* no kind before its own day, not even when everybody already has today's (coal comes with the random days) */
 const lkDue=k=>!LIVE||lkD()>=(Object.keys(LKPLAN).find(d=>LKPLAN[d]===k)||"2026-12-28");
 function lkPick(){ if(!me||!meIn||!lkSeen()||lkD()>LK1) return ""; const key="xv26-lpick-"+lkD()+"-"+me.id, ok=k=>LKOK.includes(k)&&lkDue(k)&&PEOPLE.some(d=>lkRcv(d)&&!lkOwn(d.id,k)), s=LS.get(key,""), day=LKPLAN[lkD()]; if(ok(s)&&(LIVE?!day||s===day||!LKOK.includes(day):true)) return s;
@@ -4226,7 +4226,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24p";
+const BUILD="2026-12-24q";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
