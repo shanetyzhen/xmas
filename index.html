@@ -1536,8 +1536,14 @@ function fwLoop(t){ const W = fwc._w, H = fwc._h; fx.clearRect(0,0,W,H);
   if ((fwOn && !fwRest()) || parts.length || rockets.length) fwRAF = requestAnimationFrame(fwLoop); else { fwRAF = 0; fx.clearRect(0,0,W,H); } }
 $("#snowfx").innerHTML = Array.from({length:30},(_,i)=>`<i style="left:${(i*37)%100}%;--dx:${(i%2?1:-1)*(10+(i*7)%30)}px;width:${4+(i%4)}px;height:${4+(i%4)}px;animation-duration:${6+(i%6)}s;animation-delay:${-(i*.45)}s"></i>`).join("");
 let lastMode="";
+/* 12/25: from midnight on this phone's own clock everyone shows face and name ("early": revealed, no mailed badge). The light still waits for the person. Checked on every tick, so an open page changes by itself; the way back is only for the clock of the test version */
+function xmasFaces(){ const x=isXmas(); let ch=false; PEOPLE.forEach(p=>{ if(x&&p.state==="pending"){ p.state="early"; p._xf=true; ch=true; } else if(!x&&p._xf){ delete p._xf; if(!p.lit&&p.state==="early"){ p.state="pending"; ch=true; } } });
+  if(!ch) return; villageBuilt=false; if(!me||!meIn) return;
+  try{ if($("#village.on")){ const y=$("#village .scroll").scrollTop; buildVillage(); $("#village .scroll").scrollTop=y; requestAnimationFrame(fixTops); }
+    const z=$("#zoom"); if(z.classList.contains("on")&&z.classList.contains("pend")&&z._d) openZoom(z._d);
+    const g=document.querySelector("#globe.on .gbdots .cur"); if(g&&document.querySelector("#globe .gbfrom").textContent.includes(WS.globeMystery)) g.click(); }catch(e){} }
 function tick(){
-  tickText();
+  xmasFaces(); tickText();
   const mode=(isNight()?"n":"d")+(isXmas()?"x":"")+(now()>=NY?"y":"")+(fwLevel()>0?"f":"");
   if(mode!==lastMode){ lastMode=mode; app.classList.toggle("night",isNight()); try{ const c=isNight()?"#17181D":"#F8F8F9"; document.documentElement.style.setProperty("--sbg",c); document.documentElement.classList.toggle("nt",isNight()); document.querySelector('meta[name="theme-color"]').setAttribute("content",c); const sb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]'); if(sb) sb.setAttribute("content",isNight()?"black-translucent":"default"); }catch(e){} document.body.classList.toggle("xmas-on",isXmas()); renderHome(false); villageBuilt=false; }
   app.classList.toggle("snowing",isSnowing()); setFW(fwLevel());
@@ -1739,7 +1745,7 @@ function gotFlash(el,msg,goHome){ const tier=el.closest(".tier"), z0=tier?tier.s
 /* zoom card for a bauble */
 const ZROOM={zh:"回我的房間",en:"Back to my room",fr:"Retour à ma chambre",ja:"自分の部屋へもどる"};
 function openZoom(d){
-    const pend=isMy(d); const z=$("#zoom");
+    const pend=isMy(d); const z=$("#zoom"); z._d=d;
     z.innerHTML=`<div class="zcard${pend?" locked":""}"><div class="zcap">${pend?"LOCKED":d.id===SELF_ID?`<svg viewBox="-10 -10 20 20" style="width:10px;height:10px;display:inline-block;vertical-align:-1px;margin-right:4px"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#F3DDB0"/></svg>THE HOST`:"XMAS VILLAGE 2026"}</div><div class="zorn">${pend?baubleSVG(d):`<div class="zbust" style="--a:${d.acc}">${bustSVG(d)}</div>`}</div><div class="zname">${pend?T().mystery:esc(d.tag)}</div>${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&GBOARD[0]&&GBOARD[0].id===d.id?`<div class="zcrn">${G_CROWN_S()}<span>${esc((GTR[curLang()]||GTR.zh).zcr)}</span></div>`:""}${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&(gSilver()||{}).id===d.id?`<div class="zcrn">${G_SILVER_S()}<span>${esc(DT().z)}</span></div>`:""}${!pend&&GIFT_ON&&(gwBoard()[0]||{}).id===d.id?`<div class="zcrn">${GW_ICON(16)}<span>${esc(GW().zcr)}</span></div>`:""}${pend?"":stageBadge(d)}${pend&&d.hide&&d.state!=="pending"?`${stageBadge(d)}<div class="zsay">${WS.hiddenNote}</div>`:pend?`<div class="zsay">${T().preparing}</div><div class="zlater">${T().later}</div>`:(d.say?`<div class="zsay">${esc(clipW(d.say.replace(/\s+/g," "),26))}</div>${vw(d.say)>26?`<div class="zlater">${WS.sayMore}</div>`:""}`:"")}</div>`;
     const zp=z.querySelector(".zphoto"); if(zp) zp.addEventListener("click",(e)=>{ e.stopPropagation(); z.classList.remove("on"); openBooth(d.id); });
     if(GIFT_ON&&me&&d!==me&&(d.state!=="pending"||!LIVE)){ const zc=z.querySelector(".zcard"), b=document.createElement("button"); b.className="gx-zbtn"; b.innerHTML=`${GA.icon("cocoa",18)}<span>${gt().send}</span>`; zc.appendChild(b); b.addEventListener("click",e=>{ e.stopPropagation(); z.classList.remove("on"); openGiftSheet(d); }); }
@@ -4248,7 +4254,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24x"; const REV="2";
+const BUILD="2026-12-24x"; const REV="3";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
