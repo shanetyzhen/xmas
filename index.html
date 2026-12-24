@@ -612,6 +612,9 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .rprow{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;padding:24px 4px;border-top:1px solid rgba(243,221,176,.2);font-size:13px}
 .rpk{color:#A3A3AB;font-size:11px;letter-spacing:.1em}.rpv{color:#FFF8EC;font-size:15px;display:flex;align-items:center;gap:6px}.rpp{color:var(--gl);font-family:var(--disp);text-align:right}
 .rvil .rxhead .rcount{font-size:72px;margin-top:22px}.rvil .rxrows{margin-top:20px;gap:8px}.rvil .rxrow{padding:9px 14px}.rvil .rxt{gap:2px}.rvil .rxsub{margin-top:14px;font-size:11px}.rstage.go .rx>*:nth-child(n+7){transition-delay:1.7s}
+.rlim .rmg{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 4px;margin-top:38px}.rmc{width:31%;display:flex;flex-direction:column;align-items:center}.rmc i{width:78px;height:78px;display:grid;place-items:center;border-radius:50%;font-style:normal;border:1px dashed rgba(243,221,176,.3);color:rgba(243,221,176,.45);font-family:var(--disp);font-size:20px}.rmc i svg{opacity:.38}
+.rmc.on i{border:1px solid var(--gl);background:rgba(243,221,176,.08);box-shadow:0 0 22px rgba(243,221,176,.28)}.rmc.on i svg{opacity:1}.rmc b{margin-top:10px;font-size:13px;font-weight:500;line-height:1.25;color:#A3A3AB;text-wrap:balance}.rmc.on b{color:#FFF8EC}.rmc small{margin-top:3px;font-size:11px;line-height:1.3;color:#A3A3AB;max-width:100%;overflow-wrap:anywhere}.rmc.on small{color:var(--gl)}.rlim .rmg+div{margin-top:30px}
+#app:not(.night) .rmc i{border-color:rgba(160,132,79,.45);color:#A0844F}#app:not(.night) .rmc.on i{border-color:#B08A45;background:rgba(255,255,255,.6);box-shadow:0 0 18px rgba(176,138,69,.22)}#app:not(.night) .rmc i svg *[stroke="#F3DDB0"]{stroke:#A0844F}#app:not(.night) .rmc b,#app:not(.night) .rmc small{color:#5E6070}#app:not(.night) .rmc.on b{color:#24262D}#app:not(.night) .rmc.on small{color:#9A7838}
 .rx .rcat{text-wrap:balance}.rxhead .rcount{font-size:96px;margin-top:44px}.rxhead .rl{margin-top:8px}.rxsub{margin-top:8px;font-size:13px;color:#A3A3AB}.rxsub b{color:var(--gl);font-family:var(--disp)}
 .rxrow{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid rgba(243,221,176,.22);background:rgba(255,255,255,.04)}
 .rx>.rxrow{margin-top:34px}.rxrows{display:flex;flex-direction:column;gap:10px;margin-top:30px}
@@ -2154,6 +2157,7 @@ function rcSocialSlides(){
       <div class="rxhead"><div class="rcount" data-to="${D.got.length}">0</div><div class="rl">${X.gUnit}</div><div class="rxsub">${X.from(D.from,D.anon)}</div></div>
       <div class="rxrow"><span class="rxi">${D.firstOpen?GA.icon(g.type,40):`<span class="rxq">?</span>`}</span><span class="rxt"><small>${X.first} · ${d.getMonth()+1}/${d.getDate()}</small><b>${D.firstOpen?X.fOpen(fromHTML(g,1),esc(gName(g.type))):X.fWait(fromHTML(g,1))}</b></span></div>
       <div>${D.flowers?`<svg class="rxfl" viewBox="0 0 ${Math.min(D.flowers,10)*30} 34" height="34">${GA.fdefs}${[...Array(Math.min(D.flowers,10))].map((_,i)=>GA.leaf(15+i*30-8,22,6,-60)+GA.leaf(15+i*30+8,22,6,60)+GA.flw(15+i*30,16,12,GA.P[i%4])).join("")}</svg><div class="rline rxl">${X.fl(D.flowers)}</div>`:""}${D.sent?`<div class="rline rxl">${D.sentTop?X.sentT(D.sent,gName(D.sentTop)):X.sent(D.sent)}</div>`:""}${D.gp&&D.gp<=GWN?`<div class="rline rxl">${X.pkG(D.gp)}</div>`:""}</div></div>`); }
+  S.push(...rcLimSlide());
   S.push(...rcLastSlide());
   if(D.bond){ const b=D.bond, row=(k,r,n)=>r?`<div class="rxrow"><span class="rxi">${rcFace(r.p,38)}</span><span class="rxt"><small>${k}</small><b>${esc(r.p.tag)}</b></span><em>${X.x(n)}</em></div>`:"", half=(p,k,n)=>`<div class="rxrow"><span class="rxi">${rcFace(p,38)}</span><span class="rxt"><b>${k}</b></span><em>${X.x(n)}</em></div>`;
     S.push(`<div class="rslide rx"><div class="wcap">${L.en}</div><div class="rcat">${D.one&&D.bond.r?X.one:X.bCat}</div>
@@ -2213,6 +2217,23 @@ function rcVillageSlide(){ const L=RC(), X=RV_L[curLang()]||RV_L.en, V=rcVillage
   return [`<div class="rslide rx rvil"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div>
     <div class="rxhead"><div class="rcount" data-to="${V.n}">0</div><div class="rl">${X.unit}</div></div>
     <div class="rxrows">${R.join("")}</div><div class="rxsub">${X.tz}</div></div>`]; }
+/* limited gifts: one cell per kind. Opened ones are lit with who gave them, the others are faint with how many villagers have one, and a kind whose day has not come stays a question mark.
+   A gift still unopened keeps its kind to itself. The page is drawn from today's date each time, so it fills up until the end of the year */
+const RM_L={
+ zh:{cat:"限定禮物收藏",n:n=>`你收到了 <b>${n}</b> 種`,z:"第一份還在路上",by:n=>`${n} 送的`,has:n=>n?`${n} 人有了`:"還沒人有",wait:n=>`還有 ${n} 份在房間等你拆`,sent:n=>`你也送出了 <b>${n}</b> 份`,more:n=>`還有 ${n} 種沒公開，過幾天再回來看`,all:"今年的限定禮物都在這裡了"},
+ en:{cat:"Limited gifts",n:n=>`<b>${n}</b> kind${n>1?"s":""} in your collection`,z:"Your first one is on its way",by:n=>`from ${n}`,has:n=>n?`${n} ha${n>1?"ve":"s"} it`:"no one yet",wait:n=>`${n} more waiting in your room`,sent:n=>`You gave away <b>${n}</b>`,more:n=>`${n} still secret, come back in a few days`,all:"All of this year's limited gifts"},
+ fr:{cat:"Cadeaux limités",n:n=>`<b>${n}</b> dans ta collection`,z:"Le premier est en route",by:n=>`par ${n}`,has:n=>n?`${n} l'${n>1?"ont":"a"}`:"personne encore",wait:n=>`${n} de plus à ouvrir dans ta chambre`,sent:n=>`Tu en as offert <b>${n}</b>`,more:n=>`Encore ${n} secret${n>1?"s":""}, reviens dans quelques jours`,all:"Tous les cadeaux limités de l'année"},
+ ja:{cat:"限定ギフトコレクション",n:n=>`<b>${n}</b> 種類もらったよ`,z:"最初のひとつは配達中",by:n=>`${n} から`,has:n=>n?`${n} 人がゲット`:"まだ誰も",wait:n=>`部屋にあと ${n} 個、開けるのを待ってる`,sent:n=>`あなたも <b>${n}</b> 個贈ったよ`,more:n=>`まだ秘密が ${n} つ、また見に来てね`,all:"今年の限定ギフトがぜんぶそろった"}};
+const rcLimOut=k=>gDay()>=(Object.keys(LKPLAN).find(d=>LKPLAN[d]===k)||"2026-12-28")&&(!LIVE||LKOK.includes(k));
+function rcLimSlide(){ if(gDay()<LK0) return []; const L=RC(), X=RM_L[curLang()]||RM_L.en, demo=isDemo(), A=allGifts().filter(g=>LK.includes(g.type)&&lkFirst(g)), got=demo?[]:lkGot(me.id), mine=k=>A.filter(g=>g.type===k&&g.to===me.id).sort((a,b)=>gDate(a.t)-gDate(b.t))[0];
+  let hid=0; const wait=demo?0:LK.filter(k=>!got.includes(k)&&mine(k)).length, sent=demo?0:A.filter(g=>g.from===me.id&&g.to!==me.id).length;
+  const cells=LK.map(k=>{ const on=got.includes(k); if(!on&&!rcLimOut(k)){ hid++; return `<div class="rmc q"><i>?</i></div>`; }
+    const g=on&&mine(k), n=new Set(A.filter(g=>g.type===k).map(g=>g.to)).size; return `<div class="rmc${on?" on":""}"><i>${GA.icon(k,44)}</i><b>${esc(lkUp(k))}</b><small>${on&&g?X.by(fromHTML(g,1)):X.has(n)}</small></div>`; });
+  /* open ones first, secrets last */
+  cells.sort((a,b)=>a.includes('"rmc q"')-b.includes('"rmc q"'));
+  return [`<div class="rslide rx rlim"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div><div class="rxsub">${got.length?X.n(got.length):X.z}</div>
+    <div class="rmg">${cells.join("")}</div>
+    <div>${wait?`<div class="rline rxl">${X.wait(wait)}</div>`:""}${sent?`<div class="rline rxl">${X.sent(sent)}</div>`:""}<div class="rxsub">${hid?X.more(hid):X.all}</div></div></div>`]; }
 let RCI=0;
 function rcSlides(){
   const L=RC(), n=PEOPLE.length, S=[];
@@ -4205,7 +4226,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24m";
+const BUILD="2026-12-24n";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh=false, tag0="";
