@@ -3809,7 +3809,10 @@ const lkBallK=(d,K)=>K.map(k=>lkOn(d.id,k)?L4.ball[k](d.id):"").join(""), lkBall
 const LKW={zh:["穿上","脫掉"],en:["Wear it","Take off"],fr:["Enfiler","Enlever"],ja:["着る","脱ぐ"]};
 /* the room */
 function lkRoom(room,m){ room.querySelectorAll(".lkroom,.lksl,.lkhg,.lkswt").forEach(e=>e.remove()); if(!me) return; const has=k=>LKTRY===k||opensOf(me.id).some(o=>o.type===k), add=(c,h,fn)=>{ const e=document.createElement("div"); e.className=c; e.innerHTML=h; if(fn){ e.setAttribute("role","button"); e.addEventListener("click",v=>{ v.stopPropagation(); fn(); }); } room.appendChild(e); return e; };
-  if(lkGotOne(me.id,"lights")){ const r=add("lkroom"+(lkLit()?"":" lkdim"),L4.roomLights()); room.querySelector(".bi").after(r); r.querySelectorAll(".lkhit").forEach(h=>h.addEventListener("click",e=>{ e.stopPropagation(); const on=!lkLit(); LS.set("xv26-lsw-"+me.id,lkLitK()+(on?1:0)); r.classList.toggle("lkdim",!on); tone(on?1568:784,0,.18,"sine",.035); })); }
+  if(lkGotOne(me.id,"lights")){ const r=add("lkroom"+(lkLit()?"":" lkdim"),L4.roomLights()); { const V=r.querySelector("svg"), [vx,vy,vw,vh]=ROOM_VB, pc=v=>(v*100).toFixed(4)+"%"; [0,1].forEach(q=>{ const G=[...V.querySelectorAll("g[transform]")].filter(g=>!!g.closest(".lkfr")===!!q), P=G.map(g=>g.getAttribute("transform").match(/-?[\d.]+/g).map(Number)); if(!G.length) return; const x0=Math.min(...P.map(p=>p[0]))-22, y0=Math.min(...P.map(p=>p[1]))-22, w=Math.max(...P.map(p=>p[0]))+22-x0, e=Math.max(...P.map(p=>p[1]))+22-y0;
+    const S=[0,1,2,3,4].map(c=>{ const s=V.cloneNode(false); s.setAttribute("class","lkroom "+(c<4?"lkl"+c:"lkcap")); s.setAttribute("viewBox",[x0,y0,w,e].join(" ")); s.style.cssText=`left:${pc((x0-vx)/vw)};top:${pc((y0-vy)/vh)};width:${pc(w/vw)};height:${pc(e/vh)}`; r.appendChild(s); return s; });
+    G.forEach(g=>{ const l=g.querySelector("[class^=lkl]"), c=l&&+l.getAttribute("class").slice(3); if(l){ const k=g.cloneNode(false); l.removeAttribute("class"); k.appendChild(l); S[c].appendChild(k); } S[4].appendChild(g); }); }); }
+    room.querySelector(".bi").after(r); r.querySelectorAll(".lkhit").forEach(h=>h.addEventListener("click",e=>{ e.stopPropagation(); const on=!lkLit(); LS.set("xv26-lsw-"+me.id,lkLitK()+(on?1:0)); r.classList.toggle("lkdim",!on); tone(on?1568:784,0,.18,"sine",.035); })); }
   if(lkGotOne(me.id,"gingerman")) lkRunner(room); else room.querySelectorAll(".lkpal").forEach(e=>e.remove());
   /* the sleigh stays; a tap rides it again */
   if(has("sleigh")) add("lksl",`<svg viewBox="-4 -22 204 128" style="overflow:visible"><ellipse cx="106" cy="101" rx="96" ry="9" fill="#000" opacity=".28"/>${L4.slBack}${L4.slFront}</svg>`,()=>{ sBlip(); lkFx4("sleigh",()=>{ const g=gfxLayer(); g.className=""; g.innerHTML=""; g.onclick=null; }); });
@@ -4624,7 +4627,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24x"; const REV="15";
+const BUILD="2026-12-24x"; const REV="16";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
