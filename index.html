@@ -421,7 +421,9 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .wcds{top:126px!important}
 .nbs{left:50%;top:567px;translate:-50% 0;padding:0 8px 6px!important}.nbs .wobj{animation:none!important;filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))}.nbs .ld{animation:none!important;opacity:.6}.nbs .zh{white-space:nowrap}.nbd{position:absolute;right:0;top:-1px;width:9px;height:9px;border-radius:50%;background:#E3B86A;border:1.5px solid #FFF8EC;box-shadow:0 0 6px #E3B86A}.night .nbd{border-color:#24262D}@media (display-mode: standalone){#world .nbs{margin-top:-16px}}
 .nbl{margin:16px 0 0;padding:2px 8px 0 6px;max-height:min(430px,54vh);overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}.nbl::-webkit-scrollbar{display:none}.nbl.more{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
-.nbt{position:relative;font-family:var(--disp);font-size:13px;line-height:1.5;letter-spacing:.12em;color:var(--gl);padding-left:22px}.nbt::before{content:"";position:absolute;left:1px;top:6px;width:7px;height:7px;border-radius:50%;background:#24262D;border:1px solid var(--gl2)}.nbt:first-child::before{background:var(--gl2);box-shadow:0 0 8px rgba(227,184,106,.7)}.nbl ul{list-style:none;margin:-3px 0 0 5px;padding:8px 0 20px 17px;border-left:1px solid rgba(227,184,106,.28)}.nbl ul:last-child{padding-bottom:10px}.nbl li{font-size:13.5px;line-height:1.55;color:#E9E4DA;padding:3px 0;text-wrap:pretty}
+.nbg{position:relative;padding:0 0 22px 22px}.nbg:last-child{padding-bottom:10px}.nbg::before{content:"";position:absolute;left:4px;top:14px;bottom:-6px;width:1px;background:rgba(227,184,106,.28)}.nbg:last-child::before{bottom:10px}.nbg::after{content:"";position:absolute;left:1px;top:6px;width:7px;height:7px;box-sizing:border-box;border-radius:50%;background:#24262D;border:1px solid var(--gl2)}.nbg.big::after{display:none}.nbg.big::before{top:19px}.nbx{position:absolute;left:-4px;top:1px;width:17px;height:17px;fill:var(--gl2)}
+.nbt{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:13px;line-height:20px;letter-spacing:.12em;color:var(--gl)}.nbt b{font-weight:400;font-size:11px;letter-spacing:.06em;line-height:17px;color:#A9A79F}.nbg.big .nbt b{padding:0 9px;border-radius:10px;border:1px solid rgba(227,184,106,.7);color:#F0CE8C}.nbh{font-size:17px;line-height:1.45;letter-spacing:.04em;color:#FFF3D6;margin:3px 0 2px;text-wrap:balance}
+.nbl ul{list-style:none;margin:0;padding:5px 0 0}.nbl li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.55;color:#E9E4DA;padding:3.5px 0}.nbl li span{flex:1;min-width:0;text-wrap:pretty}.nbl li i{flex:none;font-style:normal;font-size:11.5px;line-height:21px;width:26px;white-space:nowrap}.l1 li i{width:34px}.l2 li i{width:50px}.nbl .kn{color:#E9BE6C}.nbl .ka{color:#C9C8CE}.nbl .kf{color:#85848D}.nbv{font-weight:400;font-family:var(--disp);color:var(--gl);letter-spacing:.06em}
 #app .wsc .winv{position:absolute;left:50%;top:778px;translate:-50% 0;display:flex;align-items:center;gap:7px;padding:9px 18px!important;border-radius:999px;border:1px solid var(--gl)!important;background:#24262D!important;color:#FFF8EC!important;font-size:13px!important;line-height:1.5;letter-spacing:.06em;white-space:nowrap;cursor:pointer;box-shadow:0 0 12px rgba(227,184,106,.35)}
 .whall{position:absolute;inset:0;pointer-events:none}.whall i{position:absolute;top:0;height:352px;width:22px}
 .whall i::after{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:var(--gl);box-shadow:0 0 10px var(--gl2);animation:br 4s ease-in-out infinite}
@@ -2052,78 +2054,87 @@ const W_RECAP=(h)=>{ const u=uid("rc"); return `<svg viewBox="0 0 120 120" heigh
  <circle cx="60" cy="60" r="58" fill="url(#${u}h)"/><circle cx="60" cy="60" r="44" fill="url(#${u})" stroke="${GL}" stroke-width="2.4"/><circle cx="60" cy="60" r="37" fill="none" stroke="${GL2}" stroke-width="1" opacity=".7"/><path d="${star4p(60,60,26)}" fill="#FFF6DF" stroke="${GL2}" stroke-width="1"/></svg>`; };
 const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L54 30 M80 112 L66 30 M60 100 L60 118" stroke="#B9BCC6" stroke-width="2.4" stroke-linecap="round"/><rect x="28" y="10" width="64" height="80" rx="2" fill="#17191C" stroke="${GL}" stroke-width="1.6"/><rect x="34" y="16" width="52" height="56" fill="${me.acc}" opacity=".35"/><circle cx="60" cy="40" r="11" fill="#F0F0ED"/><path d="M44 72 Q60 50 76 72 Z" fill="#F0F0ED"/><rect x="34" y="78" width="30" height="2.5" fill="${GL}"/><rect x="34" y="83" width="20" height="2" fill="#898E94"/></svg>`;
 /* ---------- notice board ---------- */
-/* 村裡公告: what changed and when, newest on top. One line per change: ["date (Taiwan)", zh, en, fr, ja].
-   To add one, put a new line at the top. The same date is grouped by itself and the little dot lights up again for everyone.
+/* 村裡公告: what changed and when, like a game's patch notes, newest on top. One line per change: ["date (Taiwan)", zh, en, fr, ja, kind].
+   kind: "n" new, "a" adjusted, "f" fixed. It draws the little label, so the sentence itself doesn't start with 新增 / 修改 / 修正.
+   To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
- ["2026-12-28 08:00","新增一種限定禮物","Added a new limited gift","Nouveau cadeau limité","限定ギフトを1種類追加"],
- ["2026-12-27 08:00","新增一種限定禮物","Added a new limited gift","Nouveau cadeau limité","限定ギフトを1種類追加"],
- ["2026-12-26 08:00","新增一種限定禮物","Added a new limited gift","Nouveau cadeau limité","限定ギフトを1種類追加"],
- ["2026-12-25","開通知的按鈕會顯示開啟中，沒開成會寫怎麼做","The notification button shows it's working, and what to do if it fails","Le bouton des notifications montre que ça charge, et quoi faire si ça échoue","通知ボタンに進行中の表示、うまくいかないときの方法も出るように"],
- ["2026-12-25","新增村裡公告，可以看更新紀錄","Added this notice board, so you can look back at every update","Nouveau : ce tableau, pour retrouver toutes les mises à jour","村のおしらせを追加、アップデート履歴が見られるよ"],
- ["2026-12-25","修改小遊戲排行榜歷史名次顯示人數","The all-time game ranking now shows everyone","Le classement général du jeu montre maintenant tout le monde","ゲームの歴代ランキングに全員が表示されるように"],
- ["2026-12-25","沒送成功的禮物會自動再送一次","Gifts that didn't go through are sent again on their own","Un cadeau mal parti est renvoyé tout seul","送れなかったプレゼントは自動でもう一度送るように"],
- ["2026-12-25 08:00","新增一種限定禮物","Added a new limited gift","Nouveau cadeau limité","限定ギフトを1種類追加"],
- ["2026-12-25","通知沒開成功時會自動再試","Notifications retry on their own if they didn't turn on","Les notifications réessaient toutes seules si l'activation échoue","通知がオンにならなかったときは自動でもう一度ためすように"],
- ["2026-12-25","調整動畫，手機比較省電","Lighter animations, easier on your battery","Animations plus légères, la batterie dure plus longtemps","アニメーションを軽くして、電池にやさしく"],
- ["2026-12-25","聖誕村裡所有人都現身了","Everyone in the village now shows their face","Tout le village montre enfin son visage","クリスマス村のみんなの顔が見えるように"],
- ["2026-12-25","開放年度回顧、房裡的個人聖誕禮物","Year in review and your personal Christmas gift in your room are open","Le bilan de l'année et le cadeau de Noël personnel dans ta chambre sont ouverts","年間ふりかえりと、部屋にある自分だけのクリスマスプレゼントを公開"],
- ["2026-12-24","修正頁面一直重新整理的問題","Fixed the page reloading over and over","Corrigé : la page qui se rechargeait sans arrêt","ページが何度も読み込みなおされる問題を修正"],
- ["2026-12-24 08:00","新增聖誕限定禮物，一天可以送一個人","Added limited Christmas gifts, one person a day","Nouveaux cadeaux de Noël limités, une personne par jour","クリスマス限定ギフトを追加、1日1人に贈れるよ"],
- ["2026-12-24","修改小遊戲遊玩次數上限，聖誕節起不限次數","No more daily limit on the game from Christmas Day","Jeu sans limite de parties à partir de Noël","ゲームの回数制限をなくしたよ、クリスマスから遊び放題"],
- ["2026-12-24","新增金鈴鐺，開手機通知就能領","Added a golden bell for turning on notifications","Nouvelle clochette dorée pour qui active les notifications","金の鈴を追加、通知をオンにするともらえるよ"],
- ["2026-12-23","新增小遊戲今日排行榜，第一名隔天戴銀冠","Added a daily game ranking, No. 1 wears a silver crown the next day","Nouveau classement du jour, couronne d'argent le lendemain pour le premier","ゲームに今日のランキングを追加、1位は次の日に銀の王冠"],
- ["2026-12-23","新增開啟手機通知的說明","Added help for turning on notifications","Aide ajoutée pour activer les notifications","通知をオンにする方法の説明を追加"],
- ["2026-12-23","修正送禮人的名字顯示","Fixed how the sender's name shows on gifts","Corrigé : le nom de la personne qui offre","プレゼントの送り主の名前の表示を修正"],
- ["2026-12-23","修正房間裡小人的顯示","Fixed how your character looks in the room","Corrigé : l'affichage du personnage dans la chambre","部屋のキャラの表示を修正"],
- ["2026-12-23","調整動畫，手機比較不會發燙","Calmer animations, so phones stay cooler","Animations allégées, le téléphone chauffe moins","アニメーションを調整して、スマホが熱くなりにくく"],
- ["2026-12-22","修改捏小人畫面，小螢幕的按鈕不再擋住選項","Buttons no longer cover the choices when making a character on small screens","Création du personnage : les boutons ne cachent plus les choix sur petit écran","キャラづくり画面、小さいスマホでもボタンが重ならないように"],
- ["2026-12-22","聖誕襪新增禮物收集表","Added a gift collection chart to your stocking","Nouveau tableau de collection dans ta chaussette de Noël","くつしたにプレゼントのコレクション表を追加"],
- ["2026-12-22","點樹上自己的球，可以打開自己的名牌","Tap your own ornament to open your name card","Touche ta propre boule pour ouvrir ta carte","ツリーの自分のオーナメントから自分のカードが開けるように"],
- ["2026-12-21","鈴鐺新增上週送禮統計","Added last week's gift count to the bell","Le total des cadeaux de la semaine arrive dans la cloche","ベルに先週のプレゼント集計を追加"],
- ["2026-12-21","修改通知開關位置，移到鈴鐺最上面","Moved the notification switch to the top of the bell","Le bouton des notifications passe en haut de la cloche","通知のスイッチをベルのいちばん上に移動"],
- ["2026-12-21","調整聖誕樹，左右滑更順","Swiping between trees is easier","Plus facile de glisser d'un sapin à l'autre","ツリーの左右スワイプをしやすく"],
- ["2026-12-20","聖誕樹上方新增樹名和人數","Added each tree's name and head count above it","Le nom de chaque sapin et son nombre d'habitants s'affichent en haut","ツリーの上に名前と人数を追加"],
- ["2026-12-20","調整小遊戲難度","Adjusted the game's difficulty","Difficulté du jeu ajustée","ゲームのむずかしさを調整"],
- ["2026-12-20","新增查看現在可以送禮物給誰","Added a view of who you can gift right now","Nouveau : voir à qui offrir un cadeau maintenant","いま誰にプレゼントを贈れるか見られるように"],
- ["2026-12-20","送禮物可以多玩小遊戲，一天最多五次","Each gift you send gives an extra game, up to 5 a day","Une partie en plus par cadeau offert, 5 max par jour","プレゼントを贈るとゲームが1回ふえるように、1日5回まで"],
- ["2026-12-19","調整主畫面 App 版面，填滿整個螢幕","The home screen app now fills the whole screen","L'app de l'écran d'accueil remplit tout l'écran","ホーム画面のアプリが画面いっぱいに表示されるように"],
- ["2026-12-19","修改小遊戲排行榜顯示人數，改成前 15 名","The game ranking now shows the top 15","Le classement du jeu montre les 15 premiers","ゲームのランキングをトップ15まで表示"],
- ["2026-12-19","新增邀請朋友按鈕","Added an invite button","Nouveau bouton pour inviter des amis","友だちを誘うボタンを追加"],
- ["2026-12-18","修改時光郵筒，可以寫長一點的信","Time capsule notes can be longer","Tu peux écrire un mot plus long dans la capsule","タイムカプセルに長めのメッセージが書けるように"],
- ["2026-12-18","新增每週送禮榜","Added the weekly top givers board","Nouveau classement des cadeaux de la semaine","週間ギフト番付を追加"],
- ["2026-12-18","新增回送禮物","Added sending a gift back","Nouveau : offrir un cadeau en retour","プレゼントのお返しができるように"],
- ["2026-12-18","新增小遊戲連擊效果","Added combos to the game","Nouveaux combos dans le jeu","ゲームにコンボを追加"],
- ["2026-12-18","禮物和排行榜改成即時更新","Gifts and rankings now update live","Cadeaux et classements en direct","プレゼントとランキングがリアルタイム更新に"],
- ["2026-12-18","修改點亮方式，登入後球就會亮","Your ornament now lights up as soon as you come in","Ta boule s'allume dès que tu entres","入るとすぐオーナメントが光るように"],
- ["2026-12-18","修改小遊戲遊玩次數，改成一天 15 次","The game is now 15 plays a day","Le jeu passe à 15 parties par jour","ゲームが1日15回に"],
- ["2026-12-18","修改送禮規則，對方拆開上一份才能再送","You can gift someone again once they open your last one","Tu peux offrir à nouveau une fois ton dernier cadeau ouvert","前のプレゼントが開いたら、また贈れるように"],
- ["2026-12-17","調整聖誕樹的樣子","Touched up the Christmas tree","Le sapin a été redessiné","クリスマスツリーの見た目を調整"],
- ["2026-12-17","新增新手教學","Added a tutorial","Nouveau tutoriel","はじめての人向けのガイドを追加"],
- ["2026-12-17","有新版本時會自動更新","New versions now load on their own","Les nouvelles versions se chargent toutes seules","新しいバージョンに自動で更新されるように"],
- ["2026-12-17","小遊戲次數改成在每個人當地的半夜重新計算","Game plays reset at midnight wherever you are","Les parties repartent à zéro à minuit, chez toi","ゲームの回数がそれぞれの場所の0時にリセットされるように"],
- ["2026-12-17","通知改成用每個人的語言顯示","Notifications now come in your own language","Les notifications arrivent dans ta langue","通知がそれぞれの言語で届くように"],
- ["2026-12-16","新增小遊戲排行榜，第一名戴金冠","Added a game ranking, No. 1 wears a gold crown","Nouveau classement du jeu, couronne d'or pour le premier","ゲームのランキングを追加、1位は金の王冠"],
- ["2026-12-16","新增小遊戲接禮物","Added the game Catch the Gifts","Nouveau jeu : Attrape les cadeaux","ゲーム「プレゼントキャッチ」を追加"],
- ["2026-12-16","修改聖誕世界首頁","New look for the Xmas World page","Nouvelle page d'accueil du Monde de Noël","クリスマスワールドのトップページを変更"],
- ["2026-12-16","入口新增語言選擇","Added a language choice at the entrance","Choix de la langue à l'entrée","入口で言語を選べるように"],
- ["2026-12-15","修改留言樹悄悄話的說明","Clearer wording for private notes on the message tree","Texte plus clair pour les mots secrets de l'arbre à messages","メッセージツリーのないしょ話の説明をわかりやすく"],
- ["2026-12-15","修改禮物通知，不先說是什麼禮物","Gift notifications no longer spoil what's inside","La notification ne dévoile plus le cadeau","プレゼントの通知で中身がわからないように"],
- ["2026-12-11","修改今日一句的出現順序","Changed the order of Today's word","Nouvel ordre pour le Mot du jour","今日のひとことの順番を変更"],
- ["2026-12-09","聖誕村新增更多聖誕樹，可以左右滑","Added more trees to the village, swipe to see them","Plusieurs sapins au village, glisse pour les voir","村にツリーを追加、左右にスワイプできるよ"],
- ["2026-12-09","新增捏小人，沒有卡片也能加入","Added the character maker, so anyone can join without a card","Nouveau : crée ton personnage, même sans carte","キャラづくりを追加、カードがなくても参加できるように"],
- ["2026-12-07","修改今日一句，卡片寄出後就看得到是誰說的","Today's word now shows who said it once their card is sent","Le Mot du jour dévoile son auteur une fois la carte envoyée","今日のひとこと、カードが送られたら誰の言葉かわかるように"],
- ["2026-12-03","今日一句新增英文翻譯","Added English to Today's word","Le Mot du jour existe aussi en anglais","今日のひとことに英語訳を追加"],
- ["2026-12-03","修改留言樹翻譯按鈕的位置","Moved the translate button on the message tree","Bouton de traduction déplacé sur l'arbre à messages","メッセージツリーの翻訳ボタンの位置を変更"],
- ["2026-11-30","新增手機通知","Added phone notifications","Nouvelles notifications sur le téléphone","スマホ通知を追加"],
- ["2026-11-30","留言樹新增翻譯","Added translation to the message tree","Traduction ajoutée à l'arbre à messages","メッセージツリーに翻訳を追加"],
- ["2026-11-30","新增通知鈴鐺","Added the notification bell","Nouvelle cloche de notifications","お知らせベルを追加"],
- ["2026-11-30","留言樹和時光郵筒可以直接在裡面寫","Write on the message tree and time capsule right here","On peut écrire directement sur l'arbre à messages et dans la capsule","メッセージツリーとタイムカプセルにそのまま書けるように"],
- ["2026-11-30","開放互送禮物","You can now send each other gifts","On peut s'offrir des cadeaux","プレゼントを贈りあえるように"],
- ["2026-11-30","可以加到手機主畫面","You can add it to your home screen","À ajouter sur ton écran d'accueil","ホーム画面に追加できるように"],
- ["2026-11-30","聖誕世界上線","Xmas World opened","Ouverture du Monde de Noël","クリスマスワールド公開"],
- ["2026-11-27","開放填寫聖誕卡表單","The Christmas card form opened","Ouverture du formulaire pour les cartes de Noël","クリスマスカードのフォームを公開"]];
-const NBT={zh:["村裡公告","聖誕世界的更新紀錄","返回"],en:["Village notices","Xmas World update history","Back"],fr:["Infos du village","L'historique des mises à jour du Monde de Noël","Retour"],ja:["村のおしらせ","クリスマスワールドのアップデート履歴","もどる"]};
+ ["2026-12-28 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
+ ["2026-12-27 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
+ ["2026-12-26 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
+ ["2026-12-25","年度回顧開放","Your year in review is open","Le bilan de l'année est ouvert","年間ふりかえりを公開","n"],
+ ["2026-12-25","房間裡有一份只給你的聖誕禮物","A Christmas gift just for you, waiting in your room","Un cadeau de Noël rien que pour toi t'attend dans ta chambre","部屋に、あなただけのクリスマスプレゼント","n"],
+ ["2026-12-25 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
+ ["2026-12-25","村裡公告，更新紀錄都在這裡","This notice board, with every update in one place","Ce tableau, avec toutes les mises à jour","この村のおしらせ、アップデート履歴はここに","n"],
+ ["2026-12-25","聖誕村裡所有人都現身了","Everyone in the village now shows their face","Tout le village montre enfin son visage","クリスマス村のみんなの顔が見えるように","a"],
+ ["2026-12-25","小遊戲歷史排行榜，玩過的人全部上榜","The all-time game ranking now lists everyone who played","Le classement général du jeu affiche tout le monde","ゲームの歴代ランキングに、遊んだ人が全員のるように","a"],
+ ["2026-12-25","開啟通知時會顯示進度，沒開成會教你怎麼做","The notification button shows it's working, and what to do if it fails","Le bouton des notifications montre que ça charge, et quoi faire si ça échoue","通知ボタンに進行中の表示、うまくいかないときの方法も出るように","a"],
+ ["2026-12-25","動畫更輕，手機比較省電","Lighter animations, easier on your battery","Animations plus légères, la batterie dure plus longtemps","アニメーションを軽くして、電池にやさしく","a"],
+ ["2026-12-25","沒送成功的禮物會自動再送一次","Gifts that didn't go through are sent again on their own","Un cadeau mal parti est renvoyé tout seul","送れなかったプレゼントは自動でもう一度送るように","f"],
+ ["2026-12-25","通知沒開成功時會自動再試","Notifications retry on their own if they didn't turn on","Les notifications réessaient toutes seules si l'activation échoue","通知がオンにならなかったときは自動でもう一度ためすように","f"],
+ ["2026-12-24 08:00","聖誕限定禮物，一天可以送一個人","Limited Christmas gifts, one person a day","Cadeaux de Noël limités, une personne par jour","クリスマス限定ギフト、1日1人に贈れるよ","n"],
+ ["2026-12-24","金鈴鐺，開手機通知就能領","A golden bell for turning on notifications","Une clochette dorée pour qui active les notifications","金の鈴、通知をオンにするともらえるよ","n"],
+ ["2026-12-24","小遊戲聖誕節起不限次數","Play the game as much as you like from Christmas Day","Jeu sans limite de parties à partir de Noël","ゲームはクリスマスから遊び放題","a"],
+ ["2026-12-24","頁面一直重新整理的問題","The page reloading over and over","La page qui se rechargeait sans arrêt","ページが何度も読み込みなおされる問題","f"],
+ ["2026-12-23","小遊戲今日排行榜，第一名隔天戴銀冠","A daily game ranking, No. 1 wears a silver crown the next day","Classement du jour, couronne d'argent le lendemain pour le premier","ゲームの今日のランキング、1位は次の日に銀の王冠","n"],
+ ["2026-12-23","開啟手機通知的教學","Help for turning on notifications","De l'aide pour activer les notifications","通知をオンにする方法の説明","n"],
+ ["2026-12-23","動畫更順，手機比較不會發燙","Calmer animations, so phones stay cooler","Animations allégées, le téléphone chauffe moins","アニメーションを調整して、スマホが熱くなりにくく","a"],
+ ["2026-12-23","送禮人的名字顯示","How the sender's name shows on gifts","Le nom de la personne qui offre","プレゼントの送り主の名前の表示","f"],
+ ["2026-12-23","房間裡小人的顯示","How your character looks in the room","L'affichage du personnage dans la chambre","部屋のキャラの表示","f"],
+ ["2026-12-22","聖誕襪裡的禮物收集表","A gift collection chart in your stocking","Un tableau de collection dans ta chaussette de Noël","くつしたにプレゼントのコレクション表","n"],
+ ["2026-12-22","點樹上自己的球，可以打開自己的名牌","Tap your own ornament to open your name card","Touche ta propre boule pour ouvrir ta carte","ツリーの自分のオーナメントから自分のカードが開けるように","n"],
+ ["2026-12-22","捏小人時，小螢幕的按鈕不再擋住選項","Buttons no longer cover the choices when making a character on small screens","Création du personnage : les boutons ne cachent plus les choix sur petit écran","キャラづくり画面、小さいスマホでもボタンが重ならないように","f"],
+ ["2026-12-21","鈴鐺裡的上週送禮統計","Last week's gift count, in the bell","Le total des cadeaux de la semaine, dans la cloche","ベルに先週のプレゼント集計","n"],
+ ["2026-12-21","通知開關移到鈴鐺最上面","The notification switch moved to the top of the bell","Le bouton des notifications passe en haut de la cloche","通知のスイッチをベルのいちばん上に移動","a"],
+ ["2026-12-21","聖誕樹左右滑更順","Swiping between trees is easier","Plus facile de glisser d'un sapin à l'autre","ツリーの左右スワイプをしやすく","a"],
+ ["2026-12-20","送禮物可以多玩小遊戲，一天最多五次","Each gift you send gives an extra game, up to 5 a day","Une partie en plus par cadeau offert, 5 max par jour","プレゼントを贈るとゲームが1回ふえるように、1日5回まで","n"],
+ ["2026-12-20","查看現在可以送禮物給誰","See who you can gift right now","Voir à qui offrir un cadeau maintenant","いま誰にプレゼントを贈れるか見られるように","n"],
+ ["2026-12-20","聖誕樹上方的樹名和人數","Each tree's name and head count above it","Le nom de chaque sapin et son nombre d'habitants, en haut","ツリーの上に名前と人数","n"],
+ ["2026-12-20","小遊戲難度","The game's difficulty","La difficulté du jeu","ゲームのむずかしさ","a"],
+ ["2026-12-19","邀請朋友按鈕","An invite button","Un bouton pour inviter des amis","友だちを誘うボタン","n"],
+ ["2026-12-19","小遊戲排行榜顯示前 15 名","The game ranking shows the top 15","Le classement du jeu montre les 15 premiers","ゲームのランキングをトップ15まで表示","a"],
+ ["2026-12-19","主畫面 App 填滿整個螢幕","The home screen app fills the whole screen","L'app de l'écran d'accueil remplit tout l'écran","ホーム画面のアプリが画面いっぱいに表示されるように","a"],
+ ["2026-12-18","每週送禮榜","The weekly top givers board","Le classement des cadeaux de la semaine","週間ギフト番付","n"],
+ ["2026-12-18","回送禮物","Sending a gift back","Offrir un cadeau en retour","プレゼントのお返し","n"],
+ ["2026-12-18","小遊戲連擊效果","Combos in the game","Des combos dans le jeu","ゲームのコンボ","n"],
+ ["2026-12-18","登入後球就會亮","Your ornament lights up as soon as you come in","Ta boule s'allume dès que tu entres","入るとすぐオーナメントが光るように","a"],
+ ["2026-12-18","禮物和排行榜即時更新","Gifts and rankings update live","Cadeaux et classements en direct","プレゼントとランキングがリアルタイム更新に","a"],
+ ["2026-12-18","小遊戲一天 15 次","15 plays a day in the game","15 parties par jour","ゲームが1日15回に","a"],
+ ["2026-12-18","對方拆開上一份，就能再送一份","You can gift someone again once they open your last one","Tu peux offrir à nouveau une fois ton dernier cadeau ouvert","前のプレゼントが開いたら、また贈れるように","a"],
+ ["2026-12-18","時光郵筒可以寫長一點的信","Time capsule notes can be longer","Tu peux écrire un mot plus long dans la capsule","タイムカプセルに長めのメッセージが書けるように","a"],
+ ["2026-12-17","新手教學","A tutorial for newcomers","Un tutoriel pour les nouveaux","はじめての人向けのガイド","n"],
+ ["2026-12-17","有新版本時會自動更新","New versions load on their own","Les nouvelles versions se chargent toutes seules","新しいバージョンに自動で更新されるように","n"],
+ ["2026-12-17","聖誕樹換上新樣子","A new look for the Christmas tree","Le sapin a été redessiné","クリスマスツリーの見た目","a"],
+ ["2026-12-17","通知用每個人的語言顯示","Notifications come in your own language","Les notifications arrivent dans ta langue","通知がそれぞれの言語で届くように","a"],
+ ["2026-12-17","小遊戲次數在每個人當地的半夜重新計算","Game plays reset at midnight wherever you are","Les parties repartent à zéro à minuit, chez toi","ゲームの回数がそれぞれの場所の0時にリセットされるように","a"],
+ ["2026-12-16","小遊戲「接禮物」","A mini game: Catch the Gifts","Un mini jeu : Attrape les cadeaux","ミニゲーム「プレゼントキャッチ」","n"],
+ ["2026-12-16","小遊戲排行榜，第一名戴金冠","A game ranking, No. 1 wears a gold crown","Le classement du jeu, couronne d'or pour le premier","ゲームのランキング、1位は金の王冠","n"],
+ ["2026-12-16","入口可以選語言","Pick your language at the entrance","Choix de la langue à l'entrée","入口で言語を選べるように","n"],
+ ["2026-12-16","聖誕世界首頁換新樣子","A new look for the Xmas World page","Nouvelle page d'accueil du Monde de Noël","クリスマスワールドのトップページ","a"],
+ ["2026-12-15","留言樹悄悄話的說明更清楚","Clearer wording for private notes on the message tree","Texte plus clair pour les mots secrets de l'arbre à messages","メッセージツリーのないしょ話の説明をわかりやすく","a"],
+ ["2026-12-15","禮物通知不先說是什麼禮物","Gift notifications no longer spoil what's inside","La notification ne dévoile plus le cadeau","プレゼントの通知で中身がわからないように","a"],
+ ["2026-12-11","今日一句的出現順序","The order of Today's word","L'ordre du Mot du jour","今日のひとことの順番","a"],
+ ["2026-12-09","捏小人，沒有卡片也能加入","The character maker, so anyone can join without a card","Crée ton personnage, même sans carte","キャラづくり、カードがなくても参加できるように","n"],
+ ["2026-12-09","更多聖誕樹，可以左右滑","More trees in the village, swipe to see them","Plusieurs sapins au village, glisse pour les voir","村にツリーがふえて、左右にスワイプできるよ","n"],
+ ["2026-12-07","今日一句，卡片寄出後就看得到是誰說的","Today's word shows who said it once their card is sent","Le Mot du jour dévoile son auteur une fois la carte envoyée","今日のひとこと、カードが送られたら誰の言葉かわかるように","a"],
+ ["2026-12-03","今日一句英文翻譯","English for Today's word","Le Mot du jour en anglais","今日のひとことの英語訳","n"],
+ ["2026-12-03","留言樹翻譯按鈕的位置","Where the translate button sits on the message tree","La place du bouton de traduction sur l'arbre à messages","メッセージツリーの翻訳ボタンの位置","a"],
+ ["2026-11-30","聖誕世界上線","Xmas World opens","Ouverture du Monde de Noël","クリスマスワールド公開","n"],
+ ["2026-11-30","互送禮物","Send each other gifts","S'offrir des cadeaux","プレゼントの贈りあい","n"],
+ ["2026-11-30","留言樹和時光郵筒，直接在裡面寫","Write on the message tree and time capsule right here","Écrire directement sur l'arbre à messages et dans la capsule","メッセージツリーとタイムカプセルにそのまま書けるように","n"],
+ ["2026-11-30","留言樹翻譯","Translation on the message tree","La traduction de l'arbre à messages","メッセージツリーの翻訳","n"],
+ ["2026-11-30","通知鈴鐺和手機通知","The notification bell and phone notifications","La cloche et les notifications sur le téléphone","お知らせベルとスマホ通知","n"],
+ ["2026-11-30","加到手機主畫面","Add it to your home screen","À ajouter sur ton écran d'accueil","ホーム画面に追加","n"],
+ ["2026-11-27","聖誕卡表單開放填寫","The Christmas card form opens","Ouverture du formulaire des cartes de Noël","クリスマスカードのフォームを公開","n"]];
+/* version numbers count themselves: a day in NBV starts a new big number (x.0), every other update day adds one after the dot (4.1, 4.2 ...). Before 1.0 it is 0.9.
+   ["date", big number, or 0 for a title only, then the title in zh, en, fr, ja]. A new big number is for a big new thing, not for a small change */
+const NBV=[
+ ["2026-12-25",0,"聖誕快樂","Merry Christmas","Joyeux Noël","メリークリスマス"],
+ ["2026-12-24",4,"聖誕限定登場","Limited gifts arrive","Les cadeaux limités arrivent","クリスマス限定、登場"],
+ ["2026-12-16",3,"小遊戲開打","Let the game begin","Que le jeu commence","ミニゲーム開幕"],
+ ["2026-12-09",2,"新村民入住","New villagers move in","De nouveaux habitants","新しい村人がやってきた"],
+ ["2026-11-30",1,"聖誕世界開服","The village opens","Le village ouvre","クリスマスワールド開幕"]];
+const NBT={zh:["村裡公告","聖誕世界的更新紀錄","返回","目前版本"],en:["Village notices","Xmas World update history","Back","Now on version"],fr:["Infos du village","L'historique des mises à jour du Monde de Noël","Retour","Version actuelle"],ja:["村のおしらせ","クリスマスワールドのアップデート履歴","もどる","いまのバージョン"]};
 const nbL=()=>["zh","en","fr","ja"].indexOf(NBT[curLang()]?curLang():"en");
 const nbList=()=>{ const n=now().getTime(); return NB.filter(x=>Date.parse(x[0].slice(0,10)+"T"+(x[0].slice(11)||"00:00")+":00+08:00")<=n); };
 /* no word under the sign (her wish 12/25), only for screen readers */
@@ -2139,9 +2150,15 @@ ${[[36,51],[75,50],[73.5,71]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.400
 <path d="M60 3L117 29V36L60 12L3 36V29Z" fill="url(#${u}h)"/><path d="M60 1Q63 1 66 3L115 25Q119 27 117.500 30Q116 32.500 112 31L60 9.500L8 31Q4 32.500 2.500 30Q1 27 5 25L54 3Q57 1 60 1Z" fill="url(#${u}n)"/>
 <path d="M60 12L88 23.800V33H32V23.800Z" fill="url(#${u}w)"/><path d="${star4p(60,24,7.500)}" fill="url(#${u}f)" stroke="#B98B3E" stroke-width=".6"/></svg>`; };
 const nbSign=()=>`<button class="wpd wk nbs" data-go="board" aria-label="${NBS[curLang()]||NBS.en}"><div class="wobj" style="margin-bottom:-9px">${W_SIGN(54)}${nbNew()?'<i class="nbd"></i>':""}</div>${pedOn(66,isNight())}</button>`;
+/* the label before each line */
+const NBK={n:["新增","New","Nouveau","追加"],a:["調整","Tuned","Ajusté","調整"],f:["修正","Fixed","Corrigé","修正"]};
+/* the days people see, newest first, each with its version */
+const nbDays=()=>{ const D=[]; nbList().forEach(x=>{ const k=x[0].slice(0,10); let g=D.find(y=>y.k===k); if(!g) D.push(g={k,l:[]}); g.l.push(x); }); D.sort((p,q)=>p.k<q.k?1:-1);
+  let M=0,m=9; for(let j=D.length-1;j>=0;j--){ const g=D[j], v=NBV.find(y=>y[0]===g.k); if(v&&v[1]){ M=v[1]; m=0; } else if(M) m++; g.v=M+"."+m; g.t=v; g.big=!!(v&&v[1]); g.l=["n","a","f"].flatMap(c=>g.l.filter(x=>(NBK[x[5]]?x[5]:"a")===c)); } return D; };
 function openBoard(){ const i=nbL(), L=NBT[["zh","en","fr","ja"][i]]; let el=$("#gsheet"); if(!el){ el=document.createElement("div"); el.id="gsheet"; $("#app").appendChild(el); } const close=()=>el.classList.remove("on");
-  let d="", h=""; nbList().forEach(x=>{ const k=x[0].slice(0,10); if(k!==d){ h+=(d?"</ul>":"")+`<div class="nbt">${k.replace(/-/g,".")}</div><ul>`; d=k; } h+=`<li>${x[i+1]}</li>`; }); if(d) h+="</ul>";
-  el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet"><div class="gx-cap">NOTICE BOARD</div><div class="gx-ttl">${L[0]}</div><div class="gwsub">${L[1]}</div><div class="nbl">${h}</div><div class="actions"><button class="gx-x">${L[2]}</button></div></div>`;
+  const D=nbDays(), star=`<svg class="nbx" viewBox="0 0 24 24"><path d="${star4p(12,12,11)}"/></svg>`;
+  const h=D.map(g=>`<div class="nbg${g.t?" tt":""}${g.big?" big":""}">${g.big?star:""}<div class="nbt"><span>${g.k.replace(/-/g,".")}</span><b>Ver ${g.v}</b></div>${g.t?`<div class="nbh">${g.t[i+2]}</div>`:""}<ul>${g.l.map(x=>{ const c=NBK[x[5]]?x[5]:"a"; return `<li><i class="k${c}">${NBK[c][i]}</i><span>${x[i+1]}</span></li>`; }).join("")}</ul></div>`).join("");
+  el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet"><div class="gx-cap">NOTICE BOARD</div><div class="gx-ttl">${L[0]}</div><div class="gwsub">${L[1]}${D.length?`<br>${L[3]} <b class="nbv">${D[0].v}</b>`:""}</div><div class="nbl l${i}">${h}</div><div class="actions"><button class="gx-x">${L[2]}</button></div></div>`;
   el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close); requestAnimationFrame(()=>el.classList.add("on"));
   const l=el.querySelector(".nbl"), f=()=>l.classList.toggle("more",l.scrollHeight-l.clientHeight-l.scrollTop>6); l.addEventListener("scroll",f,{passive:true}); f();
   LS.set(nbKey(),nbTag()); document.querySelectorAll(".nbd").forEach(e=>e.remove()); }
@@ -4503,7 +4520,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24x"; const REV="13";
+const BUILD="2026-12-24x"; const REV="14";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
