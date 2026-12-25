@@ -4645,9 +4645,12 @@ const GAME_FREE="2026-12-25", gFree=()=>gDay()>=GAME_FREE;
 const GAME_BACK={"4af8ecb45f13|2026-12-20":9};
 const GAME_ON=true, GAME_MAX=15, GAME_SEC=30, GAME_CSV=LIT_CSV, GAME_COL=21, GAME_CAP=30000;
 const GAME_BOARD=!LIVE||!!GAME_CSV; /* the leaderboard and crown stay hidden until real scores are published */ /* the sheet also refuses scores over GAME_CAP and more than 15 a day per code */
+/* pace by id: [best score up to which it holds, best score where it has worn down, what is left then] */
+const GAME_PACE={"90ff39ee04cc":[3000,12000,.3]}, gEase=()=>{ const p=me&&GAME_PACE[me.id]; if(!p) return 0; const b=Math.max(+gBests()[me.id]||0,+(GBOARD.find(r=>r.id===me.id)||{}).s||0); return 1-(1-p[2])*Math.max(0,Math.min(1,(b-p[0])/(p[1]-p[0]))); };
 const GF_W=350, GF_H=620, GP_W=104, GP_H=135, GP_HIT=38;
 const GPTS={gift:10,flake:5,pet:30,gold:50};
 const G_COAL_SEC=4, G_GOLD_SEC=3, G_LV_SEC=8, G_MAG_SEC=3, G_X2=10, G_X3=25;
+const PZ={d:.3,n:.5,c:.25,w:9,k:8}; /* only used with a pace: growth, nearness, coal, reach */
 const gThr=lv=>{ let s=0; for(let i=1;i<=lv;i++) s+=120+i*80+Math.max(0,i-2)*150; return s; }; /* score needed to reach level lv+1: 200, 480, 990, 1730 ... */
 const gMult=c=>c>=G_X3?3:c>=G_X2?2:1;
 /* combo you can feel: each catch in a row plays the next note up a five-note scale, the number and its ring grow toward the next multiplier */
@@ -4743,7 +4746,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24x"; const REV="22";
+const BUILD="2026-12-24x"; const REV="23";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
@@ -4999,7 +5002,7 @@ function gPlay(){
   const cvs=f.querySelectorAll(".gcv"), bv=cvs[0], cv=cvs[1], dpr=gDpr(); [bv,cv].forEach(c=>{ c.width=Math.round(GF_W*dpr); c.height=Math.round(GF_H*dpr); });
   const cx=cv.getContext("2d"), bx=bv.getContext("2d"); cx.setTransform(dpr,0,0,dpr,0,0); if(bx) bx.setTransform(dpr,0,0,dpr,0,0);
   const night=isNight();
-  G={run:false,raf:0,t:0,rem:GAME_SEC,last:0,next:400,items:[],fx:[],score:0,lv:1,combo:0,maxc:0,cbT:0,mag:0,petCd:6,goldCd:5,flash:0,lvT:0,hurt:0,px:GF_W/2,tx:GF_W/2,f,cv,cx,bx,dpr,night,dusk:0,bgLv:0,view:$("#game"),hint:true,barK:-1,
+  G={run:false,raf:0,ez:gEase(),t:0,rem:GAME_SEC,last:0,next:400,items:[],fx:[],score:0,lv:1,combo:0,maxc:0,cbT:0,mag:0,petCd:6,goldCd:5,flash:0,lvT:0,hurt:0,px:GF_W/2,tx:GF_W/2,f,cv,cx,bx,dpr,night,dusk:0,bgLv:0,view:$("#game"),hint:true,barK:-1,
     snow:[...Array(70)].map(()=>({x:Math.random()*GF_W,y:Math.random()*GF_H,r:.6+Math.random()*1.6,v:14+Math.random()*26,ph:Math.random()*6,k:Math.random()})),
     sc:f.querySelector(".gsc"),mul:f.querySelector(".gmul"),bar:f.querySelector(".gtm i"),sec:f.querySelector(".gsec"),shown:{s:-1,sec:-1,m:-1},
     font:(getComputedStyle(f).getPropertyValue("--disp")||'"Space Grotesk",sans-serif').trim()};
@@ -5013,7 +5016,7 @@ function gPlay(){
   step();
 }
 /* difficulty grows with level and a little with time inside the run */
-const gDiff=g=>Math.min(1.9,(g.lv-1)*.21+Math.min(.35,g.t/80));
+const gDiff=g=>Math.min(1.9,(g.lv-1)*.21+Math.min(.35,g.t/80))*(1-g.ez*PZ.d);
 /* where an item lands: there is always a way to reach every gift in turn without touching coal, at an easy pace.
    Positions are bits (10px apart, GP_W/2-6 .. GF_W-GP_W/2+6), time goes in 28ms steps; w[j] = places you can be with j gifts caught */
 function gWay(list){
@@ -5036,7 +5039,7 @@ function gNear(its,k,sz,v,x){
   return c; }
 /* returns [x, how bad the spot is]: 0 is clean */
 function gPlaceX(g,k,sz,v){
-  const its=g.items, must=its.filter(o=>o.k!=="pet"&&o.k!=="flake"), rnd=()=>sz/2+Math.random()*(GF_W-sz); let x=rnd(), best=x, bad=99;
+  const its=g.items, must=its.filter(o=>o.k!=="pet"&&o.k!=="flake"), rnd=()=>{ const x=sz/2+Math.random()*(GF_W-sz); return g.ez&&k!=="coal"?x+(g.px-x)*g.ez*PZ.n*Math.random():x; }; let x=rnd(), best=x, bad=99;
   for(let n=0;n<30;n++){ let c=gNear(its,k,sz,v,x); if(c<bad&&k!=="pet"&&k!=="flake"&&gWay(must.concat({k,sz,v,x,y:-sz}))) c+=3; if(c<bad){ bad=c; best=x; } if(!c) break; x=rnd(); }
   return [best,bad]; }
 function gSpawn(g){
@@ -5044,7 +5047,7 @@ function gSpawn(g){
   if(g.goldCd<=0&&g.t>6&&r<.04){ k="gold"; g.goldCd=12+Math.random()*9; }
   else if(g.petCd<=0&&!g.items.some(i=>i.k==="pet")&&r<.08){ k="pet"; g.petCd=18+Math.random()*9; }
   else if(g.hold) k=g.hold;
-  else k=r<.22+.15*Math.min(1,d)?"coal":r<.46?"flake":"gift";
+  else k=r<(.22+.15*Math.min(1,d))*(1-g.ez*PZ.c)?"coal":r<.46?"flake":"gift";
   const sz=k==="pet"?56:k==="gold"?62:k==="gift"?46:k==="coal"?60:38;
   const v=(215+175*d)*(1+Math.min(.21,Math.max(0,g.lv-3)*.035))*(.85+Math.random()*.3)*(k==="flake"?.8:k==="coal"?1.08:k==="pet"?1.1:k==="gold"?1.25:1);
   /* no clean spot right now: wait a moment and drop the same thing then */
@@ -5091,7 +5094,7 @@ function gLoop(ts){
     if(g.mag>0&&it.k==="coal"&&Math.abs(it.x-g.px)<70&&it.y>catchY-180){ it.x+=Math.sign(it.x-g.px||1)*160*dt; it.x=Math.max(it.sz/2,Math.min(GF_W-it.sz/2,it.x)); }
     const x=it.x+(it.k==="flake"?Math.sin(g.t*2.2+it.ph)*14:0); it.dx=x;
     const cy=it.y+it.sz/2;
-    if(cy>=catchY&&cy<=catchY+GP_H*.42&&Math.abs(x-g.px)<GP_HIT+(it.k==="coal"?40:it.sz)*.3){ g.items.splice(i,1); gCatch(g,it,x,catchY-10); continue; }
+    if(cy>=catchY&&cy<=catchY+GP_H*.42&&Math.abs(x-g.px)<GP_HIT+(it.k==="coal"?40:it.sz)*.3+(g.ez?g.ez*(it.k==="coal"?-PZ.k:PZ.w):0)){ g.items.splice(i,1); gCatch(g,it,x,catchY-10); continue; }
     if(it.y>GF_H+10){ g.items.splice(i,1); if((it.k==="gift"||it.k==="gold")&&g.combo){ const lost=g.combo>=5; gBreak(g); if(lost){ tone(330,0,.14,"triangle",.05); gFx(g,{type:"txt",x:Math.max(30,Math.min(GF_W-30,x)),y:GF_H-24,s:"×",c:"#E0455A",life:.6}); } } }
   }
   for(let i=g.fx.length-1;i>=0;i--){ const e=g.fx[i]; e.t+=dt; if(e.t>=e.life) g.fx.splice(i,1); }
