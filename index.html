@@ -2079,7 +2079,8 @@ const NB=[
  ["2026-12-28 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-27 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-26 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
- ["2026-12-26","刮刮樂可以看歷屆頭獎得主，跑馬燈改成最新五則","Scratch cards list past jackpot winners, and the news strip shows the latest five","Les tickets à gratter affichent les anciens gagnants, et le bandeau montre les cinq dernières nouvelles","スクラッチくじで歴代の当選者が見られるように。流れるニュースは最新 5 件に","n"],
+ ["2026-12-26","刮刮樂可以看歷屆頭獎得主","Scratch cards list past jackpot winners","Les tickets à gratter affichent les anciens gagnants","スクラッチくじで歴代の当選者が見られるように","n"],
+ ["2026-12-26","跑馬燈改成最新五則","The news strip shows the latest five","Le bandeau montre les cinq dernières nouvelles","流れるニュースは最新 5 件に","a"],
  ["2026-12-25","刮刮樂現在有機會中獎，頭獎一期只開一個","Scratch cards can win now, one jackpot per round","Les tickets à gratter peuvent gagner, un seul gros lot à la fois","スクラッチくじが当たるように。大当たりは 1 回につき 1 人","n"],
  ["2026-12-25","留言樹上的留言平均掛滿整棵樹","Notes now fill the whole message tree evenly","Les mots remplissent mieux tout l'arbre à messages","メッセージツリー全体に、まんべんなく掛かるように","a"],
  ["2026-12-25","房間的燈線不再壓到小人和禮物","The light lines in the room stay behind you and your gifts","Les lignes lumineuses de la chambre restent derrière toi et tes cadeaux","部屋の光の線が、キャラやギフトに重ならないように","f"],
@@ -4783,7 +4784,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-25b"; const REV="24";
+const BUILD="2026-12-25b"; const REV="25";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
