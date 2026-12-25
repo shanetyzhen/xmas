@@ -789,7 +789,6 @@ body:not(.gaming) .gground{display:none}
 .gbn{flex:1;font-size:13px;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gbn em{font-style:normal;font-size:10px;margin-left:6px;padding:1px 7px;border-radius:6px;background:#24262D;color:#FFF8EC;letter-spacing:.08em}
 .gbs{font-family:var(--disp);font-weight:600;font-size:15px}
-.gbgap{text-align:center;color:#B9BCC6;font-size:12px;letter-spacing:.3em;padding:2px 0}
 .gbe{text-align:center;color:#8E8F98;font-size:12px;padding:24px 0}
 .gbtns{display:flex;gap:10px;align-items:center}.gbtns .gbtn2{margin-top:0;min-width:100px}.gbtns .gbtn{min-width:140px}
 .gtest{margin-top:8px;font-size:10px;color:#A3A3AB;text-align:center;letter-spacing:.04em}
@@ -3082,7 +3081,7 @@ async function liveFeed(){ if(!LIVE||liveBusy||document.hidden) return; liveBusy
     gDayLive(L); LOPENS=L.filter(e=>e.k==="o").map(e=>({id:e.id,type:e.type,t:gDate(e.t).getTime(),live:true})); earlySettle(); liveOpens();
     if(vil){ villageBuilt=false; if($("#village.on")){ buildVillage(); requestAnimationFrame(fixTops); } }
     if(sig()!==s0){ earlyShow(); gwRefresh(); if($("#village.on")) decorateVillage();
-      const gb=document.querySelector("#game.on .gbl"); if(gb){ await gLoadBoard(); if(gb.isConnected){ gb.innerHTML=gBoardHTML(); const gm=document.querySelector("#game .gmy"); if(gm) gm.textContent=gRankLine(); } } else if($("#village.on")) gCrownVillage(); else await gLoadBoard(); }
+      const gb=document.querySelector("#game.on .gbl"); if(gb){ await gLoadBoard(); if(gb.isConnected){ gFill(gb,1); const gm=document.querySelector("#game .gmy"); if(gm) gm.textContent=gRankLine(); } } else if($("#village.on")) gCrownVillage(); else await gLoadBoard(); }
     if(me&&NET_SYNCED&&Date.now()-LIT_LAST.t>45e3&&EARLY.some(g=>g.to===me.id&&fromLate(g))) syncLive();
   }catch(e){} liveBusy=false; }
 function earlyShow(){ try{ bellRefresh(); if($("#home.on")&&!$("#gfx.on")) decorateRoom(); }catch(e){} }
@@ -4391,7 +4390,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24x"; const REV="9";
+const BUILD="2026-12-24x"; const REV="10";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
@@ -4565,17 +4564,21 @@ async function gLoadBoard0(){
   const loc=gBests(); Object.keys(loc).forEach(id=>{ if(!LIVE||id===me.id){ const s=+loc[id]||0; if(s>(m.get(id)||0)) m.set(id,s); } });
   GBOARD=[...m].map(([id,s])=>({id,s,p:PEOPLE.find(x=>x.id===id)})).filter(r=>r.p&&!r.p.guest&&!r.p.tester&&r.s>0).sort((a,b)=>b.s-a.s||(a.id<b.id?-1:1));
 }
+const gRowFig=r=>baubleSVG(r.p,r.id===me.id?{self:true,mine:true}:{});
+/* rows on screen get their figure at once, the others as they come near */
+function gRowFigs(bl,B){ if(bl._io) bl._io.disconnect(); const put=(x,r)=>{ const b=x.querySelector(".gbb"); if(r&&!b.firstChild) b.innerHTML=gRowFig(r); }, y=bl.scrollTop, h=bl.clientHeight, io=bl._io=new IntersectionObserver(E=>E.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); put(e.target,B[e.target._i]); }),{root:bl,rootMargin:"260px 0px"}); [...bl.querySelectorAll(".gbr")].map(x=>[x,x.offsetTop]).forEach(([x,t],i)=>{ if(t+42>y&&t<y+h) put(x,B[i]); else { x._i=i; io.observe(x); } }); }
 function gBoardHTML(){
-  const L=GT(), B=gB(), i=B.findIndex(r=>r.id===me.id);
+  const L=GT(), B=gB();
   if(!B.length) return `<div class="gbe">${GTAB==="day"?DT().empty:L.empty}</div>`;
   const row=(r,k)=>{ const p=r.p, mine=r.id===me.id, hid=!mine&&isMy(p);
-    return `<div class="gbr${mine?" me":""}${k<3?" t"+(k+1):""}"><span class="gbk">${k+1}</span><span class="gbb">${baubleSVG(p,mine?{self:true,mine:true}:{})}</span><span class="gbn">${esc(hid?T().mystery:p.tag)}${mine?`<em>${L.you}</em>`:""}</span><span class="gbs">${r.s}</span></div>`; };
-  return B.slice(0,15).map(row).join("")+(i>=15?`<div class="gbgap">· · ·</div>`+row(B[i],i):"");
+    return `<div class="gbr${mine?" me":""}${k<3?" t"+(k+1):""}"><span class="gbk">${k+1}</span><span class="gbb"></span><span class="gbn">${esc(hid?T().mystery:p.tag)}${mine?`<em>${L.you}</em>`:""}</span><span class="gbs">${r.s}</span></div>`; };
+  return B.map(row).join("");
 }
-const gRankLine=()=>{ if(GTAB==="day"&&!isDemo()){ const B=gToday(), i=B.findIndex(r=>r.id===me.id); return i<0?DT().none:DT().best(B[i].s)+" · "+GT().rankOf(i+1); } const L=GT(), b=gMyBest(), i=GBOARD.findIndex(r=>r.id===me.id); if(isDemo()) return GAME_BOARD?L.demo:""; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
+const gRankLine=()=>{ if(GTAB==="day"&&!isDemo()){ const B=gToday(), i=B.findIndex(r=>r.id===me.id); return i<0?DT().none:DT().best(B[i].s)+" · "+GT().rankOf(i+1); } const L=GT(), i=GBOARD.findIndex(r=>r.id===me.id), b=Math.max(gMyBest(),i>=0?GBOARD[i].s:0); if(isDemo()) return GAME_BOARD?L.demo:""; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
 /* who this score would pass next: the lowest board score above it, not counting yourself */
 const gChase=s=>{ const L=GT(), all=gB(), B=all.filter(r=>r.id!==me.id); if(GTAB==="day"){ const m=all.find(r=>r.id===me.id); if(m) s=Math.max(s,m.s); } if(!B.length) return GTAB==="day"?DT().top:""; const above=B.filter(r=>r.s>=s); if(!above.length) return GTAB==="day"?DT().top:L.top; const t=above[above.length-1]; return L.chase(t.s-s+1,B.indexOf(t)+1); };
 
+const gFill=(bl,keep)=>{ const B=gB(), k=GTAB+B.map(r=>r.id+r.s).join(); if(keep&&bl._k===k) return; const y=bl.scrollTop; bl.innerHTML=gBoardHTML(); bl._k=k; bl.scrollTop=keep?y:0; gRowFigs(bl,B); };
 const gToMine=s=>{ const bl=s.querySelector(".gbl"), m=bl&&bl.querySelector(".gbr.me"); if(m&&m.offsetTop+m.offsetHeight>bl.clientHeight) bl.scrollTop=m.offsetTop-bl.clientHeight+m.offsetHeight+8; };
 /* screens */
 let G=null;
@@ -4620,7 +4623,7 @@ async function gBoard(){
   const s=gScr(`<div class="wcap" style="margin-top:6px">RANKING</div><div class="gbt">${L.board}</div>${gTabs()}<div class="gbsub"></div><div class="gcrl"></div><div class="gbl"><div class="gbe">…</div></div><div class="gmy"></div><button class="gbtn2 gbk2">${L.back}</button>${!LIVE?`<div class="gtest">${L.test}</div>`:""}`);
   s.querySelector(".gbk2").addEventListener("click",()=>{ sBlip(); gHome(); });
   let ok=false; const draw=()=>{ const day=GTAB==="day"; s.querySelector(".gbsub").textContent=day?DT().sub:L.boardSub; s.querySelector(".gcrl").innerHTML=day?gDayLine():G_CROWN_S()+esc(L.crown); if(!ok) return;
-    const y=day?gYest():"", bl=s.querySelector(".gbl"); bl.scrollTop=0; bl.innerHTML=gBoardHTML(); s.querySelector(".gmy").textContent=[gRankLine(),y].filter(Boolean).join("\n"); gToMine(s); };
+    const y=day?gYest():""; gFill(s.querySelector(".gbl")); s.querySelector(".gmy").textContent=[gRankLine(),y].filter(Boolean).join("\n"); };
   gTabWire(s,draw); draw(); await gLoadBoard(); if(!s.isConnected) return; ok=true; draw();
 }
 const gFree0=f=>f.querySelectorAll(".ghud,.gcv,.gcd,.ghint").forEach(e=>{ if(e.tagName==="CANVAS") e.width=e.height=0; e.remove(); });
@@ -4806,7 +4809,7 @@ async function gEnd(g){ gCount(g);
   const up=t=>{ const k=Math.max(0,Math.min(1,(t-t0)/dur)); big.textContent=Math.round(score*(1-Math.pow(1-k,3))); if(k<1&&big.isConnected) requestAnimationFrame(up); }; requestAnimationFrame(up); setTimeout(()=>{ if(big.isConnected) big.textContent=score; },dur+120);
   if(isNew) setTimeout(()=>{ try{ sDing(); }catch(e){} },650);
   await gLoadBoard(); if(!s.isConnected) return;
-  const draw=()=>{ if(s.querySelector(".gbl")) s.querySelector(".gbl").innerHTML=gBoardHTML(); s.querySelector(".gmy").textContent=gRankLine(); if(!demo&&score>0) s.querySelector(".gchase").textContent=gChase(score); gToMine(s); };
+  const draw=()=>{ if(s.querySelector(".gbl")) gFill(s.querySelector(".gbl")); s.querySelector(".gmy").textContent=gRankLine(); if(!demo&&score>0) s.querySelector(".gchase").textContent=gChase(score); gToMine(s); };
   gTabWire(s,draw); draw(); gCrownVillage();
 }
 </script>
