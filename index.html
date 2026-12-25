@@ -419,6 +419,9 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .wbig{font-family:var(--disp);font-weight:500;font-size:30px;margin-top:4px}
 .wsub{text-wrap:balance;font-size:12px;color:#8E8F98;margin-top:6px;letter-spacing:.06em}.night .wsub{color:#A3A3AB}
 .wcds{top:126px!important}
+.nbs{left:50%;top:567px;translate:-50% 0;padding:0 8px 6px!important}.nbs .wobj{animation:none!important;filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))}.nbs .ld{animation:none!important;opacity:.6}.nbs .zh{white-space:nowrap}.nbd{position:absolute;right:0;top:-1px;width:9px;height:9px;border-radius:50%;background:#E3B86A;border:1.5px solid #FFF8EC;box-shadow:0 0 6px #E3B86A}.night .nbd{border-color:#24262D}@media (display-mode: standalone){#world .nbs{margin-top:-16px}}
+.nbl{margin:16px 0 0;padding:2px 8px 0 6px;max-height:min(430px,54vh);overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}.nbl::-webkit-scrollbar{display:none}.nbl.more{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+.nbt{position:relative;font-family:var(--disp);font-size:13px;line-height:1.5;letter-spacing:.12em;color:var(--gl);padding-left:22px}.nbt::before{content:"";position:absolute;left:1px;top:6px;width:7px;height:7px;border-radius:50%;background:#24262D;border:1px solid var(--gl2)}.nbt:first-child::before{background:var(--gl2);box-shadow:0 0 8px rgba(227,184,106,.7)}.nbl ul{list-style:none;margin:-3px 0 0 5px;padding:8px 0 20px 17px;border-left:1px solid rgba(227,184,106,.28)}.nbl ul:last-child{padding-bottom:10px}.nbl li{font-size:13.5px;line-height:1.55;color:#E9E4DA;padding:3px 0;text-wrap:pretty}
 #app .wsc .winv{position:absolute;left:50%;top:778px;translate:-50% 0;display:flex;align-items:center;gap:7px;padding:9px 18px!important;border-radius:999px;border:1px solid var(--gl)!important;background:#24262D!important;color:#FFF8EC!important;font-size:13px!important;line-height:1.5;letter-spacing:.06em;white-space:nowrap;cursor:pointer;box-shadow:0 0 12px rgba(227,184,106,.35)}
 .whall{position:absolute;inset:0;pointer-events:none}.whall i{position:absolute;top:0;height:352px;width:22px}
 .whall i::after{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:var(--gl);box-shadow:0 0 10px var(--gl2);animation:br 4s ease-in-out infinite}
@@ -2048,6 +2051,98 @@ const pedSVG=(w,night)=>{ const u=uid("pd"); return `<svg class="wdisc" viewBox=
 const W_RECAP=(h)=>{ const u=uid("rc"); return `<svg viewBox="0 0 120 120" height="${h}"><defs><radialGradient id="${u}" cx="50%" cy="40%"><stop offset="0" stop-color="#3A3C44"/><stop offset="1" stop-color="#1E2026"/></radialGradient><radialGradient id="${u}h"><stop offset=".55" stop-color="${GL2}" stop-opacity=".35"/><stop offset="1" stop-color="${GL2}" stop-opacity="0"/></radialGradient></defs>
  <circle cx="60" cy="60" r="58" fill="url(#${u}h)"/><circle cx="60" cy="60" r="44" fill="url(#${u})" stroke="${GL}" stroke-width="2.4"/><circle cx="60" cy="60" r="37" fill="none" stroke="${GL2}" stroke-width="1" opacity=".7"/><path d="${star4p(60,60,26)}" fill="#FFF6DF" stroke="${GL2}" stroke-width="1"/></svg>`; };
 const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L54 30 M80 112 L66 30 M60 100 L60 118" stroke="#B9BCC6" stroke-width="2.4" stroke-linecap="round"/><rect x="28" y="10" width="64" height="80" rx="2" fill="#17191C" stroke="${GL}" stroke-width="1.6"/><rect x="34" y="16" width="52" height="56" fill="${me.acc}" opacity=".35"/><circle cx="60" cy="40" r="11" fill="#F0F0ED"/><path d="M44 72 Q60 50 76 72 Z" fill="#F0F0ED"/><rect x="34" y="78" width="30" height="2.5" fill="${GL}"/><rect x="34" y="83" width="20" height="2" fill="#898E94"/></svg>`;
+/* ---------- notice board ---------- */
+/* 村裡公告: what changed and when, newest on top. One line per change: ["date (Taiwan)", zh, en, fr, ja].
+   To add one, put a new line at the top. The same date is grouped by itself and the little dot lights up again for everyone.
+   A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
+const NB=[
+ ["2026-12-28 08:00","新增一種限定禮物","Added a new limited gift","Nouveau cadeau limité","限定ギフトを1種類追加"],
+ ["2026-12-27 08:00","新增一種限定禮物","Added a new limited gift","Nouveau cadeau limité","限定ギフトを1種類追加"],
+ ["2026-12-26 08:00","新增一種限定禮物","Added a new limited gift","Nouveau cadeau limité","限定ギフトを1種類追加"],
+ ["2026-12-25","新增村裡公告，可以看更新紀錄","Added this notice board, so you can look back at every update","Nouveau : ce tableau, pour retrouver toutes les mises à jour","村のおしらせを追加、アップデート履歴が見られるよ"],
+ ["2026-12-25","修改小遊戲排行榜歷史名次顯示人數","The all-time game ranking now shows everyone","Le classement général du jeu montre maintenant tout le monde","ゲームの歴代ランキングに全員が表示されるように"],
+ ["2026-12-25","沒送成功的禮物會自動再送一次","Gifts that didn't go through are sent again on their own","Un cadeau mal parti est renvoyé tout seul","送れなかったプレゼントは自動でもう一度送るように"],
+ ["2026-12-25 08:00","新增一種限定禮物","Added a new limited gift","Nouveau cadeau limité","限定ギフトを1種類追加"],
+ ["2026-12-25","通知沒開成功時會自動再試","Notifications retry on their own if they didn't turn on","Les notifications réessaient toutes seules si l'activation échoue","通知がオンにならなかったときは自動でもう一度ためすように"],
+ ["2026-12-25","調整動畫，手機比較省電","Lighter animations, easier on your battery","Animations plus légères, la batterie dure plus longtemps","アニメーションを軽くして、電池にやさしく"],
+ ["2026-12-25","聖誕村裡所有人都現身了","Everyone in the village now shows their face","Tout le village montre enfin son visage","クリスマス村のみんなの顔が見えるように"],
+ ["2026-12-25","開放年度回顧、房裡的個人聖誕禮物","Year in review and your personal Christmas gift in your room are open","Le bilan de l'année et le cadeau de Noël personnel dans ta chambre sont ouverts","年間ふりかえりと、部屋にある自分だけのクリスマスプレゼントを公開"],
+ ["2026-12-24","修正頁面一直重新整理的問題","Fixed the page reloading over and over","Corrigé : la page qui se rechargeait sans arrêt","ページが何度も読み込みなおされる問題を修正"],
+ ["2026-12-24 08:00","新增聖誕限定禮物，一天可以送一個人","Added limited Christmas gifts, one person a day","Nouveaux cadeaux de Noël limités, une personne par jour","クリスマス限定ギフトを追加、1日1人に贈れるよ"],
+ ["2026-12-24","修改小遊戲遊玩次數上限，聖誕節起不限次數","No more daily limit on the game from Christmas Day","Jeu sans limite de parties à partir de Noël","ゲームの回数制限をなくしたよ、クリスマスから遊び放題"],
+ ["2026-12-24","新增金鈴鐺，開手機通知就能領","Added a golden bell for turning on notifications","Nouvelle clochette dorée pour qui active les notifications","金の鈴を追加、通知をオンにするともらえるよ"],
+ ["2026-12-23","新增小遊戲今日排行榜，第一名隔天戴銀冠","Added a daily game ranking, No. 1 wears a silver crown the next day","Nouveau classement du jour, couronne d'argent le lendemain pour le premier","ゲームに今日のランキングを追加、1位は次の日に銀の王冠"],
+ ["2026-12-23","新增開啟手機通知的說明","Added help for turning on notifications","Aide ajoutée pour activer les notifications","通知をオンにする方法の説明を追加"],
+ ["2026-12-23","修正送禮人的名字顯示","Fixed how the sender's name shows on gifts","Corrigé : le nom de la personne qui offre","プレゼントの送り主の名前の表示を修正"],
+ ["2026-12-23","修正房間裡小人的顯示","Fixed how your character looks in the room","Corrigé : l'affichage du personnage dans la chambre","部屋のキャラの表示を修正"],
+ ["2026-12-23","調整動畫，手機比較不會發燙","Calmer animations, so phones stay cooler","Animations allégées, le téléphone chauffe moins","アニメーションを調整して、スマホが熱くなりにくく"],
+ ["2026-12-22","修改捏小人畫面，小螢幕的按鈕不再擋住選項","Buttons no longer cover the choices when making a character on small screens","Création du personnage : les boutons ne cachent plus les choix sur petit écran","キャラづくり画面、小さいスマホでもボタンが重ならないように"],
+ ["2026-12-22","聖誕襪新增禮物收集表","Added a gift collection chart to your stocking","Nouveau tableau de collection dans ta chaussette de Noël","くつしたにプレゼントのコレクション表を追加"],
+ ["2026-12-22","點樹上自己的球，可以打開自己的名牌","Tap your own ornament to open your name card","Touche ta propre boule pour ouvrir ta carte","ツリーの自分のオーナメントから自分のカードが開けるように"],
+ ["2026-12-21","鈴鐺新增上週送禮統計","Added last week's gift count to the bell","Le total des cadeaux de la semaine arrive dans la cloche","ベルに先週のプレゼント集計を追加"],
+ ["2026-12-21","修改通知開關位置，移到鈴鐺最上面","Moved the notification switch to the top of the bell","Le bouton des notifications passe en haut de la cloche","通知のスイッチをベルのいちばん上に移動"],
+ ["2026-12-21","調整聖誕樹，左右滑更順","Swiping between trees is easier","Plus facile de glisser d'un sapin à l'autre","ツリーの左右スワイプをしやすく"],
+ ["2026-12-20","聖誕樹上方新增樹名和人數","Added each tree's name and head count above it","Le nom de chaque sapin et son nombre d'habitants s'affichent en haut","ツリーの上に名前と人数を追加"],
+ ["2026-12-20","調整小遊戲難度","Adjusted the game's difficulty","Difficulté du jeu ajustée","ゲームのむずかしさを調整"],
+ ["2026-12-20","新增查看現在可以送禮物給誰","Added a view of who you can gift right now","Nouveau : voir à qui offrir un cadeau maintenant","いま誰にプレゼントを贈れるか見られるように"],
+ ["2026-12-20","送禮物可以多玩小遊戲，一天最多五次","Each gift you send gives an extra game, up to 5 a day","Une partie en plus par cadeau offert, 5 max par jour","プレゼントを贈るとゲームが1回ふえるように、1日5回まで"],
+ ["2026-12-19","調整主畫面 App 版面，填滿整個螢幕","The home screen app now fills the whole screen","L'app de l'écran d'accueil remplit tout l'écran","ホーム画面のアプリが画面いっぱいに表示されるように"],
+ ["2026-12-19","修改小遊戲排行榜顯示人數，改成前 15 名","The game ranking now shows the top 15","Le classement du jeu montre les 15 premiers","ゲームのランキングをトップ15まで表示"],
+ ["2026-12-19","新增邀請朋友按鈕","Added an invite button","Nouveau bouton pour inviter des amis","友だちを誘うボタンを追加"],
+ ["2026-12-18","修改時光郵筒，可以寫長一點的信","Time capsule notes can be longer","Tu peux écrire un mot plus long dans la capsule","タイムカプセルに長めのメッセージが書けるように"],
+ ["2026-12-18","新增每週送禮榜","Added the weekly top givers board","Nouveau classement des cadeaux de la semaine","週間ギフト番付を追加"],
+ ["2026-12-18","新增回送禮物","Added sending a gift back","Nouveau : offrir un cadeau en retour","プレゼントのお返しができるように"],
+ ["2026-12-18","新增小遊戲連擊效果","Added combos to the game","Nouveaux combos dans le jeu","ゲームにコンボを追加"],
+ ["2026-12-18","禮物和排行榜改成即時更新","Gifts and rankings now update live","Cadeaux et classements en direct","プレゼントとランキングがリアルタイム更新に"],
+ ["2026-12-18","修改點亮方式，登入後球就會亮","Your ornament now lights up as soon as you come in","Ta boule s'allume dès que tu entres","入るとすぐオーナメントが光るように"],
+ ["2026-12-18","修改小遊戲遊玩次數，改成一天 15 次","The game is now 15 plays a day","Le jeu passe à 15 parties par jour","ゲームが1日15回に"],
+ ["2026-12-18","修改送禮規則，對方拆開上一份才能再送","You can gift someone again once they open your last one","Tu peux offrir à nouveau une fois ton dernier cadeau ouvert","前のプレゼントが開いたら、また贈れるように"],
+ ["2026-12-17","調整聖誕樹的樣子","Touched up the Christmas tree","Le sapin a été redessiné","クリスマスツリーの見た目を調整"],
+ ["2026-12-17","新增新手教學","Added a tutorial","Nouveau tutoriel","はじめての人向けのガイドを追加"],
+ ["2026-12-17","有新版本時會自動更新","New versions now load on their own","Les nouvelles versions se chargent toutes seules","新しいバージョンに自動で更新されるように"],
+ ["2026-12-17","小遊戲次數改成在每個人當地的半夜重新計算","Game plays reset at midnight wherever you are","Les parties repartent à zéro à minuit, chez toi","ゲームの回数がそれぞれの場所の0時にリセットされるように"],
+ ["2026-12-17","通知改成用每個人的語言顯示","Notifications now come in your own language","Les notifications arrivent dans ta langue","通知がそれぞれの言語で届くように"],
+ ["2026-12-16","新增小遊戲排行榜，第一名戴金冠","Added a game ranking, No. 1 wears a gold crown","Nouveau classement du jeu, couronne d'or pour le premier","ゲームのランキングを追加、1位は金の王冠"],
+ ["2026-12-16","新增小遊戲接禮物","Added the game Catch the Gifts","Nouveau jeu : Attrape les cadeaux","ゲーム「プレゼントキャッチ」を追加"],
+ ["2026-12-16","修改聖誕世界首頁","New look for the Xmas World page","Nouvelle page d'accueil du Monde de Noël","クリスマスワールドのトップページを変更"],
+ ["2026-12-16","入口新增語言選擇","Added a language choice at the entrance","Choix de la langue à l'entrée","入口で言語を選べるように"],
+ ["2026-12-15","修改留言樹悄悄話的說明","Clearer wording for private notes on the message tree","Texte plus clair pour les mots secrets de l'arbre à messages","メッセージツリーのないしょ話の説明をわかりやすく"],
+ ["2026-12-15","修改禮物通知，不先說是什麼禮物","Gift notifications no longer spoil what's inside","La notification ne dévoile plus le cadeau","プレゼントの通知で中身がわからないように"],
+ ["2026-12-11","修改今日一句的出現順序","Changed the order of Today's word","Nouvel ordre pour le Mot du jour","今日のひとことの順番を変更"],
+ ["2026-12-09","聖誕村新增更多聖誕樹，可以左右滑","Added more trees to the village, swipe to see them","Plusieurs sapins au village, glisse pour les voir","村にツリーを追加、左右にスワイプできるよ"],
+ ["2026-12-09","新增捏小人，沒有卡片也能加入","Added the character maker, so anyone can join without a card","Nouveau : crée ton personnage, même sans carte","キャラづくりを追加、カードがなくても参加できるように"],
+ ["2026-12-07","修改今日一句，卡片寄出後就看得到是誰說的","Today's word now shows who said it once their card is sent","Le Mot du jour dévoile son auteur une fois la carte envoyée","今日のひとこと、カードが送られたら誰の言葉かわかるように"],
+ ["2026-12-03","今日一句新增英文翻譯","Added English to Today's word","Le Mot du jour existe aussi en anglais","今日のひとことに英語訳を追加"],
+ ["2026-12-03","修改留言樹翻譯按鈕的位置","Moved the translate button on the message tree","Bouton de traduction déplacé sur l'arbre à messages","メッセージツリーの翻訳ボタンの位置を変更"],
+ ["2026-11-30","新增手機通知","Added phone notifications","Nouvelles notifications sur le téléphone","スマホ通知を追加"],
+ ["2026-11-30","留言樹新增翻譯","Added translation to the message tree","Traduction ajoutée à l'arbre à messages","メッセージツリーに翻訳を追加"],
+ ["2026-11-30","新增通知鈴鐺","Added the notification bell","Nouvelle cloche de notifications","お知らせベルを追加"],
+ ["2026-11-30","留言樹和時光郵筒可以直接在裡面寫","Write on the message tree and time capsule right here","On peut écrire directement sur l'arbre à messages et dans la capsule","メッセージツリーとタイムカプセルにそのまま書けるように"],
+ ["2026-11-30","開放互送禮物","You can now send each other gifts","On peut s'offrir des cadeaux","プレゼントを贈りあえるように"],
+ ["2026-11-30","可以加到手機主畫面","You can add it to your home screen","À ajouter sur ton écran d'accueil","ホーム画面に追加できるように"],
+ ["2026-11-30","聖誕世界上線","Xmas World opened","Ouverture du Monde de Noël","クリスマスワールド公開"]];
+const NBT={zh:["村裡公告","聖誕世界的更新紀錄","返回"],en:["Village notices","Xmas World update history","Back"],fr:["Infos du village","L'historique des mises à jour du Monde de Noël","Retour"],ja:["村のおしらせ","クリスマスワールドのアップデート履歴","もどる"]};
+const nbL=()=>["zh","en","fr","ja"].indexOf(NBT[curLang()]?curLang():"en");
+const nbList=()=>{ const n=now().getTime(); return NB.filter(x=>Date.parse(x[0].slice(0,10)+"T"+(x[0].slice(11)||"00:00")+":00+08:00")<=n); };
+/* no word under the sign (her wish 12/25), only for screen readers */
+const NBS={zh:"村裡公告",en:"Notices",fr:"Nouveautés",ja:"おしらせ"};
+/* the newest line decides: the dot shows until the board was opened with that line on it */
+const nbTag=()=>{ const A=nbList(), d=A.length?A[0][0].slice(0,10):""; return d+"#"+A.filter(x=>x[0].slice(0,10)===d).length; }, nbKey=()=>"xv26-board-"+(me?me.id:"x"), nbNew=()=>LS.get(nbKey(),"")!==nbTag();
+/* a village notice board: gold frame on two posts, a white roof, three cards pinned on it, on its own little stand like the others. Drawn once, nothing moves */
+const W_SIGN=(h)=>{ const u=uid("ns"), post=(u,x,y,h,w=6)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="1.500" fill="url(#${u}g)"/><path d="M${x-w/2+1.300} ${y+2}V${y+h-2}" stroke="#fff" stroke-width=".9" opacity=".7"/>`; return `<svg viewBox="0 0 120 120" height="${h}" style="overflow:visible"><defs><linearGradient id="${u}d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B707F"/><stop offset="1" stop-color="#4E5260"/></linearGradient><linearGradient id="${u}w" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EDEEF3"/><stop offset="1" stop-color="#A9AEBB"/></linearGradient><linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#FFF0C8"/><stop offset=".45" stop-color="#E9BE6C"/><stop offset="1" stop-color="#A97C34"/></linearGradient><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0C8"/><stop offset=".45" stop-color="#E9BE6C"/><stop offset="1" stop-color="#A97C34"/></linearGradient><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F4F8"/><stop offset="1" stop-color="#D2D6E1"/></linearGradient><linearGradient id="${u}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9DEEA"/></linearGradient><linearGradient id="${u}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3D2"/><stop offset=".4" stop-color="#EBC277"/><stop offset=".7" stop-color="#C99A4E"/><stop offset="1" stop-color="#F0CE8C"/></linearGradient></defs>${post(u,22,30,88,7)}${post(u,98,30,88,7)}
+<rect x="14" y="36" width="96" height="60" rx="4" fill="#8E93A4"/><rect x="11" y="33" width="98" height="60" rx="4" fill="url(#${u}f)"/><rect x="15.500" y="37" width="89" height="52" rx="2.500" fill="url(#${u}d)"/><path d="M15.500 37H104.500V43Q60 39.500 15.500 43Z" fill="#2A2D36" opacity=".22"/>
+<g transform="rotate(-4 36 65)"><rect x="24" y="50" width="25" height="31" rx="1.800" fill="url(#${u}b)"/><path d="${star4p(36.500,64,7.500)}" fill="#E3B86A"/><path d="M30 75H43" stroke="#B4B8C6" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="rotate(3 72 60)"><rect x="56" y="49" width="38" height="17" rx="1.800" fill="#FFF3D6"/><path d="M62 55H88M62 60.500H79" stroke="#C2934A" stroke-width="2" stroke-linecap="round"/></g><rect x="57" y="70" width="33" height="14" rx="1.800" fill="url(#${u}b)"/><path d="M62 75H84M62 79.500H76" stroke="#B4B8C6" stroke-width="1.800" stroke-linecap="round"/>
+${[[36,51],[75,50],[73.5,71]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.400" fill="url(#${u}g)"/>`).join("")}
+<path d="M60 3L117 29V36L60 12L3 36V29Z" fill="url(#${u}h)"/><path d="M60 1Q63 1 66 3L115 25Q119 27 117.500 30Q116 32.500 112 31L60 9.500L8 31Q4 32.500 2.500 30Q1 27 5 25L54 3Q57 1 60 1Z" fill="url(#${u}n)"/>
+<path d="M60 12L88 23.800V33H32V23.800Z" fill="url(#${u}w)"/><path d="${star4p(60,24,7.500)}" fill="url(#${u}f)" stroke="#B98B3E" stroke-width=".6"/></svg>`; };
+const nbSign=()=>`<button class="wpd wk nbs" data-go="board" aria-label="${NBS[curLang()]||NBS.en}"><div class="wobj" style="margin-bottom:-9px">${W_SIGN(54)}${nbNew()?'<i class="nbd"></i>':""}</div>${pedOn(66,isNight())}</button>`;
+function openBoard(){ const i=nbL(), L=NBT[["zh","en","fr","ja"][i]]; let el=$("#gsheet"); if(!el){ el=document.createElement("div"); el.id="gsheet"; $("#app").appendChild(el); } const close=()=>el.classList.remove("on");
+  let d="", h=""; nbList().forEach(x=>{ const k=x[0].slice(0,10); if(k!==d){ h+=(d?"</ul>":"")+`<div class="nbt">${k.replace(/-/g,".")}</div><ul>`; d=k; } h+=`<li>${x[i+1]}</li>`; }); if(d) h+="</ul>";
+  el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet"><div class="gx-cap">NOTICE BOARD</div><div class="gx-ttl">${L[0]}</div><div class="gwsub">${L[1]}</div><div class="nbl">${h}</div><div class="actions"><button class="gx-x">${L[2]}</button></div></div>`;
+  el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close); requestAnimationFrame(()=>el.classList.add("on"));
+  const l=el.querySelector(".nbl"), f=()=>l.classList.toggle("more",l.scrollHeight-l.clientHeight-l.scrollTop>6); l.addEventListener("scroll",f,{passive:true}); f();
+  LS.set(nbKey(),nbTag()); document.querySelectorAll(".nbd").forEach(e=>e.remove()); }
 /* ---------- hub ---------- */
 /* invite: always the public address, never a code or a private link */
 const INV_URL="https://shanetyzhen.github.io/xmas/";
@@ -2073,10 +2168,11 @@ function openWorld(){
     ${GAME_ON?ped("game",130,G_HUB_ICON(92),"MINI GAME",esc(GT().hub),gFree()?esc(GT().freeS):gLeft()?esc(GT().left(gLeft())):"",-14,"left:24px;top:604px"):ped("capsule",130,W_CAP(92,now()>=CAP_OPEN),"TIME CAPSULE",WS.capK||WS.capsule,WS.capSub,-14,"left:24px;top:574px")}
     ${ped("globe",130,W_GLOBE(92),"TODAY",WS.globe,WS.globeSub,-14,`right:24px;top:${GAME_ON?604:574}px`)}
     ${!GAME_ON&&RECAP_ON?`<button class="rhub" data-go="recap"><span class="en">YEAR IN REVIEW</span>${esc(RC().hub)}${now()<XMAS?`<small>12.25</small>`:""}</button>`:""}
+    ${nbSign()}
     <button class="winv" id="winv"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12V3M6.800 5.800 10 2.600l3.200 3.200M5.500 9H4v8h12V9h-1.500"/></svg>${(INV[curLang()]||INV.en).b}</button>
     `); $("#winv").addEventListener("click",inviteFriends);
   $("#world").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ sBlip(); const g=b.dataset.go;
-    if(g==="home"){ show("home"); } else if(g==="village"){ buildVillage(); show("village"); } else if(g==="msg") openMsg(); else if(g==="atelier") openAtelier(); else if(g==="capsule") openCapsule(); else if(g==="globe") openGlobe(); else if(g==="people") openPeople(); else if(g==="recap") openRecap(); else if(g==="game") openGame(); }));
+    if(g==="home"){ show("home"); } else if(g==="village"){ buildVillage(); show("village"); } else if(g==="msg") openMsg(); else if(g==="atelier") openAtelier(); else if(g==="capsule") openCapsule(); else if(g==="globe") openGlobe(); else if(g==="people") openPeople(); else if(g==="recap") openRecap(); else if(g==="game") openGame(); else if(g==="board") openBoard(); }));
   tickText(); go("world");
 }
 
@@ -4390,7 +4486,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24x"; const REV="11";
+const BUILD="2026-12-24x"; const REV="12";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
