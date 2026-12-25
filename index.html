@@ -3004,7 +3004,7 @@ function logEv(id,ev){ if(!LIVE||!id||id===SELF_ID||isDemo()) return;
 /* the rows the last sync just read, so the score board does not download them again */
 var LIT_LAST={t:0,rows:[]};
 async function syncLive(){ if(!LIVE) return;
-  try{ const rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); LIT_LAST={t:Date.now(),rows}; const ids=new Set(rows.map(r=>(r[0]||"").trim()));
+  try{ const t0=Date.now(), rows=csvRows(await (await fetch(LIT_CSV+"&t="+Date.now())).text()).slice(1); LIT_LAST={t:Date.now(),rows}; OUTREAD=t0; const ids=new Set(rows.map(r=>(r[0]||"").trim()));
     try{ GD.gifts=rows.filter(r=>r[3]&&r[4]&&r[5]).map(r=>({t:r[3].trim(),to:r[4].trim(),type:r[5].trim(),from:(r[6]||"").trim()})); earlySettle(); GD.visits={}; rows.forEach(r=>{ if(r[8]) GD.visits[r[8].trim()]=+r[9]||0; }); GD.opens=rows.filter(r=>r[11]&&r[12]&&r[13]).map(r=>({t:gDate(r[11].trim()).getTime(),id:r[12].trim(),type:r[13].trim()})); liveOpens(); GD.plays={}; rows.forEach(r=>{ const k=(r[24]||"").trim(); if(k) GD.plays[k]=Math.max(GD.plays[k]||0,+r[25]||0); }); GD.tut=new Set(rows.map(r=>(r[27]||"").trim()).filter(Boolean)); GD.tutOK=true; GD.vd={}; rows.forEach(r=>{ const k=(r[29]||"").trim(); if(/^[0-9a-f]{12}$/.test(k)) GD.vd[k]={f:(r[30]||"").trim(),d:+r[31]||0,p:+r[32]||0}; }); rcVilRead(rows,GD); gDayRead(rows,GD); GD.lkoff=new Set(rows.map(r=>(r[50]||"").trim()).filter(Boolean)); }catch(e){}
     let ch=false, gone=false; /* 12/18: someone who signs in before their card is mailed shows right away ("early": revealed and lit, without the mailed badge) */ PEOPLE.forEach(p=>{ if(!ids.has(p.id)) return; if(p.state==="pending"){ p.state="early"; ch=true; } if(!p.lit){ p.lit=true; ch=true; } });
     try{ const seen=new Set(), keep=[]; rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; const tree=(r[17]||"").trim(), hid=!!(r[18]||"").trim(), was=PEOPLE.length; if(!hid) keep.push({id,d,tree}); if(netUpsert(id,d,tree,hid)) ch=true; if(PEOPLE.length<was) gone=true; }); if(seen.size&&netRemember(keep)) ch=gone=true; NET_SYNCED=true;
@@ -3014,7 +3014,7 @@ async function syncLive(){ if(!LIVE) return;
   try{ if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){} whoFill();
   try{ const trows=csvRows(await (await fetch(TREE_CSV+"&t="+Date.now())).text()).slice(1); try{ GD.wh=trows.map(r=>(r[3]||"").trim()).filter(x=>/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x)).map(x=>new Date(x.replace(" ","T")+":00Z").getTime()).filter(t=>!isNaN(t)); }catch(e){} const m=trows.map(r=>(r[1]||"").trim()).filter(Boolean).map(t=>({t}));
     if(m.length){ MSGS.length=0; MSGS.push(...m); try{ if(me&&LS.get("xv26-msgseen-"+me.id,null)===null) LS.set("xv26-msgseen-"+me.id,m.length); bellRefresh(); }catch(e){} } }catch(e){}
-  try{ if(me&&meIn&&!GAMING) await gLoadBoard(); }catch(e){} }
+  try{ if(me&&meIn&&!GAMING) await gLoadBoard(); }catch(e){} outCheck(); }
 /* ===== gifts between villagers, knock footprints, stocking ===== */
 const GIFT_ON=true;
 try{ if(!localStorage.getItem("xv26-gclean5")){ for(let i=localStorage.length-1;i>=0;i--){ const k=localStorage.key(i); if(k&&/^xv26-(dev-gifts|dev-opens|dev-visits2|gopen-|sent-|mysent-|myopens|knock-)/.test(k)) localStorage.removeItem(k); } localStorage.setItem("xv26-gclean5","1"); } }catch(e){}
@@ -3077,7 +3077,7 @@ const LIVE_URL="https://script.google.com/macros/s/AKfycbwv7NbJX2AZaCFFgtkkxiCiY
 let LOPENS=[], LSCORE={}, liveBusy=false, liveAt=0;
 function liveOpens(){ const used=new Set(); const add=LOPENS.filter(e=>{ const h=GD.opens.find(o=>!o.live&&!used.has(o)&&o.id===e.id&&o.type===e.type&&Math.abs(o.t-e.t)<=12e4); if(h){ used.add(h); return false; } return true; }); GD.opens=GD.opens.filter(o=>!o.live).concat(add); }
 async function liveFeed(){ if(!LIVE||liveBusy||document.hidden) return; liveBusy=true; liveAt=Date.now();
-  try{ const L=((await (await fetch(LIVE_URL,{credentials:"omit"})).json())||{}).e||[]; const sig=()=>EARLY.map(gKey).join()+"#"+GD.opens.length+"#"+JSON.stringify(LSCORE)+"#"+LDAY.length, s0=sig(), top0=GBOARD[0]&&GBOARD[0].id; let vil=false;
+  try{ const t0=Date.now(), L=((await (await fetch(LIVE_URL,{credentials:"omit"})).json())||{}).e||[]; OUTLIVE=t0; const sig=()=>EARLY.map(gKey).join()+"#"+GD.opens.length+"#"+JSON.stringify(LSCORE)+"#"+LDAY.length, s0=sig(), top0=GBOARD[0]&&GBOARD[0].id; let vil=false;
     L.forEach(e=>{ if(e.k==="g") earlyAdd(e); else if(e.k==="in"){ const p=PEOPLE.find(p=>p.id===e.id); if(p){ if(p.state==="pending"){ p.state="early"; vil=true; } if(!p.lit){ p.lit=true; vil=true; } } } else if(e.k==="s"&&e.s>(LSCORE[e.id]||0)) LSCORE[e.id]=e.s; });
     gDayLive(L); LOPENS=L.filter(e=>e.k==="o").map(e=>({id:e.id,type:e.type,t:gDate(e.t).getTime(),live:true})); earlySettle(); liveOpens();
     if(vil){ villageBuilt=false; if($("#village.on")){ buildVillage(); requestAnimationFrame(fixTops); } }
@@ -3099,7 +3099,7 @@ function openedSet(){ const s=new Set(LS.get("xv26-gopen-"+(me&&me.id),[]));
   return s; }
 function markOpened(g){ const s=openedSet(); if(s.has(gKey(g))) return; s.add(gKey(g)); LS.set("xv26-gopen-"+me.id,[...s]);
   const o={t:now().getTime(),id:me.id,type:g.type}, k=(GIFT_ON&&!LIVE)?"xv26-dev-opens":"xv26-myopens", a=LS.get(k,[]); a.push(o); LS.set(k,a.filter(x=>now().getTime()-x.t<2*DAY||k==="xv26-dev-opens"));
-  if(LIVE) postEv(me.id,"o|"+g.type); }
+  if(LIVE) outSend("o",me.id,g.type,0,"o|"+g.type); }
 function opensOf(id){ const L=(GIFT_ON&&!LIVE)?LS.get("xv26-dev-opens",[]).concat((TEST_SNAP.opens||[]).map(o=>({t:gDate(o.t).getTime(),id:o.id,type:o.type}))):GD.opens.concat(LS.get("xv26-myopens",[])); return L.filter(o=>o.id===id); }
 /* 12/24 her word: a snowball and the pigeons show for 12 hours from the moment they are opened, antlers and the cloud for 24 */
 const fxLast=k=>k==="snowball"||k==="pigeon"?DAY/2:DAY;
@@ -3165,7 +3165,7 @@ function whoFill(){ try{ document.querySelectorAll(".wholate").forEach(e=>{ cons
 function fromAcc(g){ const p=g.from&&personOf(g.from); return p?p.acc:"#C9CCD6"; }
 function todayKey(){ const d=now(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 function sentKey(){ return "xv26-sent-"+todayKey()+"-"+(me&&me.id); }
-function sentToday(to){ if(LS.get(sentKey(),{})[to]) return true; if(!me||isDemo()) return false; const k=d=>d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(), td=k(now()); return allGifts().some(g=>g.to===to&&g.from===me.id&&!LK.includes(g.type)&&k(gDate(g.t))===td); } /* also counts a gift sent today from another device */
+function sentToday(to){ if(LS.get(sentKey(),{})[to]) return true; if(!me||isDemo()) return false; const k=d=>d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(), td=k(now()); return allGifts().some(g=>g.to===to&&g.from===me.id&&!LK.includes(g.type)&&k(gDate(g.t))===td&&!outLate(g)); } /* also counts a gift sent today from another device */
 /* which gifts to a person they have opened: the same matching their own room uses (each open takes the oldest unopened gift of that type) */
 function openedOf(id){ if(me&&id===me.id) return openedSet(); const s=new Set();
   try{ const gs=giftsTo(id).map(g=>({g,t:gDate(g.t).getTime()})).sort((a,b)=>a.t-b.t), used=new Set();
@@ -3175,15 +3175,46 @@ function openedOf(id){ if(me&&id===me.id) return openedSet(); const s=new Set();
 function giftWait(to){ if(!me||isDemo()) return false;
   const gs=giftsTo(to).filter(g=>!LK.includes(g.type)), mine=LS.get("xv26-mysent-"+me.id,[]).filter(x=>x.to===to&&x.t&&!LK.includes(x.type));
   const last=mine.length?mine[mine.length-1]:null; let g=null;
-  if(last){ let best=null, bd=6e5; gs.forEach(x=>{ if(x.type!==last.type||(x.from&&x.from!==me.id)) return; const d=Math.abs(gDate(x.t).getTime()-last.t); if(d<bd){ bd=d; best=x; } }); if(!best) return true; g=best; }
+  if(last){ let best=null, bd=6e5; gs.forEach(x=>{ if(x.type!==last.type||(x.from&&x.from!==me.id)) return; const d=Math.min(...[last.t,last.rt||last.t].map(t=>Math.abs(gDate(x.t).getTime()-t))); if(d<bd){ bd=d; best=x; } }); if(!best) return true; g=best; }
   else { const own=gs.filter(x=>x.from===me.id).sort((a,b)=>gDate(a.t)-gDate(b.t)); g=own.length?own[own.length-1]:null; }
   return !!g&&!openedOf(to).has(gKey(g)); }
 function sentCounts(to){ const c={}; allGifts().filter(g=>g.to===to&&g.from&&me&&g.from===me.id).forEach(g=>c[g.type]=(c[g.type]||0)+1); LS.get("xv26-mysent-"+(me&&me.id),[]).filter(x=>x.to===to&&x.anon).forEach(x=>c[x.type]=(c[x.type]||0)+1); return c; }
-function postEv(id,ev){ if(isDemo()) return; try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
+function postEv(id,ev){ if(isDemo()) return; try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
+/* 25 Dec: nothing sent may get lost. This phone notes every gift and every opening until the shared record holds it; if the record, freshly read, doesn't, it is sent again by itself. Only what is sent from this version on.
+   e = {id,k:"g" gift or "o" opening,to,type,anon,ev: the text as posted,t: when (server clock),lt: last try (this phone's clock),r: server times it was sent again,n: how often,ok: seen in the record} */
+let OUTSK=0, OUTREAD=0, OUTLIVE=0, outBusy=false, outT=0; const OUTGO=new Set(); /* still on the way */
+const outK=()=>"xv26-out-"+(me&&me.id), outAll=()=>LS.get(outK(),[]), outOn=()=>LIVE&&!!me&&meIn&&!isDemo(), OUTW=6e5;
+function outFetch(e){ const k=outK(), t0=Date.now(), fin=off=>{ OUTGO.delete(e.id); const late=Date.now()-t0>3e4; if(!off&&!late) return; const a=LS.get(k,[]), x=a.find(x=>x.id===e.id); if(!x||x.ok) return; if(late) x.lt=Date.now(); /* the phone slept on it: give it time to show up */ else x.off=1; LS.set(k,a); };
+  try{ OUTGO.add(e.id); fetch(LOG_FORM,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({"entry.102721511":e.to,"entry.1210585563":e.ev})}).then(()=>fin(false),()=>fin(navigator.onLine===false)); }catch(x){ OUTGO.delete(e.id); } }
+/* the first sending: noted before it goes out, so a phone that is shut in the same moment still knows */
+function outSend(k,to,type,anon,ev){ if(!outOn()) return postEv(to,ev); const n=Date.now(), e={id:n.toString(36)+Math.random().toString(36).slice(2,6),k,to,type,anon:anon?1:0,ev,t:n+OUTSK,lt:n,r:[],n:0};
+  const a=outAll().filter(x=>n-x.lt<(x.ok?4:14)*DAY); a.push(e); LS.set(outK(),a); outFetch(e); }
+/* which notes the record holds: every row answers for one note. First the closest in time, then any later one, then a row that was moved to somebody else by hand */
+function outMatch(a){ const mine=me.id, G=allGifts().map(g=>({k:"g",to:g.to,type:g.type,from:g.from||"",t:gDate(g.t).getTime()})), O=GD.opens.map(o=>({k:"o",to:o.id,type:o.type,from:"",t:o.t})), R=G.concat(O).filter(r=>!isNaN(r.t)), used=new Set();
+  const same=(e,r)=>r.k===e.k&&r.type===e.type&&(e.k==="o"||r.from===(e.anon?"":mine)), L=a.slice().sort((x,y)=>x.t-y.t), got=new Set();
+  const take=(ok,near)=>L.forEach(e=>{ if(got.has(e.id)) return; let b=null, bd=1/0; R.forEach(r=>{ if(used.has(r)||!same(e,r)||!ok(e,r)) return; const d=Math.min(...[e.t].concat(e.r).map(t=>Math.abs(r.t-t))); if((!near||d<=OUTW)&&d<bd){ bd=d; b=r; } }); if(b){ used.add(b); got.add(e.id); } });
+  take((e,r)=>r.to===e.to,true); take((e,r)=>r.to===e.to&&(r.t>=e.t-OUTW||(e.k==="g"&&LK.includes(e.type))),false); take((e,r)=>e.k==="g"&&!e.anon&&!a.some(x=>x.k==="g"&&x.type===e.type&&x.to===r.to),true); return got; }
+/* is what was just read new enough to say "it isn't there"? Something that happened after the last try is in it, or 20 minutes have gone by. OUTREAD and OUTLIVE = when that reading was asked for, not when it came back: a phone can sleep in between */
+function outSure(e){ const L=OUTREAD, w=L-e.lt; if(!GD.gifts.length||!GD.opens.length||w<6e4) return false; if(e.off&&OUTLIVE-e.lt>6e4) return true; if(w<3e5) return false; if(w>=12e5) return true;
+  const s=(e.r.length?e.r[e.r.length-1]:e.t)+12e4; return GD.gifts.some(g=>gDate(g.t).getTime()>=s)||GD.opens.some(o=>!o.live&&o.t>=s); }
+async function outCheck(){ if(!outOn()||outBusy||document.hidden||!OUTREAD) return; const all=outAll(); if(!all.some(e=>!e.ok)) return; outBusy=true; const k=outK(), who=me.id;
+  try{ const got=outMatch(all); let a=LS.get(k,[]), ch=false; a.forEach(e=>{ if(!e.ok&&got.has(e.id)){ e.ok=1; ch=true; } }); if(ch) LS.set(k,a);
+    const miss=a.filter(e=>!e.ok&&e.n<3&&!OUTGO.has(e.id)&&outSure(e)); if(miss.length){ /* really online? */ const h=await fetch(location.pathname,{method:"HEAD",cache:"no-store"}); if(!h.ok) throw 0; outClock(h);
+      for(const m of miss){ if(!me||me.id!==who||document.hidden) break; a=LS.get(k,[]); const e=a.find(x=>x.id===m.id); if(!e||e.ok||e.lt!==m.lt) continue; const lim=e.k==="g"&&LK.includes(e.type);
+        /* a limited one: nobody gets a kind twice, and never two on one day. If it can't be given any more, today's chance comes back */
+        if(lim){ const own=lkOwn(e.to,e.type), day=lkDayOf(e.t), two=allGifts().find(g=>g.from===who&&LK.includes(g.type)&&!outLate(g)&&lkDayOf(gDate(g.t).getTime())===day);
+          if(own||two){ e.ok=2; LS.set(k,a); if(day===lkD()&&LS.get(lkSentK(),"")===e.to){ LS.set(lkSentK(),two?two.to:""); if(!two){ const p=personOf(e.to); toast(LT().back(p?p.tag:"",lkLow(e.type))); if($("#home.on")) renderHome(false); } } continue; } }
+        const n=Date.now(); e.n++; e.lt=n; delete e.off; e.r.push(n+OUTSK); LS.set(k,a);
+        if(e.k==="g"){ const mk="xv26-mysent-"+who, ms=LS.get(mk,[]), x=ms.find(x=>x.to===e.to&&x.type===e.type&&Math.abs(x.t-e.t)<OUTW); if(x){ x.rt=n; LS.set(mk,ms); } }
+        outFetch(e); await new Promise(r=>setTimeout(r,1200)); } } }catch(x){} outBusy=false; }
+function outClock(h){ const d=Date.parse(h.headers.get("date")||""); if(d){ const s=d-Date.now(); OUTSK=Math.abs(s)>OUTW?s:0; } }
+/* a gift of an earlier day that only arrived today: it doesn't use up today's */
+function outLate(g){ if(!LIVE||!me) return false; const t=gDate(g.t).getTime(), lim=LK.includes(g.type), d=x=>lim?lkDayOf(x):new Date(x).toDateString(); return outAll().some(e=>e.k==="g"&&e.r.length&&e.to===g.to&&e.type===g.type&&(g.from||"")===(e.anon?"":me.id)&&e.r.some(x=>Math.abs(x-t)<=OUTW)&&d(e.t)!==d(t)); }
+if(LIVE){ setInterval(()=>{ outCheck(); },15000); window.addEventListener("online",()=>{ clearTimeout(outT); outT=setTimeout(()=>{ liveFeed(); syncLive(); },1500); }); }
 function logVisit(id){ if(!GIFT_ON||!me||id===me.id) return; const k="xv26-knock-"+todayKey(), m=LS.get(k,{}); if(m[id]) return; m[id]=1; LS.set(k,m);
   if(LIVE) postEv(id,"v|"+me.id); else { const v=LS.get("xv26-dev-visits2",{}); (v[id]=v[id]||[]).push({t:now().getTime(),by:me.id}); LS.set("xv26-dev-visits2",v); } }
 function sendGift(to,type,anon){ if(LK.includes(type)){ if(!lkDay().includes(type)||lkSentTo()||lkOwn(to.id,type)) return; LKM=false; GM=false; anon=false; LS.set(lkSentK(),to.id); } else { const m=LS.get(sentKey(),{}); m[to.id]=type; LS.set(sentKey(),m); } const ms=LS.get("xv26-mysent-"+me.id,[]); ms.push({to:to.id,type,anon:!!anon,t:now().getTime()}); LS.set("xv26-mysent-"+me.id,ms);
-  if(LIVE) postEv(to.id,`g|${type}|${me.id}|${me.net&&!anon?String(me.tag).replace(/[|\n\r]/g," ")+"|":""}${anon?1:0}`);
+  if(LIVE) outSend("g",to.id,type,anon,`g|${type}|${me.id}|${me.net&&!anon?String(me.tag).replace(/[|\n\r]/g," ")+"|":""}${anon?1:0}`);
   else { const a=devGifts(); const d=now(); const p=n=>String(n).padStart(2,"0"); a.push({t:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`,to:to.id,type,from:anon?"":me.id}); LS.set("xv26-dev-gifts",a); } }
 
 /* ---------- art ---------- */
@@ -3418,7 +3449,7 @@ const lkFirst=g=>{ if(!LK.includes(g.type)) return true; const A=allGifts().filt
 const lkFresh=async(d,k)=>{ if(LIVE){ const w=ms=>new Promise(r=>setTimeout(r,ms)); await Promise.race([(async()=>{ for(let i=0;i<8&&liveBusy;i++) await w(200); await liveFeed(); })(),w(2500)]); } return lkDay().includes(k)&&!lkOwn(d.id,k); };
 /* who got today's one from me: this phone's note, or the shared record when it was sent from another device */
 const lkSentK=()=>"xv26-lsent-"+lkD()+"-"+(me&&me.id);
-function lkSentTo(){ const K=lkDay(); if(!K.length||!me) return ""; const s=LS.get(lkSentK(),""); if(s){ const m=isDemo()?null:allGifts().find(g=>g.from===me.id&&g.to===s&&g.type===K[0]&&!lkFirst(g)); if(!m) return s; LS.set(lkSentK(),""); const p=personOf(s); setTimeout(()=>{ toast(LT().back(p?p.tag:"",lkLow(K[0]))); if($("#home.on")) renderHome(false); },600); } if(isDemo()) return ""; const g=allGifts().find(g=>g.from===me.id&&LK.includes(g.type)&&lkFirst(g)&&lkDayOf(gDate(g.t).getTime())===lkD()); return g?g.to:""; }
+function lkSentTo(){ const K=lkDay(); if(!K.length||!me) return ""; const s=LS.get(lkSentK(),""); if(s){ const m=isDemo()?null:allGifts().find(g=>g.from===me.id&&g.to===s&&g.type===K[0]&&!lkFirst(g)); if(!m) return s; LS.set(lkSentK(),""); const p=personOf(s); setTimeout(()=>{ toast(LT().back(p?p.tag:"",lkLow(K[0]))); if($("#home.on")) renderHome(false); },600); } if(isDemo()) return ""; const g=allGifts().find(g=>g.from===me.id&&LK.includes(g.type)&&lkFirst(g)&&lkDayOf(gDate(g.t).getTime())===lkD()&&!outLate(g)&&(!LIVE||g.type===K[0]||!PEOPLE.some(d=>lkRcv(d)&&!lkOwn(d.id,g.type)))); /* another kind than today's is a late one, seen from another phone */ return g?g.to:""; }
 const lkHas=()=>!!(me&&meIn&&lkDay().length&&!lkSentTo());
 /* her rule 12/23: nobody gets a kind they already have, opened or not */
 const lkOwn=(id,k)=>giftsTo(id).some(g=>g.type===k), lkFree=id=>lkDay().filter(k=>!lkOwn(id,k));
@@ -4360,7 +4391,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-24x"; const REV="8";
+const BUILD="2026-12-24x"; const REV="9";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
@@ -4368,7 +4399,7 @@ const BUILD="2026-12-24x"; const REV="8";
   /* 12/24: only when the address we would reload really gives the new page, and at most once per version in 12 minutes. Before, Pages could still hand out the old copy for minutes after a push, so the opening view reloaded itself every 4 seconds and iPhones gave up */
   const go=()=>{ if(!fresh||document.hidden||!free()) return; try{ const k="xv26-rl", o=JSON.parse(localStorage.getItem(k)||"{}"); if(o.v===fresh&&(Date.now()-o.t<72e4||o.n>2)) return; localStorage.setItem(k,JSON.stringify({v:fresh,t:Date.now(),n:o.v===fresh?(o.n||1)+1:1})); if(JSON.parse(localStorage.getItem(k)).v!==fresh) return; }catch(e){ return; } location.reload(); };
   const chk=async()=>{ if(busy||fresh||G||document.hidden) return; busy=true;
-    try{ const h=await fetch(location.pathname,{method:"HEAD",cache:"no-store"}), lm=h.headers.get("last-modified")||"", tag=h.headers.get("etag")||lm; if(h.ok&&!tag0&&lm&&Math.abs(new Date(lm)-new Date(document.lastModified))<1500) tag0=tag; if(h.ok&&(!tag||tag!==tag0)){ const t=await (await fetch(location.pathname,{cache:"no-store"})).text(), v=verOf(t); tag0=tag; if(v&&v!==BUILD+"."+REV) fresh=v; } }catch(e){} busy=false; };
+    try{ const h=await fetch(location.pathname,{method:"HEAD",cache:"no-store"}), _c=outClock(h), lm=h.headers.get("last-modified")||"", tag=h.headers.get("etag")||lm; if(h.ok&&!tag0&&lm&&Math.abs(new Date(lm)-new Date(document.lastModified))<1500) tag0=tag; if(h.ok&&(!tag||tag!==tag0)){ const t=await (await fetch(location.pathname,{cache:"no-store"})).text(), v=verOf(t); tag0=tag; if(v&&v!==BUILD+"."+REV) fresh=v; } }catch(e){} busy=false; };
   let hid=0; document.addEventListener("visibilitychange",async()=>{ if(document.hidden){ hid=Date.now(); return; } const away=Date.now()-hid; await chk(); if(away>60e3) go(); });
   setInterval(()=>{ if(REST) go(); },5000); setInterval(chk,180000); setTimeout(async()=>{ await chk(); if($("#entry.on")||$("#intro.on")) go(); },4000); })();
 let gDayLast=null; setInterval(()=>{ try{ const d=gDay(); if(gDayLast===null){ gDayLast=d; return; } if(d===gDayLast) return; gDayLast=d; if(!me||G) return; document.querySelectorAll("#game .gleft").forEach(e=>{ e.innerHTML=gLeftTx(); }); document.querySelectorAll("#game .gplay").forEach(b=>{ b.disabled=!gLeft()&&!gMore(); b.textContent=gLeft()?b.dataset.tx:gMore()?GT().give:b.dataset.tx; }); if(document.querySelector("#world.on")) openWorld(); }catch(e){} },20000);
