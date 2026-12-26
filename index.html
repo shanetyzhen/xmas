@@ -2085,6 +2085,7 @@ const NB=[
  ["2026-12-28 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-27 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-26 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
+ ["2026-12-26","薑餅人被咬之後，隔天會自己烤好","Bite the gingerbread man and he's freshly baked the next day","Croque le bonhomme d'épices, il ressort du four le lendemain","かじられたジンジャーマンは、次の日また焼きあがるよ","a"],
  ["2026-12-26","今日第一名被搶走時會收到通知","A notification when someone takes your spot as today's No. 1","Une notification quand quelqu'un te prend la place de n°1 du jour","今日の1位を抜かれたらお知らせが届くように","n"],
  ["2026-12-26","還沒有小人，也可以先進來逛逛","Look around before making your character","Fais un tour avant de créer ton personnage","キャラをつくる前に、中をのぞけるように","n"],
  ["2026-12-26","刮刮樂可以看歷屆頭獎得主","Scratch cards list past jackpot winners","Les tickets à gratter affichent les anciens gagnants","スクラッチくじで歴代の当選者が見られるように","n"],
@@ -4824,7 +4825,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-25b"; const REV="31";
+const BUILD="2026-12-25b"; const REV="32";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
