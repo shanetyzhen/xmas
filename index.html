@@ -1819,7 +1819,7 @@ function openZoom(d){
       if(activeFx(d.id,"antler")) o+=`<g transform="translate(200 176) scale(.733) translate(-200 -190)">${GA.antler()}</g>`;
       { const u=luckBall(d.id,1); if(u) o+=`<g transform="translate(10 70) scale(3.7994) translate(-10 -21)">${u.front||`<g transform="translate(75 20.500) scale(.46) rotate(12)">${LUCK.star()}</g>`}</g>`; }
       if(activeFx(d.id,"cloud")) o+=`<svg x="135" y="72" width="130" height="119" viewBox="0 0 120 110" class="gx-vcl" style="overflow:visible">${GA.cloud()}</svg>`;
-      { const zs=z.querySelector(".zbust svg"); if(zs&&lkOn(d.id,"sweater")) L4.wear(zs,d.id); const x=lkBallK(d,["coal","sleigh","gingerman","sparkler"])+xtraBall(d.id,1); if(x) o+=`<g transform="translate(10 70) scale(3.7994) translate(-10 -21)">${x}</g>`; }
+      { const zs=z.querySelector(".zbust svg"); if(zs&&lkOn(d.id,"sweater")) L4.wear(zs,d.id); const x=lkBallK(d,["coal","sleigh"])+`<g transform="translate(0 13)">${lkBallK(d,["gingerman"])}</g>`+lkBallK(d,["sparkler"])+xtraBall(d.id,1); if(x) o+=`<g transform="translate(10 70) scale(3.7994) translate(-10 -21)">${x}</g>`; }
       orbOver(z.querySelector(".zbust>svg"));
       if(o){ const zo=z.querySelector(".zorn"); zo.style.position="relative"; const ov=document.createElement("div"); ov.className="gx-zov"; ov.style.cssText=`left:${zb.offsetLeft}px;top:${zb.offsetTop}px;width:${zb.offsetWidth}px;height:${zb.offsetHeight}px`; ov.innerHTML=`<svg viewBox="20 130 360 360" width="100%" height="100%" style="overflow:visible">${o}</svg>`; const rn=ov.querySelector(".gx-vcl .rain"); if(rn){ const r=document.createElementNS("http://www.w3.org/2000/svg","svg"); r.setAttribute("viewBox","0 0 120 110"); r.setAttribute("class","gx-vcl"); r.style.cssText="position:absolute;left:31.944%;top:-16.111%;width:36.111%;height:33.056%;overflow:visible;will-change:transform"; r.appendChild(rn); ov.appendChild(r); } zo.appendChild(ov); } } }
     z.classList.toggle("pend",pend); if(pend) sLock(); else { sBlip(); if(hasBell(d.id)) setTimeout(()=>ringPush(z.querySelector(".rgbig"),80),160); } z.classList.add("on"); z.querySelectorAll(".zsay").forEach(e=>hugText(e,true)); }
@@ -3808,7 +3808,7 @@ const L4=(()=>{ const f=n=>+n.toFixed(1), BC=["#FF6B7A","#FFD25E","#6FD08C","#6F
   sweater:id=>{ const u=uid("sb"); return `<defs><clipPath id="${u}"><path clip-rule="evenodd" d="M9.500 72A50.500 50.500 0 0 0 110.500 72V60H9.500ZM30 80.500A30 25.800 0 0 0 90 80.500A30 25.800 0 0 0 30 80.500Z"/></clipPath></defs><g clip-path="url(#${u})"><g transform="translate(10 21) scale(.2632) translate(-10 -70)">${KNIT.img(id,.6,true)}</g></g>`; },
   sleigh:()=>`<g transform="translate(3 96) scale(.24)">${slFront}</g>`,
   coal:()=>"",
-  gingerman:()=>`<g transform="translate(80 74) scale(.92)">${LART.man}</g>` };
+  gingerman:()=>`<g transform="translate(87 48) scale(.92)">${LART.man}</g>` };
  return {BC,bulb,tangle,kx,ky,slBack,slFront,sleigh,gem,coal,coalP,look,sweater,sweaterIcon,wear,roomLights,ball,soot,box,burst,hash,face,big}; })();
 /* ---- the New Year's Eve sparkler (24 Dec, her ask: a real little animation, the figure herself moves, fine and small). The site's own figure holds it out in her hand; you light it and draw in the air with your finger, nobody draws for you; the light goes out the way it does in real life, from the end you drew first, along the track; at the end she writes the new year the same way.
    In the room she keeps holding it: it burns for a few seconds when you come in, a tap brings the night back ---- */
@@ -4786,7 +4786,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-25b"; const REV="27";
+const BUILD="2026-12-25b"; const REV="28";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
