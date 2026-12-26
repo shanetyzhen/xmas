@@ -2085,6 +2085,8 @@ const NB=[
  ["2026-12-28 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-27 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-26 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
+ ["2026-12-26","接禮物不會再掉出一定接不到的禮物","Catch the Gifts: every gift can now be reached","Attrape les cadeaux : chaque cadeau peut maintenant être attrapé","プレゼントキャッチ：絶対に取れないプレゼントが落ちてこないように","f"],
+ ["2026-12-26","接禮物時小人和禮物不會再突然消失","Catch the Gifts: your character and the gifts no longer vanish","Attrape les cadeaux : ton personnage et les cadeaux ne disparaissent plus","プレゼントキャッチ：キャラとプレゼントが急に消えないように","f"],
  ["2026-12-26","留言樹上的顏文字不會再被拆成兩行","Kaomoji on the message tree stay in one piece","Les kaomojis de l'arbre à messages restent entiers","メッセージツリーの顔文字が途中で切れないように","f"],
  ["2026-12-26","薑餅人被咬之後，隔天會自己烤好","Bite the gingerbread man and he's freshly baked the next day","Croque le bonhomme d'épices, il ressort du four le lendemain","かじられたジンジャーマンは、次の日また焼きあがるよ","a"],
  ["2026-12-26","今日第一名被搶走時會收到通知","A notification when someone takes your spot as today's No. 1","Une notification quand quelqu'un te prend la place de n°1 du jour","今日の1位を抜かれたらお知らせが届くように","n"],
@@ -4835,7 +4837,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-25b"; const REV="33";
+const BUILD="2026-12-25b"; const REV="34";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
@@ -4953,6 +4955,13 @@ function gSprite(svg,w,h){ return new Promise(res=>{ const dpr=gDpr(), c=documen
   const s=gSvgFix(svg).replace(/^<svg/,`<svg width="${w}" height="${h}"`), im=new Image();
   const u=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"})), end=()=>{ im.onload=im.onerror=null; im.src=""; URL.revokeObjectURL(u); res(c); }; im.onload=()=>{ try{ c.getContext("2d").drawImage(im,0,0,c.width,c.height); }catch(e){} end(); }; im.onerror=end; im.src=u; }); }
 let GSPR=null, GSPR_FOR="";
+/* a phone may throw away the kept pictures while the app is in the background (seen on Android 12/26: a game with nobody in it),
+   so they are looked at before every game and on coming back, and painted again when one is empty */
+function gSprOk(s){ try{ const A=[...s.gifts,s.gold,s.flake,s.coal,s.pet,s.fig], n=8, c=document.createElement("canvas"); c.width=n*A.length; c.height=n; const x=c.getContext("2d",{willReadFrequently:true});
+  A.forEach((i,k)=>x.drawImage(i,k*n,0,n,n)); const d=x.getImageData(0,0,c.width,n).data, on=new Set(); for(let j=3;j<d.length;j+=4) if(d[j]>8) on.add(Math.floor((j>>2)%c.width/n)); return on.size===A.length; }catch(e){ return true; } }
+async function gSprBack(){ const g=G, o=g&&g.spr; if(!o||gSprOk(o)) return; const s=await gSprites(); if(G!==g||s===o) return;
+  g.items.forEach(i=>{ i.im=i.k==="gift"?s.gifts[Math.max(0,o.gifts.indexOf(i.im))]:s[i.k]; }); g.spr=s; }
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&G) [60,700].forEach(t=>setTimeout(gSprBack,t)); });
 /* magnet glow drawn once, then stamped each frame */
 function gAura(){ const dpr=gDpr(), R=92, c=document.createElement("canvas"); c.width=c.height=Math.ceil(R*2*dpr); const x=c.getContext("2d"); if(!x) return c; x.scale(dpr,dpr);
   const gr=x.createRadialGradient(R,R,10,R,R,R); gr.addColorStop(0,"rgba(243,221,176,0)"); gr.addColorStop(.6,"rgba(243,221,176,.28)"); gr.addColorStop(1,"rgba(243,221,176,0)"); x.fillStyle=gr; x.fillRect(0,0,R*2,R*2); return c; }
@@ -4979,13 +4988,14 @@ function gPaintBg(g){
     if(on){ const gr=c.createRadialGradient(x,y,0,x,y,12); gr.addColorStop(0,"rgba(255,230,160,.5)"); gr.addColorStop(1,"rgba(255,230,160,0)"); c.fillStyle=gr; c.beginPath(); c.arc(x,y,12,0,7); c.fill(); }
     c.fillStyle=on?"#FFE6A0":(dark?"rgba(255,255,255,.18)":"rgba(160,132,79,.22)"); c.beginPath(); c.ellipse(x,y,3,4,0,0,7); c.fill(); }
   g.bgLv=g.lv; }
-async function gSprites(){
+async function gSprites(again){
   const key=me.id+"|"+me.acc+"|"+me.pet+"|"+me.hair+"|"+gDpr();
-  if(GSPR&&GSPR_FOR===key) return GSPR;
+  if(GSPR&&GSPR_FOR===key&&gSprOk(GSPR)) return GSPR;
   const gifts=await Promise.all(FWC.map(c=>gSprite(G_GIFT(c),46,46)));
   const [gold,flake,coal,pet,fig]=await Promise.all([gSprite(G_GOLD(),62,62),gSprite(G_FLAKE(),38,38),gSprite(G_COAL(),60,60),gSprite(petOf(me),56,56),gSprite(gBust(me),GP_W,GP_H)]);
   let aura=null; try{ aura=gAura(); }catch(e){}
-  GSPR={gifts,gold,flake,coal,pet,fig,aura}; GSPR_FOR=key; return GSPR;
+  const s={gifts,gold,flake,coal,pet,fig,aura}; if(!again&&!gSprOk(s)) return gSprites(1);
+  try{ fig.addEventListener("contextrestored",()=>setTimeout(gSprBack,60)); }catch(e){} GSPR=s; GSPR_FOR=key; return GSPR;
 }
 
 /* leaderboard: list of {id,s,p}, best first */
@@ -5117,14 +5127,15 @@ function gPlay(){
 }
 /* difficulty grows with level and a little with time inside the run */
 const gDiff=g=>Math.min(1.9,(g.lv-1)*.21+Math.min(.35,g.t/80))*(1-g.ez*PZ.d);
-/* where an item lands: there is always a way to reach every gift in turn without touching coal, at an easy pace.
+/* where an item lands: there is always a way to reach every gift in turn without touching coal, at an easy pace,
+   from where the player stands (from, as bits; without it from anywhere) until the last coal is past.
    Positions are bits (10px apart, GP_W/2-6 .. GF_W-GP_W/2+6), time goes in 28ms steps; w[j] = places you can be with j gifts caught */
-function gWay(list){
+function gWay(list,from){
   const top=GF_H+2-GP_H+GP_H*.26, N=26, all=(1<<N)-1, mask=(x,r)=>{ let m=0; for(let i=0;i<N;i++) if(Math.abs(46+i*10.3-x)<r) m|=1<<i; return m; };
   const ev=list.map(o=>({c:o.k==="coal",a:(top-o.y-o.sz/2)/o.v,b:(top+GP_H*.42-o.y-o.sz/2)/o.v,m:mask(o.x,o.k==="coal"?62:41)})).filter(e=>e.b>0);
   ev.forEach(e=>{ const d=e.b-e.a; e.p=e.a+d*.3; e.q=e.a+d*.7; });
-  const gs=ev.filter(e=>!e.c&&e.q>0).sort((p,q)=>p.q-q.q), cs=ev.filter(e=>e.c); if(!gs.length) return 0;
-  const w=[all], end=gs[gs.length-1].q; for(let j=1;j<=gs.length;j++) w[j]=0;
+  const gs=ev.filter(e=>!e.c&&e.q>0).sort((p,q)=>p.q-q.q), cs=ev.filter(e=>e.c); if(!ev.length) return 0;
+  const w=[from===undefined?all:from], end=Math.max(gs.length?gs[gs.length-1].q:0,...cs.map(e=>e.b)); for(let j=1;j<=gs.length;j++) w[j]=0;
   for(let t=0;t<=end;t+=.028){ let no=0; for(const e of cs) if(t>=e.a-.05&&t<=e.b+.05) no|=e.m;
     for(let j=0;j<=gs.length;j++) if(w[j]) w[j]=(w[j]|w[j]<<1|w[j]>>1)&all&~no;
     for(let j=0;j<gs.length;j++){ if(t>=gs[j].p) w[j+1]|=w[j]&gs[j].m; if(t+.028>gs[j].q) w[j]=0; }
@@ -5140,7 +5151,9 @@ function gNear(its,k,sz,v,x){
 /* returns [x, how bad the spot is]: 0 is clean */
 function gPlaceX(g,k,sz,v){
   const its=g.items, must=its.filter(o=>o.k!=="pet"&&o.k!=="flake"), rnd=()=>{ const x=sz/2+Math.random()*(GF_W-sz); return g.ez&&k!=="coal"?x+(g.px-x)*g.ez*PZ.n*Math.random():x; }; let x=rnd(), best=x, bad=99;
-  for(let n=0;n<30;n++){ let c=gNear(its,k,sz,v,x); if(c<bad&&k!=="pet"&&k!=="flake"&&gWay(must.concat({k,sz,v,x,y:-sz}))) c+=3; if(c<bad){ bad=c; best=x; } if(!c) break; x=rnd(); }
+  /* judged from where the player is now; one who has already let something go is judged from anywhere */
+  const i0=Math.round((g.px-46)/10.3), at=k==="pet"||k==="flake"?undefined:[1<<i0,7<<i0>>1&(1<<26)-1].find(m=>!gWay(must,m));
+  for(let n=0;n<30;n++){ let c=gNear(its,k,sz,v,x); if(c<bad&&k!=="pet"&&k!=="flake"&&gWay(must.concat({k,sz,v,x,y:-sz}),at)) c+=3; if(c<bad){ bad=c; best=x; } if(!c) break; x=rnd(); }
   return [best,bad]; }
 function gSpawn(g){
   const d=gDiff(g), r=Math.random(); let k;
@@ -5150,8 +5163,8 @@ function gSpawn(g){
   else k=r<(.22+.15*Math.min(1,d))*(1-g.ez*PZ.c)?"coal":r<.46?"flake":"gift";
   const sz=k==="pet"?56:k==="gold"?62:k==="gift"?46:k==="coal"?60:38;
   const v=(215+175*d)*(1+Math.min(.21,Math.max(0,g.lv-3)*.035))*(.85+Math.random()*.3)*(k==="flake"?.8:k==="coal"?1.08:k==="pet"?1.1:k==="gold"?1.25:1);
-  /* no clean spot right now: wait a moment and drop the same thing then */
-  const [x,bad]=gPlaceX(g,k,sz,v); if(bad>=1&&(g.held||0)<5&&(k==="coal"||k==="gift")){ g.hold=k; g.held=(g.held||0)+1; g.next=70; return; } g.hold=""; g.held=0;
+  /* no clean spot right now: wait a moment and drop the same thing then; never drop one that cannot be reached (bad 3 and up) */
+  const [x,bad]=gPlaceX(g,k,sz,v); if(k!=="pet"&&k!=="flake"){ if(bad>=3||bad>=1&&(g.held||0)<5&&k!=="gold"){ g.hold=k; g.held=(g.held||0)+1; g.next=70; return; } g.hold=""; g.held=0; }
   const im=k==="gift"?g.spr.gifts[Math.floor(Math.random()*g.spr.gifts.length)]:g.spr[k];
   g.items.push({k,sz,im,x,y:-sz,v,rot:(Math.random()*40-20)*Math.PI/180,vr:(Math.random()-.5)*(k==="flake"?2.1:.9),ph:Math.random()*6});
   g.next=Math.max(130,(560-200*Math.min(1.3,d))*(.75+Math.random()*.45));
