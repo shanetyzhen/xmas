@@ -674,6 +674,12 @@ b,strong{font-weight:500}
 #entry .emk{position:absolute;left:0;right:0;top:calc(64% + 9px);margin:0;font-size:12.5px;color:#7E7F88;letter-spacing:.08em}.night #entry .emk{color:#C9C8C2}
 #entry .emk .qh,#maker .qh{font-feature-settings:"halt";margin:0 .22em 0 .14em}
 #entry .emk button{font:inherit;font-size:12.5px;letter-spacing:.08em;color:#24262D;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(200,160,90,.8);cursor:pointer}.night #entry .emk button{color:#F2F0EA}
+/* 12/26: a look round before making a character */
+#entry .emk .epk{margin-top:14px}#entry .emk .epk button{text-decoration:none;font:inherit;font-size:12.5px;letter-spacing:.1em;line-height:1.5;color:#5E5F68;background:none;border:1px solid rgba(200,160,90,.6);border-radius:999px;padding:5px 15px 6px;cursor:pointer;position:relative}#entry .emk .epk button::after{content:"";position:absolute;inset:-7px -12px}.night #entry .emk .epk button{color:#D8D6CF;border-color:rgba(243,221,176,.45)}
+.peek #village .gmb,.peek .nbd{display:none}
+#app .wsc .pkrow{position:absolute;left:0;right:0;top:776px;display:flex;justify-content:center;gap:10px}#app .wsc .pkrow button{padding:9px 18px!important;border-radius:999px;border:1px solid var(--gl)!important;font-size:13px!important;line-height:1.5;letter-spacing:.06em;white-space:nowrap;cursor:pointer;background:rgba(255,255,255,.9)!important;color:#1F2026!important}#app .wsc .pkrow .pkmk{background:#24262D!important;color:#FFF8EC!important;box-shadow:0 0 12px rgba(227,184,106,.35)}@media (display-mode: standalone){#app .wsc .pkrow{margin-top:-22px}}
+.peek .actions button,.peek .wacts button{white-space:nowrap}.peek .actions .pkmk,.peek .wacts .pkmk{padding-left:18px;padding-right:18px}@media (max-width:374px){.peek .actions button,.peek .actions .pkmk{padding-left:13px;padding-right:13px;font-size:13px;letter-spacing:.03em}}
+.pks .gx-ttl{line-height:1.6;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;padding:0 14px}.pks .gx-note{font-size:12px;margin-top:8px}
 #maker{color:#F2F0EA;background:#1B1C22}
 #entry .elang{position:absolute;top:13px;left:0;right:0;display:flex;justify-content:center;gap:2px;pointer-events:none}#entry .elang button{pointer-events:auto;font:500 11px var(--disp);letter-spacing:.12em;color:#8E8F98;background:none;border:1px solid transparent;border-radius:999px;padding:5px 10px;cursor:pointer}#entry .elang button.on{color:#24262D;border-color:rgba(200,160,90,.75)}#entry .elang.lhint button{animation:elh 1.2s ease-in-out .9s 3}@keyframes elh{0%,100%{box-shadow:none;border-color:rgba(200,160,90,.75)}50%{box-shadow:0 0 0 1px rgba(227,184,106,.9),0 0 14px rgba(227,184,106,.7);border-color:rgba(227,184,106,1)}}.night #entry .elang button{color:#A3A3AB}.night #entry .elang button.on{color:#F2F0EA}#maker .mtabs.lat button{font-size:11.5px;letter-spacing:0;padding:6px 2px}
 #maker .mhd{position:absolute;top:46px;left:0;right:0;text-align:center}
@@ -1573,7 +1579,7 @@ function arm(){ clearTimeout(arm.t); const n=now();
   if(next&&next<2e9) arm.t=setTimeout(()=>{ tick(); arm(); },next+30); }
 
 /* home: the room floats, tilts with the finger, LEDs breathe */
-function instNudge(){ const ib=document.getElementById("inst"); if(!ib||ib.classList.contains("hide")) return; if(!me||!meIn) return; if(!document.querySelector("#world.on")) return; if(document.getElementById("tut")) return; try{ if(!tutSeen()) return; }catch(e){}
+function instNudge(){ const ib=document.getElementById("inst"); if(!ib||ib.classList.contains("hide")) return; if(!me||!meIn||isPeek()) return; if(!document.querySelector("#world.on")) return; if(document.getElementById("tut")) return; try{ if(!tutSeen()) return; }catch(e){}
   ib.classList.remove("nudge"); void ib.offsetWidth; ib.classList.add("nudge");
   const TIP={zh:"加到主畫面，像 App 一樣",en:"Add to your home screen",fr:"Ajoute-le à ton écran d'accueil",ja:"ホーム画面に追加しよう"};
   let t=document.getElementById("instTip"); if(!t){ t=document.createElement("div"); t.id="instTip"; t.addEventListener("click",()=>{ t.classList.remove("on"); }); document.getElementById("app").appendChild(t); }
@@ -1595,7 +1601,7 @@ function renderHome(build){
       <div class="me" role="button" aria-label="${esc(me.tag)}" style="${spot("me",150,2)}"><div class="mg0"><div class="mg">${me.say?`${sayBubble(me.say)}`:""}<div class="f0">${figOf(me)}</div><div class="f1">${figOf(me,{joy:true})}</div></div></div><span class="tagname">${esc(me.tag)}</span></div>
     </div></div>
     <div class="hint">${T().hintHome}</div>
-    <div class="actions"><button id="toVillage">${WS.world}</button><button id="saveCard">${T().save}</button></div>`;
+    <div class="actions"><button id="toVillage">${WS.world}</button>${isPeek()?pkBtn():`<button id="saveCard">${T().save}</button>`}</div>`;
   const m=$("#home .me");
   m.addEventListener("click",()=>{ sBlip(); m.classList.remove("hop","joy"); void m.offsetWidth; m.classList.add("hop","joy"); clearTimeout(m._j); clearTimeout(m._k); m._k=setTimeout(()=>m.classList.remove("joy"),620); m._j=setTimeout(()=>m.classList.remove("hop"),950); const b=m.querySelector(".say"); if(b){ const i=b.querySelector(".mqi"); if(i&&!b.classList.contains("on")){ i.style.animation="none"; void i.offsetWidth; i.style.animation=""; } if(!i) hugText(b); b.classList.add("on"); clearTimeout(m._t); let ms=b.classList.contains("lg")?7000:b.classList.contains("md")?5500:3000; if(i){ const D=parseFloat(b.style.getPropertyValue("--mqd"))*1000, W=i.offsetWidth, P=i.parentNode.offsetWidth; ms=W?D*Math.max(0,W-P)/W+900:D; }
     b.style.transition=""; m._t=setTimeout(()=>{ if(i) b.style.transition="opacity 1.4s ease, translate 1.4s ease"; b.classList.remove("on"); },ms);} });
@@ -1603,10 +1609,10 @@ function renderHome(build){
   $("#home .gift").addEventListener("click",openGift);
   $("#toVillage").addEventListener("click",()=>openWorld());
 
-  $("#saveCard").addEventListener("click",()=>{ if(!isXmas()){ sLock(); toast(WS.saveWait); return; } saveCard(); });
+  if($("#saveCard")) $("#saveCard").addEventListener("click",()=>{ if(!isXmas()){ sLock(); toast(WS.saveWait); return; } saveCard(); });
   if(isXmas()&&build) setTimeout(()=>m.classList.add("hop"),2300);
   /* first visit: a short guided tour, then their own light */
-  const hint=$("#home .hint"), gk="xv26-guide-"+me.id; let gs=3; try{ gs=+(localStorage.getItem(gk)||0); }catch(e){ gs=GUIDE_MEM[gk]||0; }
+  const hint=$("#home .hint"), gk="xv26-guide-"+me.id; let gs=3; if(!isPeek()) try{ gs=+(localStorage.getItem(gk)||0); }catch(e){ gs=GUIDE_MEM[gk]||0; }
   const G=[WS.g1,WS.g2,me.lit?WS.g3b:WS.g3a];
   const setG=n=>{ gs=n; GUIDE_MEM[gk]=n; try{ localStorage.setItem(gk,n); }catch(e){} if(n<3){ hint.textContent=G[n]; hint.classList.add("gd"); } else { hint.textContent=T().hintHome; hint.classList.remove("gd"); } };
   if(gs<3){ setG(gs); if(build&&gs===0) setTimeout(()=>{ if(gs===0) m.click(); },2300); }
@@ -1700,10 +1706,10 @@ function renderLangPick(){
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="elpw"><div class="elpq">選擇語言 · Choose a language<br>Choisis ta langue · 言語を選ぶ</div><div class="elp">${LANGS.map(k=>`<button data-l="${k}" class="${k===ELANG?"on":""}">${LANG_FULL[k]}</button>`).join("")}</div></div>`;
   document.querySelectorAll("#entry .elp button").forEach(b=>b.addEventListener("click",()=>{ sBlip(); setLang(b.dataset.l); renderEntry(); }));
 }
-function renderEntry(){ meIn=false; try{ bellRefresh(); const bp=$("#bellp"); if(bp) bp.classList.remove("on"); }catch(e){} try{ lastMode=""; tick(); }catch(e){} const N=6, W=Object.assign({},WS_ZH,WS_TR[ELANG]||{}), M=MK_L[ELANG]||MK_L.zh;
+function renderEntry(){ peekEnd(); meIn=false; try{ bellRefresh(); const bp=$("#bellp"); if(bp) bp.classList.remove("on"); }catch(e){} try{ lastMode=""; tick(); }catch(e){} const N=6, W=Object.assign({},WS_ZH,WS_TR[ELANG]||{}), M=MK_L[ELANG]||MK_L.zh;
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="esub">${W.enterCode}</div>
     <div class="eboxes">${"<i></i>".repeat(N)}<input inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" maxlength="${N}" aria-label="${W.codeLbl}"></div>
-    <div class="eerr"></div><button class="ego">${W.enter}</button><div class="emk">${ELANG==="zh"?'沒有卡片<span class="qh">？</span>':M.noCard+" "}<button class="emkb">${M.make}</button></div><div class="elang${langChosen()?"":" lhint"}">${LANGS.map(k=>`<button data-l="${k}" class="${k===ELANG?"on":""}">${LANG_LBL[k]}</button>`).join("")}</div>`;
+    <div class="eerr"></div><button class="ego">${W.enter}</button><div class="emk">${ELANG==="zh"?'沒有卡片<span class="qh">？</span>':M.noCard+" "}<button class="emkb">${M.make}</button><div class="epk"><button type="button">${(PK_L[ELANG]||PK_L.zh).go}</button></div></div><div class="elang${langChosen()?"":" lhint"}">${LANGS.map(k=>`<button data-l="${k}" class="${k===ELANG?"on":""}">${LANG_LBL[k]}</button>`).join("")}</div>`;
   const inp=$("#entry input"), bx=[...document.querySelectorAll("#entry .eboxes i")], err=$("#entry .eerr");
   const draw=()=>{ const v=inp.value.replace(/[^0-9]/g,"").slice(0,N); inp.value=v; bx.forEach((b,i)=>{ b.textContent=v[i]||""; b.classList.toggle("cur",i===Math.min(v.length,N-1)); }); err.textContent=""; };
   const go=async()=>{ const v=inp.value; if(v.length<N){ err.textContent=W.codeShort; return; }
@@ -1711,7 +1717,7 @@ function renderEntry(){ meIn=false; try{ bellRefresh(); const bp=$("#bellp"); if
     if(nc||findCode(pid)){ inp.blur(); inp.disabled=true; magicEnter(v,bx); }
     else { sLock(); const e=$("#entry .eboxes"); e.classList.remove("bad"); void e.offsetWidth; e.classList.add("bad"); err.textContent=W.codeBad; } };
   inp.addEventListener("input",draw); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
-  $("#entry .ego").addEventListener("click",go); $("#entry .emkb").addEventListener("click",()=>{ sBlip(); openMaker(); });
+  $("#entry .ego").addEventListener("click",go); $("#entry .emkb").addEventListener("click",()=>{ sBlip(); openMaker(); }); $("#entry .epk button").addEventListener("click",()=>{ sBlip(); inp.blur(); peekStart(); });
   document.querySelectorAll("#entry .elang button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.l===ELANG) return; sBlip(); const v=inp.value; setLang(b.dataset.l); renderEntry(); const i2=$("#entry input"); if(i2&&v){ i2.value=v; i2.dispatchEvent(new Event("input")); } })); draw(); setTimeout(()=>{ try{ inp.focus(); }catch(e){} },400);
 }
 function renderIntro(){
@@ -1755,7 +1761,7 @@ function buildVillage(){
   $("#village").innerHTML=`<div class="head"><div class="cap">XMAS FOREST · ${VI+1} / ${VIS.length}</div><div class="name vtname">${(TREE_L[curLang()]||{})[TR.k]||TR.n}</div></div>${cdsHTML()}
     <div class="scroll">${progHTML}<div class="tree2${EVERY?" alllit":""}"><svg class="tstar" viewBox="-30 -30 60 60"><defs><radialGradient id="vsg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="${GL}" stop-opacity=".6"/><stop offset="1" stop-color="${GL2}" stop-opacity="0"/></radialGradient></defs><g class="rays">${[...Array(12)].map((_,k)=>{const a=k*30*Math.PI/180, r0=17, r1=k%2?24:30; return `<line x1="${(Math.cos(a)*r0).toFixed(1)}" y1="${(Math.sin(a)*r0).toFixed(1)}" x2="${(Math.cos(a)*r1).toFixed(1)}" y2="${(Math.sin(a)*r1).toFixed(1)}" stroke="${GL}" stroke-width="${k%2?.8:1.2}" stroke-linecap="round"/>`}).join("")}</g><circle class="sglow" r="28" fill="url(#vsg)"/><path class="tw" d="${star4p(0,0,15)}" fill="#fff" stroke="${GL}" stroke-width="1.2"/></svg>
       ${GIFT_ON?`<button class="gwbtn gmb" id="gmBtn"><i>${GM_ICON}</i><span></span></button><button class="gwbtn" id="gwBtn"><i>${GW_GIFT}</i><span>${GW().btn}</span></button><button class="gwbtn jkb" id="jkBtn"><i>${JK_ICON(17)}</i><span>${SH().tree}</span></button>`:""}${tiersHTML}<div class="base"><i></i></div></div></div>
-    <div class="actions solid"><button id="toHome">${WS.world}</button><button id="findMe">${isGuest()?WS.myRoom:T().findMe}</button></div>`;
+    <div class="actions solid"><button id="toHome">${WS.world}</button>${isPeek()?pkBtn():`<button id="findMe">${isGuest()?WS.myRoom:T().findMe}</button>`}</div>`;
   const token=buildVillage.token=(buildVillage.token||0)+1;
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("lit"); }),{root:$("#village .scroll"),threshold:.45});
   document.querySelectorAll("#village .tier").forEach(el=>io.observe(el));
@@ -1777,8 +1783,8 @@ function buildVillage(){
     sc.addEventListener("pointerup",end); sc.addEventListener("pointercancel",end); sc.addEventListener("dragstart",e=>e.preventDefault());
     sc.addEventListener("click",e=>{ if(Date.now()-VT_DRAG<350){ e.stopPropagation(); e.preventDefault(); } },true); }
   eggLine();
-  if(visTrees().length>1){ let seen=false; try{ seen=!!localStorage.getItem("xv26-swipehint"); }catch(_){} if(!seen){ try{ localStorage.setItem("xv26-swipehint","1"); }catch(_){} setTimeout(()=>{ const v=$("#village"); if(!v||!v.classList.contains("on")) { try{ localStorage.removeItem("xv26-swipehint"); }catch(_){} return; } const h=document.createElement("div"); h.className="vthint"; h.innerHTML=`<span class="vtarr">‹</span><span>${({zh:"左右滑動，看看其他樹",en:"Swipe left or right to see the other trees",fr:"Glisse à gauche ou à droite pour voir les autres arbres",ja:"左右にスワイプして、ほかの木も見てみよう"})[curLang()]||"左右滑動，看看其他樹"}</span><span class="vtarr">›</span>`; v.appendChild(h); const t2=$("#village .tree2"); if(t2) t2.classList.add("vtnudge"); setTimeout(()=>{ h.remove(); if(t2) t2.classList.remove("vtnudge"); },3600); },900); } }
-  $("#findMe").addEventListener("click",()=>{ if(isGuest()){ sBlip(); show("home"); return; } const v=visTrees(), mt=v.findIndex(t=>t.k===treeOf(me)), ct=v.findIndex(t=>t.k===curTree().k); if(mt>=0&&mt!==ct){ goTree(mt-ct,mt>ct?1:-1); setTimeout(()=>{ const m2=$("#village .o2.mine"); if(m2){ m2.scrollIntoView({block:"center",behavior:"smooth"}); m2.classList.add("ping"); } },400); return; } const mine=$("#village .o2.mine"); if(!mine) return; mine.scrollIntoView({block:"center",behavior:"smooth"}); mine.classList.remove("ping"); void mine.offsetWidth; mine.classList.add("ping"); sBlip(); });
+  if(visTrees().length>1&&!isPeek()){ let seen=false; try{ seen=!!localStorage.getItem("xv26-swipehint"); }catch(_){} if(!seen){ try{ localStorage.setItem("xv26-swipehint","1"); }catch(_){} setTimeout(()=>{ const v=$("#village"); if(!v||!v.classList.contains("on")) { try{ localStorage.removeItem("xv26-swipehint"); }catch(_){} return; } const h=document.createElement("div"); h.className="vthint"; h.innerHTML=`<span class="vtarr">‹</span><span>${({zh:"左右滑動，看看其他樹",en:"Swipe left or right to see the other trees",fr:"Glisse à gauche ou à droite pour voir les autres arbres",ja:"左右にスワイプして、ほかの木も見てみよう"})[curLang()]||"左右滑動，看看其他樹"}</span><span class="vtarr">›</span>`; v.appendChild(h); const t2=$("#village .tree2"); if(t2) t2.classList.add("vtnudge"); setTimeout(()=>{ h.remove(); if(t2) t2.classList.remove("vtnudge"); },3600); },900); } }
+  if($("#findMe")) $("#findMe").addEventListener("click",()=>{ if(isGuest()){ sBlip(); show("home"); return; } const v=visTrees(), mt=v.findIndex(t=>t.k===treeOf(me)), ct=v.findIndex(t=>t.k===curTree().k); if(mt>=0&&mt!==ct){ goTree(mt-ct,mt>ct?1:-1); setTimeout(()=>{ const m2=$("#village .o2.mine"); if(m2){ m2.scrollIntoView({block:"center",behavior:"smooth"}); m2.classList.add("ping"); } },400); return; } const mine=$("#village .o2.mine"); if(!mine) return; mine.scrollIntoView({block:"center",behavior:"smooth"}); mine.classList.remove("ping"); void mine.offsetWidth; mine.classList.add("ping"); sBlip(); });
   $("#village .scroll").addEventListener("click",(e)=>{ const el=e.target.closest(".o2"); if(!el) return; const d=PEOPLE[+el.dataset.i];
     if(d===me&&el.classList.contains("got")) return;
     if(GM&&LKM&&lkRcv(d)){ if(lkCan(d)) openGiftSheet(d); else toast(lkSentTo()?LT().gone((personOf(lkSentTo())||{}).tag||""):LT().own(d.tag,lkLow(lkDay()[0]))); return; }
@@ -1842,7 +1848,7 @@ function upgradeHQ(token){ const seen=e=>{ const t=e.closest(".tier"); return !t
 $("#zoom").addEventListener("click",e=>{ const b=$("#zoom .rgbig"), q=b&&b.getBoundingClientRect(); /* a finger is wider than the bell */ if(b&&e.clientX>q.left-8&&e.clientX<q.right+8&&e.clientY>q.top-8&&e.clientY<q.bottom+6){ sRing(); ringPush(b); return; } $("#zoom").classList.remove("on"); });
 
 /* ===== gift ===== */
-function openGift(){
+function openGift(){ if(peekAsk("box")) return;
   const g=$("#home .gift");
   if(!isXmas()){ sLock(); g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake");
     const d=Math.ceil((XMAS-now())/86400000); toast(d>1?T().giftWait(d):T().giftTomorrow); return; }
@@ -2013,7 +2019,7 @@ const NET_WS_ZH={capHow:"明年聖誕，打開你的專屬連結就能打開"};
 const MK_L={"zh": {"tabs": {"hair": "髮型", "iris": "眼睛", "mo": "嘴巴", "gl": "眼鏡", "acc": "顏色", "pet": "夥伴", "weather": "天氣"}, "t1": "捏一個你的聖誕小人", "nick": "你的暱稱", "nickPh": "幫他取個名字", "nickLim": "中文 5 字，英文 8 字內", "back": "返回", "next": "下一步", "needNick": "先幫小人取個暱稱", "t2": "想對世界說的一句話", "sayPh": "可以不寫", "wishL": "2027 想要的祝福", "note2": "送出後你的小人會住進新朋朋樹<br>暱稱和這句話大家都看得到", "prev": "上一步", "fin": "完成", "t3": "{n}，你的小人完成了", "note3": "這是你的專屬連結，不要傳給別人<br>換手機或換瀏覽器時，打開它就能找回你的小人", "copy": "複製", "copied": "複製好了", "copyFail": "長按連結就能複製", "saveShare": "存成圖片分享", "noCard": "沒有卡片？", "make": "捏一個自己的聖誕小人 ✦", "share": "來聖誕世界，捏一個你的聖誕小人", "notFound": "找不到這個小人，剛做好的話過幾分鐘再打開一次", "finding": "正在找你的小人…", "capHow": "明年聖誕，打開你的專屬連結就能打開", "privPh": "想對 Shanety 說的悄悄話都可以"}, "en": {"tabs": {"hair": "Hair", "iris": "Eyes", "mo": "Mouth", "gl": "Glasses", "acc": "Colour", "pet": "Buddy", "weather": "Weather"}, "t1": "Make your character", "wish": {"luck": "Luck", "money": "Wealth", "love": "Love", "health": "Health", "adventure": "Adventure", "rest": "Rest", "study": "Studies"}, "nick": "Your nickname", "nickPh": "Pick a name", "nickLim": "up to 8 letters", "back": "Back", "next": "Next", "needNick": "Give your character a nickname first", "t2": "One line to the world", "sayPh": "Optional", "wishL": "Your wish for 2027", "note2": "Your character will live on the New Friends' Tree<br>Everyone can see your nickname and your line", "prev": "Back", "fin": "Done", "t3": "{n}, you're all set", "note3": "This is your own link. Please don't share it<br>Open it on any phone to find your character", "copy": "Copy", "copied": "Copied", "copyFail": "Long press the link to copy it", "saveShare": "Save as an image to share", "noCard": "No card?", "make": "Make your own Xmas character ✦", "share": "Come to Xmas World and make your own character", "notFound": "Can't find this character yet. If you just made it, open this again in a few minutes", "finding": "Looking for your character…", "capHow": "Next Christmas, open your own link to open it", "privPh": "Anything you'd like to whisper to Shanety"}, "fr": {"tabs": {"hair": "Cheveux", "iris": "Yeux", "mo": "Bouche", "gl": "Lunettes", "acc": "Couleur", "pet": "Compagnon", "weather": "Météo"}, "t1": "Ton personnage de Noël", "wish": {"luck": "Chance", "money": "Fortune", "love": "Amour", "health": "Santé", "adventure": "Aventure", "rest": "Repos", "study": "Études"}, "nick": "Ton pseudo", "nickPh": "Choisis un nom", "nickLim": "8 lettres max", "back": "Retour", "next": "Suivant", "needNick": "Donne d'abord un pseudo à ton personnage", "t2": "Un mot pour le monde", "sayPh": "Facultatif", "wishL": "Ton vœu pour 2027", "note2": "Ton personnage vivra dans l'Arbre des nouveaux amis<br>Tout le monde verra ton pseudo et ton mot", "prev": "Retour", "fin": "Terminer", "t3": "{n}, c'est prêt !", "note3": "Ton lien personnel, à ne pas partager<br>Il te ramène à ton personnage partout", "copy": "Copier", "copied": "Copié", "copyFail": "Appuie longuement sur le lien pour le copier", "saveShare": "Enregistrer l'image pour la partager", "noCard": "Pas de carte ?", "make": "Crée ton propre personnage de Noël ✦", "share": "Viens créer ton personnage au Monde de Noël", "notFound": "Personnage introuvable. Si tu viens de le créer, rouvre ce lien dans quelques minutes", "finding": "On cherche ton personnage…", "capHow": "À Noël prochain, ouvre ton lien personnel pour l'ouvrir", "privPh": "Tout ce que tu veux murmurer à Shanety"}, "ja": {"tabs": {"hair": "髪型", "iris": "目", "mo": "口", "gl": "メガネ", "acc": "色", "pet": "相棒", "weather": "天気"}, "t1": "キャラをつくろう", "wish": {"luck": "幸運", "money": "金運", "love": "恋愛", "health": "健康", "adventure": "冒険", "rest": "休息", "study": "学業"}, "nick": "ニックネーム", "nickPh": "名前をつけてね", "nickLim": "5文字まで（英字は8文字）", "back": "戻る", "next": "次へ", "needNick": "まずキャラに名前をつけてね", "t2": "世界へのひとこと", "sayPh": "書かなくても大丈夫", "wishL": "2027 にほしいお守り", "note2": "完成するとキャラは「新しい友だちの木」に住みます<br>ニックネームとひとことはみんなに見えます", "prev": "戻る", "fin": "完成", "t3": "{n}、できたよ", "note3": "あなた専用のリンク。ほかの人には送らないでね<br>スマホを変えても、これを開けばまた会えます", "copy": "コピー", "copied": "コピーしたよ", "copyFail": "リンクを長押しでコピーできます", "saveShare": "画像を保存してシェア", "noCard": "カードがない？", "make": "自分のクリスマスキャラをつくる ✦", "share": "クリスマスワールドで、自分のキャラをつくろう", "notFound": "キャラが見つかりません。作ったばかりなら数分後にもう一度開いてね", "finding": "キャラを探しています…", "capHow": "来年のクリスマス、専用リンクを開くと開けられます", "privPh": "Shanety へのないしょ話をどうぞ"}};
 const MKT=()=>MK_L[curLang()]||MK_L.zh;
 const TREE_L={en:{friends:"Friends' Tree",new:"New Friends' Tree",net:"New Friends' Tree"},fr:{friends:"L'Arbre des amis",new:"L'Arbre des nouveaux amis",net:"L'Arbre des nouveaux amis"},ja:{friends:"なかよしの木",new:"新しい友だちの木",net:"新しい友だちの木"}};
-const WS=new Proxy({},{get:(_,k)=>{ if(me&&me.net&&k==="capHow") return MKT().capHow; const t=WS_TR[curLang()]; return t&&k in t?t[k]:WS_ZH[k]; }});
+const WS=new Proxy({},{get:(_,k)=>{ if(me&&(me.net||me.peek)&&k==="capHow") return MKT().capHow; const t=WS_TR[curLang()]; return t&&k in t?t[k]:WS_ZH[k]; }});
 
 const dayIdx = () => { const n=now(); return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/86400000); };
 const hashStr = s => { let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return h; };
@@ -2034,7 +2040,7 @@ window.addEventListener("resize",()=>fitWorld());
 /* the home screen app may reach its full height a moment after opening, not always with a resize event */
 if(navigator.standalone===true) [200,800,2000].forEach(t=>setTimeout(()=>fitWorld(),t));
 const wv = (inner) => `<div class="wsc">${inner}</div>`;
-const backBtn = (extra="") => `<div class="wacts"><button class="toWorld">${WS.world}</button>${extra}</div>`;
+const backBtn = (extra="") => `<div class="wacts"><button class="toWorld">${WS.world}</button>${isPeek()?pkBtn():extra}</div>`;
 function wireBack(root){ root.querySelectorAll(".toWorld").forEach(b=>b.addEventListener("click",()=>openWorld())); }
 function squeeze(id){ const st=document.querySelector("#"+id+" .wsc"); if(!st) return; const dy=844-(parseFloat(st.style.getPropertyValue("--wh"))||844);
   [...st.children].forEach(el=>{ if(el.classList.contains("wacts")) return; const cs=getComputedStyle(el); if(cs.position!=="absolute") return;
@@ -2079,6 +2085,7 @@ const NB=[
  ["2026-12-28 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-27 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-26 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
+ ["2026-12-26","還沒有小人，也可以先進來逛逛","Look around before making your character","Fais un tour avant de créer ton personnage","キャラをつくる前に、中をのぞけるように","n"],
  ["2026-12-26","刮刮樂可以看歷屆頭獎得主","Scratch cards list past jackpot winners","Les tickets à gratter affichent les anciens gagnants","スクラッチくじで歴代の当選者が見られるように","n"],
  ["2026-12-26","跑馬燈改成最新五則","The news strip shows the latest five","Le bandeau montre les cinq dernières nouvelles","流れるニュースは最新 5 件に","a"],
  ["2026-12-25","刮刮樂現在有機會中獎，頭獎一期只開一個","Scratch cards can win now, one jackpot per round","Les tickets à gratter peuvent gagner, un seul gros lot à la fois","スクラッチくじが当たるように。大当たりは 1 回につき 1 人","n"],
@@ -2205,14 +2212,14 @@ function openWorld(){
     ${ped("village",176,W_TREE(150),"THE VILLAGE",WS.village,WS.litN(litN,PEOPLE.length),-30,"left:50%;top:190px;translate:-50% 0")}
     ${!GAME_ON?"":ped("capsule",84,W_CAP(58,now()>=CAP_OPEN),"TIME CAPSULE",WS.capK||WS.capsule,WS.capSub,-10,"left:30px;top:206px").replace('class="wpd"','class="wpd wk"')}
     ${GAME_ON&&RECAP_ON?ped("recap",84,W_RECAP(58),"YEAR IN REVIEW",esc(RC().hub),now()<XMAS?"12.25":"",-10,"right:30px;top:206px").replace('class="wpd"','class="wpd wk"'):""}
-    ${ped("home",150,roomSVG(me,{night:n}).replace("<svg ",'<svg height="96" '),"MY ROOM",WS.myRoom,"","-14",`left:14px;top:${GAME_ON?420:392}px`)}
+    ${ped("home",150,roomSVG(me,{night:n}).replace("<svg ",'<svg height="96" '),"MY ROOM",isPeek()?PK().room:WS.myRoom,isPeek()?PK().roomS:"","-14",`left:14px;top:${GAME_ON?420:392}px`)}
     ${ped("msg",150,W_MSG(96),"MESSAGE TREE",WS.msg,WS.newMsg(MSGS.length),-14,`right:14px;top:${GAME_ON?420:392}px`)}
-    ${GAME_ON?ped("game",130,G_HUB_ICON(92),"MINI GAME",esc(GT().hub),gFree()?esc(GT().freeS):gLeft()?esc(GT().left(gLeft())):"",-14,"left:24px;top:604px"):ped("capsule",130,W_CAP(92,now()>=CAP_OPEN),"TIME CAPSULE",WS.capK||WS.capsule,WS.capSub,-14,"left:24px;top:574px")}
+    ${GAME_ON?ped("game",130,G_HUB_ICON(92),"MINI GAME",esc(GT().hub),isPeek()?PK().hub:gFree()?esc(GT().freeS):gLeft()?esc(GT().left(gLeft())):"",-14,"left:24px;top:604px"):ped("capsule",130,W_CAP(92,now()>=CAP_OPEN),"TIME CAPSULE",WS.capK||WS.capsule,WS.capSub,-14,"left:24px;top:574px")}
     ${ped("globe",130,W_GLOBE(92),"TODAY",WS.globe,WS.globeSub,-14,`right:24px;top:${GAME_ON?604:574}px`)}
     ${!GAME_ON&&RECAP_ON?`<button class="rhub" data-go="recap"><span class="en">YEAR IN REVIEW</span>${esc(RC().hub)}${now()<XMAS?`<small>12.25</small>`:""}</button>`:""}
     ${nbSign()}
-    <button class="winv" id="winv"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12V3M6.800 5.800 10 2.600l3.200 3.200M5.500 9H4v8h12V9h-1.500"/></svg>${(INV[curLang()]||INV.en).b}</button>
-    `); $("#winv").addEventListener("click",inviteFriends);
+    ${isPeek()?`<div class="pkrow"><button type="button" class="pkhm">${PK().home}</button>${pkBtn()}</div>`:`<button class="winv" id="winv"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12V3M6.800 5.800 10 2.600l3.200 3.200M5.500 9H4v8h12V9h-1.500"/></svg>${(INV[curLang()]||INV.en).b}</button>`}
+    `); { const w=$("#winv"); if(w) w.addEventListener("click",inviteFriends); const h=$("#world .pkhm"); if(h) h.addEventListener("click",()=>{ sBlip(); renderEntry(); show("entry"); }); }
   $("#world").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ sBlip(); const g=b.dataset.go;
     if(g==="home"){ show("home"); } else if(g==="village"){ buildVillage(); show("village"); } else if(g==="msg") openMsg(); else if(g==="atelier") openAtelier(); else if(g==="capsule") openCapsule(); else if(g==="globe") openGlobe(); else if(g==="people") openPeople(); else if(g==="recap") openRecap(); else if(g==="game") openGame(); else if(g==="board") openBoard(); }));
   tickText(); go("world");
@@ -2482,7 +2489,7 @@ function rcCardSVG(){
    <text x="540" y="1790" text-anchor="middle" font-size="24" letter-spacing="10" fill="#8E8F98" font-family="${SANS}">MERRY CHRISTMAS ✦ HAPPY 2027</text>
   </svg>`;
 }
-function openRecap(){
+function openRecap(){ if(peekAsk("recap")) return;
   if(now()<XMAS||!RECAP_OPEN){ toast(RC().lock); return; }
   RCI=0; const go1=()=>{ renderRecap(); go("recap"); }; if(!GBOARD.length||!LIVE){ Promise.race([gLoadBoard0(),new Promise(r=>setTimeout(r,2500))]).then(go1,go1); } else go1();
 }
@@ -2536,7 +2543,7 @@ const TESTER_WF={capDone:"存在這台裝置了 ✦",capSent:"封好了！測試
 const DEMO_TX={treeG:"Play freely. Guest notes are never posted",capG:"Play freely. Guest notes are never sent",giftG:"Guest mode: play freely, gifts are never really sent",capT:"測試角色：隨便寫，不會真的存進時光郵筒",giftT:"測試角色：隨便送，禮物不會真的送出"};
 const WF=()=>{ const w=WF_L[curLang()]||WF_L.zh; return isGuest()?Object.assign({},w,GUEST_WF):isTester()?Object.assign({},w,TESTER_WF):(me&&me.net)?Object.assign({},w,{privPh:MKT().privPh}):w; };
 function postForm(url,data){ if(!LIVE||isGuest()||(isTester()&&url!==MSG_POST)) return; try{ fetch(url,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)}).catch(()=>{}); }catch(e){} }
-function openWrite(o){ let el=$("#wsheet"); if(!el){ el=document.createElement("div"); el.id="wsheet"; $("#app").appendChild(el); }
+function openWrite(o){ if(peekAsk("note")) return; let el=$("#wsheet"); if(!el){ el=document.createElement("div"); el.id="wsheet"; $("#app").appendChild(el); }
   el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet wf"><div class="gx-cap">${o.cap}</div><div class="gx-ttl">${esc(o.title)}</div>${o.fields.map((f,i)=>`${f.label?`<div class="wf-lb">${esc(f.label)}</div>`:""}<textarea class="wf-ta" data-i="${i}" rows="${f.rows||3}" maxlength="${f.max||300}" placeholder="${esc(f.ph||"")}"></textarea>${f.count?`<div class="wf-n" data-n="${i}">0 / ${f.max}</div>`:""}`).join("")}
     <div class="actions"><button class="gx-x">${esc(WF().cancel)}</button><button class="gx-go">${esc(WF().send)}</button></div></div>`;
   el.querySelectorAll(".wf-ta").forEach(t=>t.addEventListener("input",()=>{ const n=el.querySelector(`.wf-n[data-n="${t.dataset.i}"]`); if(n) n.textContent=[...t.value].length+" / "+t.maxLength; }));
@@ -2589,7 +2596,7 @@ function openMsg(keep){
         return `<g class="wnote" data-j="${pg*PER+j}" transform="translate(${x} ${y}) rotate(${r})"><line x1="0" y1="-16" x2="0" y2="-4" stroke="${GL2}" stroke-width=".8"/><rect x="${-w/2}" y="-4" width="${w}" height="${h}" rx="7" fill="rgba(255,243,214,.95)" stroke="${GL2}" stroke-width=".8"/>${ls.map((l,k)=>`<text x="0" y="${12+k*14}" text-anchor="middle" font-size="10.5" fill="#5A4521" font-family="Noto Sans TC">${esc(l)}</text>`).join("")}</g>`; }
       const w=Math.min(96,Math.max(52,t.length*11+16)); return `<g class="wnote" data-j="${pg*PER+j}" transform="translate(${x} ${y}) rotate(${r})" style="cursor:pointer"><line x1="0" y1="-16" x2="0" y2="-4" stroke="${GL2}" stroke-width=".8"/><rect x="${-w/2}" y="-4" width="${w}" height="26" rx="6" fill="rgba(255,243,214,.94)" stroke="${GL2}" stroke-width=".8"/><text x="0" y="13" text-anchor="middle" font-size="10.5" fill="#5A4521" font-family="Noto Sans TC">${esc(t.length>8?t.slice(0,7)+"…":t)}</text></g>`; }).join(""); };
   const trBtn=lang!=="zh"?`<button class="mtr${msgTr?" on":""}">${{en:"Translate notes",fr:"Traduire les mots",ja:"日本語に翻訳"}[lang]||"Translate"}</button>`:"";
-  $("#msg").innerHTML=wv(`${wHead("MESSAGE TREE",WS.msg,isGuest()?DEMO_TX.treeG:WS.msgHint)}${trBtn}
+  $("#msg").innerHTML=wv(`${wHead("MESSAGE TREE",WS.msg,isPeek()?PK().tree:isGuest()?DEMO_TX.treeG:WS.msgHint)}${trBtn}
     <svg width="390" height="560" viewBox="0 118 390 560" style="position:absolute;left:0;top:150px;overflow:visible;pointer-events:none">
       <path d="M195 150 L40 560 Q195 600 350 560 Z" fill="rgba(255,255,255,.04)" stroke="#6A6D78" stroke-width="1"/>
     </svg><svg class="ld" width="330" height="40" viewBox="30 550 330 40" style="position:absolute;left:30px;top:582px;overflow:visible"><path d="M40 560 Q195 600 350 560" fill="none" stroke="${GL}" stroke-width="1.8"/></svg>
@@ -2609,21 +2616,21 @@ function openMsg(keep){
   if(pages>1){ const st=$("#msg .wsc"); let x0=null,y0=0; st.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
     st.addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) goPage(msgPage+(dx<0?1:-1),dx<0?1:-1); }); }
   const tb=$("#msg .mtr"); if(tb) tb.addEventListener("click",async()=>{ msgTr=!msgTr; sBlip(); if(msgTr){ tb.classList.add("on"); await Promise.all(all.map(async m=>{ const mine=(MSG_TR[m.t]||{})[lang]; if(mine) m._tr=mine; else if(!m._tr) m._tr=await trText(m.t,tl); })); } openMsg(true); });
-  $("#msg .hang").addEventListener("click",()=>{ const L=WF(); openWrite({cap:L.hangCap,title:L.hangT,fields:[{ph:L.hangPh,max:40,rows:2,count:1},{label:L.privT,ph:L.privPh,max:1000,rows:3}],send:([t,pv])=>{ postForm(MSG_POST,{"entry.195257552":t,"entry.694263813":pv}); if(t) myAdd(t); toast(t&&pv?L.both:pv?L.whisper:L.hung); if(t) openMsg(); }}); });
+  if($("#msg .hang")) $("#msg .hang").addEventListener("click",()=>{ const L=WF(); openWrite({cap:L.hangCap,title:L.hangT,fields:[{ph:L.hangPh,max:40,rows:2,count:1},{label:L.privT,ph:L.privPh,max:1000,rows:3}],send:([t,pv])=>{ postForm(MSG_POST,{"entry.195257552":t,"entry.694263813":pv}); if(t) myAdd(t); toast(t&&pv?L.both:pv?L.whisper:L.hung); if(t) openMsg(); }}); });
   wireBack($("#msg")); go("msg");
 }
 
 /* ---------- capsule ---------- */
 function openCapsule(){
   const open=now()>=CAP_OPEN, days=Math.max(0,Math.ceil((CAP_OPEN-now())/86400000)), n=isNight();
-  $("#capsule").innerHTML=wv(`${wHead("TIME CAPSULE",WS.capsule,isGuest()?DEMO_TX.capG:isTester()?DEMO_TX.capT:open?WS.capTitle:`<span style="display:block;padding:0 34px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance">${WS.capWhat}</span>`)}
+  $("#capsule").innerHTML=wv(`${wHead("TIME CAPSULE",WS.capsule,isGuest()&&!isPeek()?DEMO_TX.capG:isTester()?DEMO_TX.capT:open?WS.capTitle:`<span style="display:block;padding:0 34px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance">${WS.capWhat}</span>`)}
     <div class="wcapglow"></div><div class="wcapobj${open?" open":""}">${W_CAP(190,open)}</div><div style="position:absolute;left:50%;top:328px;translate:-50% 0">${pedSVG(230,n)}</div>
     ${open?`<div class="capcol"><div class="wglass wletter" style="position:relative;left:auto;right:auto"><div class="wcap">${WS.capOpened}</div><div class="wmsgt">${esc(me.cap||WS.capEmpty)}</div>
       <div class="wrow"><span>${WS.capWeather}</span><b>${T().weather[me.weather]||""}</b></div><div class="wrow"><span>${WS.capWish}</span><b>${T().wishName[me.wish]||""}</b></div></div>
       <div class="capnote"><div class="wcap">ONE YEAR LATER</div><div class="cnt">${esc(CAP_NOTE)}</div><div class="csg">Shanety</div></div></div>`
     :`<div style="position:absolute;left:0;right:0;top:452px;text-align:center"><div class="wcap">OPENS ON 2027.12.25</div><div style="margin-top:8px"><span class="wnum">${days}</span><span class="wunit">${WS.capDaysUnit}</span></div></div>
       <div class="wglass" style="top:578px;font-size:12px;line-height:1.8;letter-spacing:.04em" ><div class="wcap" style="margin-bottom:4px">INSIDE</div>${(()=>{ const ls=WS.capInside.split("<br>"), last=ls.pop(), btn=me.capE?"":LS.get("xv26-capsent-"+me.id,0)?`<span class="capw done">${WF().capDone}</span>`:`<button class="capw">${WF().capBtn}</button>`; return ls.join("<br>")+`<div class="capin"><span class="capl">${last}</span>${btn}</div>`; })()}<div style="margin-top:8px;color:#A3A3AB">${WS.capHow}</div></div>`}${backBtn()}`);
-  const cw=$("#capsule .capw"); if(cw) cw.addEventListener("click",()=>{ const L=WF(); openWrite({cap:L.capCap,title:L.capT,fields:[{ph:L.capPh,max:500,rows:4}],send:([t])=>{ postForm(CAP_POST,{"entry.102721511":me.tag+"|"+me.id+(me.net&&netKey(me.id)?"|"+netKey(me.id):""),"entry.1210585563":t}); LS.set("xv26-capsent-"+me.id,1); toast(L.capSent); openCapsule(); }}); });
+  const cw=$("#capsule .capw"); if(cw) cw.addEventListener("click",()=>{ if(peekAsk("cap")) return; const L=WF(); openWrite({cap:L.capCap,title:L.capT,fields:[{ph:L.capPh,max:500,rows:4}],send:([t])=>{ postForm(CAP_POST,{"entry.102721511":me.tag+"|"+me.id+(me.net&&netKey(me.id)?"|"+netKey(me.id):""),"entry.1210585563":t}); LS.set("xv26-capsent-"+me.id,1); toast(L.capSent); openCapsule(); }}); });
   wireBack($("#capsule")); go("capsule");
 }
 
@@ -3033,20 +3040,45 @@ async function start(){
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
   try{ const old=localStorage.getItem("xv26-code")||""; if(!((found.guest||found.tester)&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} me=found; meIn=true; if(LIVE&&me.state==="pending") me.state="early"; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
+  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} peekEnd(); me=found; meIn=true; if(LIVE&&me.state==="pending") me.state="early"; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
   VK=treeOf(me);
   renderIntro(); show("intro"); tick(); arm();
 }
-function netEnter(p,ev,dest){ me=p; meIn=true; guestUndo(); VK=treeOf(me); villageBuilt=false; lastMode=""; logEv(me.id,ev); setTimeout(lkBoxMaybe,1500);
+function netEnter(p,ev,dest){ peekEnd(); me=p; meIn=true; guestUndo(); VK=treeOf(me); villageBuilt=false; lastMode=""; logEv(me.id,ev); setTimeout(lkBoxMaybe,1500);
   if(dest==="world"){ tick(); arm(); openWorld(); } else if(dest==="home"){ tick(); arm(); renderHome(true); show("home"); } else { renderIntro(); show("intro"); tick(); arm(); } }
+
+/* ===== a look round before making a character (her idea 12/26) =====
+   A visitor without a code or character: the person on screen is only a sample (the same random figure the maker opens with). It counts as a guest, so nothing is sent or counted, and nothing about it stays on the phone.
+   In here the right button at the bottom always leads to the maker; whatever needs a character of your own opens a short line instead (peekAsk) */
+const PEEK_ID="0000feed1226", isPeek=()=>!!(me&&meIn&&me.peek);
+const PK_L={
+ zh:{go:"先逛逛 ›",home:"回首頁",mk:"捏我的小人 ✦",you:"你",say:"來捏一個你自己的吧 ✦",room:"你的房間",roomS:"捏好小人就有",stay:"再逛逛",sub:"髮型、眼睛、顏色都自己選",gift:n=>`捏好小人，就能送禮物給${/^[\u3000-\u9fff]/.test(n)?"":" "}${n}`,cap:"捏好小人，就能寫一段話給明年的自己",recap:"捏好小人，就有你自己的年度回顧",box:"這裡有一份聖誕禮物，捏好小人就能拆",stk:"捏好小人，收到的禮物都會放進這隻襪子",note:"捏好小人，就能在樹上掛一句話",tree:"大家匿名掛上來的話和願望",hub:"先試玩一場",one:"先試玩一場 ✦",over:"想再玩，就捏一個自己的小人吧 ✦",rank:"試玩的分數不會上榜"},
+ en:{go:"Look around first ›",home:"Start page",mk:"Make my character ✦",you:"You",say:"Come make your own ✦",room:"Your room",roomS:"Comes with your character",stay:"Keep looking",sub:"Pick your own hair, eyes and colour",gift:n=>`Make your character, then you can send ${n} a gift`,cap:"Make your character, then you can write to next year's you",recap:"Make your character to get your own year in review",box:"A Christmas gift is waiting here. Make your character to open it",stk:"Make your character, and the gifts you get go in this stocking",note:"Make your character, then you can hang a note on the tree",tree:"Words and wishes people hung here, all anonymous",hub:"Try one round",one:"Try one round ✦",over:"Want another round? Make your own character ✦",rank:"Trial scores don't go on the board"},
+ fr:{go:"Jeter un œil d'abord ›",home:"Accueil",mk:"Créer mon perso ✦",you:"Toi",say:"Viens créer le tien ✦",room:"Ta chambre",roomS:"Avec ton personnage",stay:"Continuer la visite",sub:"Choisis ta coiffure, tes yeux et ta couleur",gift:n=>`Crée ton personnage pour offrir un cadeau à ${n}`,cap:"Crée ton personnage pour écrire au toi de l'an prochain",recap:"Crée ton personnage pour avoir ton bilan de l'année",box:"Un cadeau de Noël attend ici. Crée ton personnage pour l'ouvrir",stk:"Crée ton personnage, et tes cadeaux iront dans cette chaussette",note:"Crée ton personnage pour accrocher un mot à l'arbre",tree:"Mots et vœux accrochés ici, tous anonymes",hub:"Une partie d'essai",one:"Une partie d'essai ✦",over:"Envie de rejouer ? Crée ton personnage ✦",rank:"Les scores d'essai ne comptent pas au classement"},
+ ja:{go:"ちょっとのぞいてみる ›",home:"トップへ",mk:"キャラをつくる ✦",you:"あなた",say:"自分のキャラをつくってみてね ✦",room:"あなたの部屋",roomS:"キャラをつくるともらえる",stay:"もう少し見る",sub:"髪型も目も色も、自分でえらべるよ",gift:n=>`キャラをつくると、${n}\u00a0にプレゼントを贈れるよ`,cap:"キャラをつくると、来年の自分に手紙を書けるよ",recap:"キャラをつくると、自分だけのふりかえりが見られるよ",box:"クリスマスプレゼントがあるよ。キャラをつくると開けられるよ",stk:"キャラをつくると、もらったプレゼントがこの靴下に入るよ",note:"キャラをつくると、ツリーにひとこと掛けられるよ",tree:"みんなが匿名で掛けた、ことばと願いごと",hub:"1 回おためし",one:"1 回おためしで遊べるよ ✦",over:"もう一回遊ぶなら、自分のキャラをつくってね ✦",rank:"おためしのスコアはランキングに載りません"}};
+const PK=()=>PK_L[curLang()]||PK_L.zh, pkBtn=()=>`<button type="button" class="pkmk">${PK().mk}</button>`;
+let PKN=0; /* rounds of the game played in this look round */
+function peekStart(){ if(!MK.d) mkDraft(); const d=MK.d, L=PK_L[ELANG]||PK_L.zh; guestUndo(); PKN=0;
+  me={id:PEEK_ID,peek:true,guest:true,web:true,ig:L.you,tag:L.you,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:d.gl||"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,acc:d.acc,say:L.say,sl:ELANG,lang:ELANG,tr:{},state:"sent",lit:true};
+  meIn=true; VK="friends"; GM=false; villageBuilt=false; lastMode=""; app.classList.add("peek"); tick(); arm(); openWorld(); }
+/* leaves no trace: every key kept under the sample's id goes again */
+function peekEnd(){ app.classList.remove("peek"); if(me&&me.peek){ me=PEOPLE[0]; meIn=false; villageBuilt=false; lastMode=""; document.querySelectorAll("#world>.eggline,#village>.eggline").forEach(e=>e.remove()); }
+  try{ for(let i=localStorage.length-1;i>=0;i--){ const k=localStorage.key(i); if(k&&k.includes(PEEK_ID)) localStorage.removeItem(k); } }catch(e){} }
+function peekMake(){ sBlip(); try{ gStop(); }catch(e){} if(GB){ GB.stop(); GB=null; } document.querySelectorAll("#gsheet.on,#zoom.on,#jsheet.on").forEach(e=>e.classList.remove("on")); peekEnd(); renderEntry(); openMaker(); }
+/* true when it stepped in */
+function peekAsk(k,n){ if(!isPeek()) return false; const L=PK(), t=typeof L[k]==="function"?L[k](n):L[k]; let el=$("#gsheet"); if(!el){ el=document.createElement("div"); el.id="gsheet"; $("#app").appendChild(el); } const close=()=>el.classList.remove("on"); sBlip();
+  el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet pks"><div class="gx-cap">MAKE YOUR OWN</div><div class="gx-ttl">${esc(t)}</div><div class="gx-note">${L.sub}</div><div class="actions"><button class="gx-x">${L.stay}</button>${pkBtn()}</div></div>`;
+  el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close); requestAnimationFrame(()=>el.classList.add("on")); return true; }
+document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest(".pkmk")&&isPeek()){ e.stopPropagation(); peekMake(); } });
 
 /* ===== maker: netizens build their own character ===== */
 const MK={step:1,tab:"hair",d:null};
 const MK_TABS=[["hair","髮型"],["iris","眼睛"],["mo","嘴巴"],["gl","眼鏡"],["acc","顏色"],["pet","夥伴"],["weather","天氣"]];
 const NET_GL=["none","glasses","sun"];
-function openMaker(){ if(!MK.d){ const r=a=>a[Math.floor(Math.random()*a.length)]; MK.d={lang:ELANG,tag:"",hair:r(HAIR_K),iris:r(IRIS_K),mo:r(MO_K),acc:r(Object.values(COL)),pet:r(NET_PETS),weather:r(NET_WS),wish:"luck",act:r(NET_ACTS),gl:"none",say:""}; } MK.step=1; renderMaker(); show("maker"); }
+function mkDraft(){ const r=a=>a[Math.floor(Math.random()*a.length)]; MK.d={lang:ELANG,tag:"",hair:r(HAIR_K),iris:r(IRIS_K),mo:r(MO_K),acc:r(Object.values(COL)),pet:r(NET_PETS),weather:r(NET_WS),wish:"luck",act:r(NET_ACTS),gl:"none",say:""}; }
+function openMaker(){ if(!MK.d) mkDraft(); MK.d.lang=ELANG; MK.step=1; renderMaker(); show("maker"); }
 function mkFig(o){ return Object.assign({},MK.d,{wink:false},o||{}); }
 const MK_DESC={q:{weather:{zh:"選擇你今年的天氣",en:"Pick your weather this year",fr:"Choisis ta météo de l'année",ja:"今年のあなたの天気を選ぼう"},pet:{zh:"選擇你的夥伴",en:"Pick your buddy",fr:"Choisis ton compagnon",ja:"相棒を選ぼう"}},
   form:{weather:{sun:"晴天 sunny",rainbow:"雨後出彩虹 rainbow after rain",snow:"安靜下雪 quiet snow",storm:"暴風雨但撐過來了 survived the storm",fog:"霧霧的還在找方向 still in the fog"},pet:{cat:"貓 cat",dog:"狗 dog",bunny:"兔子 bunny",penguin:"企鵝 penguin",snowman:"小雪人 snowman",self:"本人就是吉祥物 i'm the mascot"}}};
@@ -3375,7 +3407,7 @@ function outClock(h){ const d=Date.parse(h.headers.get("date")||""); if(d){ cons
 /* a gift of an earlier day that only arrived today: it doesn't use up today's */
 function outLate(g){ if(!LIVE||!me) return false; const t=gDate(g.t).getTime(), lim=LK.includes(g.type), d=x=>lim?lkDayOf(x):new Date(x).toDateString(); return outAll().some(e=>e.k==="g"&&e.r.length&&e.to===g.to&&e.type===g.type&&(g.from||"")===(e.anon?"":me.id)&&e.r.some(x=>Math.abs(x-t)<=OUTW)&&d(e.t)!==d(t)); }
 if(LIVE){ setInterval(()=>{ outCheck(); },15000); window.addEventListener("online",()=>{ clearTimeout(outT); outT=setTimeout(()=>{ liveFeed(); syncLive(); },1500); }); }
-function logVisit(id){ if(!GIFT_ON||!me||id===me.id) return; const k="xv26-knock-"+todayKey(), m=LS.get(k,{}); if(m[id]) return; m[id]=1; LS.set(k,m);
+function logVisit(id){ if(isPeek()) return; if(!GIFT_ON||!me||id===me.id) return; const k="xv26-knock-"+todayKey(), m=LS.get(k,{}); if(m[id]) return; m[id]=1; LS.set(k,m);
   if(LIVE) postEv(id,"v|"+me.id); else { const v=LS.get("xv26-dev-visits2",{}); (v[id]=v[id]||[]).push({t:now().getTime(),by:me.id}); LS.set("xv26-dev-visits2",v); } }
 function sendGift(to,type,anon){ if(LK.includes(type)){ if(!lkDay().includes(type)||lkSentTo()||lkOwn(to.id,type)) return; LKM=false; GM=false; anon=false; LS.set(lkSentK(),to.id); } else { const m=LS.get(sentKey(),{}); m[to.id]=type; LS.set(sentKey(),m); } const ms=LS.get("xv26-mysent-"+me.id,[]); ms.push({to:to.id,type,anon:!!anon,t:now().getTime()}); LS.set("xv26-mysent-"+me.id,ms);
   if(LIVE) outSend("g",to.id,type,anon,`g|${type}|${me.id}|${me.net&&!anon?String(me.tag).replace(/[|\n\r]/g," ")+"|":""}${anon?1:0}`);
@@ -4233,7 +4265,7 @@ function scrHistFresh(){ const l=document.querySelector("#jsheet.on .jkl"); if(!
 /* the newest winner, on the village page of the year in review; a tap opens the list */
 function rcJackRow(){ const J=scrJack(), j=J[J.length-1], X=SH(); if(!j) return ""; return `<div class="rxrow jkgo" role="button"><span class="rxi jki">${LUCK.card(36,"lkgr")}</span><span class="rxt"><small>${SC().no(J.length)}</small><b>${scrWho(j.id)}</b></span><em class="jkp">${X.btn}</em></div>`; }
 /* ---------- sending ---------- */
-function openGiftSheet(d,backTx){ const L=gt(), today=sentToday(d.id), wait=!today&&giftWait(d.id), done=today||wait; let sel=LKM&&lkCan(d)?lkDay()[0]:done?null:"snowball", anon=false; const lk=LK.includes.bind(LK);
+function openGiftSheet(d,backTx){ if(peekAsk("gift",d.tag)) return; const L=gt(), today=sentToday(d.id), wait=!today&&giftWait(d.id), done=today||wait; let sel=LKM&&lkCan(d)?lkDay()[0]:done?null:"snowball", anon=false; const lk=LK.includes.bind(LK);
   let el=$("#gsheet"); if(!el){ el=document.createElement("div"); el.id="gsheet"; $("#app").appendChild(el); }
   const sc=sentCounts(d.id); const tile=k=>`<button class="gx-t${k===sel?" on":""}${done?" done":""}" data-k="${k}"${done?" disabled":""}>${sc[k]?`<em class="gx-n">${sc[k]}</em>`:""}${GA.icon(k,38)}<span>${L.name[k]}</span></button>`;
   const draw=()=>{ el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet"><div class="gx-cap">SEND A GIFT</div><div class="gx-ttl">${esc(L.to(d.tag))}</div>
@@ -4363,7 +4395,7 @@ function wipeFx(g,finish){ const L=gt(), el=gfxLayer(); el.className="on wipe"; 
   ["pointerup","pointercancel"].forEach(k=>cv.addEventListener(k,()=>last=null)); }
 
 /* ---------- stocking ---------- */
-function openStocking(){ const L=gt(), el=gfxLayer(), op=openedSet(), got=giftsTo(me.id).filter(g=>op.has(gKey(g))).concat(SCRD.filter(g=>g.to===me.id)).sort((a,b)=>gDate(b.t)-gDate(a.t)); { const J=new Map(got.filter(g=>g.type==="scratch").map(g=>[g,scrOf(g)===2])); got.forEach(g=>{ g._gold=!!J.get(g); g._no=g._gold?scrNo(g._r!==undefined?g:scrPick(g).a):0; }); got.sort((a,b)=>b._gold-a._gold); }
+function openStocking(){ if(peekAsk("stk")) return; const L=gt(), el=gfxLayer(), op=openedSet(), got=giftsTo(me.id).filter(g=>op.has(gKey(g))).concat(SCRD.filter(g=>g.to===me.id)).sort((a,b)=>gDate(b.t)-gDate(a.t)); { const J=new Map(got.filter(g=>g.type==="scratch").map(g=>[g,scrOf(g)===2])); got.forEach(g=>{ g._gold=!!J.get(g); g._no=g._gold?scrNo(g._r!==undefined?g:scrPick(g).a):0; }); got.sort((a,b)=>b._gold-a._gold); }
   const froms=new Set(got.map(g=>g.from||"?"+g.t)).size, sn=got.filter(g=>["snowball","pigeon","cloud"].includes(g.type)).length, md=t=>{ const d=gDate(t); return (d.getMonth()+1)+"/"+d.getDate(); };
   el.className="on box"; el.innerHTML=`<div class="gx-boxin"><div class="gx-cap">${L.stCap}</div><div class="gx-ttl big">${got.length?L.stTitle(got.length):L.stEmpty}</div>
    ${got.length?`<div class="gx-stats"><span>${L.stFrom(froms)}</span>${sn?`<span>${L.stSnow(sn)}</span>`:""}</div>`:""}${stColRow()}${lkStocking()}
@@ -4656,7 +4688,7 @@ async function pushAsk(btn){ if(pushBusy) return ""; pushBusy=true; btn.disabled
     /* still nothing after 15 s: the steps show, and it goes on trying behind them. Works after all: the steps go away and the bell comes */
     if(v==="late") job.then(v=>{ if(v==="ok"){ const g=$("#gfx"); if(g&&g.querySelector(".pnfx")){ g.className=""; g.innerHTML=""; g.onclick=null; } toast((PN_TX[curLang()]||PN_TX.en).done); setTimeout(()=>ringWin(60),2200); } }); }
   pushBusy=false; if(!card){ pushBoxRe(); if(v==="ok") setTimeout(()=>ringWin(60),1500); } return v; }
-function bellRefresh(){ try{ xtraNote(); }catch(e){} bellTimes(); const b=$("#bell"); if(!b) return; const on=!!(me&&meIn); if(on){ if(PUSH_HOST&&("Notification" in window)&&Notification.permission==="granted"){ pushInit(); if(pushR.id!==me.id&&pushR.for!==me.id){ pushR={for:me.id}; pushN=0; } if(!pushV()&&!pushJob&&pushN<3&&!LS.get("xv26-pushoff",0)){ pushN++; pushCheck(); } } pushLogin(); } b.classList.toggle("show",on); b.classList.toggle("new",bellItems().some(x=>x.nw)); }
+function bellRefresh(){ try{ xtraNote(); }catch(e){} bellTimes(); const b=$("#bell"); if(!b) return; const on=!!(me&&meIn)&&!isPeek(); if(on){ if(PUSH_HOST&&("Notification" in window)&&Notification.permission==="granted"){ pushInit(); if(pushR.id!==me.id&&pushR.for!==me.id){ pushR={for:me.id}; pushN=0; } if(!pushV()&&!pushJob&&pushN<3&&!LS.get("xv26-pushoff",0)){ pushN++; pushCheck(); } } pushLogin(); } b.classList.toggle("show",on); b.classList.toggle("new",bellItems().some(x=>x.nw)); }
 $("#bell").addEventListener("click",e=>{ e.stopPropagation(); const p=$("#bellp"); if(!me||!meIn){ p.classList.remove("on"); return; } if(p.classList.contains("on")){ p.classList.remove("on"); return; } try{ sBlip(); }catch(_){} const L=BL[curLang()]||BL.zh, it=p._it=bellItems();
   p.innerHTML=`<div class="bh">${L.t}</div>${["ok","wait"].includes(pushState())?"":pushBox(L)}${it.length?it.map((x,i)=>`<div class="bi${x.nw?" nw":""}" data-i="${i}">${x.icon}<span class="bt">${x.html}${x.sub?`<span class="ba">${x.sub}</span>`:""}</span></div>`).join(""):`<div class="be">${L.none}</div>`}${["ok","wait"].includes(pushState())?pushBox(L):""}`; pushBind(p);
   p.querySelectorAll(".bi").forEach(d=>d.addEventListener("click",()=>{ const x=it[+d.dataset.i]; p.classList.remove("on"); if(String(x.go).startsWith("egg:")) eggGo(x.go.slice(4)); else if(x.go==="tree"){ const o=visTrees().filter(t=>t.k!==treeOf(me)); VK=(o.find(t=>t.k==="net")||o[0]||curTree()).k; villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); } else if(x.go==="lk"){ if(lkHas()) lkGo(); } else if(x.go==="lkn") lkNoteGo(); else if(x.go==="who"){ GM=true; villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); } else if(x.go==="board"){ villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); openGiftBoard(); } else if(x.go==="home"){ renderHome(false); show("home"); } else if(x.go==="game"){ renderHome(false); openGame(); } else if(x.go==="stk"){ renderHome(false); show("home"); setTimeout(()=>{ try{ openStocking(); }catch(e){} },60); } else if(x.go==="msg") openMsg(); else if(x.go==="recap"&&typeof openRecap==="function") openRecap(); }));
@@ -4727,10 +4759,10 @@ function gSentN(){ if(!me) return 0; const td=todayKey(), on=x=>{ const d=new Da
   const mine=LS.get("xv26-mysent-"+me.id,[]).filter(x=>x.t&&on(x.t)), rec=allGifts().filter(g=>g.from===me.id&&g.to!==me.id&&on(gDate(g.t).getTime())).length;
   return Math.max(mine.length,rec+mine.filter(x=>x.anon).length); }
 const gBonus=()=>gFree()?0:Math.min(GAME_BONUS,gSentN());
-const gMore=()=>gFree()?0:GAME_BONUS-gBonus();
-const gLeft=()=>gFree()?Infinity:Math.max(0,gBase()+gBonus()+gLuck()+((me&&GAME_BACK[me.id+"|"+gDay()])||0)-gPlays());
-const gLeftTx=()=>{ const L=GT(), n=gLeft(), k=gMore(); return gFree()?esc(L.free):n?esc(L.left(n))+(k?`<small>${esc(L.more(k))}</small>`:""):esc(k?L.out:L.none(gBase()+gBonus()+gLuck())); };
-const gBtn=tx=>{ const n=gLeft(), L=GT(); return `<button class="gbtn gplay" data-tx="${esc(tx)}"${n||gMore()?"":" disabled"}>${esc(n?tx:gMore()?L.give:tx)}</button>`; };
+const gMore=()=>isPeek()||gFree()?0:GAME_BONUS-gBonus();
+const gLeft=()=>isPeek()?(PKN?0:1):gFree()?Infinity:Math.max(0,gBase()+gBonus()+gLuck()+((me&&GAME_BACK[me.id+"|"+gDay()])||0)-gPlays());
+const gLeftTx=()=>{ const L=GT(), n=gLeft(), k=gMore(); return isPeek()?PKN?PK().over:PK().one:gFree()?esc(L.free):n?esc(L.left(n))+(k?`<small>${esc(L.more(k))}</small>`:""):esc(k?L.out:L.none(gBase()+gBonus()+gLuck())); };
+const gBtn=tx=>{ const n=gLeft(), L=GT(); if(isPeek()&&!n) return `<button class="gbtn gplay" hidden style="display:none"></button>`; return `<button class="gbtn gplay" data-tx="${esc(tx)}"${n||gMore()?"":" disabled"}>${esc(n?tx:gMore()?L.give:tx)}</button>`; };
 function gGo(){ if(gLeft()) return gPlay(); if(!gMore()) return; sBlip(); GM=true; villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); }
 /* ===== first-visit tutorial: 3 cards, once per code (synced through xv lit AB) ===== */
 const TUT_L={
@@ -4740,7 +4772,7 @@ const TUT_L={
  ja:{village:"あなたのオーナメントはこの木にあって、来たときに光ったよ。友だちのオーナメントをタップするとプレゼントを送れます。",villageN:t=>`あなたのオーナメントは「${t}」にあって、来たときに光ったよ。オーナメントをタップするとプレゼントを送れます。`,msg:"ツリーにひとこと掛けよう。みんなに見えて、完全匿名です。開発者の shanety だけが読めるないしょ話も送れるよ。",capsule:"来年の自分にメッセージを書いて封をしよう。2027年のクリスマスまで開けられないよ。",game:"1日{n}回まで、プレゼントを贈ると1回追加（最大5回）。村でいちばんのスコアをとると、ツリーのあなたのオーナメントに特別な金の王冠がつくよ。",gameF:"何回でも遊べるよ。村でいちばんのスコアをとると、ツリーのあなたのオーナメントに特別な金の王冠がつくよ。",bellT:"通知",bell:"誰からプレゼントが届いたかここでわかるよ。プレゼントはあなたの部屋で待ってます。プレゼントをたくさん送ったり開けたりすると、何かいいことがあるかも ✦",homeT:"ホーム画面に追加",home:"次からはホーム画面からワンタップで開けるよ、アプリみたいに。",homeI:"次からはホーム画面からワンタップで開けるよ、アプリみたいに。通知もそこからオンにできて、金の鈴がもらえるよ。",ios:"共有ボタン（四角と上向き矢印）をタップして、下にスクロールし「ホーム画面に追加」",and:"ブラウザ右上の ⋮ をタップして「ホーム画面に追加」",ig:"Instagram の中なら、右上の ⋯ から外部ブラウザで開いてね",done:"追加したよ",later:"あとで",skip:"スキップ",next:"次へ",go:"はじめる"}};
 const tutKey=()=>"xv26-tut2-"+(me?me.id:"x");
 function tutSeen(){ return !!LS.get(tutKey(),0)||!!(GD.tut&&me&&GD.tut.has(me.id)); }
-function tutMaybe(n){ n=n||0; try{ if(!me||!meIn||G||document.getElementById("tut")) return; if(tutSeen()) return; if(!document.querySelector("#world.on")) return; if(document.querySelector(".ov.on")||(LIVE&&!GD.tutOK)){ if(n<20) setTimeout(()=>tutMaybe(n+1),600); else if(!document.querySelector(".ov.on")) tutOpen(); return; } tutOpen(); }catch(e){} }
+function tutMaybe(n){ n=n||0; try{ if(!me||!meIn||isPeek()||G||document.getElementById("tut")) return; if(tutSeen()) return; if(!document.querySelector("#world.on")) return; if(document.querySelector(".ov.on")||(LIVE&&!GD.tutOK)){ if(n<20) setTimeout(()=>tutMaybe(n+1),600); else if(!document.querySelector(".ov.on")) tutOpen(); return; } tutOpen(); }catch(e){} }
 /* 12/23: the first time the tutorial ends (finished or skipped), ask about notifications right away. Opening it again with "?" does not. iPhone web page: the last step already says it, so no second card */
 function tutDone(){ const first=!!me&&!tutSeen(); try{ if(me&&!LS.get(tutKey(),0)){ LS.set(tutKey(),1); if(!(GD.tut&&GD.tut.has(me.id))) postEv(me.id,"tut2"); } }catch(e){} try{ const ib=document.getElementById("inst"); if(ib) ib.classList.remove("nudge"); }catch(e){} window.removeEventListener("resize",tutPlace); const o=document.getElementById("tut"); if(o){ o.classList.remove("on"); setTimeout(()=>o.remove(),300); } if(first){ if(pushState()==="ios") LS.set("xv26-pushask",todayKey()); setTimeout(bellNudge,350); } }
 let tutPlace=()=>{};
@@ -4786,7 +4818,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-25b"; const REV="28";
+const BUILD="2026-12-25b"; const REV="29";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
@@ -4980,7 +5012,7 @@ function gBoardHTML(){
     return `<div class="gbr${mine?" me":""}${k<3?" t"+(k+1):""}"><span class="gbk">${k+1}</span><span class="gbb"></span><span class="gbn">${esc(hid?T().mystery:p.tag)}${mine?`<em>${L.you}</em>`:""}</span><span class="gbs">${r.s}</span></div>`; };
   return B.map(row).join("");
 }
-const gRankLine=()=>{ if(GTAB==="day"&&!isDemo()){ const B=gToday(), i=B.findIndex(r=>r.id===me.id); return i<0?DT().none:DT().best(B[i].s)+" · "+GT().rankOf(i+1); } const L=GT(), i=GBOARD.findIndex(r=>r.id===me.id), b=Math.max(gMyBest(),i>=0?GBOARD[i].s:0); if(isDemo()) return GAME_BOARD?L.demo:""; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
+const gRankLine=()=>{ if(isPeek()) return PK().rank; if(GTAB==="day"&&!isDemo()){ const B=gToday(), i=B.findIndex(r=>r.id===me.id); return i<0?DT().none:DT().best(B[i].s)+" · "+GT().rankOf(i+1); } const L=GT(), i=GBOARD.findIndex(r=>r.id===me.id), b=Math.max(gMyBest(),i>=0?GBOARD[i].s:0); if(isDemo()) return GAME_BOARD?L.demo:""; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
 /* who this score would pass next: the lowest board score above it, not counting yourself */
 const gChase=s=>{ const L=GT(), all=gB(), B=all.filter(r=>r.id!==me.id); if(GTAB==="day"){ const m=all.find(r=>r.id===me.id); if(m) s=Math.max(s,m.s); } if(!B.length) return GTAB==="day"?DT().top:""; const above=B.filter(r=>r.s>=s); if(!above.length) return GTAB==="day"?DT().top:L.top; const t=above[above.length-1]; return L.chase(t.s-s+1,B.indexOf(t)+1); };
 
@@ -5197,7 +5229,7 @@ function gCount(g){ if(g.cnt||!gFree()) return; g.cnt=1; if(LIVE&&me&&!isDemo())
 function gPostBest(score){ const id=me.id, T=now().getTime(), d=twDay(T), k="xv26-daysent-"+id, o=LS.get(k,{})||{}, mine=L=>L.reduce((a,r)=>r.id===id&&r.s>a&&r.s<=GAME_CAP&&r.s%5===0&&twDay(r.t)===d?r.s:a,0);
   const known=Math.max(o.d===d?+o.s||0:0,mine((GD.day||[]).concat(LDAY))), best=Math.max(score,mine(LS.get("xv26-dayscore",[]))); if(best<=known) return;
   try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":"s|"+best})}).then(()=>{ const q=LS.get(k,{})||{}; if(q.d!==d||best>(+q.s||0)) LS.set(k,{d,s:best}); }).catch(()=>{}); }catch(e){} gSent(best); }
-async function gEnd(g){ gCount(g);
+async function gEnd(g){ if(isPeek()) PKN++; gCount(g);
   g.run=false; cancelAnimationFrame(g.raf); g.items=[]; g.fx=[]; gGaming(false);
   const score=g.score, lv=g.lv, maxc=g.maxc, demo=isDemo(), isNew=!demo&&gKeepBest(score);
   if(LIVE&&GAME_CSV&&!demo&&score>0&&score<=GAME_CAP){ if(gFree()) gPostBest(score); else { postEv(me.id,"s|"+score); gSent(score); } }
