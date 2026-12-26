@@ -637,6 +637,10 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .rlim .rmg{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 4px;margin-top:38px}.rmc{width:31%;display:flex;flex-direction:column;align-items:center}.rmc i{width:78px;height:78px;display:grid;place-items:center;border-radius:50%;font-style:normal;border:1px dashed rgba(243,221,176,.3);color:rgba(243,221,176,.45);font-family:var(--disp);font-size:20px}.rmc i svg{opacity:.38}
 .rmc.on i{border:1px solid var(--gl);background:rgba(243,221,176,.08);box-shadow:0 0 22px rgba(243,221,176,.28)}.rmc.on i svg{opacity:1}.rmc b{margin-top:10px;font-size:13px;font-weight:500;line-height:1.25;color:#A3A3AB;text-wrap:balance}.rmc.on b{color:#FFF8EC}.rmc small{margin-top:3px;font-size:11px;line-height:1.3;color:#A3A3AB;max-width:100%;overflow-wrap:anywhere}.rmc.on small{color:var(--gl)}.rlim .rmg+div{margin-top:30px}
 #app:not(.night) .rmc i{border-color:rgba(160,132,79,.45);color:#A0844F}#app:not(.night) .rmc.on i{border-color:#B08A45;background:rgba(255,255,255,.6);box-shadow:0 0 18px rgba(176,138,69,.22)}#app:not(.night) .rmc i svg *[stroke="#F3DDB0"]{stroke:#A0844F}#app:not(.night) .rmc b,#app:not(.night) .rmc small{color:#5E6070}#app:not(.night) .rmc.on b{color:#24262D}#app:not(.night) .rmc.on small{color:#9A7838}
+.rgame .rxhead .rcount{font-size:72px;margin-top:calc(18px + 18px*var(--a))}.rgame .rxhead .rl{margin-top:4px}.rgame .rline{margin-top:calc(16px + 16px*var(--a))}.rgame .rxrows{margin-top:calc(18px + 24px*var(--a));gap:8px}.rgame .rxrow{padding:9px 14px}.rgame .rxt{gap:2px}
+.rgs{display:block;margin:calc(12px + 34px*var(--a,0)) auto 0;overflow:visible;font-family:var(--disp);--c:#F3DDB0;--t:#FFF8EC;--m:#A3A3AB}#app:not(.night) .rgs{--c:#B08A45;--t:#24262D;--m:#5E6070}
+.rgs path{fill:none;stroke:var(--c);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:var(--o,1);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease var(--d)}.rgs .k{stroke-dasharray:.1 4;stroke-dashoffset:0;opacity:0;transition:opacity .5s ease var(--d)}.rstage.go .rgs path{stroke-dashoffset:0}.rstage.go .rgs .k{opacity:.8}
+.rgs text,.rgs circle{opacity:0;transition:opacity .5s ease var(--d)}.rstage.go .rgs text,.rstage.go .rgs circle{opacity:1}.rgs circle{fill:var(--c)}.rgs text{font-size:12px;fill:var(--t);font-variant-numeric:tabular-nums}.rgs .d{font-size:10.5px;font-weight:400;fill:var(--m)}.rgs .b{font-size:22px;font-weight:500;fill:var(--c)}.night .rgs .b,.night .rgs circle{filter:drop-shadow(0 0 6px rgba(243,221,176,.5))}
 .rx .rcat{text-wrap:balance}.rxhead .rcount{font-size:96px;margin-top:44px}.rxhead .rl{margin-top:8px}.rxsub{margin-top:8px;font-size:13px;color:#A3A3AB}.rxsub b{color:var(--gl);font-family:var(--disp)}
 .rxrow{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid rgba(243,221,176,.22);background:rgba(255,255,255,.04)}
 .rx>.rxrow{margin-top:34px}.rxrows{display:flex;flex-direction:column;gap:10px;margin-top:30px}
@@ -2088,6 +2092,7 @@ const NB=[
  ["2026-12-31 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-28 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-27 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
+ ["2026-12-27","年度回顧多了一頁「你的接禮物紀錄」","Year in review has a new page: your gift catching","Nouvelle page dans Mon année : tes parties de l'année","ふりかえりに「あなたのゲーム記録」のページが登場","n"],
  ["2026-12-27","點開卡片、送禮物更順","Opening cards and sending gifts is smoother","Ouvrir les cartes et offrir des cadeaux, c'est plus fluide","カードを開くのも、プレゼントを贈るのもスムーズに","a"],
  ["2026-12-26 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-26","接禮物玩起來更順","Catch the Gifts plays more smoothly","Attrape les cadeaux est plus fluide","プレゼントキャッチがもっと遊びやすく","a"],
@@ -2375,11 +2380,11 @@ function rcSocialSlides(){
       <div class="rxpair">${rcFace(me,118)}<svg viewBox="-12 -12 24 24" width="26"><path d="${SPK}" fill="#E3B86A"/></svg>${rcFace(b.p,118)}</div>
       <div class="ryou rxn"><b>${esc(b.p.tag)}</b></div><div class="rline rxl">${D.one&&b.r?X.oneL:b.s&&b.r?X.both(b.s+b.r):b.s?X.onlyS(b.s):X.onlyR(b.r)}</div>
       <div class="rxrows">${D.one?"":D.top&&D.topR&&D.top.p===b.p&&D.topR.p===b.p?half(me,X.mine,b.s)+half(b.p,X.their,b.r):row(X.top,D.top,D.top&&D.top.s)+row(X.topR,D.topR,D.topR&&D.topR.r)}</div></div>`); }
-  if(D.game){ const q=D.game, v=q.riv, df=v?v.s-q.s:0;
+  if(D.game){ const q=D.game, v=q.riv, df=v?v.s-q.s:0, G1=rcGame(q);
     S.push(`<div class="rslide rx"><div class="wcap">${L.en}</div><div class="rcat">${X.pCat}</div>
       <div class="rxhead"><div class="rcount" data-to="${q.s}">0</div><div class="rl">${X.pts}</div></div>
-      <div class="rline rxl">${q.i===1?X.first1(q.n):q.i<=10?X.rank(q.i,q.n):X.play(q.n)}</div>${D.vd&&D.vd.p>0?`<div class="rline rxl">${X.plays(D.vd.p)}</div>`:""}${q.f>0&&q.s>q.f?`<div class="rline rxl">${X.grow(q.f,q.s-q.f)}</div>`:""}${q.i===1?`<div class="rline rxl rxpk">${G_CROWN_S()}${X.crN}</div>`:q.pk===1?`<div class="rline rxl rxpk">${G_CROWN_S()}${X.crW}</div>`:q.pk<q.i&&q.pk<=10?`<div class="rline rxl rxpk">${X.pkP(q.pk)}</div>`:""}
-      ${v?`<div class="rxpair sm">${rcFace(me,92)}<span class="rxvs">VS</span>${rcFace(v.p,92)}</div><div class="rxrows"><div class="rxrow"><span class="rxt"><small>${X.riv}</small><b>${esc(v.p.tag)}</b></span><em>${df>0?X.up(df):df<0?X.down(-df):X.tie}</em></div></div>`:""}</div>`); }
+      <div class="rline rxl">${q.i===1?X.first1(q.n):q.i<=10?X.rank(q.i,q.n):X.play(q.n)}</div>${!G1&&D.vd&&D.vd.p>0?`<div class="rline rxl">${X.plays(D.vd.p)}</div>`:""}${!G1&&q.f>0&&q.s>q.f?`<div class="rline rxl">${X.grow(q.f,q.s-q.f)}</div>`:""}${q.i===1?`<div class="rline rxl rxpk">${G_CROWN_S()}${X.crN}</div>`:q.pk===1?`<div class="rline rxl rxpk">${G_CROWN_S()}${X.crW}</div>`:q.pk<q.i&&q.pk<=10?`<div class="rline rxl rxpk">${X.pkP(q.pk)}</div>`:""}
+      ${v?`<div class="rxpair sm">${rcFace(me,92)}<span class="rxvs">VS</span>${rcFace(v.p,92)}</div><div class="rxrows"><div class="rxrow"><span class="rxt"><small>${X.riv}</small><b>${esc(v.p.tag)}</b></span><em>${df>0?X.up(df):df<0?X.down(-df):X.tie}</em></div></div>`:""}</div>`, ...rcGameSlide(G1)); }
   return S;
 }
 /* everyone who opened all 12 kinds: who sent the last missing piece. Anonymous stays a mystery villager */
@@ -2401,8 +2406,8 @@ function rcLastSlide(){ if(isDemo()) return []; const D=rcLast(); if(!D) return 
 function rcVisit(){ const v=GD.vd&&GD.vd[me.id]; if(v) return v; return LIVE||(typeof VIEW!=="undefined"&&VIEW)?null:{f:"2026-12-18",d:5,p:23}; }
 /* the whole village: when gifts are sent, the most sent gift, when the game is played, how often the top score falls. Everyone sees it, players or not.
    Gifts are counted here from what the site already has; the rest comes from the lit sheet (AI:AJ games per hour, AL:AN every new top score, AP:AQ first scores). Hours are Taiwan time */
-function rcVilRead(rows,to){ const c=(r,i)=>String(r[i]==null?"":r[i]).trim(), hex=/^[0-9a-f]{12}$/; to.hr={}; to.rec=[]; to.fs={};
-  rows.forEach(r=>{ if(/^\d{1,2}$/.test(c(r,34))&&+c(r,35)>0) to.hr[+c(r,34)]=+c(r,35); if(c(r,37)&&hex.test(c(r,38))&&+c(r,39)>0) to.rec.push({t:gDate(c(r,37)).getTime(),id:c(r,38),s:+c(r,39)}); if(hex.test(c(r,41))&&+c(r,42)>0) to.fs[c(r,41)]=+c(r,42); }); }
+function rcVilRead(rows,to){ const c=(r,i)=>String(r[i]==null?"":r[i]).trim(), hex=/^[0-9a-f]{12}$/; to.hr={}; to.rec=[]; to.fs={}; to.gl={};
+  rows.forEach(r=>{ if(/^\d{1,2}$/.test(c(r,34))&&+c(r,35)>0) to.hr[+c(r,34)]=+c(r,35); if(c(r,37)&&hex.test(c(r,38))&&+c(r,39)>0) to.rec.push({t:gDate(c(r,37)).getTime(),id:c(r,38),s:+c(r,39)}); if(hex.test(c(r,41))&&+c(r,42)>0) to.fs[c(r,41)]=+c(r,42); if(hex.test(c(r,52))) to.gl[c(r,52)]=[c(r,53),c(r,54)]; }); }
 const rcSample=()=>!LIVE&&!(typeof VIEW!=="undefined"&&VIEW); /* test version before it reads the formal data */
 const rcFirst=s=>rcSample()?Math.round(s*.06)*5:(GD.fs&&GD.fs[me.id])||0;
 const RV_L={
@@ -2442,6 +2447,43 @@ function rcLimSlide(){ if(gDay()<LK0) return []; const L=RC(), X=RM_L[curLang()]
   return [`<div class="rslide rx rlim"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div><div class="rxsub">${got.length?X.n(got.length):X.z}</div>
     <div class="rmg">${cells.join("")}</div>
     <div>${wait?`<div class="rline rxl">${X.wait(wait)}</div>`:""}${sent?`<div class="rline rxl">${X.sent(sent)}</div>`:""}<div class="rxsub">${rest?X.more(rest):X.all}</div></div></div>`]; }
+/* the catch game, this person's own year: games played, every new best as a stair, favourite hour, biggest day. From the lit sheet (BA player, BB "month day hour x games", BC "month day hour minute x score", Taiwan time);
+   hours and days are shown in the phone's own time. For people with two games or more; with one game the score page stays as it was */
+const RG_L={
+ zh:{cat:"你的接禮物紀錄",unit:()=>"場，你今年玩過的接禮物",up:(n,d)=>`破了自己 <b>${n}</b> 次紀錄，一路多了 <b>${d}</b> 分`,one:"第一次留下的分數，到現在還是你的最高分",hr:"最常玩的時間",day:"玩最多的一天"},
+ en:{cat:"Your gift catching",unit:()=>"games you played this year",up:(n,d)=>`You beat your best <b>${n}</b> time${n>1?"s":""}, <b>+${d}</b> in all`,one:"Your first score is still your best",hr:"You play most at",day:"Your biggest day"},
+ fr:{cat:"Tes parties de l'année",unit:()=>"parties jouées cette année",up:(n,d)=>`Record personnel battu <b>${n}</b> fois, <b>+${d}</b> en tout`,one:"Ton premier score est toujours ton record",hr:"Ton heure favorite",day:"Ta plus grosse journée"},
+ ja:{cat:"あなたのゲーム記録",unit:()=>"回、今年遊んだよ",up:(n,d)=>`自己ベストを <b>${n}</b> 回更新、あわせて <b>${d}</b> 点アップ`,one:"はじめて残したスコアが、いまも自己ベスト",hr:"いちばん遊ぶ時間",day:"いちばん遊んだ日"}};
+const rgT=x=>Date.UTC(+x.slice(0,2)>6?2026:2027,+x.slice(0,2)-1,+x.slice(2,4),+x.slice(4,6)-8,+(x.slice(6,8)||30)), rgD=t=>{ const d=new Date(t); return `${d.getMonth()+1}/${d.getDate()}`; };
+function rcGame(q){ if(!q||isDemo()) return null; const smp=rcSample(), T0=now().getTime(), v=smp?null:GD.gl&&GD.gl[me.id]; if(!smp&&!v) return null;
+  const cut=t=>t.split(" ").map(x=>x.split("x")).filter(x=>/^\d{6}(\d\d)?$/.test(x[0])&&+x[1]>0).map(x=>({t:rgT(x[0]),n:+x[1]}));
+  const P=smp?[[9,3],[6,8],[4,7],[2,5]].map(([d,n])=>({t:T0-d*DAY,n})):cut(v[0]), B=smp?[.3,.46,.55,.83,1].map((k,i)=>({t:T0-(9-2*i)*DAY,n:Math.round(q.s*k/5)*5})):cut(v[1]);
+  const h={}, d={}; let n=0; P.forEach(x=>{ const w=new Date(x.t), k=w.getHours(), j=rgD(x.t); h[k]=(h[k]||0)+x.n; d[j]=(d[j]||0)+x.n; n+=x.n; }); if(n<2) return null;
+  /* a best that the sheet has not listed yet still gets its stair, without a day */
+  if(!B.length||q.s>B[B.length-1].n) B.push({t:0,n:q.s});
+  /* a favourite only counts when it happened at least twice and at most two share it */
+  const top=m=>{ const t=rcTop(m); return t&&t.n>1&&Object.values(m).filter(x=>x===t.n).length<3?t:null; };
+  return {n,B,h:top(h),d:Object.keys(d).length>1?top(d):null}; }
+/* 326 wide. Every stair has its score on the left of the riser and its day on the right, so nothing can overlap however many there are; a big jump is a tall riser.
+   More than 17: the first, the biggest jump, the latest six and the next biggest jumps stay, a dotted riser marks what was left out */
+function rcStairs(B){ const W=326, M=17, X=G=>G.toFixed(1); let I=B.map((_,i)=>i);
+  if(B.length===1) return `<svg class="rgs" viewBox="0 0 326 74" width="326" height="74"><g style="--d:.7s"><path pathLength="1" d="M63 52H263"/><text class="b" x="163" y="38" text-anchor="middle">${B[0].n}</text>${B[0].t?`<text class="d" x="163" y="70" text-anchor="middle">${rgD(B[0].t)}</text>`:""}</g></svg>`;
+  if(B.length>M){ const by=I.slice(1).sort((a,b)=>(B[b].n-B[b-1].n)-(B[a].n-B[a-1].n)), K=new Set([0,by[0]-1,by[0],...I.slice(-6)]); by.forEach(i=>{ if(K.size<M) K.add(i); }); I=[...K].sort((a,b)=>a-b); }
+  const n=I.length, all=B[I[n-1]].n-B[I[0]].n, H=Math.min(238,48+(n-1)*28), lo=Math.min(17,220/(n-1)), dy=I.slice(1).map((k,i)=>lo+(H-lo*(n-1))*(B[k].n-B[I[i]].n)/all);
+  const last=Math.max(74,W/n), a=Math.max(42,(W-last)/(n-1)), w=n>2?(W-last-a)/(n-2):0, T=32; let x=0, y=T+H, o="", pd="";
+  I.forEach((k,i)=>{ const r=B[k], end=i===n-1, x1=end?W:x+(i?w:a), y1=end?y:y-dy[i], dt=r.t?rgD(r.t):"", sk=!end&&I[i+1]!==k+1, f=(.4+.6*i/(n-1)).toFixed(2);
+    o+=`<g style="--d:${(.6+1.3*i/n).toFixed(2)}s;--o:${f}"><path pathLength="1" d="M${X(x)} ${X(y)}H${X(x1)}${end||sk?"":`V${X(y1)}`}"/>${sk?`<path class="k" d="M${X(x1)} ${X(y)}V${X(y1)}"/>`:""}`+(end?`<circle cx="${W-1}" cy="${X(y)}" r="2.6"/><text class="b" x="${W}" y="${X(y-11)}" text-anchor="end">${dt?`<tspan class="d">${dt}</tspan><tspan dx="8">${r.n}</tspan>`:r.n}</text>`
+      :`<text x="${X(x1-5)}" y="${X(y-4)}" text-anchor="end">${r.n}</text>${dt&&dt!==pd?`<text class="d" x="${X(x1+6)}" y="${X(y-4)}">${dt}</text>`:""}`)+"</g>"; if(dt) pd=dt; x=x1; y=y1; });
+  return `<svg class="rgs" viewBox="0 0 326 ${X(T+H+4)}" width="326" height="${X(T+H+4)}">${o}</svg>`; }
+function rcGameSlide(R){ if(!R) return []; const L=RC(), X=RG_L[curLang()]||RG_L.en, V=RV_L[curLang()]||RV_L.en, B=R.B, c=B.length-1;
+  const row=(ic,k,b,t)=>`<div class="rxrow"><span class="rxi">${ic}</span><span class="rxt"><small>${k}</small><b>${b}</b></span><em>${V.pN(t.n,t.k.length>1)}</em></div>`;
+  const rows=(R.h?row(rcClock(R.h.k[0]),X.hr,R.h.k.map(Number).sort((a,b)=>a-b).map(V.hour).join(V.and),R.h):"")+(R.d?row(`<svg width="32" height="32" viewBox="0 0 34 34" fill="none" stroke="#F3DDB0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="26" height="23" rx="4" stroke="#F3DDB0"/><path d="M4 14H30M11 3.500V9M23 3.500V9"/><path d="${SPK}" transform="translate(17 22) scale(.55)" fill="#F3DDB0" stroke="none"/></svg>`,X.day,R.d.k.slice().sort((a,b)=>{ const f=x=>{ const [m,d]=x.split("/"); return (m>6?0:12e2)+m*100+ +d; }; return f(a)-f(b); }).join(V.and),R.d):"");
+  /* few stairs leave room: the parts move further apart */
+  const air=Math.max(0,Math.min(1,(7-B.length)/5)).toFixed(2);
+  return [`<div class="rslide rx rgame" style="--a:${air}"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div>
+    <div class="rxhead"><div class="rcount" data-to="${R.n}">0</div><div class="rl">${X.unit(R.n)}</div></div>
+    ${rcStairs(B)}<div class="rline rxl">${c?X.up(c,B[c].n-B[0].n):X.one}</div>
+    ${rows?`<div class="rxrows">${rows}</div>`:""}</div>`]; }
 let RCI=0;
 function rcSlides(){
   const L=RC(), n=PEOPLE.length, S=[];
@@ -4853,7 +4895,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-27a"; const REV="37";
+const BUILD="2026-12-27a"; const REV="38";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
