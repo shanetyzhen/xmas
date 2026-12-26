@@ -4147,8 +4147,8 @@ function lkRide(done,full){ const el=gfxLayer(); el.innerHTML=""; el.className="
    0 = no luck, 1 = a lucky star over the head for 12 hours (1 in 6), 2 = jackpot: gold ribbons, the village broadcast, a golden card in the stocking (1 in 50).
    Cards opened before SCR0 stay "no luck" for good. A phone only tells the village THAT a scratch card was opened, not which one, so an opening always takes the prize of the oldest unopened card: the same rule on every phone */
 const SCR0=gDate("2026-12-25 20:10").getTime(), SCRH=DAY/2;
-/* her words 12/26: harder to win. Cards sent from SCR1 on: jackpot 1 in 100, star 1 in 10. Cards sent before it keep the prize they had (1 in 50, 1 in 6), so past winners and periods never change */
-const SCR1=gDate("2026-12-26 02:00").getTime();
+/* her words 12/26: harder to win. Cards sent from SCR1 on: jackpot 1 in 100, star 1 in 10. Cards sent before it had 1 in 50 and 1 in 6; scratched from SCR2 on they take the new odds too (her words 12/26: 「也換成新機率」), scratched before SCR2 they keep what their owner saw, so past winners and periods never change. o = when it was scratched. The new odds only take wins away: no card gets better */
+const SCR1=gDate("2026-12-26 02:00").getTime(), SCR2=gDate("2026-12-26 13:30").getTime();
 const SCX={
  zh:{r:["銘謝惠顧","幸運星","頭獎"],q:["心意有到就好","中獎了！幸運星會在你頭上亮 12 小時<br>全村都看得到","恭喜！這張金色刮刮樂<br>會永遠收在你的聖誕襪裡"],gold:"金色刮刮樂",no:k=>`第 ${k} 期刮刮樂頭獎`,open:k=>`第 ${k} 期刮刮樂頭獎還沒開出`,news:(n,k)=>`<b>${n}</b> 刮中了${k?`第 ${k} 期`:""}刮刮樂頭獎 ✦`,me:k=>`<b>你刮中了${k?`第 ${k} 期`:""}刮刮樂頭獎</b>，金色刮刮樂收在聖誕襪裡 ✦`},
  en:{r:["Better luck next time","Lucky star","Jackpot"],q:["It's the thought that counts","You won! The star shines over your head for 12 hours, and the whole village can see it","Congratulations! This golden card stays in your stocking for good"],gold:"Golden card",no:k=>`Scratch card jackpot No. ${k}`,open:k=>`Scratch card jackpot No. ${k} is still out there`,news:(n,k)=>`<b>${n}</b> hit ${k?`scratch card jackpot No. ${k}`:"the scratch card jackpot"} ✦`,me:k=>`<b>You hit ${k?`scratch card jackpot No. ${k}`:"the scratch card jackpot"}</b>, the golden card is in your stocking ✦`},
@@ -4158,12 +4158,12 @@ const SC=()=>SCX[curLang()]||SCX.en;
 const SCRD=[]; /* test page only: cards from the test buttons, kept until the page is closed */
 const scrAll=id=>allGifts().filter(g=>g.to===id&&g.type==="scratch").map(g=>({g,t:gDate(g.t).getTime()})).sort((a,b)=>a.t-b.t);
 /* minutes are left out on purpose: a notification and the sheet can differ by one */
-function scrPrize(g){ if(g._r!==undefined) return g._r; const d=twDay(gDate(g.t).getTime()), f=g.from||"", t=gDate(g.t).getTime(), n=scrAll(g.to).filter(x=>(x.g.from||"")===f&&twDay(x.t)===d&&x.t<t).length;
-  let h=2166136261; for(const c of `xv26|${g.to}|${f}|${d}|${n}|scratch`) h=Math.imul(h^c.charCodeAt(0),16777619); h^=h>>>16; h=Math.imul(h,2246822507); h^=h>>>13; h=Math.imul(h,3266489909); h^=h>>>16; h=(h>>>0)%300; return t>=SCR1?h<3?2:h>5&&h<36?1:0:h<6?2:h<56?1:0; }
+function scrPrize(g,o){ if(g._r!==undefined) return g._r; const d=twDay(gDate(g.t).getTime()), f=g.from||"", t=gDate(g.t).getTime(), n=scrAll(g.to).filter(x=>(x.g.from||"")===f&&twDay(x.t)===d&&x.t<t).length;
+  let h=2166136261; for(const c of `xv26|${g.to}|${f}|${d}|${n}|scratch`) h=Math.imul(h^c.charCodeAt(0),16777619); h^=h>>>16; h=Math.imul(h,2246822507); h^=h>>>13; h=Math.imul(h,3266489909); h^=h>>>16; h=(h>>>0)%300; return t>=SCR1||o>=SCR2?h<3?2:h>5&&h<36?1:0:h<6?2:h<56?1:0; }
 /* openings of one person; this phone's own note and the sheet's row of the same opening count once */
 function scrOpens(id,raw){ const mine=LIVE&&!raw&&me&&id===me.id, a=(LIVE?GD.opens.filter(o=>o.id===id):opensOf(id)).filter(o=>o.type==="scratch").sort((x,y)=>x.t-y.t); if(!mine) return a;
   const used=new Set(); LS.get("xv26-myopens",[]).filter(o=>o.id===id&&o.type==="scratch").forEach(o=>{ const h=a.find(x=>!used.has(x)&&Math.abs(x.t-o.t)<=12e4); if(h) used.add(h); else { a.push(o); used.add(o); } }); return a.sort((x,y)=>x.t-y.t); }
-function scrMatch(id,more,raw){ const gs=scrAll(id), used=new Set(); return scrOpens(id,raw).concat(more||[]).map(o=>{ const x=gs.find(x=>!used.has(x)&&x.t<=o.t+12e4); if(x) used.add(x); return {t:o.t,g:x&&x.g,r:x&&o.t>=SCR0?scrPrize(x.g):0}; }); }
+function scrMatch(id,more,raw){ const gs=scrAll(id), used=new Set(); return scrOpens(id,raw).concat(more||[]).map(o=>{ const x=gs.find(x=>!used.has(x)&&x.t<=o.t+12e4); if(x) used.add(x); return {t:o.t,g:x&&x.g,r:x&&o.t>=SCR0?scrPrize(x.g,o.t):0}; }); }
 const scrWins=id=>scrMatch(id).concat(SCRD.filter(x=>x.to===id).map(g=>({t:g._t,g,r:g._r})));
 const scrK=()=>"xv26-scr-"+me.id;
 /* what this card shows: a new one takes the next prize, an opened one what it had then. a = the gift whose prize it took */
@@ -4786,7 +4786,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-25b"; const REV="26";
+const BUILD="2026-12-25b"; const REV="27";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
