@@ -1449,7 +1449,7 @@ const PEOPLE=[
 ];
 try{ if(!localStorage.getItem("xv26-litreset2")||(document.getElementById("dev")&&!localStorage.getItem("xv26-litreset3"))){ try{ localStorage.setItem("xv26-litreset3","1"); }catch(e){} for(let i=localStorage.length-1;i>=0;i--){ const k=localStorage.key(i); if(k&&k.startsWith("xv26-lit3-")&&k!=="xv26-lit3-fa01d76f29cf") localStorage.removeItem(k); } localStorage.setItem("xv26-litreset2","1"); } }catch(e){}
 /* "ready":1 = card written, not mailed yet: shown in the village, no mailed badge */
-PEOPLE.forEach(p=>{ p.web=!!p.web||p.tag==="神秘網友"; if(p.ready&&p.state==="pending") p.state="early"; p.lit=p.state==="lit"||p.state==="got"; if(!p.lit){ try{ if(localStorage.getItem("xv26-lit3-"+p.id)) p.lit=true; }catch(e){} } });
+PEOPLE.forEach(p=>{ if(p.id==="9693b0e1c2e4") p.tag="固力果"; p.web=!!p.web||p.tag==="神秘網友"; if(p.ready&&p.state==="pending") p.state="early"; p.lit=p.state==="lit"||p.state==="got"; if(!p.lit){ try{ if(localStorage.getItem("xv26-lit3-"+p.id)) p.lit=true; }catch(e){} } });
 const GUEST_P={"id":"0ece2784eec7","guest":true,"ig":"guest","tag":"Guest","hair":"twin","iris":"rings","mo":"open","wink":false,"gl":"none","weather":"snow","act":"book","pet":"bunny","wish":"luck","say":"Just visiting ✦","state":"sent","lit":true,"sl":"en","lang":"en","acc":COL["紫"],"note":"Thanks for visiting Xmas World. Every friend finds a handwritten note from me right here.","web":false};
 const TESTER_P={"id":"18e422de192f","tester":true,"ig":"tester","tag":"測試員","hair":"bob","iris":"eclipse","mo":"o","wink":false,"gl":"none","weather":"sun","act":"game","pet":"penguin","wish":"luck","say":"幫忙測試中 ✦","sl":"zh","tr":{"en":"Testing things out ✦","fr":"En plein test ✦","ja":"テスト中 ✦"},"state":"sent","lit":true,"acc":COL["黃"],"note":"謝謝你幫我測試！朋友們打開這裡，會看到我寫給他們的一句話。","web":false};
 const isGuest=()=>!!(me&&me.guest); const isTester=()=>!!(me&&me.tester); const isDemo=()=>isGuest()||isTester();
@@ -1739,7 +1739,7 @@ function renderIntro(){
 /* village: scroll down the cone, rings light up as you pass */
 let villageBuilt=false;
 /* pairs that trade places on their tree (Shanety's wish) */
-const SEAT_SWAP=[["f811110aa353","bb107c260024"],["9e0dcae31005","90ff39ee04cc"]]; /* Malika, 誰是短髮男; Nadir, Aihui */
+const SEAT_SWAP=[["f811110aa353","bb107c260024"],["9e0dcae31005","90ff39ee04cc"],["9693b0e1c2e4","145715c42952"]]; /* Malika, 誰是短髮男; Nadir, Aihui */
 function treeSeats(L){ SEAT_SWAP.forEach(([a,b])=>{ const i=L.findIndex(p=>p.id===a), j=L.findIndex(p=>p.id===b); if(i>=0&&j>=0) [L[i],L[j]]=[L[j],L[i]]; }); return L; }
 const TREE_S={en:{friends:"Friends",new:"New friends",net:"New friends"},fr:{friends:"Amis",new:"Nouveaux",net:"Nouveaux"},ja:{friends:"なかよし",new:"新しい友だち",net:"新しい友だち"}}; /* short names for the switch above the tree */
 function buildVillage(){
