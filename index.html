@@ -1454,7 +1454,16 @@ const GUEST_P={"id":"0ece2784eec7","guest":true,"ig":"guest","tag":"Guest","hair
 const TESTER_P={"id":"18e422de192f","tester":true,"ig":"tester","tag":"測試員","hair":"bob","iris":"eclipse","mo":"o","wink":false,"gl":"none","weather":"sun","act":"game","pet":"penguin","wish":"luck","say":"幫忙測試中 ✦","sl":"zh","tr":{"en":"Testing things out ✦","fr":"En plein test ✦","ja":"テスト中 ✦"},"state":"sent","lit":true,"acc":COL["黃"],"note":"謝謝你幫我測試！朋友們打開這裡，會看到我寫給他們的一句話。","web":false};
 const isGuest=()=>!!(me&&me.guest); const isTester=()=>!!(me&&me.tester); const isDemo=()=>isGuest()||isTester();
 function guestDemo(){ PEOPLE.forEach(p=>{ if(!("_g0" in p)) p._g0=[p.state,p.lit]; if(p.id==="fa01d76f29cf"||p.lit) return; const r=parseInt(p.id.slice(0,6),16)%10; if(r<4){ p.state="sent"; p.lit=true; } else if(r<7){ p.state="sent"; } }); }
-function guestUndo(){ PEOPLE.forEach(p=>{ if("_g0" in p){ [p.state,p.lit]=p._g0; delete p._g0; } }); const k=PEOPLE.indexOf(TESTER_P); if(k>=0) PEOPLE.splice(k,1); } const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:id===TESTER_P.id?TESTER_P:null);
+
+/* Activation deadline (Taipei midnight); retain closed characters for historical name lookup. */
+const ACT_END=Date.parse("2026-12-29T00:00:00+08:00"), ACT_LAST="2026-12-28", ACT_PENDING=new Set(["bfefb2ed32fe","e3564e1bd600","4df5ab22217a","844bbd1a5d64","582d59dd15a4"]), ACT_OK=new Set(), ACT_ARCHIVE=new Map(), ACT_ORDER=new Map(PEOPLE.map((p,i)=>[p.id,i]));
+const actAfter=()=>LIVE&&Date.now()>=ACT_END;
+const actTx=(k)=>({zh:{closed:"此角色的啟用期限已過。",retry:"暫時無法確認啟用狀態，請稍後再試。"},en:{closed:"This character’s activation period has ended.",retry:"Unable to verify activation. Please try again shortly."},fr:{closed:"La période d’activation de ce personnage est terminée.",retry:"Impossible de vérifier l’activation. Réessaie dans un instant."},ja:{closed:"このキャラクターの利用開始期限は終了しました。",retry:"利用開始状況を確認できません。少し経ってからお試しください。"}}[ELANG]||{closed:"This character’s activation period has ended.",retry:"Unable to verify activation. Please try again shortly."})[k];
+function actRead(rows){ if(!actAfter()||!Array.isArray(rows)) return false; const dates=new Map(rows.filter(r=>/^[0-9a-f]{12}$/.test(String(r[29]||"").trim())&&/^\d{4}-\d{2}-\d{2}$/.test(String(r[30]||"").trim())).map(r=>[String(r[29]).trim(),String(r[30]).trim()])); if(dates.size<50) return false; let changed=false;
+  ACT_PENDING.forEach(id=>{ const f=dates.get(id); if(f&&f<=ACT_LAST) ACT_OK.add(id); if(ACT_OK.has(id)){ const p=ACT_ARCHIVE.get(id); if(p){ p.lit=true; if(p.state==="pending") p.state="early"; const i=PEOPLE.findIndex(q=>(ACT_ORDER.get(q.id)??Infinity)>(ACT_ORDER.get(id)??Infinity)); PEOPLE.splice(i<0?PEOPLE.length:i,0,p); ACT_ARCHIVE.delete(id); changed=true; } } else { const i=PEOPLE.findIndex(p=>p.id===id); if(i>=0){ const p=PEOPLE[i]; ACT_ARCHIVE.set(id,p); PEOPLE.splice(i,1); changed=true; } } }); return changed; }
+let ACT_BUSY=null;
+async function actVerify(id){ if(!actAfter()||!ACT_PENDING.has(id)||ACT_OK.has(id)) return "ok"; if(!ACT_BUSY){ ACT_BUSY=(async()=>{ try{ const res=await fetch(LIT_CSV+"&t="+Date.now(),{cache:"no-store"}); if(!res.ok) return false; const rows=csvRows(await res.text()); if(String(rows[0]?.[29]||"").trim()!=="rid"||String(rows[0]?.[30]||"").trim()!=="首次點亮") return false; const count=rows.slice(1).filter(r=>/^[0-9a-f]{12}$/.test(String(r[29]||"").trim())&&/^\d{4}-\d{2}-\d{2}$/.test(String(r[30]||"").trim())).length; if(count<50) return false; if(actRead(rows.slice(1))) villageBuilt=false; return true; }catch(e){ return false; } finally{ ACT_BUSY=null; } })(); } const verified=await ACT_BUSY; return ACT_OK.has(id)?"ok":verified?"closed":"retry"; }
+function guestUndo(){ PEOPLE.forEach(p=>{ if("_g0" in p){ [p.state,p.lit]=p._g0; delete p._g0; } }); const k=PEOPLE.indexOf(TESTER_P); if(k>=0) PEOPLE.splice(k,1); } const findCode=id=>PEOPLE.find(p=>p.id===id)||(id===GUEST_P.id?GUEST_P:id===TESTER_P.id&&!LIVE?TESTER_P:null);
 
 /* ===== netizens: self-made characters on three trees ===== */
 const TREES=[{k:"friends",n:"好朋朋樹"},{k:"net",n:"新朋朋樹"}];
@@ -1721,6 +1730,7 @@ function renderEntry(){ peekEnd(); meIn=false; try{ bellRefresh(); const bp=$("#
   const draw=()=>{ const v=inp.value.replace(/[^0-9]/g,"").slice(0,N); inp.value=v; bx.forEach((b,i)=>{ b.textContent=v[i]||""; b.classList.toggle("cur",i===Math.min(v.length,N-1)); }); err.textContent=""; };
   const go=async()=>{ const v=inp.value; if(v.length<N){ err.textContent=W.codeShort; return; }
     const pid=await codeId(v); let nc=false; if(NET_CODES[pid]){ if(inp._w) return; inp._w=true; const F=MK_L[ELANG]||MK_L.zh; err.textContent=F.finding; nc=await netReady(NET_CODES[pid]); inp._w=false; if(!inp.isConnected||inp.disabled||inp.value!==v) return; err.textContent=nc?"":F.notFound; if(!nc) return; }
+    if(!nc&&ACT_PENDING.has(pid)){ if(inp._w) return; inp._w=true; const a=await actVerify(pid); inp._w=false; if(!inp.isConnected||inp.disabled||inp.value!==v) return; if(a!=="ok"){ err.textContent=actTx(a); return; } }
     if(nc||findCode(pid)){ inp.blur(); inp.disabled=true; magicEnter(v,bx); }
     else { sLock(); const e=$("#entry .eboxes"); e.classList.remove("bad"); void e.offsetWidth; e.classList.add("bad"); err.textContent=W.codeBad; } };
   inp.addEventListener("input",draw); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
@@ -2089,6 +2099,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2026-12-28","調整角色啟用期限及登入方式","Updated character activation and sign-in rules","Ajustement des règles d’activation et de connexion","キャラクターの利用開始とログインのルールを調整しました","a"],
  ["2026-12-27","金鈴鐺恢復原本的樣子","The golden bell looks right again","La clochette dorée a retrouvé sa forme","金の鈴が元の見た目に戻りました","f"],
  ["2026-12-31 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
  ["2026-12-28 08:00","新的聖誕限定禮物","A new limited Christmas gift","Un nouveau cadeau de Noël limité","新しいクリスマス限定ギフト","n"],
@@ -3083,7 +3094,7 @@ function openPeople(){
 async function sha12(t){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,12); }
 /* 12/18: the test code is locked for everyone. It opens only on a device that has a pass: one that entered the unlock code, or was already signed in as the tester */
 const TPASS_ID="48adfc1e5515", tPass=()=>{ if(!LIVE) return true; try{ return localStorage.getItem("xv26-tkey")==="1"; }catch(e){ return false; } }, tPassOn=()=>{ try{ localStorage.setItem("xv26-tkey","1"); }catch(e){} };
-async function codeId(c,stored){ const id=await sha12(c); if(id===TPASS_ID){ tPassOn(); return TESTER_P.id; } if(id===TESTER_P.id&&!tPass()){ if(stored){ tPassOn(); return id; } return ""; } return id; }
+async function codeId(c,stored){ const id=await sha12(c); if(LIVE&&(id===TPASS_ID||id===TESTER_P.id)){ try{ localStorage.removeItem("xv26-tkey"); if(localStorage.getItem("xv26-code")===c) localStorage.removeItem("xv26-code"); }catch(e){} return ""; } if(id===TPASS_ID){ tPassOn(); return TESTER_P.id; } if(id===TESTER_P.id&&!tPass()){ if(stored){ tPassOn(); return id; } return ""; } return id; }
 async function decCap(e,code){ const raw=Uint8Array.from(atob(e),c=>c.charCodeAt(0)), kb=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("xv26cap:"+code));
   const k=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]); const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12)); return new TextDecoder().decode(pt); }
 async function start(){
@@ -3099,10 +3110,11 @@ async function start(){
   let fromStore=false;
   if(!h){ try{ h=localStorage.getItem("xv26-code")||""; fromStore=!!h; }catch(e){} }
   let pid=""; if(h){ try{ pid=await codeId(h,fromStore); if(!pid&&!fromStore){ h=localStorage.getItem("xv26-code")||""; fromStore=!!h; if(location.hash) history.replaceState(null,"",location.pathname+location.search); if(h) pid=await codeId(h,true); } }catch(e){} }
+  if(pid&&ACT_PENDING.has(pid)){ const a=await actVerify(pid); if(a!=="ok"){ if(a==="closed"){ try{ if(localStorage.getItem("xv26-code")===h) localStorage.removeItem("xv26-code"); if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){} } renderEntry(); show("entry"); const err=$("#entry .eerr"); if(err) err.textContent=actTx(a); return; } }
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
   try{ const old=localStorage.getItem("xv26-code")||""; if(!((found.guest||found.tester)&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} peekEnd(); me=found; meIn=true; if(LIVE&&me.state==="pending") me.state="early"; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
+  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} peekEnd(); me=found; meIn=true; if(LIVE&&!actAfter()&&ACT_PENDING.has(me.id)) ACT_OK.add(me.id); if(LIVE&&me.state==="pending") me.state="early"; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
   VK=treeOf(me);
@@ -3259,6 +3271,7 @@ async function syncLive(){ if(!LIVE) return;
     try{ const seen=new Set(), keep=[]; rows.forEach(r=>{ const id=(r[15]||"").trim(); if(!/^[0-9a-f]{12}$/.test(id)||seen.has(id)) return; seen.add(id); let d=null; try{ d=netClean(JSON.parse(r[19]||"")); }catch(e){} if(!d) return; const tree=(r[17]||"").trim(), hid=!!(r[18]||"").trim(), was=PEOPLE.length; if(!hid) keep.push({id,d,tree}); if(netUpsert(id,d,tree,hid)) ch=true; if(PEOPLE.length<was) gone=true; }); if(seen.size&&netRemember(keep)) ch=gone=true; NET_SYNCED=true;
       { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
       if(NET_WAIT&&$("#entry.on")) start(); }catch(e){}
+    if(actRead(rows)){ ch=true; gone=true; }
     if(ch){ const v=document.getElementById("village"), on=!!(v&&v.classList.contains("on")); if(!on||gone) villageBuilt=false; if(on&&gone&&me){ buildVillage(); requestAnimationFrame(fixTops); } } }catch(e){}
   try{ if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){} whoFill();
   try{ const mt=Date.now(), mr=await fetch(TREE_CSV+"&t="+mt); if(!mr.ok) throw 0; const trows=csvRows(await mr.text()).slice(1); try{ GD.wh=trows.map(r=>(r[3]||"").trim()).filter(x=>/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x)).map(x=>new Date(x.replace(" ","T")+":00Z").getTime()).filter(t=>!isNaN(t)); }catch(e){} const m=trows.map(r=>(r[1]||"").trim()).filter(Boolean).map(t=>({t}));
@@ -3413,7 +3426,7 @@ eggCast.want=1; setInterval(()=>{ try{ const E=eggCast, v=document.hidden||REST|
 document.addEventListener("visibilitychange",()=>{ const E=eggCast; if(document.hidden) E.off=Date.now(); else if(E.off&&Date.now()-E.off>36e5){ E.seen={}; E.had=new Set(); E.want=1; E.v=""; } });
 function eggBadge(x,y,r){ return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#E8C060" stroke="#FFF6D0" stroke-width="${r*.14}"/><circle r="${r*.78}" fill="none" stroke="#B8862E" stroke-opacity=".35" stroke-width="${r*.06}"/><path d="${SPK}" transform="scale(${r*.06})" fill="#FFF6D0"/></g>`; }
 function flowerLv(id){ const fl=giftsTo(id).filter(g=>g.type==="flower"); let n; if(me&&id===me.id){ const op=openedSet(); n=fl.filter(g=>op.has(gKey(g))).length; } else n=Math.min(fl.length,opensOf(id).filter(o=>o.type==="flower").length); return n>=10?4:n>=6?3:n>=3?2:n>=1?1:0; }
-function personOf(id){ return PEOPLE.find(p=>p.id===id); }
+function personOf(id){ return PEOPLE.find(p=>p.id===id)||ACT_ARCHIVE.get(id); }
 /* anonymous gifts carry no sender at all: only those are the mystery villager. A sender this phone does not know yet is just "a villager", and the name fills itself in as soon as it is here */
 function fromName(g){ const p=g.from&&personOf(g.from); return p?p.tag:g.from?gt().some:gt().myst; }
 const fromLate=g=>/^[0-9a-f]{12}$/.test(g.from||"")&&!personOf(g.from);
@@ -4561,6 +4574,7 @@ function decorateVillage(){ if(!GIFT_ON) return; document.querySelectorAll("#vil
   const lv=flowerLv(d.id), nm=o.querySelector(".nm"); GA.ftag(nm,lv,nm&&nm.classList.contains("long")?.64:.77); }); nmFit(); }
 
 earlyPull(); syncLive(); setInterval(()=>{ if(!document.hidden&&!GAMING) syncLive(); },180000);
+if(LIVE){ const after=ACT_END-Date.now(); if(after>0&&after<2147483647) setTimeout(()=>{ if(!document.hidden) syncLive(); },after+1000); }
 liveFeed(); setInterval(()=>{ if(!document.hidden&&!GAMING&&Date.now()-liveAt>(REST?115e3:19e3)) liveFeed(); },5000); /* every 20 s while in use, every 2 min while resting */
 /* back from the background: look for new gifts right away instead of waiting for the next round */
 { let last=Date.now(); document.addEventListener("visibilitychange",()=>{ if(document.hidden) return; earlyPull(); liveFeed(); if(Date.now()-last>15e3){ last=Date.now(); syncLive(); } }); }
@@ -4896,7 +4910,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-27b"; const REV="39";
+const BUILD="2026-12-27b"; const REV="40";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
