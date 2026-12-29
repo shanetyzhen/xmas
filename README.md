@@ -1,95 +1,67 @@
 <p align="center">
-  <img src="og.jpg" alt="Xmas World 2026 — a luminous Christmas tree in a snow globe" width="100%">
+  <img src="og.jpg" alt="Xmas World 2026 project artwork" width="100%">
 </p>
 
 <h1 align="center">Xmas World 2026</h1>
-
 <p align="center"><em>A little world for the people who make the year meaningful.</em></p>
+<p align="center"><a href="https://shanetyzhen.github.io/xmas/"><strong>Explore the live experience ↗</strong></a></p>
 
-<p align="center">
-  <a href="https://shanetyzhen.github.io/xmas/"><strong>Explore the live world ↗</strong></a>
-  &nbsp; · &nbsp;
-  <a href="#the-experience">Discover the experience</a>
-  &nbsp; · &nbsp;
-  <a href="#how-it-works">How it works</a>
-</p>
+## Overview
 
-<p align="center">Independent design &amp; development · Interactive web experience · Four languages</p>
+Xmas World turns a personal Christmas greeting into a shared digital village. Friends have their own characters and spaces to exchange gifts, play, leave messages and revisit memories throughout the season.
 
----
-
-## About
-
-**Xmas World** is a personal, seasonal web experience that extends the tradition of sending Christmas cards into a shared digital village. Each participant has their own character and a place in the world, where friends can exchange gifts, play, leave messages and return to discover new moments together.
-
-The project brings together visual identity, interaction design, game mechanics and a lightweight shared data system. Rather than treating a greeting as a one-time message, Xmas World turns it into an experience that unfolds over time.
-
-## The experience
-
-| Village | Personal space |
-| :--- | :--- |
-| **Christmas Village** — explore a shared world of personalised characters and visit other villagers. | **My Room** — open gifts, discover interactions and revisit your collections. |
-| **Gift Exchange** — send gifts and limited seasonal surprises to other villagers. | **Catch the Gifts** — play a mini-game and compare scores with friends. |
-| **Message Tree** — leave messages in a shared space. | **Time Capsule & Year in Review** — preserve memories and reflect on the season. |
-
-The experience also includes a daily quote, seasonal events, a gift collection, live updates and mobile-friendly navigation.
-
-## Design approach
-
-- **A shared sense of place.** A digital village gives each person a recognisable presence beyond a conventional profile or messaging thread.
-- **Interaction as a reason to return.** Gift exchange, collecting, community milestones and small daily discoveries create opportunities to revisit the world.
-- **A cohesive visual language.** A restrained ivory, charcoal and gold palette, luminous objects and subtle motion connect the different areas of the experience.
-- **Personal rather than transactional.** The experience is designed around small gestures, anticipation and shared memories, not purchases.
+**My role:** Product design, visual identity, feature planning and live product operations, with AI-assisted development.
 
 ## The world in numbers
 
-<p align="center"><strong>2,716</strong> gift records &nbsp; · &nbsp; <strong>2,137</strong> gift-opening records</p>
+| Gift-send records | Gift-opening records | Distinct recipient IDs |
+| :---: | :---: | :---: |
+| **2,716** | **2,137** | **79** |
 
-*Snapshot of recorded events on 29 December 2026. These are aggregate log counts, not a count of unique users, and may include retried events.*
+**634** gift-send records on Christmas Day, the highest daily volume recorded so far.
 
-## How it works
+*Interim snapshot, 29 December 2026, 15:37 (UTC+8). Event counts may include retries; IDs do not necessarily represent unique individuals.*
 
-```mermaid
-flowchart LR
-    A["Mobile or desktop browser"] <--> B["Xmas World<br/>HTML / CSS / JavaScript"]
-    B --> C["Google Forms<br/>event logging"]
-    C --> D["Google Sheets<br/>shared records"]
-    D --> B
-    D --> E["Apps Script"]
-    E --> F["OneSignal"]
-    F --> A
-```
+## Explore the experience
 
-| Layer | Technology | Purpose |
+| Discover | Connect | Remember |
 | :--- | :--- | :--- |
-| Interface | HTML, CSS, JavaScript | Visual identity, interactive scenes and game mechanics |
-| Hosting | GitHub Pages | Static website deployment |
-| Shared state | Google Forms & Google Sheets | Collect and synchronise interaction records |
-| Automation | Google Apps Script | Process selected events and notifications |
-| Notifications | OneSignal | Optional web push notifications |
+| Christmas Village | Gift Exchange | Year in Review |
+| Personal Rooms | Message Tree | Time Capsule |
+| Daily Quote | Catch the Gifts | Gift Collection |
 
-### Repository structure
+A cohesive visual language of ivory, charcoal and gold connects the world. Small daily discoveries and personalised interactions give friends reasons to return.
 
-```text
-xmas/
-├── index.html            # Main experience
-├── sleigh.js             # Sleigh interaction
-├── manifest.webmanifest  # Home-screen web app metadata
-├── OneSignalSDKWorker.js # Web push service worker
-├── og.jpg                # Social preview artwork
-└── README.md             # Project overview
-```
+[Visit Xmas World to explore the interface ↗](https://shanetyzhen.github.io/xmas/)
 
-## Languages & access
+## Product iteration: scratch card rewards
 
-The experience supports Traditional Chinese, English, French and Japanese. The public site offers a visitor experience; personalised participation requires an existing invitation code. New character registration has closed for this season.
+On 25 December, a prize mechanic was introduced to the existing scratch card gift.
 
-[Open Xmas World 2026](https://shanetyzhen.github.io/xmas/)
+**Share of all gift-send records**
 
-## Project notes
+| Before · 14–24 Dec | Launch day · 25 Dec | After · 26–28 Dec |
+| :---: | :---: | :---: |
+| **5.6%** | **14.7%** | **46.5%** |
+| 48 / 859 | 93 / 634 | 485 / 1,044 |
+| ▰ | ▰▰▰ | ▰▰▰▰▰▰▰▰▰ |
 
-Xmas World is an independent personal project designed and maintained by **Shanety**, with AI-assisted development. The seasonal experience is actively maintained while friends continue to use it.
+The scratch card became a much larger share of gift selection following the update. This is an observed association, not proof of causation: seasonal timing and other changes may also have influenced behaviour.
 
-This repository overview intentionally does not reproduce private participant details, invitation codes, service credentials or individual interaction histories.
+Other live iterations include mobile performance improvements, clearer gift eligibility, notification guidance, personalised activity reviews and visitor access.
+
+## Built with
+
+| Layer | Technology |
+| :--- | :--- |
+| Interface | HTML, CSS, JavaScript |
+| Hosting | GitHub Pages |
+| Shared activity | Google Forms, Google Sheets |
+| Automation | Google Apps Script |
+| Optional web push | OneSignal |
+
+**Four languages:** Traditional Chinese, English, French and Japanese.
+
+Designed and maintained by **Shanety**. The seasonal experience is still active. A fuller case study, anonymised interface screenshots and final results are planned after the season.
 
 <p align="center">✦ &nbsp; Christmas is a place we make together. &nbsp; ✦</p>
