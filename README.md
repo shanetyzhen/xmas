@@ -50,6 +50,37 @@ The scratch card became a much larger share of gift selection following the upda
 
 Other live iterations include mobile performance improvements, clearer gift eligibility, notification guidance, personalised activity reviews and visitor access.
 
+## How it works
+
+```mermaid
+flowchart LR
+    B["Browser / PWA"] <--> L["Local state"]
+    B --> F["Google Forms"]
+    F --> S["Google Sheets"]
+    S --> B
+    S --> A["Apps Script"]
+    A --> B
+    A --> N["OneSignal"]
+    N -. "Optional push" .-> B
+```
+
+| Technical highlight | Implementation |
+| :--- | :--- |
+| Shared data and event reconciliation | Local pending events, shared records and retry handling |
+| Gift matching | Time-ordered, one-to-one matching of same-type gift openings |
+| Procedural graphics | WebGL scene with generated meshes and animation |
+| Localisation | Four-language interface and persisted preferences |
+
+**Explore the code:** [Main application](index.html) · [Procedural sleigh](sleigh.js)
+
+### Technical documentation
+
+| Guide | What's inside |
+| :--- | :--- |
+| [Architecture](docs/ARCHITECTURE.md) | System diagram, event lifecycle, localisation and procedural graphics |
+| [Game mechanics](docs/GAME_MECHANICS.md) | Eligibility, gift matching, code example and product iteration |
+| [Development](docs/DEVELOPMENT.md) | Repository structure, maintenance workflow and regression checklist |
+
 ## Built with
 
 | Layer | Technology |
@@ -65,3 +96,4 @@ Other live iterations include mobile performance improvements, clearer gift elig
 Designed and maintained by **Shanety**. The seasonal experience is still active. A fuller case study, anonymised interface screenshots and final results are planned after the season.
 
 <p align="center">✦ &nbsp; Christmas is a place we make together. &nbsp; ✦</p>
+
