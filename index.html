@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 
-<meta property="og:type" content="website"><meta property="og:site_name" content="Xmas World"><meta property="og:title" content="Xmas World 2026"><meta property="og:description" content="Make your own Xmas character."><meta property="og:url" content="https://shanetyzhen.github.io/xmas/"><meta property="og:image" content="https://shanetyzhen.github.io/xmas/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://shanetyzhen.github.io/xmas/og.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Xmas World"><meta property="og:title" content="Xmas World 2026"><meta property="og:description" content="Explore Xmas World 2026."><meta property="og:url" content="https://shanetyzhen.github.io/xmas/"><meta property="og:image" content="https://shanetyzhen.github.io/xmas/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://shanetyzhen.github.io/xmas/og.jpg">
 <meta name="apple-mobile-web-app-title" content="Xmas2026">
 <title>Xmas World 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1722,10 +1722,13 @@ function renderLangPick(){
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="elpw"><div class="elpq">選擇語言 · Choose a language<br>Choisis ta langue · 言語を選ぶ</div><div class="elp">${LANGS.map(k=>`<button data-l="${k}" class="${k===ELANG?"on":""}">${LANG_FULL[k]}</button>`).join("")}</div></div>`;
   document.querySelectorAll("#entry .elp button").forEach(b=>b.addEventListener("click",()=>{ sBlip(); setLang(b.dataset.l); renderEntry(); }));
 }
+/* New character registration is closed; existing sign-in and guest visits stay available. */
+const REG_OPEN=false, REG_L={zh:{closed:"新角色註冊已截止",existing:"已啟用的角色仍可登入"},en:{closed:"New character registration is closed",existing:"Existing characters can still sign in"},fr:{closed:"Les inscriptions de nouveaux personnages sont closes",existing:"Les personnages déjà activés peuvent toujours se connecter"},ja:{closed:"新規キャラクターの登録は終了しました",existing:"有効化済みのキャラクターは引き続きログインできます"}};
+const regTx=l=>REG_L[l]||REG_L.en;
 function renderEntry(){ peekEnd(); meIn=false; try{ bellRefresh(); const bp=$("#bellp"); if(bp) bp.classList.remove("on"); }catch(e){} try{ lastMode=""; tick(); }catch(e){} const N=6, W=Object.assign({},WS_ZH,WS_TR[ELANG]||{}), M=MK_L[ELANG]||MK_L.zh;
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="esub">${W.enterCode}</div>
     <div class="eboxes">${"<i></i>".repeat(N)}<input inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" maxlength="${N}" aria-label="${W.codeLbl}"></div>
-    <div class="eerr"></div><button class="ego">${W.enter}</button><div class="emk">${ELANG==="zh"?'沒有卡片<span class="qh">？</span>':M.noCard+" "}<button class="emkb">${M.make}</button><div class="epk"><button type="button">${(PK_L[ELANG]||PK_L.zh).go}</button></div></div><div class="elang${langChosen()?"":" lhint"}">${LANGS.map(k=>`<button data-l="${k}" class="${k===ELANG?"on":""}">${LANG_LBL[k]}</button>`).join("")}</div>`;
+    <div class="eerr"></div><button class="ego">${W.enter}</button><div class="emk">${REG_OPEN?`${ELANG==="zh"?'沒有卡片<span class="qh">？</span>':M.noCard+" "}<button class="emkb">${M.make}</button>`:esc(regTx(ELANG).closed)}<div class="epk"><button type="button">${(PK_L[ELANG]||PK_L.zh).go}</button></div></div><div class="elang${langChosen()?"":" lhint"}">${LANGS.map(k=>`<button data-l="${k}" class="${k===ELANG?"on":""}">${LANG_LBL[k]}</button>`).join("")}</div>`;
   const inp=$("#entry input"), bx=[...document.querySelectorAll("#entry .eboxes i")], err=$("#entry .eerr");
   const draw=()=>{ const v=inp.value.replace(/[^0-9]/g,"").slice(0,N); inp.value=v; bx.forEach((b,i)=>{ b.textContent=v[i]||""; b.classList.toggle("cur",i===Math.min(v.length,N-1)); }); err.textContent=""; };
   const go=async()=>{ const v=inp.value; if(v.length<N){ err.textContent=W.codeShort; return; }
@@ -1734,7 +1737,7 @@ function renderEntry(){ peekEnd(); meIn=false; try{ bellRefresh(); const bp=$("#
     if(nc||findCode(pid)){ inp.blur(); inp.disabled=true; magicEnter(v,bx); }
     else { sLock(); const e=$("#entry .eboxes"); e.classList.remove("bad"); void e.offsetWidth; e.classList.add("bad"); err.textContent=W.codeBad; } };
   inp.addEventListener("input",draw); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
-  $("#entry .ego").addEventListener("click",go); $("#entry .emkb").addEventListener("click",()=>{ sBlip(); openMaker(); }); $("#entry .epk button").addEventListener("click",()=>{ sBlip(); inp.blur(); peekStart(); });
+  $("#entry .ego").addEventListener("click",go); $("#entry .emkb")?.addEventListener("click",()=>{ sBlip(); openMaker(); }); $("#entry .epk button").addEventListener("click",()=>{ sBlip(); inp.blur(); peekStart(); });
   document.querySelectorAll("#entry .elang button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.l===ELANG) return; sBlip(); const v=inp.value; setLang(b.dataset.l); renderEntry(); const i2=$("#entry input"); if(i2&&v){ i2.value=v; i2.dispatchEvent(new Event("input")); } })); draw(); setTimeout(()=>{ try{ inp.focus(); }catch(e){} },400);
 }
 function renderIntro(){
@@ -2099,6 +2102,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2026-12-29","新角色註冊已截止","New character registration is closed","Les inscriptions de nouveaux personnages sont closes","新規キャラクターの登録は終了しました","a"],
  ["2026-12-29","聖誕村的燈全部亮起來了 ✦ 跨年夜見","All the lights in the Christmas village are shining ✦ See you on New Year's Eve","Toutes les lumières du village de Noël sont allumées ✦ On se retrouve pour le réveillon du Nouvel An","クリスマス村の灯りがすべてともりました ✦ 大晦日の夜に会いましょう","n"],
  ["2026-12-28","更新角色留言","Updated character messages","Mise à jour des messages des personnages","キャラクターのメッセージを更新しました","a"],
  ["2026-12-28","調整角色啟用期限及登入方式","Updated character activation and sign-in rules","Ajustement des règles d’activation et de connexion","キャラクターの利用開始とログインのルールを調整しました","a"],
@@ -3134,18 +3138,18 @@ const PK_L={
  en:{go:"Look around first ›",home:"Start page",mk:"Make my character ✦",you:"You",say:"Come make your own ✦",room:"Your room",roomS:"Comes with your character",stay:"Keep looking",sub:"Pick your own hair, eyes and colour",gift:n=>`Make your character, then you can send ${n} a gift`,cap:"Make your character, then you can write to next year's you",recap:"Make your character to get your own year in review",box:"A Christmas gift is waiting here. Make your character to open it",stk:"Make your character, and the gifts you get go in this stocking",note:"Make your character, then you can hang a note on the tree",tree:"Words and wishes people hung here, all anonymous",hub:"Try one round",one:"Try one round ✦",over:"Want another round? Make your own character ✦",rank:"Trial scores don't go on the board"},
  fr:{go:"Jeter un œil d'abord ›",home:"Accueil",mk:"Créer mon perso ✦",you:"Toi",say:"Viens créer le tien ✦",room:"Ta chambre",roomS:"Avec ton personnage",stay:"Continuer la visite",sub:"Choisis ta coiffure, tes yeux et ta couleur",gift:n=>`Crée ton personnage pour offrir un cadeau à ${n}`,cap:"Crée ton personnage pour écrire au toi de l'an prochain",recap:"Crée ton personnage pour avoir ton bilan de l'année",box:"Un cadeau de Noël attend ici. Crée ton personnage pour l'ouvrir",stk:"Crée ton personnage, et tes cadeaux iront dans cette chaussette",note:"Crée ton personnage pour accrocher un mot à l'arbre",tree:"Mots et vœux accrochés ici, tous anonymes",hub:"Une partie d'essai",one:"Une partie d'essai ✦",over:"Envie de rejouer ? Crée ton personnage ✦",rank:"Les scores d'essai ne comptent pas au classement"},
  ja:{go:"ちょっとのぞいてみる ›",home:"トップへ",mk:"キャラをつくる ✦",you:"あなた",say:"自分のキャラをつくってみてね ✦",room:"あなたの部屋",roomS:"キャラをつくるともらえる",stay:"もう少し見る",sub:"髪型も目も色も、自分でえらべるよ",gift:n=>`キャラをつくると、${n}\u00a0にプレゼントを贈れるよ`,cap:"キャラをつくると、来年の自分に手紙を書けるよ",recap:"キャラをつくると、自分だけのふりかえりが見られるよ",box:"クリスマスプレゼントがあるよ。キャラをつくると開けられるよ",stk:"キャラをつくると、もらったプレゼントがこの靴下に入るよ",note:"キャラをつくると、ツリーにひとこと掛けられるよ",tree:"みんなが匿名で掛けた、ことばと願いごと",hub:"1 回おためし",one:"1 回おためしで遊べるよ ✦",over:"もう一回遊ぶなら、自分のキャラをつくってね ✦",rank:"おためしのスコアはランキングに載りません"}};
-const PK=()=>PK_L[curLang()]||PK_L.zh, pkBtn=()=>`<button type="button" class="pkmk">${PK().mk}</button>`;
+const PK=()=>{ const L=PK_L[curLang()]||PK_L.zh; if(REG_OPEN) return L; const R=regTx(curLang()); return {...L,mk:R.closed,say:R.closed,roomS:R.existing,sub:R.existing,gift:()=>R.closed,cap:R.closed,recap:R.closed,box:R.closed,stk:R.closed,note:R.closed,over:R.closed}; }, pkBtn=()=>REG_OPEN?`<button type="button" class="pkmk">${PK().mk}</button>`:"";
 let PKN=0; /* rounds of the game played in this look round */
 function peekStart(){ if(!MK.d) mkDraft(); const d=MK.d, L=PK_L[ELANG]||PK_L.zh; guestUndo(); PKN=0;
-  me={id:PEEK_ID,peek:true,guest:true,web:true,ig:L.you,tag:L.you,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:d.gl||"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,acc:d.acc,say:L.say,sl:ELANG,lang:ELANG,tr:{},state:"sent",lit:true};
+  me={id:PEEK_ID,peek:true,guest:true,web:true,ig:L.you,tag:L.you,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:d.gl||"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,acc:d.acc,say:REG_OPEN?L.say:regTx(ELANG).closed,sl:ELANG,lang:ELANG,tr:{},state:"sent",lit:true};
   meIn=true; VK="friends"; GM=false; villageBuilt=false; lastMode=""; app.classList.add("peek"); tick(); arm(); openWorld(); }
 /* leaves no trace: every key kept under the sample's id goes again */
 function peekEnd(){ app.classList.remove("peek"); if(me&&me.peek){ me=PEOPLE[0]; meIn=false; villageBuilt=false; lastMode=""; document.querySelectorAll("#world>.eggline,#village>.eggline").forEach(e=>e.remove()); }
   try{ for(let i=localStorage.length-1;i>=0;i--){ const k=localStorage.key(i); if(k&&k.includes(PEEK_ID)) localStorage.removeItem(k); } }catch(e){} }
-function peekMake(){ sBlip(); try{ gStop(); }catch(e){} if(GB){ GB.stop(); GB=null; } document.querySelectorAll("#gsheet.on,#zoom.on,#jsheet.on").forEach(e=>e.classList.remove("on")); peekEnd(); renderEntry(); openMaker(); }
+function peekMake(){ if(!REG_OPEN){ toast(regTx(curLang()).closed); return; } sBlip(); try{ gStop(); }catch(e){} if(GB){ GB.stop(); GB=null; } document.querySelectorAll("#gsheet.on,#zoom.on,#jsheet.on").forEach(e=>e.classList.remove("on")); peekEnd(); renderEntry(); openMaker(); }
 /* true when it stepped in */
 function peekAsk(k,n){ if(!isPeek()) return false; const L=PK(), t=typeof L[k]==="function"?L[k](n):L[k]; let el=$("#gsheet"); if(!el){ el=document.createElement("div"); el.id="gsheet"; $("#app").appendChild(el); } const close=()=>el.classList.remove("on"); sBlip();
-  el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet pks"><div class="gx-cap">MAKE YOUR OWN</div><div class="gx-ttl">${esc(t)}</div><div class="gx-note">${L.sub}</div><div class="actions"><button class="gx-x">${L.stay}</button>${pkBtn()}</div></div>`;
+  el.innerHTML=`<div class="gx-dim"></div><div class="gx-sheet pks"><div class="gx-cap">${REG_OPEN?"MAKE YOUR OWN":"XMAS WORLD"}</div><div class="gx-ttl">${esc(t)}</div><div class="gx-note">${L.sub}</div><div class="actions"><button class="gx-x">${L.stay}</button>${pkBtn()}</div></div>`;
   el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close); requestAnimationFrame(()=>el.classList.add("on")); return true; }
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest(".pkmk")&&isPeek()){ e.stopPropagation(); peekMake(); } });
 
@@ -3154,7 +3158,7 @@ const MK={step:1,tab:"hair",d:null};
 const MK_TABS=[["hair","髮型"],["iris","眼睛"],["mo","嘴巴"],["gl","眼鏡"],["acc","顏色"],["pet","夥伴"],["weather","天氣"]];
 const NET_GL=["none","glasses","sun"];
 function mkDraft(){ const r=a=>a[Math.floor(Math.random()*a.length)]; MK.d={lang:ELANG,tag:"",hair:r(HAIR_K),iris:r(IRIS_K),mo:r(MO_K),acc:r(Object.values(COL)),pet:r(NET_PETS),weather:r(NET_WS),wish:"luck",act:r(NET_ACTS),gl:"none",say:""}; }
-function openMaker(){ if(!MK.d) mkDraft(); MK.d.lang=ELANG; MK.step=1; renderMaker(); show("maker"); }
+function openMaker(){ if(!REG_OPEN){ toast(regTx(ELANG).closed); return; } if(!MK.d) mkDraft(); MK.d.lang=ELANG; MK.step=1; renderMaker(); show("maker"); }
 function mkFig(o){ return Object.assign({},MK.d,{wink:false},o||{}); }
 const MK_DESC={q:{weather:{zh:"選擇你今年的天氣",en:"Pick your weather this year",fr:"Choisis ta météo de l'année",ja:"今年のあなたの天気を選ぼう"},pet:{zh:"選擇你的夥伴",en:"Pick your buddy",fr:"Choisis ton compagnon",ja:"相棒を選ぼう"}},
   form:{weather:{sun:"晴天 sunny",rainbow:"雨後出彩虹 rainbow after rain",snow:"安靜下雪 quiet snow",storm:"暴風雨但撐過來了 survived the storm",fog:"霧霧的還在找方向 still in the fog"},pet:{cat:"貓 cat",dog:"狗 dog",bunny:"兔子 bunny",penguin:"企鵝 penguin",snowman:"小雪人 snowman",self:"本人就是吉祥物 i'm the mascot"}}};
@@ -3167,7 +3171,7 @@ const MK_HS={zh:["聖誕世界可以變成手機上的 App ✦ 先加到主畫�
   fr:["Xmas World peut devenir une app sur ton téléphone ✦ Ajoute-la à l'écran d'accueil, puis crée ton personnage dans l'app, sinon il faudra le refaire plus tard","Montre-moi"],
   ja:["Xmas World はスマホのアプリになるよ ✦ 先にホーム画面に追加して、アプリを開いてからキャラをつくってね。あとからだと、つくり直しになるよ","追加のしかた"]};
 function mkWeb(){ if(!/iPhone|iPod/.test(navigator.userAgent||"")) return false; try{ return !(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches); }catch(e){ return navigator.standalone!==true; } }
-function renderMaker(){ const v=$("#maker"), d=MK.d, M=MK_L[ELANG]||MK_L.zh;
+function renderMaker(){ if(!REG_OPEN){ renderEntry(); show("entry"); return; } const v=$("#maker"), d=MK.d, M=MK_L[ELANG]||MK_L.zh;
   if(MK.step===1){
     const opts=MK.tab==="hair"?HAIR_K.map(k=>[k,bustSVG(mkFig({hair:k}))]):MK.tab==="iris"?IRIS_K.map(k=>[k,bustSVG(mkFig({iris:k}))]):MK.tab==="mo"?MO_K.map(k=>[k,bustSVG(mkFig({mo:k}))]):MK.tab==="gl"?NET_GL.map(k=>[k,bustSVG(mkFig({gl:k}))]):MK.tab==="acc"?Object.values(COL).map(c=>[c,`<i style="background:${c}"></i>`]):MK.tab==="pet"?NET_PETS.map(k=>[k,k==="self"?`<span class="mme">${({zh:"我",en:"me",fr:"moi",ja:"自分"})[ELANG]||"我"}</span>`:pet(k,d.acc)]):NET_WS.map(k=>[k,`<svg viewBox="-15 -15 30 30" class="wx">${weatherIcon(k)}</svg>`]);
     const cur=d[MK.tab];
@@ -3215,7 +3219,7 @@ function renderMaker(){ const v=$("#maker"), d=MK.d, M=MK_L[ELANG]||MK_L.zh;
     v.querySelector(".mh").addEventListener("click",()=>{ sBlip(); netEnter(p,"enter","home"); });
   }
 }
-function makerDone(){ const d=netClean(Object.assign({},MK.d,{lang:ELANG})); if(!d){ MK.step=1; renderMaker(); return; }
+function makerDone(){ if(!REG_OPEN){ toast(regTx(ELANG).closed); renderEntry(); show("entry"); return; } const d=netClean(Object.assign({},MK.d,{lang:ELANG})); if(!d){ MK.step=1; renderMaker(); return; }
   const id=[...crypto.getRandomValues(new Uint8Array(6))].map(b=>b.toString(16).padStart(2,"0")).join("");
   const key=[...crypto.getRandomValues(new Uint8Array(4))].map(b=>b.toString(16).padStart(2,"0")).join("");
   try{ localStorage.setItem("xv26-netme",JSON.stringify({id,d,k:key})); localStorage.setItem("xv26-netkey-"+id,key); const old=localStorage.getItem("xv26-code")||""; if(!old||/^n/.test(old)) localStorage.setItem("xv26-code","n"+id+key); }catch(e){}
@@ -3454,7 +3458,7 @@ function giftWait(to){ if(!me||isDemo()) return false;
   else { const own=gs.filter(x=>x.from===me.id).sort((a,b)=>gDate(a.t)-gDate(b.t)); g=own.length?own[own.length-1]:null; }
   return !!g&&!openedOf(to).has(gKey(g)); }
 function sentCounts(to){ const c={}; allGifts().filter(g=>g.to===to&&g.from&&me&&g.from===me.id).forEach(g=>c[g.type]=(c[g.type]||0)+1); LS.get("xv26-mysent-"+(me&&me.id),[]).filter(x=>x.to===to&&x.anon).forEach(x=>c[x.type]=(c[x.type]||0)+1); return c; }
-function postEv(id,ev){ if(isDemo()) return; try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
+function postEv(id,ev){ if((!REG_OPEN&&String(ev).startsWith("n|"))||isDemo()) return; try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":ev})}).catch(()=>{}); }catch(e){} }
 /* 25 Dec: nothing sent may get lost. This phone notes every gift and every opening until the shared record holds it; if the record, freshly read, doesn't, it is sent again by itself. Only what is sent from this version on.
    e = {id,k:"g" gift or "o" opening,to,type,anon,ev: the text as posted,t: when (server clock),lt: last try (this phone's clock),r: server times it was sent again,n: how often,ok: seen in the record} */
 let OUTSK=0, OUTREAD=0, OUTLIVE=0, outBusy=false, outT=0; const OUTGO=new Set(); /* still on the way */
