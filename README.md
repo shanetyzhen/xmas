@@ -32,11 +32,11 @@ The experience combines individual spaces with shared rituals: choosing gifts, l
 
 | Gift-send records | Gift-opening records | Distinct recipient IDs |
 | :---: | :---: | :---: |
-| **2,716** | **2,137** | **79** |
+| **2,963** | **2,338** | **79** |
 
 **634** gift-send records on Christmas Day, the highest daily volume recorded so far.
 
-*Interim snapshot, 29 December 2026, 15:37 (UTC+8). Event counts may include retries; IDs do not necessarily represent unique individuals.*
+*Interim snapshot, records through 30 December 2026, 09:36 (UTC+8). Event counts may include retries; IDs do not necessarily represent unique individuals.*
 
 ## Product iteration: scratch card rewards
 
@@ -44,11 +44,10 @@ On 25 December, a prize mechanic was introduced to the existing scratch card gif
 
 **Share of all gift-send records**
 
-| Before · 14–24 Dec | Launch day · 25 Dec | After · 26–28 Dec |
+| Before · 14–24 Dec | Launch day · 25 Dec | After · 26–29 Dec |
 | :---: | :---: | :---: |
-| **5.6%** | **14.7%** | **46.5%** |
-| 48 / 859 | 93 / 634 | 485 / 1,044 |
-| ▰ | ▰▰▰ | ▰▰▰▰▰▰▰▰▰ |
+| **5.6%** | **14.7%** | **43.6%** |
+| 48 / 859 | 93 / 634 | 579 / 1,327 |
 
 The scratch card became a much larger share of gift selection following the update. This is an observed association, not proof of causation: seasonal timing and other changes may also have influenced behaviour.
 
@@ -80,6 +79,49 @@ flowchart LR
 | Gift matching | Time-ordered, one-to-one matching of same-type gift openings |
 | Procedural graphics | WebGL scene with generated meshes and animation |
 | Localisation | Four-language interface and persisted preferences |
+
+### Code highlights
+
+**Gift opening reconciliation**
+
+The app matches opening events to gift records by type and time, preferring locally known opened records and consuming each match only once. This helps keep history consistent across devices.
+
+```js
+// Excerpt from openedSet() in index.html, reformatted.
+// gs holds the recipient's chronological gift records.
+const used = new Set();
+const own = new Set(s);
+
+const fit = (x, o) =>
+  !used.has(x) &&
+  x.g.type === o.type &&
+  x.t <= o.t + 12e4;
+
+rcData().opens
+  .filter(o => o.id === me.id)
+  .sort((a, b) => a.t - b.t)
+  .forEach(o => {
+    const x = gs.find(x => own.has(gKey(x.g)) && fit(x, o))
+      || gs.find(x => fit(x, o));
+    if (x) {
+      used.add(x);
+      s.add(gKey(x.g));
+    }
+  });
+```
+
+**Procedural 3D geometry**
+
+The sleigh scene uses signed distance fields (SDFs) to shape meshes. The smooth minimum below blends two fields into a continuous surface.
+
+```js
+// From sleigh.js, reformatted.
+const smin = (a, b, k) => {
+  if (k <= 0) return min(a, b);
+  const h = max(k - abs(a - b), 0) / k;
+  return min(a, b) - h * h * k * .25;
+};
+```
 
 **Explore the code:** [Main application](index.html) · [Procedural sleigh](sleigh.js)
 
