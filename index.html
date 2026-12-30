@@ -1580,8 +1580,8 @@ function trChip(){ if(!me||me.id!==SELF_ID||document.getElementById("trchip")) r
   c.style.cssText="position:absolute;left:10px;top:10px;z-index:96;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gl);background:rgba(36,38,45,.85);color:var(--gl);font-size:12px;letter-spacing:.08em";
   c.addEventListener("click",()=>{ TRM=TRM%4+1; c.textContent="轉場 "+TRM; try{ localStorage.setItem("xv26-trm",TRM); }catch(e){} }); app.appendChild(c); }
 function show(id){ if(GM&&id!=="village") gmSet(false); try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); requestAnimationFrame(()=>smil()); setTimeout(()=>beat(),700); if(id==="world") setTimeout(eggCast,1300); if(id==="village"&&upgradeHQ.go){ const f=upgradeHQ.go; upgradeHQ.go=null; setTimeout(f,400); } app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600), setTimeout(bellNudge,4200); }catch(e){} }
-function fmt(ms,done){ if(ms<=0) return `<em>${done}</em>`; const m=Math.floor(ms/60000); if(ms<60000) return `${Math.ceil(ms/1000)}<small>${T().s}</small>`;
-  if(m>=1440) return `${Math.ceil(ms/86400000)}<small>${T().d}</small>`; return `${Math.floor(m/60)}<small>${T().h}</small>${String(m%60).padStart(2,"0")}<small>${T().m}</small>`; }
+function fmt(ms,done,floorDays=false){ if(ms<=0) return `<em>${done}</em>`; const m=Math.floor(ms/60000); if(ms<60000) return `${Math.ceil(ms/1000)}<small>${T().s}</small>`;
+  if(m>=1440&&(!floorDays||ms>86400000)) return `${(floorDays?Math.floor:Math.ceil)(ms/86400000)}<small>${T().d}</small>`; return `${Math.floor(m/60)}<small>${T().h}</small>${String(m%60).padStart(2,"0")}<small>${T().m}</small>`; }
 const cdsHTML=()=>`<div class="cds"><div class="cd"><span class="k">${T().xmas}</span><span class="v" data-to="x"></span></div><div class="cd"><span class="k">${T().ny}</span><span class="v" data-to="n"></span></div></div>`;
 /* fireworks */
 /* fireworks on a canvas behind everything */
@@ -1724,7 +1724,7 @@ function bigCount(){ const left=NY-now(), big=$("#big");
   else if(big.dataset.n){ big.dataset.n=""; big.className=""; } }
 function progText(){ const A=PEOPLE, litN=A.filter(p=>p.lit).length, ny=now()>=NY; return litN===A.length?(ny?T().progAllNY:T().progAll):T().prog(litN,A.length); }
 function progUpd(){ if(GM) return; const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE, litN=L_.filter(p=>p.lit).length, allLit=litN===L_.length, ny=now()>=NY; const t=progText(); const pb=document.querySelector(".prog .pb i"); if(pb) pb.style.width=(litN/L_.length*100).toFixed(1)+"%"; if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
-function tickText(){ if(GAMING||document.hidden) return; bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>{ const v=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027"); if(el._v!==v){ el._v=v; el.innerHTML=v; } }); }
+function tickText(){ if(GAMING||document.hidden) return; bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>{ const v=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027",true); if(el._v!==v){ el._v=v; el.innerHTML=v; } }); }
 
 /* intro: own bauble, power on, burst */
 /* code accepted: digits gather into one light, it blooms, the bauble drifts down out of it */
@@ -2126,6 +2126,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2026-12-30","調整倒數顯示","Updated countdown display","Affichage du compte à rebours ajusté","カウントダウン表示を調整しました","a"],
  ["2026-12-30","調整限定活動細節","Updated limited event details","Détails de l’événement limité ajustés","限定イベントの内容を調整しました","a"],
  ["2026-12-30","調整年度回顧結算時間","Updated Year in Review cutoff","Date de clôture du bilan ajustée","年のふりかえりの集計期限を調整しました","a"],
  ["2026-12-30","年度回顧新增紀念細節","New details in Year in Review","Nouveaux détails dans le bilan de l’année","年のふりかえりに新しい演出を追加しました","n"],
