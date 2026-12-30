@@ -12,6 +12,22 @@ Xmas World turns a personal Christmas greeting into a shared digital village. Fr
 
 **My role:** Product design, visual identity, feature planning and live product operations, with AI-assisted development.
 
+## Experience showcase
+
+<p align="center">
+  <img src="docs/gift-library.svg" alt="Eight original everyday gift icons from Xmas World, arranged as a collection" width="100%">
+</p>
+
+<sub>Original in-app vector artwork, rendered as a collection overview. No personal user data.</sub>
+
+| Discover | Connect | Remember |
+| :--- | :--- | :--- |
+| Christmas Village | Gift Exchange | Year in Review |
+| Personal Rooms | Message Tree | Time Capsule |
+| Daily Quote | Catch the Gifts | Gift Collection |
+
+The experience combines individual spaces with shared rituals: choosing gifts, leaving messages, playing and revisiting memories. The charcoal, ivory and gold palette carries across these interactions.
+
 ## The world in numbers
 
 | Gift-send records | Gift-opening records | Distinct recipient IDs |
@@ -21,18 +37,6 @@ Xmas World turns a personal Christmas greeting into a shared digital village. Fr
 **634** gift-send records on Christmas Day, the highest daily volume recorded so far.
 
 *Interim snapshot, 29 December 2026, 15:37 (UTC+8). Event counts may include retries; IDs do not necessarily represent unique individuals.*
-
-## Explore the experience
-
-| Discover | Connect | Remember |
-| :--- | :--- | :--- |
-| Christmas Village | Gift Exchange | Year in Review |
-| Personal Rooms | Message Tree | Time Capsule |
-| Daily Quote | Catch the Gifts | Gift Collection |
-
-A cohesive visual language of ivory, charcoal and gold connects the world. Small daily discoveries and personalised interactions give friends reasons to return.
-
-[Visit Xmas World to explore the interface ↗](https://shanetyzhen.github.io/xmas/)
 
 ## Product iteration: scratch card rewards
 
@@ -51,6 +55,12 @@ The scratch card became a much larger share of gift selection following the upda
 Other live iterations include mobile performance improvements, clearer gift eligibility, notification guidance, personalised activity reviews and visitor access.
 
 ## How it works
+
+<p align="center">
+  <img src="docs/gift-flow.svg" alt="Illustrated gift flow: choose, send, open" width="90%">
+</p>
+
+<sub>Animated explanation of the gift interaction using original in-app artwork. This is an illustration, not a screen recording.</sub>
 
 ```mermaid
 flowchart LR
@@ -93,7 +103,7 @@ flowchart LR
 
 **Four languages:** Traditional Chinese, English, French and Japanese.
 
-Designed and maintained by **Shanety**. The seasonal experience is still active. A fuller case study, anonymised interface screenshots and final results are planned after the season.
+Designed and maintained by **Shanety**. The seasonal experience is still active. A fuller case study, anonymised interface captures and final results are planned after the season.
 
 <p align="center">✦ &nbsp; Christmas is a place we make together. &nbsp; ✦</p>
 
