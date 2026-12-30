@@ -2413,9 +2413,8 @@ const RVC_L={
  fr:{st:"Plus longue série confirmée",day:"jours",note:"Seules les dates confirmées sont marquées ; les autres visites peuvent manquer."},
  ja:{st:"確認できた最長連続",day:"日",note:"日付を確認できた日だけにスタンプ。空白の日にも来ていた可能性があります。"}};
 function rcVisitDates(v){
- const days=new Set(), end=twDay(now().getTime()), add=d=>{if(/^2026-12-\d{2}$|^2027-01-\d{2}$/.test(d)&&d>=v.f&&d<=end&&Number.isFinite(Date.parse(d))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d)days.add(d);}, stamp=t=>{if(Number.isFinite(t))add(twDay(t));};
- if(!/^\d{4}-\d{2}-\d{2}$/.test(v.f))return [];
- add(v.f);
+ const days=new Set(), first=/^\d{4}-\d{2}-\d{2}$/.test(v.f)&&Number.isFinite(Date.parse(v.f))?v.f:"2026-12-01", end=twDay(now().getTime()), add=d=>{if(/^2026-12-\d{2}$|^2027-01-\d{2}$/.test(d)&&d>=first&&d<=end&&Number.isFinite(Date.parse(d))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d)days.add(d);}, stamp=t=>{if(Number.isFinite(t))add(twDay(t));};
+ if(first===v.f)add(v.f);
  if(LIVE&&meIn&&!isDemo()&&!isPeek())add(end);
  allGifts().forEach(g=>{if(g.from===me.id)stamp(gDate(g.t).getTime());});
  opensOf(me.id).forEach(o=>stamp(o.t));
