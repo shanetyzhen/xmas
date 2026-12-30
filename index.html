@@ -637,6 +637,30 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .rlim .rmg{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 4px;margin-top:38px}.rmc{width:31%;display:flex;flex-direction:column;align-items:center}.rmc i{width:78px;height:78px;display:grid;place-items:center;border-radius:50%;font-style:normal;border:1px dashed rgba(243,221,176,.3);color:rgba(243,221,176,.45);font-family:var(--disp);font-size:20px}.rmc i svg{opacity:.38}
 .rmc.on i{border:1px solid var(--gl);background:rgba(243,221,176,.08);box-shadow:0 0 22px rgba(243,221,176,.28)}.rmc.on i svg{opacity:1}.rmc b{margin-top:10px;font-size:13px;font-weight:500;line-height:1.25;color:#A3A3AB;text-wrap:balance}.rmc.on b{color:#FFF8EC}.rmc small{margin-top:3px;font-size:11px;line-height:1.3;color:#A3A3AB;max-width:100%;overflow-wrap:anywhere}.rmc.on small{color:var(--gl)}.rlim .rmg+div{margin-top:30px}
 #app:not(.night) .rmc i{border-color:rgba(160,132,79,.45);color:#A0844F}#app:not(.night) .rmc.on i{border-color:#B08A45;background:rgba(255,255,255,.6);box-shadow:0 0 18px rgba(176,138,69,.22)}#app:not(.night) .rmc i svg *[stroke="#F3DDB0"]{stroke:#A0844F}#app:not(.night) .rmc b,#app:not(.night) .rmc small{color:#5E6070}#app:not(.night) .rmc.on b{color:#24262D}#app:not(.night) .rmc.on small{color:#9A7838}
+/* Visit stamps and limited collection celebration; no invented visit dates. */
+.rcvisit .rxhead .rcount{font-size:88px;margin-top:34px}
+.rcvisit .rxhead .rl{margin-top:4px}
+.rcvisit .rvcals{margin:26px auto 0;max-width:310px;color:var(--gl)}
+.rvcals .rvmonth{display:block;letter-spacing:.18em;font-size:11px;font-family:var(--disp);margin:0 0 8px}
+.rvcals .rvgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.rvcals .rvday{height:33px;position:relative;border-radius:6px;border:1px solid rgba(243,221,176,.19);display:grid;place-items:center;color:#a3a3ab;font-size:11px}
+.rvcals .rvday.blank{border:0}.rvcals .rvday.hit{color:var(--gl);border-color:rgba(243,221,176,.48);background:rgba(243,221,176,.08)}
+.rvcals .rvday.hit span{position:absolute;left:4px;top:2px;font-size:8px}
+.rvcals .rvday svg{width:22px;height:22px;transform:rotate(-12deg) scale(.2);opacity:0;fill:currentColor}
+.rstage.go .rvcals .rvday svg{animation:rvStamp .46s cubic-bezier(.2,.75,.25,1.4) var(--rv-delay) both}
+@keyframes rvStamp{from{opacity:0;transform:rotate(-20deg) scale(1.7)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+.rvcals .rvstreak{font-size:13px;margin-top:14px}.rvcals .rvstreak b{font:500 27px var(--disp);margin:0 4px}
+.rvcals .rvnote{font-size:10px;line-height:1.45;color:#a3a3ab;margin-top:5px}
+.rvcals.two{margin-top:14px}.rvcals.two .rvday{height:25px}.rvcals.two .rvgrid{gap:3px;margin-bottom:8px}.rvcals.two .rvmonth{margin-bottom:3px}.rvcals.two .rvday svg{width:16px;height:16px}
+.rlim.rmcelebrate .rmg{margin-top:24px;gap:15px 4px}.rlim.rmcelebrate .rmc i{width:65px;height:65px}
+.rlim.rmcelebrate .rmg+div{margin-top:16px}.rlim.rmcelebrate .rmg .rmc.on i{animation:none}
+.rstage.go .rmcelebrate .rmc.on i{animation:rmGiftGlow .75s ease both;animation-delay:calc(.8s + var(--rm-i)*.14s)}
+@keyframes rmGiftGlow{0%{transform:scale(.88);box-shadow:0 0 0 rgba(243,221,176,0)}55%{transform:scale(1.07);box-shadow:0 0 28px rgba(243,221,176,.72)}100%{transform:scale(1)}}
+.rmseal{position:relative;display:flex;align-items:center;gap:10px;max-width:265px;margin:16px auto 0;padding:9px 12px;border:1px solid var(--gl);border-radius:12px;color:var(--gl);text-align:left;background:rgba(243,221,176,.08)}
+.rmseal svg{flex:none;width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.3}.rmseal b{display:block;font-size:14px;line-height:1.3}.rmseal small{display:block;font-size:11px;line-height:1.35;margin-top:3px}
+.rstage.go .rmseal{animation:rmSeal .65s ease 1.8s both}@keyframes rmSeal{from{opacity:0;transform:scale(1.17) rotate(-4deg)}to{opacity:1;transform:none}}
+#app:not(.night) .rvcals,#app:not(.night) .rmseal{color:#94712e}#app:not(.night) .rvcals .rvday{border-color:rgba(160,132,79,.3);color:#73737e}#app:not(.night) .rvcals .rvday.blank{border:0}#app:not(.night) .rvcals .rvday.hit{border-color:#b08a45;color:#94712e;background:rgba(176,138,69,.12)}#app:not(.night) .rvcals .rvnote{color:#5e6070}#app:not(.night) .rmseal{border-color:#b08a45;background:rgba(176,138,69,.08)}
+@media(prefers-reduced-motion:reduce){.rstage.go .rvcals .rvday svg,.rstage.go .rmcelebrate .rmc.on i,.rstage.go .rmseal{animation:none;opacity:1;transform:none}}
 .rgame .rxhead .rcount{font-size:72px;margin-top:calc(18px + 18px*var(--a))}.rgame .rxhead .rl{margin-top:4px}.rgame .rline{margin-top:calc(16px + 16px*var(--a))}.rgame .rxrows{margin-top:calc(18px + 24px*var(--a));gap:8px}.rgame .rxrow{padding:9px 14px}.rgame .rxt{gap:2px}
 .rxsp{display:block;margin:calc(12px + 34px*var(--a,0)) auto 0;overflow:visible;font-family:var(--disp);--c:#F3DDB0;--t:#FFF8EC;--m:#A3A3AB}#app:not(.night) .rxsp{--c:#B08A45;--t:#24262D;--m:#5E6070}
 .rxsp path{fill:none;stroke:var(--c);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:var(--o,1);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease var(--d)}.rxsp .k{stroke-dasharray:.1 4;stroke-dashoffset:0;opacity:0;transition:opacity .5s ease var(--d)}.rstage.go .rxsp path{stroke-dashoffset:0}.rstage.go .rxsp .k{opacity:.8}
@@ -2102,6 +2126,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2026-12-30","年度回顧新增紀念細節","New details in Year in Review","Nouveaux détails dans le bilan de l’année","年のふりかえりに新しい演出を追加しました","n"],
  ["2026-12-29","修正限定禮物的送出判斷","Fixed limited gift sending checks","Correction de l’envoi des cadeaux limités","限定ギフトの送信判定を修正しました","f"],
  ["2026-12-29","新角色註冊已截止","New character registration is closed","Les inscriptions de nouveaux personnages sont closes","新規キャラクターの登録は終了しました","a"],
  ["2026-12-29","聖誕村的燈全部亮起來了 ✦ 跨年夜見","All the lights in the Christmas village are shining ✦ See you on New Year's Eve","Toutes les lumières du village de Noël sont allumées ✦ On se retrouve pour le réveillon du Nouvel An","クリスマス村の灯りがすべてともりました ✦ 大晦日の夜に会いましょう","n"],
@@ -2382,11 +2407,40 @@ const rcBunch=(x,y,k,a,j)=>{ const P=GA.P, c=i=>P[(i+j)%P.length];
 const RC_SPOT=[[376,566,1.5,-38],[704,566,1.5,38],[84,1836,1.75,-135],[996,1836,1.75,135],[996,84,1.6,45],[84,84,1.6,-45],[60,700,1.05,-90],[1020,700,1.05,90],[60,1350,1.05,-90],[1020,1350,1.05,90],[60,380,.95,-90],[1020,380,.95,90]];
 const rcGarden=n=>n?GA.fdefs+RC_SPOT.slice(0,n).map(([x,y,k,a],j)=>rcBunch(x,y,k,a,j)).join(""):"";
 const rcFace=(p,s=96)=>`<span class="rxb" style="width:${s}px">${baubleSVG(p,p===me?{self:true,mine:true}:{})}</span>`;
+const RVC_L={
+ zh:{st:"已確認最長連續",day:"天",note:"僅蓋章於有日期紀錄的來訪；空白不代表沒來過"},
+ en:{st:"Longest confirmed streak",day:"days",note:"Stamps show confirmed dates only; blanks may include other visits."},
+ fr:{st:"Plus longue série confirmée",day:"jours",note:"Seules les dates confirmées sont marquées ; les autres visites peuvent manquer."},
+ ja:{st:"確認できた最長連続",day:"日",note:"日付を確認できた日だけにスタンプ。空白の日にも来ていた可能性があります。"}};
+function rcVisitDates(v){
+ const days=new Set(), end=twDay(now().getTime()), add=d=>{if(/^2026-12-\d{2}$|^2027-01-\d{2}$/.test(d)&&d>=v.f&&d<=end&&Number.isFinite(Date.parse(d))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d)days.add(d);}, stamp=t=>{if(Number.isFinite(t))add(twDay(t));};
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(v.f))return [];
+ add(v.f);
+ if(LIVE&&meIn&&!isDemo()&&!isPeek())add(end);
+ allGifts().forEach(g=>{if(g.from===me.id)stamp(gDate(g.t).getTime());});
+ opensOf(me.id).forEach(o=>stamp(o.t));
+ (GD.day||[]).forEach(o=>{if(o.id===me.id)stamp(o.t);});
+ const gl=GD.gl&&GD.gl[me.id];
+ if(gl)String(gl[0]).split(" ").forEach(x=>{const m=x.match(/^(\d{2})(\d{2})\d{2}x(\d+)$/);if(m&&+m[3]>0)add((+m[1]===12?"2026-":"2027-")+m[1]+"-"+m[2]);});
+ return [...days].sort();
+}
+function rcVisitCalendar(v){
+ const D=rcVisitDates(v), confirmed=new Set(D), X=RVC_L[curLang()]||RVC_L.en;
+ let best=0, run=0, prev=0, i=0;
+ D.forEach(d=>{const t=Date.parse(d);run=t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t;});
+ const months=D.some(d=>d.startsWith("2027-01"))?[[2026,12],[2027,1]]:[[2026,12]];
+ const locale={zh:"zh-TW",fr:"fr-FR",ja:"ja-JP",en:"en-US"}[curLang()]||"en-US";
+ const grids=months.map(([y,m])=>{const prefix=y+"-"+String(m).padStart(2,"0")+"-", start=new Date(Date.UTC(y,m-1,1)).getUTCDay(), count=m===1?6:31;
+ const label=new Intl.DateTimeFormat(locale,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,1)));
+ return '<span class="rvmonth">'+esc(label)+'</span><div class="rvgrid">'+Array(start).fill('<div class="rvday blank"></div>').join("")+Array.from({length:count},(_,j)=>{const d=prefix+String(j+1).padStart(2,"0"), hit=confirmed.has(d);return '<div class="rvday'+(hit?' hit':'')+'" style="--rv-delay:'+(hit?(.7+.07*i++).toFixed(2):0)+'s"><span>'+(j+1)+'</span>'+(hit?'<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="'+SPK+'"/></svg>':'')+'</div>';}).join("")+'</div>';}).join("");
+ return '<div class="rvcals'+(months.length>1?' two':'')+'">'+grids+(best?'<div class="rvstreak">'+X.st+' <b>'+best+'</b> '+X.day+'</div>':'')+'<div class="rvnote">'+X.note+'</div></div>';
+}
+
 function rcSocialSlides(){
   const L=RC(), X=RX(), D=rcSocial(), S=[];
   if(D.vd&&D.vd.d>0){ const f=/^\d{4}-\d{2}-\d{2}$/.test(D.vd.f)?new Date(D.vd.f+"T12:00:00"):null;
-    S.push(`<div class="rslide rx"><div class="wcap">${L.en}</div><div class="rcat">${X.vCat}</div>
-      <div class="rxhead"><div class="rcount" data-to="${D.vd.d}">0</div><div class="rl">${X.vUnit(D.vd.d)}</div>${f?`<div class="rxsub">${X.vFirst(f)}</div>`:""}</div></div>`); }
+    S.push(`<div class="rslide rx rcvisit"><div class="wcap">${L.en}</div><div class="rcat">${X.vCat}</div>
+      <div class="rxhead"><div class="rcount" data-to="${D.vd.d}">0</div><div class="rl">${X.vUnit(D.vd.d)}</div>${f?`<div class="rxsub">${X.vFirst(f)}</div>`:""}</div>${rcVisitCalendar(D.vd)}</div>`); }
   if(D.got.length){ const g=D.first, d=gDate(g.t);
     S.push(`<div class="rslide rx"><div class="wcap">${L.en}</div><div class="rcat">${X.gCat}</div>
       <div class="rxhead"><div class="rcount" data-to="${D.got.length}">0</div><div class="rl">${X.gUnit}</div><div class="rxsub">${X.from(D.from,D.anon)}</div></div>
@@ -2461,11 +2515,13 @@ const RM_L={
  fr:{cat:"Cadeaux limités",n:n=>`<b>${n}</b> dans ta collection`,z:"Le premier est en route",by:n=>`par ${n}`,wait:n=>`${n} à ouvrir dans ta chambre`,sent:n=>`Tu en as offert <b>${n}</b>`,more:n=>`Encore ${n} à découvrir`,all:"Tu as réuni tous les cadeaux limités de l'année"},
  ja:{cat:"限定ギフトコレクション",n:n=>`<b>${n}</b> 種類もらったよ`,z:"最初のひとつは配達中",by:n=>`${n} から`,wait:n=>`部屋で ${n} 個が開けるのを待ってる`,sent:n=>`あなたも <b>${n}</b> 個贈ったよ`,more:n=>`あと ${n} マス、光るのを待ってる`,all:"今年の限定ギフトをぜんぶ集めたよ"}};
 function rcLimSlide(){ if(gDay()<LK0) return []; const L=RC(), X=RM_L[curLang()]||RM_L.en, demo=isDemo(), A=allGifts().filter(g=>LK.includes(g.type)&&lkFirst(g)), got=demo?[]:lkGot(me.id), mine=k=>A.filter(g=>g.type===k&&g.to===me.id).sort((a,b)=>gDate(a.t)-gDate(b.t))[0];
-  const rest=lkShown().length-got.length, wait=demo?0:LK.filter(k=>!got.includes(k)&&mine(k)).length, sent=demo?0:A.filter(g=>g.from===me.id&&g.to!==me.id).length;
-  const cells=got.map(k=>{ const g=mine(k); return `<div class="rmc on"><i>${GA.icon(k,44)}</i><b>${esc(lkUp(k))}</b>${g?`<small>${X.by(fromHTML(g,1))}</small>`:""}</div>`; }).concat(Array(rest).fill(`<div class="rmc q"><i>?</i></div>`));
-  return [`<div class="rslide rx rlim"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div><div class="rxsub">${got.length?X.n(got.length):X.z}</div>
+  const shown=lkShown(), rest=Math.max(0,shown.length-got.length), complete=!demo&&rest===0&&got.length>0, final=complete&&LK.every(k=>got.includes(k)), wait=demo?0:LK.filter(k=>!got.includes(k)&&mine(k)).length, sent=demo?0:A.filter(g=>g.from===me.id&&g.to!==me.id).length;
+  const cells=got.map((k,i)=>{ const g=mine(k); return `<div class="rmc on" style="--rm-i:${i}"><i>${GA.icon(k,44)}</i><b>${esc(lkUp(k))}</b>${g?`<small>${X.by(fromHTML(g,1))}</small>`:""}</div>`; }).concat(Array(rest).fill(`<div class="rmc q"><i>?</i></div>`));
+  const C=({zh:["目前已收齊限定禮物","2026 限定收藏達成","每一份心意，都成了今年的收藏。"],en:["All available limited gifts collected","2026 collection complete","Every gift became a memory of this year."],fr:["Tous les cadeaux disponibles réunis","Collection 2026 complète","Chaque cadeau est devenu un souvenir."],ja:["現在の限定ギフトをすべて集めたよ","2026 限定コレクション達成","ひとつひとつの気持ちが、今年の思い出に。"]}[curLang()]||["All available limited gifts collected","2026 collection complete","Every gift became a memory of this year."]);
+  const seal=final?`<div class="rmseal"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="17" stroke-dasharray="2 3"/><path d="M24 9l3.8 10.2L39 20l-8.5 7.1L33 38l-9-6-9 6 2.5-10.9L9 20l11.2-.8z"/></svg><div><b>${C[1]}</b><small>${C[2]}</small></div></div>`:"";
+  return [`<div class="rslide rx rlim${complete?" rmcelebrate":""}"><div class="wcap">${L.en}</div><div class="rcat">${X.cat}</div><div class="rxsub">${got.length?X.n(got.length):X.z}</div>
     <div class="rmg">${cells.join("")}</div>
-    <div>${wait?`<div class="rline rxl">${X.wait(wait)}</div>`:""}${sent?`<div class="rline rxl">${X.sent(sent)}</div>`:""}<div class="rxsub">${rest?X.more(rest):X.all}</div></div></div>`]; }
+    <div>${wait?`<div class="rline rxl">${X.wait(wait)}</div>`:""}${sent?`<div class="rline rxl">${X.sent(sent)}</div>`:""}<div class="rxsub">${rest?X.more(rest):complete?C[0]:X.all}</div>${seal}</div></div>`]; }
 /* the catch game, this person's own year: games played, every new best as a stair, favourite hour, biggest day. From the lit sheet (BA player, BB "month day hour x games", BC "month day hour minute x score", Taiwan time);
    hours and days are shown in the phone's own time. For people with two games or more; with one game the score page stays as it was */
 const RG_L={
