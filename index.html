@@ -2126,6 +2126,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2026-12-30","調整限定活動細節","Updated limited event details","Détails de l’événement limité ajustés","限定イベントの内容を調整しました","a"],
  ["2026-12-30","調整年度回顧結算時間","Updated Year in Review cutoff","Date de clôture du bilan ajustée","年のふりかえりの集計期限を調整しました","a"],
  ["2026-12-30","年度回顧新增紀念細節","New details in Year in Review","Nouveaux détails dans le bilan de l’année","年のふりかえりに新しい演出を追加しました","n"],
  ["2026-12-29","修正限定禮物的送出判斷","Fixed limited gift sending checks","Correction de l’envoi des cadeaux limités","限定ギフトの送信判定を修正しました","f"],
@@ -3205,13 +3206,13 @@ async function start(){
   const found=pid&&findCode(pid);
   if(!found){ renderEntry(); show("entry"); return; }
   try{ const old=localStorage.getItem("xv26-code")||""; if(!((found.guest||found.tester)&&old&&old!==h)) localStorage.setItem("xv26-code",h); }catch(e){} try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} peekEnd(); me=found; meIn=true; if(LIVE&&!actAfter()&&ACT_PENDING.has(me.id)) ACT_OK.add(me.id); if(LIVE&&me.state==="pending") me.state="early"; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");
+  try{ const ds=document.getElementById("devsel"); if(ds) ds.value=h; }catch(e){} peekEnd(); me=found; meIn=true; if(LIVE&&!actAfter()&&ACT_PENDING.has(me.id)) ACT_OK.add(me.id); if(LIVE&&me.state==="pending") me.state="early"; if(me.guest||me.tester){ guestDemo(); if(me.tester&&!PEOPLE.includes(TESTER_P)) PEOPLE.push(TESTER_P); } else guestUndo(); villageBuilt=false; lastMode=""; logEv(me.id,fromStore?"open":"enter");try{lkNYQueue();}catch(e){}
   if(me.capE&&h&&!me.cap){ try{ me.cap=await decCap(me.capE,h); }catch(e){} }
   if(fwLevel()===1){ boostUntil=performance.now()+20000; setTimeout(tick,20500); }
   VK=treeOf(me);
   renderIntro(); show("intro"); tick(); arm();
 }
-function netEnter(p,ev,dest){ peekEnd(); me=p; meIn=true; guestUndo(); VK=treeOf(me); villageBuilt=false; lastMode=""; logEv(me.id,ev); setTimeout(lkBoxMaybe,1500);
+function netEnter(p,ev,dest){ peekEnd(); me=p; meIn=true; guestUndo(); VK=treeOf(me); villageBuilt=false; lastMode=""; logEv(me.id,ev); try{lkNYQueue();}catch(e){} setTimeout(lkBoxMaybe,1500);
   if(dest==="world"){ tick(); arm(); openWorld(); } else if(dest==="home"){ tick(); arm(); renderHome(true); show("home"); } else { renderIntro(); show("intro"); tick(); arm(); } }
 
 /* ===== a look round before making a character (her idea 12/26) =====
@@ -3521,7 +3522,7 @@ function eggBadge(x,y,r){ return `<g transform="translate(${x} ${y})"><circle r=
 function flowerLv(id){ const fl=giftsTo(id).filter(g=>g.type==="flower"); let n; if(me&&id===me.id){ const op=openedSet(); n=fl.filter(g=>op.has(gKey(g))).length; } else n=Math.min(fl.length,opensOf(id).filter(o=>o.type==="flower").length); return n>=10?4:n>=6?3:n>=3?2:n>=1?1:0; }
 function personOf(id){ return PEOPLE.find(p=>p.id===id)||ACT_ARCHIVE.get(id); }
 /* anonymous gifts carry no sender at all: only those are the mystery villager. A sender this phone does not know yet is just "a villager", and the name fills itself in as soon as it is here */
-function fromName(g){ const p=g.from&&personOf(g.from); return p?p.tag:g.from?gt().some:gt().myst; }
+function fromName(g){ if(g.type==="sparkler"&&g.from===g.to)return ({zh:"聖誕村",en:"Christmas Village",fr:"Village de Noël",ja:"クリスマス村"}[curLang()]||"Christmas Village"); const p=g.from&&personOf(g.from); return p?p.tag:g.from?gt().some:gt().myst; }
 const fromLate=g=>/^[0-9a-f]{12}$/.test(g.from||"")&&!personOf(g.from);
 function fromHTML(g,mid){ const n=fromName(g); return fromLate(g)?`<span class="wholate" data-f="${g.from}">${esc(mid?n.charAt(0).toLowerCase()+n.slice(1):n)}</span>`:esc(n); }
 function whoFill(){ try{ document.querySelectorAll(".wholate").forEach(e=>{ const p=personOf(e.dataset.f); if(!p) return; const f=e.closest(".gx-it .f"); if(f) f.style.color=p.acc; e.replaceWith(p.tag); });
@@ -3557,7 +3558,7 @@ function outSend(k,to,type,anon,ev){ if(!outOn()) return postEv(to,ev); const n=
 function outMatch(a){ const mine=me.id, G=allGifts().map(g=>({k:"g",to:g.to,type:g.type,from:g.from||"",t:gDate(g.t).getTime()})), O=GD.opens.map(o=>({k:"o",to:o.id,type:o.type,from:"",t:o.t})), R=G.concat(O).filter(r=>!isNaN(r.t)), used=new Set();
   const same=(e,r)=>r.k===e.k&&r.type===e.type&&(e.k==="o"||r.from===(e.anon?"":mine)), L=a.slice().sort((x,y)=>x.t-y.t), got=new Set();
   const take=(ok,near)=>L.forEach(e=>{ if(got.has(e.id)) return; let b=null, bd=1/0; R.forEach(r=>{ if(used.has(r)||!same(e,r)||!ok(e,r)) return; const d=Math.min(...[e.t].concat(e.r).map(t=>Math.abs(r.t-t))); if((!near||d<=OUTW)&&d<bd){ bd=d; b=r; } }); if(b){ used.add(b); got.add(e.id); } });
-  take((e,r)=>r.to===e.to,true); take((e,r)=>r.to===e.to&&(r.t>=e.t-OUTW||(e.k==="g"&&LK.includes(e.type))),false); take((e,r)=>e.k==="g"&&!e.anon&&!a.some(x=>x.k==="g"&&x.type===e.type&&x.to===r.to),true); return got; }
+  take((e,r)=>r.to===e.to,true); take((e,r)=>r.to===e.to&&(r.t>=e.t-OUTW||(e.k==="g"&&LK.includes(e.type))),false); take((e,r)=>e.k==="g"&&e.to!==mine&&!e.anon&&!a.some(x=>x.k==="g"&&x.type===e.type&&x.to===r.to),true); return got; }
 /* is what was just read new enough to say "it isn't there"? Something that happened after the last try is in it, or 20 minutes have gone by. OUTREAD and OUTLIVE = when that reading was asked for, not when it came back: a phone can sleep in between */
 function outSure(e){ const L=OUTREAD, w=L-e.lt; if(!GD.gifts.length||!GD.opens.length||w<6e4) return false; if(e.off&&OUTLIVE-e.lt>6e4) return true; if(w<3e5) return false; if(w>=12e5) return true;
   const s=(e.r.length?e.r[e.r.length-1]:e.t)+12e4; return GD.gifts.some(g=>gDate(g.t).getTime()>=s)||GD.opens.some(o=>!o.live&&o.t>=s); }
@@ -3566,7 +3567,7 @@ async function outCheck(){ if(!outOn()||outBusy||document.hidden||!OUTREAD) retu
     const miss=a.filter(e=>!e.ok&&e.n<3&&!OUTGO.has(e.id)&&outSure(e)); if(miss.length){ /* really online? */ const h=await fetch(location.pathname,{method:"HEAD",cache:"no-store"}); if(!h.ok) throw 0; outClock(h);
       for(const m of miss){ if(!me||me.id!==who||document.hidden) break; a=LS.get(k,[]); const e=a.find(x=>x.id===m.id); if(!e||e.ok||e.lt!==m.lt) continue; const lim=e.k==="g"&&LK.includes(e.type);
         /* a limited one: nobody gets a kind twice, and never two on one day. If it can't be given any more, today's chance comes back */
-        if(lim){ const own=lkOwn(e.to,e.type), day=lkDayOf(e.t), two=allGifts().find(g=>g.from===who&&LK.includes(g.type)&&!outLate(g)&&lkDayOf(gDate(g.t).getTime())===day);
+        if(lim){ const own=lkOwn(e.to,e.type), day=lkDayOf(e.t), self=e.type==="sparkler"&&e.to===who, two=self?null:allGifts().find(g=>g.from===who&&g.to!==who&&LK.includes(g.type)&&!outLate(g)&&lkDayOf(gDate(g.t).getTime())===day);
           if(own||two){ e.ok=2; LS.set(k,a); if(day===lkD()&&LS.get(lkSentK(),"")===e.to){ LS.set(lkSentK(),two?two.to:""); if(!two){ const p=personOf(e.to); toast(LT().back(p?p.tag:"",lkLow(e.type))); if($("#home.on")) renderHome(false); } } continue; } }
         const n=Date.now(); e.n++; e.lt=n; delete e.off; e.r.push(n+OUTSK); LS.set(k,a);
         if(e.k==="g"){ const mk="xv26-mysent-"+who, ms=LS.get(mk,[]), x=ms.find(x=>x.to===e.to&&x.type===e.type&&Math.abs(x.t-e.t)<OUTW); if(x){ x.rt=n; LS.set(mk,ms); } }
@@ -3577,7 +3578,7 @@ function outLate(g){ if(!LIVE||!me) return false; const t=gDate(g.t).getTime(), 
 if(LIVE){ setInterval(()=>{ outCheck(); },15000); window.addEventListener("online",()=>{ clearTimeout(outT); outT=setTimeout(()=>{ liveFeed(); syncLive(); },1500); }); }
 function logVisit(id){ if(isPeek()) return; if(!GIFT_ON||!me||id===me.id) return; const k="xv26-knock-"+todayKey(), m=LS.get(k,{}); if(m[id]) return; m[id]=1; LS.set(k,m);
   if(LIVE) postEv(id,"v|"+me.id); else { const v=LS.get("xv26-dev-visits2",{}); (v[id]=v[id]||[]).push({t:now().getTime(),by:me.id}); LS.set("xv26-dev-visits2",v); } }
-function sendGift(to,type,anon){ if(LK.includes(type)){ if(!lkDay().includes(type)||!lkRcv(to)||lkSentTo()||lkOwn(to.id,type)) return false; LKM=false; GM=false; anon=false; LS.set(lkSentK(),to.id); } else { if(sentToday(to.id)||giftWait(to.id)) return false; const m=LS.get(sentKey(),{}); m[to.id]=type; LS.set(sentKey(),m); } const ms=LS.get("xv26-mysent-"+me.id,[]); ms.push({to:to.id,type,anon:!!anon,t:now().getTime()}); LS.set("xv26-mysent-"+me.id,ms);
+function sendGift(to,type,anon){ if(LK.includes(type)){ if(type==="sparkler"||!lkDay().includes(type)||!lkRcv(to)||lkSentTo()||lkOwn(to.id,type)) return false; LKM=false; GM=false; anon=false; LS.set(lkSentK(),to.id); } else { if(sentToday(to.id)||giftWait(to.id)) return false; const m=LS.get(sentKey(),{}); m[to.id]=type; LS.set(sentKey(),m); } const ms=LS.get("xv26-mysent-"+me.id,[]); ms.push({to:to.id,type,anon:!!anon,t:now().getTime()}); LS.set("xv26-mysent-"+me.id,ms);
   if(LIVE) outSend("g",to.id,type,anon,`g|${type}|${me.id}|${me.net&&!anon?String(me.tag).replace(/[|\n\r]/g," ")+"|":""}${anon?1:0}`);
   else { const a=devGifts(); const d=now(); const p=n=>String(n).padStart(2,"0"); a.push({t:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`,to:to.id,type,from:anon?"":me.id}); LS.set("xv26-dev-gifts",a); } return true; }
 
@@ -3801,10 +3802,10 @@ const lkTill=l=>{ const e=lkEnd(), n=now(), h=e.getHours(), m=e.getMinutes(), td
 const lkSeen=()=>lkUTC(now().getTime())>LK0||now()>=new Date(LK0+"T08:00:00")||!LIVE&&gDay()>=LK0, lkRcv=d=>!!me&&d.id!==me.id&&d.state!=="pending"&&!d.guest&&!d.tester;
 /* today's kind: everyone goes through the kinds in an order of their own, the same on all their phones, never the same two days running; one that nobody can receive any more is skipped */
 /* her plan (24 Dec 01:16): one kind a day first, then any of them at random so late comers can still get each one. LKOK = kinds she has seen and allowed; a day whose kind isn't in it falls back to the ones that are */
-const LKPLAN={"2026-12-24":"sweater","2026-12-25":"sleigh","2026-12-26":"gingerman","2026-12-27":"lights","2026-12-31":"sparkler"}, LKOK=LK.slice();
+const LKPLAN={"2026-12-24":"sweater","2026-12-25":"sleigh","2026-12-26":"gingerman","2026-12-27":"lights","2026-12-31":"sparkler"}, LKOK=LK.filter(k=>k!=="sparkler");
 /* no kind before its own day, not even when everybody already has today's (coal comes with the random days) */
 const lkDue=k=>!LIVE||lkD()>=(Object.keys(LKPLAN).find(d=>LKPLAN[d]===k)||"2026-12-28");
-function lkPick(){ if(!me||!meIn||!lkSeen()||lkD()>LK1) return ""; const key="xv26-lpick-"+lkD()+"-"+me.id, ok=k=>LKOK.includes(k)&&lkDue(k)&&PEOPLE.some(d=>lkRcv(d)&&!lkOwn(d.id,k)), s=LS.get(key,""), day=LKPLAN[lkD()]; if(ok(s)&&(LIVE?!day||s===day||!LKOK.includes(day):true)) return s;
+function lkPick(){ if(!me||!meIn||!lkSeen()||lkD()>LK1||lkD()==="2026-12-31") return ""; const key="xv26-lpick-"+lkD()+"-"+me.id, ok=k=>LKOK.includes(k)&&lkDue(k)&&PEOPLE.some(d=>lkRcv(d)&&!lkOwn(d.id,k)), s=LS.get(key,""), day=LKPLAN[lkD()]; if(ok(s)&&(LIVE?!day||s===day||!LKOK.includes(day):true)) return s;
   const P=LKOK.filter(k=>k!=="sparkler"||lkDue(k)).sort((a,b)=>L4.hash(me.id+a)-L4.hash(me.id+b)), i=Math.round((Date.parse(lkD())-Date.parse(LK0))/864e5), k=day&&LKOK.includes(day)&&ok(day)?day:P.map((_,j)=>P[(i+j)%P.length]).find(ok)||""; if(k&&(isDemo()||!LIVE||GD.gifts.length)) LS.set(key,k); return k; }
 let LKC=null; /* today's answers, kept only while the tree is marked */
 const lkDay=()=>{ if(LKC) return LKC.d; const k=lkPick(); return k?[k]:[]; };
@@ -3812,13 +3813,46 @@ const lkDay=()=>{ if(LKC) return LKC.d; const k=lkPick(); return k?[k]:[]; };
 const lkShown=()=>LK.filter(k=>k!=="sparkler"||lkDue(k)||(!!me&&lkGot(me.id).includes(k)));
 const lkGot=id=>{ const s=new Set(opensOf(id).map(o=>o.type)); return LK.filter(k=>s.has(k)); };
 /* two people can pick the same friend in the same moment: only the first of a kind counts, the later one goes back to its sender */
-const lkFirst=g=>{ if(!LK.includes(g.type)) return true; const A=allGifts().filter(h=>h.to===g.to&&h.type===g.type); if(A.length<2) return true; const t=gDate(g.t).getTime(), i=A.indexOf(g); return !A.some((h,j)=>{ if(h.from===g.from) return false; const u=gDate(h.t).getTime(); return u<t||(u===t&&j<i); }); };
+const lkFirst=g=>{ if(!LK.includes(g.type)) return true; const A=allGifts().filter(h=>h.to===g.to&&h.type===g.type); if(A.length<2) return true; const t=gDate(g.t).getTime(), i=A.indexOf(g); return !A.some((h,j)=>{ if(h.from===g.from&&g.type!=="sparkler") return false; const u=gDate(h.t).getTime(); return u<t||(u===t&&j<i); }); };
+/* New Year's Eve login reward: available from 00:00 UTC Dec 31 to 00:00 UTC Jan 1
+   (08:00 in Taiwan), once per signed-in character. Use the existing durable gift/open queue. */
+const LK_NY_DAY="2026-12-31", lkNYWindow=()=>lkD()===LK_NY_DAY;
+const LKNY_L={
+ zh:{note:"<b>今日跨年限定驚喜來了 ✦</b><br>這次不用送給別人，登入就能領取你的限定禮物！",pending:"限定禮物領取中 ✦"},
+ en:{note:"<b>A New Year’s Eve surprise is here ✦</b><br>No need to send it to someone else this time. Sign in to claim your limited gift!",pending:"Claiming your limited gift ✦"},
+ fr:{note:"<b>La surprise du réveillon est arrivée ✦</b><br>Cette fois, pas besoin de l’offrir à quelqu’un. Connecte-toi pour recevoir ton cadeau limité !",pending:"Récupération de ton cadeau limité ✦"},
+ ja:{note:"<b>大晦日の限定サプライズが届いたよ ✦</b><br>今回は誰かに贈らなくていいよ。ログインして、限定ギフトを受け取ろう！",pending:"限定ギフトを受け取り中 ✦"}};
+const LKNY=()=>LKNY_L[curLang()]||LKNY_L.en;
+const lkNYEligible=()=>LIVE&&GIFT_ON&&me&&meIn&&!isDemo()&&!isPeek()&&me.state!=="pending";
+const lkNYKey=k=>"xv26-ny26-"+k+"-"+(me&&me.id);
+function lkNYQueue(){
+ if(!lkNYEligible())return null;
+ if(lkNYWindow()&&!document.hidden)LS.set(lkNYKey("eligible"),1);
+ if(!LS.get(lkNYKey("eligible"),0))return null;
+ // The eligibility marker is only created inside the release window, so delayed sync/retry can finish later.
+ const id=me.id, current=giftsTo(id).find(g=>g.type==="sparkler"), pending=outAll().find(o=>o.k==="g"&&o.to===id&&o.type==="sparkler");
+ if(!current&&!pending){outSend("g",id,"sparkler",false,`g|sparkler|${id}|0`);}
+ const q=pending||outAll().find(o=>o.k==="g"&&o.to===id&&o.type==="sparkler");
+ // Claiming also opens the reward. The local note represents the actual queued visit reward,
+ // not a fabricated shared gift; the gift itself appears when live data confirms delivery.
+ const reward=current||(q?{t:new Date(q.t+288e5).toISOString().slice(0,16).replace("T"," "),to:id,from:id,type:"sparkler"}:null);
+ if(reward&&!lkGot(id).includes("sparkler"))markOpened(reward);
+ return reward;
+}
+function lkNYReveal(reward,replay=false){
+ if(!reward||!lkNYEligible())return;
+ if(!replay&&LS.get(lkNYKey("shown"),0))return;
+ LS.set(lkNYKey("shown"),1);
+ // markOpened already recorded the claim above; replaying the effect never creates another gift.
+ lkSpark(()=>{const el=gfxLayer();el.className="";el.innerHTML="";el.onclick=null;villageBuilt=false;if($("#home.on"))renderHome(false);else if($("#village.on"))decorateVillage();});
+}
+
 /* the newest gifts, right before sending; never longer than two and a half seconds */
 const lkNew=()=>Date.now()-OUTLIVE<1e4, lkWarm=()=>{ if(LIVE&&!liveBusy&&Date.now()-OUTLIVE>5e3) liveFeed().catch(()=>{}); };
 const lkFresh=async(d,k)=>{ if(LIVE){ const w=ms=>new Promise(r=>setTimeout(r,ms)); await Promise.race([(async()=>{ for(let i=0;i<16&&liveBusy&&!lkNew();i++) await w(100); if(!lkNew()) await liveFeed(); })(),w(2500)]); } return lkDay().includes(k)&&lkCan(d); };
 /* who got today's one from me: this phone's note, or the shared record when it was sent from another device */
 const lkSentK=()=>"xv26-lsent-"+lkD()+"-"+(me&&me.id);
-function lkSentTo(){ const K=lkDay(); if(!K.length||!me) return ""; const s=LS.get(lkSentK(),""); if(s){ const m=isDemo()?null:allGifts().find(g=>g.from===me.id&&g.to===s&&g.type===K[0]&&!lkFirst(g)); if(!m) return s; LS.set(lkSentK(),""); const p=personOf(s); setTimeout(()=>{ toast(LT().back(p?p.tag:"",lkLow(K[0]))); if($("#home.on")) renderHome(false); },600); } if(isDemo()) return ""; const g=allGifts().find(g=>g.from===me.id&&LK.includes(g.type)&&lkFirst(g)&&lkDayOf(gDate(g.t).getTime())===lkD()&&!outLate(g)&&(!LIVE||g.type===K[0]||!PEOPLE.some(d=>lkRcv(d)&&!lkOwn(d.id,g.type)))); /* another kind than today's is a late one, seen from another phone */ return g?g.to:""; }
+function lkSentTo(){ const K=lkDay(); if(!K.length||!me) return ""; const s=LS.get(lkSentK(),""); if(s){ const m=isDemo()?null:allGifts().find(g=>g.from===me.id&&g.to===s&&g.type===K[0]&&!lkFirst(g)); if(!m) return s; LS.set(lkSentK(),""); const p=personOf(s); setTimeout(()=>{ toast(LT().back(p?p.tag:"",lkLow(K[0]))); if($("#home.on")) renderHome(false); },600); } if(isDemo()) return ""; const g=allGifts().find(g=>g.from===me.id&&g.to!==me.id&&LK.includes(g.type)&&lkFirst(g)&&lkDayOf(gDate(g.t).getTime())===lkD()&&!outLate(g)&&(!LIVE||g.type===K[0]||!PEOPLE.some(d=>lkRcv(d)&&!lkOwn(d.id,g.type)))); /* another kind than today's is a late one, seen from another phone */ return g?g.to:""; }
 const lkHas=()=>LKC?LKC.h:!!(me&&meIn&&lkDay().length&&!lkSentTo());
 /* her rule 12/23: nobody gets a kind they already have, opened or not */
 const lkOwn=(id,k)=>giftsTo(id).some(g=>g.type===k), lkFree=id=>lkDay().filter(k=>!lkOwn(id,k));
@@ -3840,16 +3874,16 @@ const LKN={zh:{a:u=>`<b>今日限定只到${u} 🎁</b><br>還沒送的快打開
  en:{a:u=>`<b>Today's limited gift ends ${u} 🎁</b><br>Haven't sent yours yet? Open your surprise box and pick someone ✦`,b:"<b>Today's limited gift is here 🎁</b><br>Your surprise box is waiting. Pick who gets it ✦"},
  fr:{a:u=>`<b>Cadeau limité du jour, jusqu'à ${u} 🎁</b><br>Pas encore envoyé ? Ouvre ta boîte surprise et choisis quelqu'un ✦`,b:"<b>Le cadeau limité du jour est là 🎁</b><br>Ta boîte surprise t'attend, choisis à qui l'offrir ✦"},
  ja:{a:u=>`<b>今日の限定ギフトは${u}まで 🎁</b><br>まだの人はサプライズボックスを開けて、贈る人を1人えらんでね ✦`,b:"<b>今日の限定ギフトが届いたよ 🎁</b><br>サプライズボックスが待ってるよ。贈る人を1人えらんでね ✦"}};
-function lkNote(){ if(!GIFT_ON||!me||!meIn||isDemo()) return null; const d=lkD(), l=LKN[curLang()]?curLang():"en", fr=l==="fr", a=d==="2026-12-25"; if(d<"2026-12-25"||d>LK1) return null;
+function lkNote(){ if(!GIFT_ON||!me||!meIn||isDemo()) return null; const d=lkD(), l=LKN[curLang()]?curLang():"en", fr=l==="fr", a=d==="2026-12-25"; if(d<"2026-12-25"||d>LK1) return null; if(d===LK_NY_DAY)return {t:Date.parse(d+"T00:00:00Z"),d,html:LKNY().note};
   const t=Date.parse(d+"T00:00:00Z")+(a?(fr?9:5):(fr?8:0))*36e5; if(now().getTime()<t||!lkDay().length) return null;
   const e=lkEnd(), h=e.getHours(), m=e.getMinutes(), u=l==="zh"&&h===8&&!m?(e.getDate()===now().getDate()?"今早八點":"明早八點"):fr?`${h} h${m?" "+String(m).padStart(2,"0"):""}`:lkTill(l);
   return {t,d,html:a?LKN[l].a(u):LKN[l].b}; }
 /* tapping it: the box if it is still closed, else the tree to choose on; already given: who got it */
-function lkNoteGo(){ if(lkHas()){ if(LS.get(lkBoxK(),0)) lkGo(); else lkBox(); } else { const p=lkSentTo()&&personOf(lkSentTo()); if(p) toast(LT().gone(p.tag)); } }
+function lkNoteGo(){ if(lkNYWindow()){const g=lkNYQueue();if(g)lkNYReveal(g,true);else toast(LKNY().pending);return;} if(lkHas()){ if(LS.get(lkBoxK(),0)) lkGo(); else lkBox(); } else { const p=lkSentTo()&&personOf(lkSentTo()); if(p) toast(LT().gone(p.tag)); } }
 /* once a day, on the first screen after entering, when nothing else is open */
 const lkBoxK=()=>"xv26-lbox-"+lkD()+"-"+(me&&me.id);
 let lkBoxT=0;
-function lkBoxMaybe(n){ n=n||0; clearTimeout(lkBoxT); try{ if(!GIFT_ON||!me||!meIn||isGuest()||(typeof VIEW!=="undefined"&&VIEW)||LS.get(lkBoxK(),0)||!lkSeen()) return; const busy=document.querySelector(".ov.on,#gfx.on,#gsheet.on,#zoom.on,#tut,#instov.on,#bellp.on"), ready=(isDemo()||!LIVE||(GD.gifts.length&&GD.tutOK))&&tutSeen(); if(busy||!ready||ringWin(0)||!document.querySelector("#world.on,#home.on,#village.on")){ if(n<60) lkBoxT=setTimeout(()=>lkBoxMaybe(n+1),1000); return; } if(LS.get(lkBoxK(),0)||!lkHas()) return; lkBox(); }catch(e){} }
+function lkBoxMaybe(n){ n=n||0; clearTimeout(lkBoxT); try{ if(!GIFT_ON||!me||!meIn||isGuest()||(typeof VIEW!=="undefined"&&VIEW)||!lkSeen()) return; const ny=lkNYQueue(), showNY=ny&&!LS.get(lkNYKey("shown"),0); if(!showNY&&(lkNYWindow()||LS.get(lkBoxK(),0)))return; const busy=document.querySelector(".ov.on,#gfx.on,#gsheet.on,#zoom.on,#tut,#instov.on,#bellp.on"), ready=(isDemo()||!LIVE||(GD.gifts.length&&GD.tutOK))&&tutSeen(); if(busy||!ready||ringWin(0)||!document.querySelector("#world.on,#home.on,#village.on")){ if(n<60) lkBoxT=setTimeout(()=>lkBoxMaybe(n+1),1000); return; } if(showNY){lkNYReveal(ny);return;} if(lkNYWindow()||LS.get(lkBoxK(),0)||!lkHas()) return; lkBox(); }catch(e){} }
 /* a page left open: the box comes by itself when its hour does, or when they come back to it */
 setInterval(()=>{ if(!document.hidden&&me&&meIn) lkBoxMaybe(); },15000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&me) setTimeout(lkBoxMaybe,1200); });
 function lkBox(try_){ const k=try_||lkDay()[0], L=LT(), el=gfxLayer(); if(!k) return; L4.who=me.id; if(!try_) LS.set(lkBoxK(),1); el.onclick=null; el.className="on lk"; el.innerHTML=`<div class="lkst lkbx"><i class="lkaur"></i>${[...Array(16).keys()].map(i=>`<u style="left:${(i*61+7)%100}%;width:${2+i%3}px;height:${2+i%3}px;animation-duration:${6+i%5*1.300}s;animation-delay:-${(i*1.700).toFixed(1)}s"></u>`).join("")}<div class="lkbt"><small>${L.sec}</small>${L.box}</div><div class="lkbb"><svg class="lkray" viewBox="-150 -150 300 300">${[...Array(14).keys()].map(i=>`<path d="M0 0L${i%2?-13:-8}-148H${i%2?13:8}Z" transform="rotate(${(i*360/14).toFixed(1)})"/>`).join("")}</svg>${L4.box.replace("<!--gift-->",()=>`<div class="lkbg">${L4.big(k,me.id)}</div>`)}</div><div class="lkbn"><b>${esc(lkUp(k))}</b><span>${L.boxs}</span><div class="gx-acts"><button class="gsave gx-ok lkgive">${L.give}</button><button class="gsave lklater">${L.later}</button></div></div></div>`;
