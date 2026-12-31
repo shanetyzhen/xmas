@@ -797,6 +797,7 @@ body.gaming #game .wsc>:not(.gfield){animation-play-state:paused}
 .gmul.m3{background:#E3B86A;color:#24262D}
 .gsec.plus{animation:gplus .6s ease-out}
 .gmode{margin:-8px auto 2px}.gmode~.gst{margin-top:0}.gmode~.gst .gbu{width:82px;height:106px;margin-bottom:-13px}.gmode~.gst>svg{width:122px;height:auto}.gmode button{min-width:88px}
+.night .gmode button.on{background:rgba(227,184,106,.24)!important}
 .ghe{display:flex;gap:5px;flex:none}.ghe i{position:relative;width:21px;height:19px;display:block}.ghe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#C09A55;stroke-width:1.3;stroke-linejoin:round}.ghe i:not(.on)>svg{opacity:.55}.ghe b{position:absolute;inset:0;display:block}.ghe b svg{fill:#E3B86A;stroke:none}.ghe i:not(.on) b{opacity:.5}
 .night .ghe svg{stroke:#F3DDB0}.ghe.last i.on b svg{fill:#E0455A}
 .gch b .lfh{width:15px;height:14px;fill:none;stroke:#E0455A;stroke-width:2;vertical-align:-2px;margin-left:2px}
@@ -5207,7 +5208,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="50";
+const BUILD="2026-12-31a"; const REV="51";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
