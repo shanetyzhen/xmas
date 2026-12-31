@@ -1871,7 +1871,7 @@ function orbOver(s){ try{ const o=s&&s.querySelector(".orb"), P=s&&s.parentNode;
   v.style.cssText=`position:absolute;inset:auto;margin:0;left:${pc((r.left-q.left+ox+(x0-vb.x)*k)/q.width)};top:${pc((r.top-q.top+oy+(y0-vb.y)*k)/q.height)};width:${pc(w*k/q.width)};height:${pc(hh*k/q.height)};overflow:${cut?"hidden":"visible"};pointer-events:none;will-change:transform`; o.style.display="none"; P.appendChild(v); }catch(e){} }
 function openZoom(d){
     const pend=isMy(d); const z=$("#zoom"); z._d=d;
-    z.innerHTML=`<div class="zcard${pend?" locked":""}"><div class="zcap">${pend?"LOCKED":d.id===SELF_ID?`<svg viewBox="-10 -10 20 20" style="width:10px;height:10px;display:inline-block;vertical-align:-1px;margin-right:4px"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#F3DDB0"/></svg>THE HOST`:"XMAS VILLAGE 2026"}</div><div class="zorn">${pend?baubleSVG(d):`<div class="zbust" style="--a:${d.acc}">${bustSVG(d)}</div>`}</div><div class="zname">${pend?T().mystery:esc(d.tag)}</div>${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&GBOARD[0]&&GBOARD[0].id===d.id?`<div class="zcrn">${G_CROWN_S()}<span>${esc((GTR[curLang()]||GTR.zh).zcr)}</span></div>`:""}${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&(gSilver()||{}).id===d.id?`<div class="zcrn">${G_SILVER_S()}<span>${esc(DT().z)}</span></div>`:""}${!pend&&GIFT_ON&&(gwBoard()[0]||{}).id===d.id?`<div class="zcrn">${GW_ICON(16)}<span>${esc(GW().zcr)}</span></div>`:""}${pend?"":stageBadge(d)}${pend&&d.hide&&d.state!=="pending"?`${stageBadge(d)}<div class="zsay">${WS.hiddenNote}</div>`:pend?`<div class="zsay">${T().preparing}</div><div class="zlater">${T().later}</div>`:(d.say?`<div class="zsay">${esc(clipW(d.say.replace(/\s+/g," "),26))}</div>${vw(d.say)>26?`<div class="zlater">${WS.sayMore}</div>`:""}`:"")}</div>`;
+    z.innerHTML=`<div class="zcard${pend?" locked":""}"><div class="zcap">${pend?"LOCKED":d.id===SELF_ID?`<svg viewBox="-10 -10 20 20" style="width:10px;height:10px;display:inline-block;vertical-align:-1px;margin-right:4px"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#F3DDB0"/></svg>THE HOST`:"XMAS VILLAGE 2026"}</div><div class="zorn">${pend?baubleSVG(d):`<div class="zbust" style="--a:${d.acc}">${bustSVG(d)}</div>`}</div><div class="zname">${pend?T().mystery:esc(d.tag)}</div>${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&GBOARD[0]&&GBOARD[0].id===d.id?`<div class="zcrn">${G_CROWN_S()}<span>${esc((GTR[curLang()]||GTR.zh).zcr)}</span></div>`:""}${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&(gSilver()||{}).id===d.id?`<div class="zcrn">${G_SILVER_S()}<span>${esc(DT().z)}</span></div>`:""}${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON?[["a","zA"],["d","zD"]].map(([k,w])=>(lfTop()[k]||{}).id===d.id?`<div class="zcrn">${LFC_S(k)}<span>${esc(LFL()[w])}</span></div>`:"").join(""):""}${!pend&&GIFT_ON&&(gwBoard()[0]||{}).id===d.id?`<div class="zcrn">${GW_ICON(16)}<span>${esc(GW().zcr)}</span></div>`:""}${pend?"":stageBadge(d)}${pend&&d.hide&&d.state!=="pending"?`${stageBadge(d)}<div class="zsay">${WS.hiddenNote}</div>`:pend?`<div class="zsay">${T().preparing}</div><div class="zlater">${T().later}</div>`:(d.say?`<div class="zsay">${esc(clipW(d.say.replace(/\s+/g," "),26))}</div>${vw(d.say)>26?`<div class="zlater">${WS.sayMore}</div>`:""}`:"")}</div>`;
     const zp=z.querySelector(".zphoto"); if(zp) zp.addEventListener("click",(e)=>{ e.stopPropagation(); z.classList.remove("on"); openBooth(d.id); });
     if(GIFT_ON&&me&&d!==me&&(d.state!=="pending"||!LIVE)){ const zc=z.querySelector(".zcard"), b=document.createElement("button"); b.className="gx-zbtn"; b.innerHTML=`${GA.icon("cocoa",18)}<span>${gt().send}</span>`; zc.appendChild(b); b.addEventListener("click",e=>{ e.stopPropagation(); z.classList.remove("on"); openGiftSheet(d); }); }
     if(GIFT_ON&&me){ const zc=z.querySelector(".zcard"), got=new Set(giftsTo(d.id).map(g=>g.type)), ks=GK.filter(k=>got.has(k)); if(ks.length){ const r=document.createElement("div"); r.className="gx-zs"; r.classList.add("lkz"); r.innerHTML=`<span>${gt().recv(ks.length)}</span><p class="${ks.length>9?"al":""}">${ks.map(k=>`<i>${GA.icon(k,ks.length>9?18:22)}</i>`).join("")}</p>`; zc.appendChild(r); }
@@ -2151,6 +2151,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2027-01-01","三條命的第一名也有自己的王冠了","The 3 lives champions now have crowns of their own","Les n°1 en 3 vies ont maintenant leurs propres couronnes","「ライフ3つ」の1位にも専用の王冠ができました","n"],
  ["2027-01-01","接禮物多了新玩法：三條命","A new way to play Catch the Gifts: three lives","Un nouveau mode dans Attrape les cadeaux : trois vies","プレゼントキャッチに新モード「ライフ3つ」","n"],
  ["2027-01-01 08:00","新的一年，村裡多了一個小驚喜","A little New Year surprise in the village","Une petite surprise pour le Nouvel An au village","新しい年の小さなサプライズが村に届いたよ","n"],
  ["2026-12-31","有些打開過的禮物會在聖誕樹上留久一點","Some opened gifts stay on the tree longer","Certains cadeaux ouverts restent plus longtemps sur l’arbre","開けたギフトの一部がツリーに長く残ります","a"],
@@ -4853,6 +4854,7 @@ async function gCrownVillage(){
   document.querySelectorAll("#village .gcrown").forEach(e=>e.remove());
   const put=(r,h)=>{ const o=r&&document.querySelector(`#village .o2[data-i="${PEOPLE.indexOf(r.p)}"]`); if(!o) return; const c=document.createElement("div"); c.className="gcrown"; c.innerHTML=h; o.appendChild(c); };
   const sv=gSilver(), two=sv&&GBOARD[0]&&sv.id===GBOARD[0].id; put(GBOARD[0],G_CROWN()); put(sv,`<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" style="overflow:visible"><g transform="${two?"translate(90 25) rotate(42 19 16) scale(.8)":"translate(74 3) rotate(16 19 16)"}">${LART.silver()}</g></svg>`);
+  lfCrowns(put);
 }
 /* a long name stays on one line at the normal size; if a neighbour's tag is close it slides a few pixels toward the freer side */
 function nmFit(){ document.querySelectorAll("#village .nm.long").forEach(n=>{ n.style.left=""; const o=n.closest(".o2"), box=e=>{ const t=e&&e.querySelector(".nm"); if(!t) return null; const c=e.offsetLeft+e.offsetWidth/2, w=t.offsetWidth/2; return [c-w,c+w]; };
@@ -5208,7 +5210,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="51";
+const BUILD="2026-12-31a"; const REV="52";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
@@ -5457,7 +5459,7 @@ function gHome(){ if(gLife()) lfPost();
   const chip=(svg,name,val,neg)=>`<div class="gch"><span class="gci">${svg}</span><b class="${neg?"neg":""}">${val}</b><span class="gcn">${esc(name)}</span></div>`;
   const lf=gLife(), s=gScr(`${lfPick()}<div class="gst"><div class="gstf gbu">${gBust(me)}</div>${pedOn(150,isNight())}</div>
     <div class="grules">${chip(G_GIFT(me.acc),L.gift,"+"+GPTS.gift)}${chip(G_FLAKE(),L.flake,"+"+GPTS.flake)}${chip(G_GOLD(),L.gold,lf?"+"+GPTS.gold:`+${GPTS.gold} <small>+${L.sec(G_GOLD_SEC)}</small>`)}${chip(petOf(me),L.magnet,"+"+GPTS.pet)}${chip(G_COAL(),L.coal,lf?"−"+lfSvg("lfh"):"−"+L.sec(G_COAL_SEC),1)}${chip('<span class="gxb">x2</span>',L.rule1,"x2 x3")}</div>
-    <div class="grule2">${lf?esc(LFL().rule)+"<br>"+esc(LFL().heal):esc(L.rule2)}</div>${GAME_BOARD?`<div class="gcrl">${lf?esc(LFL().sep):G_CROWN_S()+esc(L.crown)}</div>`:""}
+    <div class="grule2">${lf?esc(LFL().rule)+"<br>"+esc(LFL().heal):esc(L.rule2)}</div>${GAME_BOARD?`<div class="gcrl">${lf?LFC_S("a")+esc(LFL().crA):G_CROWN_S()+esc(L.crown)}</div>`:""}
     ${lf&&gFree()&&!isPeek()?`<div style="margin-top:auto;height:10px"></div>`:`<div class="gleft">${gLeftTx()}</div>`}
     ${gBtn(L.start)}${GAME_BOARD?`<button class="gbtn2 gbrd">${L.board}</button>`:""}
     ${!LIVE?`<button class="greset">${L.reset}</button>`:""}`);
@@ -5469,7 +5471,7 @@ async function gBoard(){
   const L=GT();
   const s=gScr(`<div class="wcap" style="margin-top:6px">RANKING</div><div class="gbt">${gLife()?LFL().bt:L.board}</div>${gTabs()}<div class="gbsub"></div><div class="gcrl"></div><div class="gbl"><div class="gbe">…</div></div><div class="gmy"></div><button class="gbtn2 gbk2">${L.back}</button>${!LIVE?`<div class="gtest">${L.test}</div>`:""}`);
   s.querySelector(".gbk2").addEventListener("click",()=>{ sBlip(); gHome(); });
-  let ok=false; const draw=()=>{ const day=GTAB==="day"; s.querySelector(".gbsub").textContent=day?DT().sub:L.boardSub; s.querySelector(".gcrl").innerHTML=gLife()?esc(LFL().sep):day?gDayLine():G_CROWN_S()+esc(L.crown); if(!ok) return;
+  let ok=false; const draw=()=>{ const day=GTAB==="day"; s.querySelector(".gbsub").textContent=day?DT().sub:L.boardSub; s.querySelector(".gcrl").innerHTML=gLife()?LFC_S(day?"d":"a")+esc(day?LFL().crD:LFL().crA):day?gDayLine():G_CROWN_S()+esc(L.crown); if(!ok) return;
     const y=day&&!gLife()?gYest():""; gFill(s.querySelector(".gbl")); s.querySelector(".gmy").textContent=[gRankLine(),y].filter(Boolean).join("\n"); };
   gTabWire(s,draw); draw(); await gLoadBoard(); if(!s.isConnected) return; ok=true; draw();
 }
@@ -5498,16 +5500,16 @@ function gPlay(){
 }
 /* difficulty grows with level and a little with time inside the run */
 /* ===== 接禮物, three lives: a second way to play beside the timed one. No clock: coal or a missed gift costs a heart, 25 catches in a row bring one back.
-   Its scores live apart ("xv26-lf-*"): no "s|" or "p|" record, no crown, no notice, nothing in the year in review. Level = time, not score. Everything here only runs when g.lf (or gLife() on the screens) */
+   Its scores live apart ("xv26-lf-*"): no "s|" or "p|" record, its own two crowns (LFC), no notice, nothing in the year in review. Level = time, not score. Everything here only runs when g.lf (or gLife() on the screens) */
 let GMODE="time"; const gLife=()=>GMODE==="life";
 const LF={hp:3,heal:25,last:10,grace:1,lv:12,over:.9,d:[0,.022,1.35,.04]};
 /* from level LF.last on (108 s) no heart comes back, said once on the level line, so even a very good run ends. growth with time: a quick first climb, then slower but without a ceiling, so no run lasts for ever */
 const lfDiff=g=>{ const [a,b,m,c]=LF.d, u=a+g.t*b; return Math.min(4,u<m?u:m+(u-m)/b*c)*(1-g.ez*PZ.d); };
 const LFT={
- zh:{time:"限時",life:"三條命",rule:"撞到煤炭或漏接禮物會少一顆心，三顆用完就結束",heal:"連續接住 25 個補回一顆，越掉越快",sep:"三條命另外排名，王冠看限時版",coal:"煤炭",over:"GAME OVER",sec:n=>`撐了 ${n} 秒`,fin:"從這裡開始不再補心",bt:"三條命排行榜",none:"還沒玩過三條命"},
- en:{time:"Timed",life:"3 lives",rule:"Coal or a missed gift costs a heart",heal:"25 catches in a row bring one back",sep:"Its own ranking. Crowns stay with Timed",coal:"Coal",over:"GAME OVER",sec:n=>`${n}s survived`,fin:"No more hearts from here",bt:"3 lives leaderboard",none:"You haven't played 3 lives yet"},
- fr:{time:"Chrono",life:"3 vies",rule:"Charbon ou cadeau raté : un cœur en moins",heal:"25 prises d'affilée en rendent un",sep:"Classement à part, couronnes au mode Chrono",coal:"Charbon",over:"GAME OVER",sec:n=>`${n} s tenues`,fin:"Plus de cœurs à regagner",bt:"Classement 3 vies",none:"Tu n'as pas encore joué à 3 vies"},
- ja:{time:"タイム",life:"ライフ3つ",rule:"石炭か、取り逃したプレゼントでハートが1つ減るよ",heal:"25 個連続キャッチで1つ回復、どんどん速くなる",sep:"ランキングは別。王冠はタイムのほうで",coal:"石炭",over:"GAME OVER",sec:n=>`${n} 秒がんばった`,fin:"ここからハートは回復しないよ",bt:"ライフ3つ ランキング",none:"ライフ3つはまだ遊んでいません"}};
+ zh:{time:"限時",life:"三條命",rule:"撞到煤炭或漏接禮物會少一顆心，三顆用完就結束",heal:"連續接住 25 個補回一顆，越掉越快",crA:"歷史最高分第一名，在聖誕樹上會戴上愛心王冠",crD:"今天第一名，明天在聖誕樹上戴淡紫愛心王冠",zA:"三條命全村最高分",zD:"昨天的三條命第一名",coal:"煤炭",over:"GAME OVER",sec:n=>`撐了 ${n} 秒`,fin:"從這裡開始不再補心",bt:"三條命排行榜",none:"還沒玩過三條命"},
+ en:{time:"Timed",life:"3 lives",rule:"Coal or a missed gift costs a heart",heal:"25 catches in a row bring one back",crA:"All-time No. 1 wears a heart crown on the tree",crD:"Today's No. 1 wears a lilac heart crown tomorrow",zA:"Top 3 lives score in the village",zD:"Yesterday's No. 1 in 3 lives",coal:"Coal",over:"GAME OVER",sec:n=>`${n}s survived`,fin:"No more hearts from here",bt:"3 lives leaderboard",none:"You haven't played 3 lives yet"},
+ fr:{time:"Chrono",life:"3 vies",rule:"Charbon ou cadeau raté : un cœur en moins",heal:"25 prises d'affilée en rendent un",crA:"Le n°1 porte une couronne à cœurs sur le sapin",crD:"Le n°1 du jour porte une couronne lilas demain",zA:"Meilleur score du village en 3 vies",zD:"N°1 d'hier en 3 vies",coal:"Charbon",over:"GAME OVER",sec:n=>`${n} s tenues`,fin:"Plus de cœurs à regagner",bt:"Classement 3 vies",none:"Tu n'as pas encore joué à 3 vies"},
+ ja:{time:"タイム",life:"ライフ3つ",rule:"石炭か、取り逃したプレゼントでハートが1つ減るよ",heal:"25 個連続キャッチで1つ回復、どんどん速くなる",crA:"歴代1位は、ツリーでハートの王冠をかぶるよ",crD:"今日の1位は、明日うす紫のハートの王冠をかぶるよ",zA:"ライフ3つ 村でいちばん",zD:"昨日のライフ3つ 1位",coal:"石炭",over:"GAME OVER",sec:n=>`${n} 秒がんばった`,fin:"ここからハートは回復しないよ",bt:"ライフ3つ ランキング",none:"ライフ3つはまだ遊んでいません"}};
 const LFL=()=>LFT[curLang()]||LFT.zh;
 const LF_P="M12 20.6C4.6 14.8 1.5 11.2 1.5 7.1 1.5 4 3.9 1.6 6.9 1.6 9 1.6 10.9 2.8 12 4.7 13.1 2.8 15 1.6 17.1 1.6 20.1 1.6 22.5 4 22.5 7.1 22.5 11.2 19.4 14.8 12 20.6Z";
 const lfSvg=c=>`<svg viewBox="0 0 24 22" class="${c||""}"><path d="${LF_P}"/></svg>`;
@@ -5532,8 +5534,18 @@ const LFN_AT=Date.parse("2027-01-01T06:40:00+08:00"), LFN={zh:["接禮物多了�
 function lfNote(){ const n=now().getTime(), L=LFN[curLang()]||LFN.zh; return isDemo()||isPeek()||n<LFN_AT||n>=Date.parse("2027-01-07T08:00:00+08:00")?null:{t:LFN_AT,html:`<b>${L[0]}</b><br>${L[1]}`}; }
 /* its own board */
 function lfRows(){ if(LIVE) return (GD.life||[]).concat(me?LS.get("xv26-lf-all",[]).filter(r=>r.id===me.id):[]); if(typeof VIEW!=="undefined"&&VIEW) return GD.life||[]; const T=now().getTime(), out=[]; PEOPLE.forEach(p=>{ const h=hashStr(p.id+"|life"); if(p.state==="pending"||p.guest||p.tester||h%10>4) return; out.push({t:T-(h%10<2?6e4*(h%50):DAY*(1+h%4)),id:p.id,s:250+(h>>>5)%60*25}); }); return out.concat(LS.get("xv26-lf-all",[])); }
-function lfBoard(){ const day=GTAB==="day"?twDay(now().getTime()):"", m=new Map(); lfRows().forEach(r=>{ if(!(r.s>0&&r.s<=GAME_CAP&&r.s%5===0)||(day&&twDay(r.t)!==day)) return; const o=m.get(r.id); if(!o||r.s>o.s||(r.s===o.s&&r.t<o.t)) m.set(r.id,{id:r.id,s:r.s,t:r.t}); });
+function lfBoard(d){ const day=d!==undefined?d:GTAB==="day"?twDay(now().getTime()):"", m=new Map(); lfRows().forEach(r=>{ if(!(r.s>0&&r.s<=GAME_CAP&&r.s%5===0)||(day&&twDay(r.t)!==day)) return; const o=m.get(r.id); if(!o||r.s>o.s||(r.s===o.s&&r.t<o.t)) m.set(r.id,{id:r.id,s:r.s,t:r.t}); });
   return [...m.values()].map(r=>Object.assign(r,{p:personOf(r.id)})).filter(r=>r.p&&!r.p.guest&&!r.p.tester).sort((a,b)=>b.s-a.s||a.t-b.t||(a.id<b.id?-1:1)); }
+/* its crowns: rose gold for the all-time No. 1, lilac for yesterday's, both tipped with the three hearts. u = a gradient id nobody else uses */
+function lfTop(){ try{ return {a:lfBoard("")[0]||null,d:lfBoard(twDay(now().getTime()-DAY))[0]||null}; }catch(e){ return {a:null,d:null}; } }
+const LFC=(k,u)=>{ const [a,b,c,t]=k==="d"?["#FFFFFF","#E3D3E6","#A08BB4","#5B4470"]:["#FFF1EC","#EDB0A6","#B56A68","#7E2F3C"];
+  const h=(x,y,z)=>`<path d="M0 4.6C-3.6 1.9-5-.1-5-2-5-3.7-3.8-4.8-2.4-4.8-1.3-4.8-.5-4.2 0-3.3.5-4.2 1.3-4.8 2.4-4.8 3.8-4.8 5-3.7 5-2 5-.1 3.6 1.9 0 4.6Z" transform="translate(${x} ${y}) scale(${z})" fill="#E2405A" stroke="#FFF1F0" stroke-width="1.1" stroke-linejoin="round"/>`;
+  return `<defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path d="M1 30 L1 10 L10 18 L19 3 L28 18 L37 10 L37 30 Z" fill="url(#${u})" stroke="${a}" stroke-width="1.4" stroke-linejoin="round"/><rect x="1" y="26" width="36" height="4" fill="${c}" opacity=".5"/>${h(1,8.5,.8)}${h(19,1,1)}${h(37,8.5,.8)}<text x="19" y="25.5" text-anchor="middle" font-size="15" font-weight="700" fill="${t}" font-family="Space Grotesk, sans-serif">1</text>`; };
+let LFCN=0; const LFC_S=k=>`<svg viewBox="-4 -6 46 38" width="19" height="16" aria-hidden="true" style="vertical-align:-3px;margin-right:5px">${LFC(k,"lfci"+(LFCN=(LFCN+1)%99))}</svg>`;
+/* on the ball they sit on the left, so the gold and silver ones keep the right. Only where the gift box of the top giver already has the left do they queue up on the right instead */
+function lfCrowns(put){ const t=lfTop(), R=["translate(74 3) rotate(16 19 16)","translate(90 25) rotate(42 19 16) scale(.8)","translate(99 47) rotate(66 19 16) scale(.72)"], sv=gSilver(), gw=GIFT_ON&&gwBoard()[0], n={};
+  [["a",t.a],["d",t.d]].forEach(([k,r])=>{ if(!r) return; const box=gw&&gw.id===r.id, i=n[r.id]=n[r.id]===undefined?(box?(GBOARD[0]&&GBOARD[0].id===r.id?1:0)+(sv&&sv.id===r.id?1:0):0):n[r.id]+1; if(i>2) return;
+    put(r,`<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" style="overflow:visible"><g transform="${box?R[i]:`translate(120 0) scale(-1 1) ${R[i]} translate(38 0) scale(-1 1)`}">${LFC(k,"lfcb"+k)}</g></svg>`); }); }
 const lfBest=id=>Math.max(0,...lfRows().filter(r=>r.id===id).map(r=>r.s));
 /* keeps this phone's best of each Taiwan day; true = a new best ever */
 function lfKeep(s){ if(!me||isDemo()||isPeek()||!(s>0)||(typeof VIEW!=="undefined"&&VIEW)) return false; const T=now().getTime(), d=twDay(T), A=LS.get("xv26-lf-all",[]), b=lfBest(me.id), o=A.find(r=>r.id===me.id&&twDay(r.t)===d); if(!o) A.push({t:T,id:me.id,s}); else if(s>o.s){ o.s=s; o.t=T; } LS.set("xv26-lf-all",A); return s>b; }
