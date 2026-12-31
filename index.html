@@ -3805,8 +3805,9 @@ function lfRead(rows,to){ const c=(r,i)=>String(r[i]==null?"":r[i]).trim(), L=[]
 function gDayRead(rows,to){ lfRead(rows,to); const c=(r,i)=>String(r[i]==null?"":r[i]).trim(), hex=/^[0-9a-f]{12}$/; const d=[], a=new Set(), b=new Set(); rows.forEach(r=>{ if(c(r,44)&&hex.test(c(r,45))&&+c(r,46)>0) d.push({t:gDate(c(r,44)).getTime(),id:c(r,45),s:+c(r,46)}); if(hex.test(c(r,48))) a.add(c(r,48)); if(hex.test(c(r,49))) b.add(c(r,49)); }); to.day=d; to.star=a; to.ring=b; }
 /* scores in the live list. Without its own time, one from the first half hour after midnight could be yesterday's: leave those to the sheet */
 function gDayLive(L){ const T=Date.now(), early=(T+288e5)%DAY<18e5; LDAY=L.filter(e=>e.k==="s"&&e.id&&(e.t||e.at||!early)).map(e=>({t:e.t?gDate(e.t).getTime():+e.at||T,id:e.id,s:+e.s,nt:!e.t&&!e.at})).filter(e=>!isNaN(e.t)); }
-const gB=()=>gLife()?lfBoard():GTAB==="day"?gToday():GBOARD;
-const gTabs=()=>`<div class="gtabs">${[["day",DT().day],["all",DT().all]].map(([k,n])=>`<button type="button" data-g="${k}" class="${GTAB===k?"on":""}">${n}</button>`).join("")}</div>`;
+const gB=()=>gLife()?lfBoard():gTab()==="day"?gToday():GBOARD;
+const gTab=()=>gLife()&&!LF_DAY?"all":GTAB;
+const gTabs=()=>gLife()&&!LF_DAY?"":`<div class="gtabs">${[["day",DT().day],["all",DT().all]].map(([k,n])=>`<button type="button" data-g="${k}" class="${gTab()===k?"on":""}">${n}</button>`).join("")}</div>`;
 function gTabWire(s,draw){ s.querySelectorAll(".gtabs button").forEach(b=>b.addEventListener("click",()=>{ GTAB=b.dataset.g; sBlip(); s.querySelectorAll(".gtabs button").forEach(x=>x.classList.toggle("on",x===b)); draw(); })); }
 function gYest(){ const r=gDayBoard(twDay(now().getTime()-DAY))[0]; return r?DT().yest(isMy(r.p)&&r.id!==me.id?T().mystery:r.p.tag,r.s):""; }
 
@@ -5210,7 +5211,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="52";
+const BUILD="2026-12-31a"; const REV="53";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
@@ -5418,16 +5419,16 @@ const gRowFig=r=>baubleSVG(r.p,r.id===me.id?{self:true,mine:true}:{});
 function gRowFigs(bl,B){ if(bl._io) bl._io.disconnect(); const put=(x,r)=>{ const b=x.querySelector(".gbb"); if(r&&!b.firstChild) b.innerHTML=gRowFig(r); }, y=bl.scrollTop, h=bl.clientHeight, X=[...bl.querySelectorAll(".gbr")], io=bl._io=new IntersectionObserver(E=>E.forEach(e=>{ if(!e.isIntersecting) return; const i=e.target._i-e.target._i%10; for(let j=i;j<i+10&&X[j];j++){ io.unobserve(X[j]); put(X[j],B[j]); } }),{root:bl,rootMargin:"260px 0px"}); X.map(x=>[x,x.offsetTop]).forEach(([x,t],i)=>{ if(t+42>y&&t<y+h) put(x,B[i]); else { x._i=i; io.observe(x); } }); }
 function gBoardHTML(){
   const L=GT(), B=gB();
-  if(!B.length) return `<div class="gbe">${GTAB==="day"?DT().empty:L.empty}</div>`;
+  if(!B.length) return `<div class="gbe">${gTab()==="day"?DT().empty:L.empty}</div>`;
   const row=(r,k)=>{ const p=r.p, mine=r.id===me.id, hid=!mine&&isMy(p);
     return `<div class="gbr${mine?" me":""}${k<3?" t"+(k+1):""}"><span class="gbk">${k+1}</span><span class="gbb"></span><span class="gbn">${esc(hid?T().mystery:p.tag)}${mine?`<em>${L.you}</em>`:""}</span><span class="gbs">${r.s}</span></div>`; };
   return B.map(row).join("");
 }
-const gRankLine=()=>{ if(isPeek()) return PK().rank; if(gLife()) return lfRank(); if(GTAB==="day"&&!isDemo()){ const B=gToday(), i=B.findIndex(r=>r.id===me.id); return i<0?DT().none:DT().best(B[i].s)+" · "+GT().rankOf(i+1); } const L=GT(), i=GBOARD.findIndex(r=>r.id===me.id), b=Math.max(gMyBest(),i>=0?GBOARD[i].s:0); if(isDemo()) return GAME_BOARD?L.demo:""; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
+const gRankLine=()=>{ if(isPeek()) return PK().rank; if(gLife()) return lfRank(); if(gTab()==="day"&&!isDemo()){ const B=gToday(), i=B.findIndex(r=>r.id===me.id); return i<0?DT().none:DT().best(B[i].s)+" · "+GT().rankOf(i+1); } const L=GT(), i=GBOARD.findIndex(r=>r.id===me.id), b=Math.max(gMyBest(),i>=0?GBOARD[i].s:0); if(isDemo()) return GAME_BOARD?L.demo:""; return b?L.yourBest(b)+(i>=0?" · "+L.rankOf(i+1):""):""; };
 /* who this score would pass next: the lowest board score above it, not counting yourself */
-const gChase=s=>{ const L=GT(), all=gB(), B=all.filter(r=>r.id!==me.id); if(GTAB==="day"){ const m=all.find(r=>r.id===me.id); if(m) s=Math.max(s,m.s); } if(!B.length) return GTAB==="day"?DT().top:""; const above=B.filter(r=>r.s>=s); if(!above.length) return GTAB==="day"?DT().top:L.top; const t=above[above.length-1]; return L.chase(t.s-s+1,B.indexOf(t)+1); };
+const gChase=s=>{ const L=GT(), all=gB(), B=all.filter(r=>r.id!==me.id); if(gTab()==="day"){ const m=all.find(r=>r.id===me.id); if(m) s=Math.max(s,m.s); } if(!B.length) return gTab()==="day"?DT().top:""; const above=B.filter(r=>r.s>=s); if(!above.length) return gTab()==="day"?DT().top:L.top; const t=above[above.length-1]; return L.chase(t.s-s+1,B.indexOf(t)+1); };
 
-const gFill=(bl,keep)=>{ const B=gB(), k=GTAB+B.map(r=>r.id+r.s).join(); if(keep&&bl._k===k) return; const y=bl.scrollTop; bl.innerHTML=gBoardHTML(); bl._k=k; bl.scrollTop=keep?y:0; gRowFigs(bl,B); };
+const gFill=(bl,keep)=>{ const B=gB(), k=gTab()+B.map(r=>r.id+r.s).join(); if(keep&&bl._k===k) return; const y=bl.scrollTop; bl.innerHTML=gBoardHTML(); bl._k=k; bl.scrollTop=keep?y:0; gRowFigs(bl,B); };
 const gToMine=s=>{ const bl=s.querySelector(".gbl"), m=bl&&bl.querySelector(".gbr.me"); if(m&&m.offsetTop+m.offsetHeight>bl.clientHeight) bl.scrollTop=m.offsetTop-bl.clientHeight+m.offsetHeight+8; };
 /* screens */
 let G=null;
@@ -5471,7 +5472,7 @@ async function gBoard(){
   const L=GT();
   const s=gScr(`<div class="wcap" style="margin-top:6px">RANKING</div><div class="gbt">${gLife()?LFL().bt:L.board}</div>${gTabs()}<div class="gbsub"></div><div class="gcrl"></div><div class="gbl"><div class="gbe">…</div></div><div class="gmy"></div><button class="gbtn2 gbk2">${L.back}</button>${!LIVE?`<div class="gtest">${L.test}</div>`:""}`);
   s.querySelector(".gbk2").addEventListener("click",()=>{ sBlip(); gHome(); });
-  let ok=false; const draw=()=>{ const day=GTAB==="day"; s.querySelector(".gbsub").textContent=day?DT().sub:L.boardSub; s.querySelector(".gcrl").innerHTML=gLife()?LFC_S(day?"d":"a")+esc(day?LFL().crD:LFL().crA):day?gDayLine():G_CROWN_S()+esc(L.crown); if(!ok) return;
+  let ok=false; const draw=()=>{ const day=gTab()==="day"; s.querySelector(".gbsub").textContent=day?DT().sub:L.boardSub; s.querySelector(".gcrl").innerHTML=gLife()?LFC_S(day?"d":"a")+esc(day?LFL().crD:LFL().crA):day?gDayLine():G_CROWN_S()+esc(L.crown); if(!ok) return;
     const y=day&&!gLife()?gYest():""; gFill(s.querySelector(".gbl")); s.querySelector(".gmy").textContent=[gRankLine(),y].filter(Boolean).join("\n"); };
   gTabWire(s,draw); draw(); await gLoadBoard(); if(!s.isConnected) return; ok=true; draw();
 }
@@ -5501,6 +5502,8 @@ function gPlay(){
 /* difficulty grows with level and a little with time inside the run */
 /* ===== 接禮物, three lives: a second way to play beside the timed one. No clock: coal or a missed gift costs a heart, 25 catches in a row bring one back.
    Its scores live apart ("xv26-lf-*"): no "s|" or "p|" record, its own two crowns (LFC), no notice, nothing in the year in review. Level = time, not score. Everything here only runs when g.lf (or gLife() on the screens) */
+/* the switch for its daily part: today's board, the "today's No. 1" line and the lilac crown. Off since 1 Jan (her word) until the all-time top settles; the scores of each day are recorded all the same, so true is all it takes */
+const LF_DAY=false;
 let GMODE="time"; const gLife=()=>GMODE==="life";
 const LF={hp:3,heal:25,last:10,grace:1,lv:12,over:.9,d:[0,.022,1.35,.04]};
 /* from level LF.last on (108 s) no heart comes back, said once on the level line, so even a very good run ends. growth with time: a quick first climb, then slower but without a ceiling, so no run lasts for ever */
@@ -5534,10 +5537,10 @@ const LFN_AT=Date.parse("2027-01-01T06:40:00+08:00"), LFN={zh:["接禮物多了�
 function lfNote(){ const n=now().getTime(), L=LFN[curLang()]||LFN.zh; return isDemo()||isPeek()||n<LFN_AT||n>=Date.parse("2027-01-07T08:00:00+08:00")?null:{t:LFN_AT,html:`<b>${L[0]}</b><br>${L[1]}`}; }
 /* its own board */
 function lfRows(){ if(LIVE) return (GD.life||[]).concat(me?LS.get("xv26-lf-all",[]).filter(r=>r.id===me.id):[]); if(typeof VIEW!=="undefined"&&VIEW) return GD.life||[]; const T=now().getTime(), out=[]; PEOPLE.forEach(p=>{ const h=hashStr(p.id+"|life"); if(p.state==="pending"||p.guest||p.tester||h%10>4) return; out.push({t:T-(h%10<2?6e4*(h%50):DAY*(1+h%4)),id:p.id,s:250+(h>>>5)%60*25}); }); return out.concat(LS.get("xv26-lf-all",[])); }
-function lfBoard(d){ const day=d!==undefined?d:GTAB==="day"?twDay(now().getTime()):"", m=new Map(); lfRows().forEach(r=>{ if(!(r.s>0&&r.s<=GAME_CAP&&r.s%5===0)||(day&&twDay(r.t)!==day)) return; const o=m.get(r.id); if(!o||r.s>o.s||(r.s===o.s&&r.t<o.t)) m.set(r.id,{id:r.id,s:r.s,t:r.t}); });
+function lfBoard(d){ const day=d!==undefined?d:gTab()==="day"?twDay(now().getTime()):"", m=new Map(); lfRows().forEach(r=>{ if(!(r.s>0&&r.s<=GAME_CAP&&r.s%5===0)||(day&&twDay(r.t)!==day)) return; const o=m.get(r.id); if(!o||r.s>o.s||(r.s===o.s&&r.t<o.t)) m.set(r.id,{id:r.id,s:r.s,t:r.t}); });
   return [...m.values()].map(r=>Object.assign(r,{p:personOf(r.id)})).filter(r=>r.p&&!r.p.guest&&!r.p.tester).sort((a,b)=>b.s-a.s||a.t-b.t||(a.id<b.id?-1:1)); }
 /* its crowns: rose gold for the all-time No. 1, lilac for yesterday's, both tipped with the three hearts. u = a gradient id nobody else uses */
-function lfTop(){ try{ return {a:lfBoard("")[0]||null,d:lfBoard(twDay(now().getTime()-DAY))[0]||null}; }catch(e){ return {a:null,d:null}; } }
+function lfTop(){ try{ return {a:lfBoard("")[0]||null,d:LF_DAY&&lfBoard(twDay(now().getTime()-DAY))[0]||null}; }catch(e){ return {a:null,d:null}; } }
 const LFC=(k,u)=>{ const [a,b,c,t]=k==="d"?["#FFFFFF","#E3D3E6","#A08BB4","#5B4470"]:["#FFF1EC","#EDB0A6","#B56A68","#7E2F3C"];
   const h=(x,y,z)=>`<path d="M0 4.6C-3.6 1.9-5-.1-5-2-5-3.7-3.8-4.8-2.4-4.8-1.3-4.8-.5-4.2 0-3.3.5-4.2 1.3-4.8 2.4-4.8 3.8-4.8 5-3.7 5-2 5-.1 3.6 1.9 0 4.6Z" transform="translate(${x} ${y}) scale(${z})" fill="#E2405A" stroke="#FFF1F0" stroke-width="1.1" stroke-linejoin="round"/>`;
   return `<defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path d="M1 30 L1 10 L10 18 L19 3 L28 18 L37 10 L37 30 Z" fill="url(#${u})" stroke="${a}" stroke-width="1.4" stroke-linejoin="round"/><rect x="1" y="26" width="36" height="4" fill="${c}" opacity=".5"/>${h(1,8.5,.8)}${h(19,1,1)}${h(37,8.5,.8)}<text x="19" y="25.5" text-anchor="middle" font-size="15" font-weight="700" fill="${t}" font-family="Space Grotesk, sans-serif">1</text>`; };
@@ -5549,7 +5552,7 @@ function lfCrowns(put){ const t=lfTop(), R=["translate(74 3) rotate(16 19 16)","
 const lfBest=id=>Math.max(0,...lfRows().filter(r=>r.id===id).map(r=>r.s));
 /* keeps this phone's best of each Taiwan day; true = a new best ever */
 function lfKeep(s){ if(!me||isDemo()||isPeek()||!(s>0)||(typeof VIEW!=="undefined"&&VIEW)) return false; const T=now().getTime(), d=twDay(T), A=LS.get("xv26-lf-all",[]), b=lfBest(me.id), o=A.find(r=>r.id===me.id&&twDay(r.t)===d); if(!o) A.push({t:T,id:me.id,s}); else if(s>o.s){ o.s=s; o.t=T; } LS.set("xv26-lf-all",A); return s>b; }
-function lfRank(){ if(isDemo()) return GT().demo; const B=lfBoard(), i=B.findIndex(r=>r.id===me.id), b=lfBest(me.id); return i<0?(GTAB==="day"&&b?DT().none:LFL().none):(GTAB==="day"?DT().best(B[i].s):GT().yourBest(b))+" · "+GT().rankOf(i+1); }
+function lfRank(){ if(isDemo()) return GT().demo; const B=lfBoard(), i=B.findIndex(r=>r.id===me.id), b=lfBest(me.id); return i<0?(gTab()==="day"&&b?DT().none:LFL().none):(gTab()==="day"?DT().best(B[i].s):GT().yourBest(b))+" · "+GT().rankOf(i+1); }
 /* the choice on the start screen, the timed game first */
 const lfPick=()=>`<div class="gtabs gmode">${[["time",LFL().time],["life",LFL().life]].map(([k,n])=>`<button type="button" data-m="${k}" class="${GMODE===k?"on":""}">${n}</button>`).join("")}</div>`;
 const gDiff=g=>g.lf?lfDiff(g):Math.min(1.9,(g.lv-1)*.21+Math.min(.35,g.t/80))*(1-g.ez*PZ.d);
@@ -5703,7 +5706,7 @@ async function gEnd(g){ if(isPeek()) PKN++; const lf=g.lf; if(!lf) gCount(g);
   g.run=false; cancelAnimationFrame(g.raf); g.items=[]; g.fx=[]; gGaming(false);
   const score=g.score, lv=g.lv, maxc=g.maxc, demo=isDemo(), isNew=!demo&&(lf?lfKeep(score):gKeepBest(score)); if(lf) lfPost();
   if(!lf&&LIVE&&GAME_CSV&&!demo&&score>0&&score<=GAME_CAP){ if(gFree()) gPostBest(score); else { postEv(me.id,"s|"+score); gSent(score); } }
-  if(!lf&&!demo&&score<=GAME_CAP) gDayKeep(score); GTAB="day";
+  if(!lf&&!demo&&score<=GAME_CAP) gDayKeep(score); if(!lf||LF_DAY) GTAB="day";
   [523.3,659.3,784,1046.5].forEach((h,j)=>tone(h,j*.09,.35,"triangle",.07));
   gFree0(g.f); G=null;
   const L=GT(), left=gLeft();
