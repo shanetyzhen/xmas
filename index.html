@@ -3400,7 +3400,7 @@ try{ if(!localStorage.getItem("xv26-gclean5")){ for(let i=localStorage.length-1;
 const GD={gifts:[],visits:{},opens:[]};
 const GK=["cocoa","warmer","flower","firework","kuai","receipt","scratch","antler","chicken","snowball","pigeon","cloud"];
 /* 12/24: limited kinds, first and last day of the box; GKA = every kind a gift can be */
-const LK=["sweater","sleigh","gingerman","lights","coal","sparkler"], LK0="2026-12-24", LK1="2027-01-06", GKA=GK.concat(LK);
+const LK=["sweater","sleigh","gingerman","lights","coal","sparkler"], LK0="2026-12-24", LK1="2026-12-31", GKA=GK.concat(LK);
 const GTX={
  zh:{cat:["暖心","好笑","整人"],name:{cocoa:"熱可可",warmer:"暖暖包",flower:"一束花",firework:"一場煙火",kuai:"綠色乖乖",receipt:"統一發票",scratch:"刮刮樂",antler:"麋鹿角",chicken:"尖叫雞",snowball:"雪球",pigeon:"鴿子",cloud:"烏雲"},
   desc:{cocoa:"一杯熱可可，暖暖對方",warmer:"塞一包暖暖包給對方",flower:"對方的名牌會開花，收越多越華麗",firework:"在對方房間放一場煙火",kuai:"保佑對方一切順利",receipt:"說不定會中一千萬（其實並不會）",scratch:"刮刮看，說不定會中",antler:"對方戴一整天，全村都看得到",chicken:"打開會尖叫",snowball:"砸在對方畫面上，要用手指擦掉",pigeon:"飛過去，在對方頭上留一坨，留半天",cloud:"對方頭上下一整天的雨"},
@@ -5200,7 +5200,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="48";
+const BUILD="2026-12-31a"; const REV="49";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
