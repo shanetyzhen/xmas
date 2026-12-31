@@ -2147,6 +2147,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
  ["2027-01-01 08:00","新的一年，村裡多了一個小驚喜","A little New Year surprise in the village","Une petite surprise pour le Nouvel An au village","新しい年の小さなサプライズが村に届いたよ","n"],
+ ["2026-12-31","有些打開過的禮物會在聖誕樹上留久一點","Some opened gifts stay on the tree longer","Certains cadeaux ouverts restent plus longtemps sur l’arbre","開けたギフトの一部がツリーに長く残ります","a"],
  ["2026-12-31","存下來的卡片會跟你現在的打扮一樣","Saved cards now show what you are wearing","Les cartes enregistrées montrent ta tenue du moment","保存したカードにも今の服装が写ります","a"],
  ["2026-12-31","限定活動可以拍照留念了","You can now take a photo in the limited event","Une photo souvenir pendant l’événement limité","限定イベントで写真を撮れるようになりました","n"],
  ["2026-12-30","調整倒數顯示","Updated countdown display","Affichage du compte à rebours ajusté","カウントダウン表示を調整しました","a"],
@@ -4121,7 +4122,9 @@ const lkPutOn=()=>{ if(LS.get("xv26-lwear-"+me.id,null)!==null) LS.set("xv26-lwe
 let LKTRY=""; /* test panel: the kind being tried on */
 /* things that stay in the room for good once opened; on the ball and the card they show for a day like every other gift */
 const lkGotOne=(id,k)=>LKTRY===k&&me&&id===me.id||opensOf(id).some(o=>o.type===k);
-const lkOn=(id,k)=>LKTRY&&me&&id===me.id&&k!=="sweater"?k===LKTRY:k==="sweater"?(opensOf(id).some(o=>o.type===k)||(LKTRY===k&&me&&id===me.id))&&!lkOff(id):activeFx(id,k);
+/* the sleigh stays beside the ball of whoever opened it until the limited gifts are over (31 Dec, her yes); the others keep their hours */
+const SLEND=Date.UTC(2027,0,7);
+const lkOn=(id,k)=>LKTRY&&me&&id===me.id&&k!=="sweater"?k===LKTRY:k==="sweater"?(opensOf(id).some(o=>o.type===k)||(LKTRY===k&&me&&id===me.id))&&!lkOff(id):activeFx(id,k)||k==="sleigh"&&now().getTime()<SLEND&&opensOf(id).some(o=>o.type===k);
 const lkLitK=()=>gDay()+(isNight()?"n":"d"), lkLit=()=>{ const v=me&&LS.get("xv26-lsw-"+me.id,""), k=lkLitK(); return v===k+"1"?true:v===k+"0"?false:isNight(); };
 const lkBallK=(d,K)=>K.map(k=>lkOn(d.id,k)?L4.ball[k](d.id):"").join(""), lkBall=d=>lkBallK(d,["coal","sweater","sleigh","gingerman","sparkler"]);
 const LKW={zh:["穿上","脫掉"],en:["Wear it","Take off"],fr:["Enfiler","Enlever"],ja:["着る","脱ぐ"]};
@@ -5193,7 +5196,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="45";
+const BUILD="2026-12-31a"; const REV="46";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
