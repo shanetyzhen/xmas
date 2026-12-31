@@ -3906,7 +3906,7 @@ function lkNote(){ if(!GIFT_ON||!me||!meIn||isDemo()) return null; const d=lkD()
   return {t,d,html:a?LKN[l].a(u):LKN[l].b}; }
 /* tapping it: the box if it is still closed, else the tree to choose on; already given: who got it */
 function lkNoteGo(){ if(lkNYWindow()){const g=lkNYQueue();if(g)lkNYReveal(g,true);else toast(LKNY().pending);return;} if(lkHas()){ if(LS.get(lkBoxK(),0)) lkGo(); else lkBox(); } else { const p=lkSentTo()&&personOf(lkSentTo()); if(p) toast(LT().gone(p.tag)); } }
-/* once a day, on the first screen after entering, when nothing else is open */
+/* once a day, on the first screen after entering, when nothing else is open. The New Year slip opens from here too (nysWant), 1 to 6 Jan, also when there is no box any more: never leave this function early because of LK1 */
 const lkBoxK=()=>"xv26-lbox-"+lkD()+"-"+(me&&me.id);
 let lkBoxT=0;
 function lkBoxMaybe(n){ n=n||0; clearTimeout(lkBoxT); try{ if(!GIFT_ON||!me||!meIn||isGuest()||(typeof VIEW!=="undefined"&&VIEW)||!lkSeen()) return; const ny=lkNYQueue(), showNY=ny&&!LS.get(lkNYKey("shown"),0); if(!showNY&&!nysWant()&&(lkNYWindow()||LS.get(lkBoxK(),0)))return; const busy=document.querySelector(".ov.on,#gfx.on,#gsheet.on,#zoom.on,#tut,#instov.on,#bellp.on"), ready=(isDemo()||!LIVE||(GD.gifts.length&&GD.tutOK))&&tutSeen(); if(busy||!ready||Date.now()<(nysMem.until||0)||ringWin(0)||!document.querySelector("#world.on,#home.on,#village.on")){ if(n<60) lkBoxT=setTimeout(()=>lkBoxMaybe(n+1),1000); return; } if(showNY){lkNYReveal(ny);return;} if(nysWant()){nysOpen();return;} if(lkNYWindow()||LS.get(lkBoxK(),0)||!lkHas()) return; lkBox(); }catch(e){} }
@@ -4730,9 +4730,9 @@ const NYSX={
  en:{ttl:"Draw your New Year slip",tap:"Tap the tube to shake it",more:["Once more","Almost there"],later:"Later",no:n=>`No. ${n}`,good:"Good for",keep:"Keep it in my stocking",back:"Put it back",kept:"It's in the stocking in your room. Read it again anytime",wait:"Whenever you like, tap the stocking in your room",name:"New Year slip",un:"Not drawn yet. Tap to draw one"},
  fr:{ttl:"Tire ton papier du Nouvel An",tap:"Touche le pot pour le secouer",more:["Encore une fois","Il arrive"],later:"Plus tard",no:n=>`N° ${n}`,good:"À faire",keep:"Garder dans ma chaussette",back:"Ranger",kept:"Il est dans la chaussette de ta chambre, à relire quand tu veux",wait:"Quand tu veux, touche la chaussette dans ta chambre",name:"Papier du Nouvel An",un:"Pas encore tiré. Touche ici"},
  ja:{ttl:"新年のおみくじ",tap:"タップして振ってね",more:["もう一回","もうすぐ出るよ"],later:"あとで",no:n=>`第 ${n} 番`,good:"吉",keep:"くつしたにしまう",back:"しまう",kept:"部屋のくつしたに入れたよ。いつでも読めるよ",wait:"引きたくなったら、部屋のくつしたをタップ",name:"おみくじ",un:"まだ引いてないよ。タップで一本引く"}};
-const NYSL=()=>NYSX[curLang()]?curLang():"en", NYST=()=>NYSX[NYSL()], NYS_DAY="2027-01-01", nysMem={};
+const NYSL=()=>NYSX[curLang()]?curLang():"en", NYST=()=>NYSX[NYSL()], NYS_DAY="2027-01-01", NYS_END="2027-01-06" /* its own last day: not tied to the limited gifts (LK1) */, nysMem={};
 const nysK=()=>"xv26-slip27-"+(me&&me.id), nysNo=id=>L4.hash("ny14313"+id)%NYSW.length;
-const nysOk=()=>GIFT_ON&&!!me&&meIn&&!isPeek()&&!isGuest(), nysDue=()=>nysOk()&&lkD()>=NYS_DAY&&lkD()<=LK1;
+const nysOk=()=>GIFT_ON&&!!me&&meIn&&!isPeek()&&!isGuest(), nysDue=()=>nysOk()&&lkD()>=NYS_DAY&&lkD()<=NYS_END;
 const nysHas=()=>nysOk()&&(isDemo()?!!nysMem[me.id]:!!LS.get(nysK(),0)||opensOf(me.id).some(o=>o.type==="slip"));
 const nysWant=()=>nysDue()&&!nysHas()&&nysMem.later!==me.id;
 function nysDraw(){ if(nysHas()) return; nysMem[me.id]=1; if(isDemo()) return; LS.set(nysK(),now().getTime()); if(LIVE) outSend("o",me.id,"slip",0,"o|slip"); }
@@ -5200,7 +5200,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="47";
+const BUILD="2026-12-31a"; const REV="48";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
