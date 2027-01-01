@@ -179,8 +179,8 @@ body.rest .eggline.cast{animation:none!important}body.rest .eggline.cast span{an
 .base::before{content:"";position:absolute;left:0;right:0;top:0;height:40px;border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#DCDDE2);box-shadow:0 14px 26px -10px #E3B86A}
 .base i{position:absolute;left:3%;right:3%;top:22px;height:24px;border-radius:50%;border-bottom:3px solid #FFF3DD;filter:drop-shadow(0 0 6px #E3B86A);animation:br 3.2s ease-in-out infinite}
 /* overlays */
-.ov{position:absolute;inset:0;background:rgba(236,236,239,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
-.night .ov{background:rgba(24,25,30,.7)}
+.ov{position:absolute;inset:0;background:#EEEEF1;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
+.night .ov{background:#191A1F}
 .ov.on{opacity:1;pointer-events:auto}.ov:not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}:is(.ov,#gsheet,#wsheet,#swap):not(.on) :is(*,*::before,*::after){animation-play-state:paused!important}:is(#gsheet,#wsheet,#swap):not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .6s}#maker .mgrid .orb,.gbb .orb,.sb .orb,.wball .orb{animation:none!important}
 .zcard{width:72%;text-align:center;background:rgba(30,32,38,.92);border:1px solid var(--gl);border-radius:30px;padding:20px 18px 22px;color:#FFF8EC;box-shadow:0 0 0 4px rgba(243,221,176,.18),0 0 40px rgba(227,184,106,.45);animation:pop .5s cubic-bezier(.34,1.4,.64,1) both}
 .zcap{font-family:var(--disp);font-size:10px;letter-spacing:.34em;color:var(--gl)}
@@ -2175,6 +2175,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2027-01-01","打開名牌更順","Name cards open more smoothly","Les cartes s'ouvrent plus en douceur","ネームカードの表示がなめらかに","a"],
  ["2027-01-01","三條命改名叫「生存」","The 3 lives mode is now called Survival","Le mode 3 vies s'appelle maintenant Survie","「ライフ3つ」の名前が「サバイバル」に","a"],
  ["2027-01-01","首頁和房間的畫面更順","Home and your room run more smoothly","L'accueil et ta chambre sont plus fluides","ホームと部屋の動きがなめらかに","a"],
  ["2027-01-01 08:00","聖誕限定禮物發放結束，收到的隨時都能拆","Limited Christmas gifts have ended, open the ones you received any time","Les cadeaux limités sont terminés, ouvre les tiens quand tu veux","クリスマス限定ギフトの配布は終了、届いた分はいつでも開けられます","a"],
@@ -5346,7 +5347,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="67";
+const BUILD="2027-01-01a"; const REV="68";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
