@@ -296,6 +296,7 @@ body.rest .eggline.cast{animation:none!important}body.rest .eggline.cast span{an
 #gfx.fw{background:rgba(10,10,16,.35)}#gfx.fw canvas{position:absolute;inset:0;width:100%;height:100%}
 #app:not(.night) .gx-zk{color:#6E6F78}
 .room .gx-box{position:absolute;width:11%;z-index:6;cursor:pointer;text-align:center;filter:drop-shadow(0 0 10px rgba(255,214,140,.85));animation:gxb 2.4s ease-in-out infinite}
+.shb{filter:none!important}.shc{position:absolute;z-index:-1;pointer-events:none;max-width:none}
 .room .gx-box svg{width:100%;height:auto;display:block}
 @keyframes gxb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .gx-from{display:inline-block;margin-top:-2px;font-size:9.5px;color:#FFF8EC;background:#24262D;border:1px solid;border-radius:999px;padding:0 6px;white-space:nowrap}
@@ -2160,6 +2161,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2027-01-01","首頁和房間的畫面更順","Home and your room run more smoothly","L'accueil et ta chambre sont plus fluides","ホームと部屋の動きがなめらかに","a"],
  ["2027-01-01 08:00","聖誕限定禮物發放結束，收到的隨時都能拆","Limited Christmas gifts have ended, open the ones you received any time","Les cadeaux limités sont terminés, ouvre les tiens quand tu veux","クリスマス限定ギフトの配布は終了、届いた分はいつでも開けられます","a"],
  ["2027-01-01","聖誕樹滑起來更順","The Christmas tree scrolls more smoothly","Le sapin défile de façon plus fluide","クリスマスツリーのスクロールがなめらかに","a"],
  ["2027-01-01","背景煙火改成靜音","Background fireworks are now silent","Les feux d'artifice en arrière-plan sont maintenant silencieux","背景の花火を無音にしました","a"],
@@ -2298,6 +2300,20 @@ function openBoard(){ const i=nbL(), L=NBT[["zh","en","fr","ja"][i]]; let el=$("
   el.querySelector(".gx-dim").addEventListener("click",close); el.querySelector(".gx-x").addEventListener("click",close); requestAnimationFrame(()=>el.classList.add("on"));
   const l=el.querySelector(".nbl"), f=()=>l.classList.toggle("more",l.scrollHeight-l.clientHeight-l.scrollTop>6); l.addEventListener("scroll",f,{passive:true}); f();
   LS.set(nbKey(),nbTag()); document.querySelectorAll(".nbd").forEach(e=>e.remove()); }
+/* soft shadows drawn once (shadow = [down, softness, colour]); until the drawing is there, or if it fails, the live filter stays */
+const stillSh=(()=>{ const C=new Map(), load=u=>new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=u; });
+  return async(el,sh)=>{ try{ const r=el.getBoundingClientRect(); if(!r.width||!el.offsetWidth) return; const q=r.width/el.offsetWidth, D=2, P=Math.ceil(Math.max(...sh.map(([y,b])=>y+b*3))), parts=[];
+      for(const e of el.children){ if(e.matches(".shc")) continue; const b=e.getBoundingClientRect(), o={x:(b.left-r.left)/q,y:(b.top-r.top)/q,w:b.width/q,h:b.height/q}; if(!b.width) continue;
+        if(e.matches("svg")){ const c=e.cloneNode(true); c.setAttribute("xmlns","http://www.w3.org/2000/svg"); c.setAttribute("width",o.w*D); c.setAttribute("height",o.h*D); c.removeAttribute("style"); c.removeAttribute("class"); o.u=new XMLSerializer().serializeToString(c); }
+        else if(!/^(transparent|rgba\(.*, ?0\))$/.test(getComputedStyle(e).backgroundColor)) o.r=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0; else continue;
+        parts.push(o); }
+      if(!parts.length) return; const x0=Math.min(...parts.map(o=>o.x))-P, y0=Math.min(...parts.map(o=>o.y))-P, W=Math.ceil(Math.max(...parts.map(o=>o.x+o.w))+P-x0), H=Math.ceil(Math.max(...parts.map(o=>o.y+o.h))+P-y0), k=JSON.stringify([sh,parts.map(o=>[o.x-x0,o.y-y0,o.w,o.h].map(n=>n.toFixed(1)).concat(o.u||o.r))]);
+      let src=C.get(k); if(!src){ const im=await Promise.all(parts.map(o=>o.u&&load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(o.u)))); src=document.createElement("canvas"); src.width=W*D; src.height=H*D; const g=src.getContext("2d"), F=W*D+50;
+        for(const [y,b,c] of sh){ g.shadowColor=c; g.shadowBlur=b*2*D; g.shadowOffsetX=F; g.shadowOffsetY=y*D; const t=document.createElement("canvas"); t.width=W*D; t.height=H*D; const a=t.getContext("2d"); a.fillStyle="#000";
+          parts.forEach((o,i)=>{ const X=(o.x-x0)*D,Y=(o.y-y0)*D,w=o.w*D,h=o.h*D; if(o.u) a.drawImage(im[i],X,Y,w,h); else { const R=Math.min(o.r*D,w/2,h/2); a.beginPath(); a.moveTo(X+R,Y); a.arcTo(X+w,Y,X+w,Y+h,R); a.arcTo(X+w,Y+h,X,Y+h,R); a.arcTo(X,Y+h,X,Y,R); a.arcTo(X,Y,X+w,Y,R); a.fill(); } });
+          g.drawImage(t,-F,0); }
+        C.set(k,src); if(C.size>40) C.delete(C.keys().next().value); }
+      if(!el.isConnected||el.querySelector(".shc")) return; const c=document.createElement("canvas"); c.className="shc"; c.width=src.width; c.height=src.height; c.getContext("2d").drawImage(src,0,0); c.style.cssText=`left:${x0}px;top:${y0}px;width:${W}px;height:${H}px`; el.prepend(c); el.classList.add("shb"); }catch(e){} }; })();
 /* ---------- hub ---------- */
 /* invite: always the public address, never a code or a private link */
 const INV_URL="https://shanetyzhen.github.io/xmas/";
@@ -2328,7 +2344,7 @@ function openWorld(){
     `); { const w=$("#winv"); if(w) w.addEventListener("click",inviteFriends); const h=$("#world .pkhm"); if(h) h.addEventListener("click",()=>{ sBlip(); renderEntry(); show("entry"); }); }
   $("#world").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ sBlip(); const g=b.dataset.go;
     if(g==="home"){ show("home"); } else if(g==="village"){ buildVillage(); show("village"); } else if(g==="msg") openMsg(); else if(g==="atelier") openAtelier(); else if(g==="capsule") openCapsule(); else if(g==="globe") openGlobe(); else if(g==="people") openPeople(); else if(g==="recap") openRecap(); else if(g==="game") openGame(); else if(g==="board") openBoard(); }));
-  tickText(); go("world");
+  tickText(); go("world"); requestAnimationFrame(()=>document.querySelectorAll("#world .wobj").forEach(e=>stillSh(e,e.closest(".nbs")?[[4,5,"rgba(0,0,0,.18)"]]:[[8,10,"rgba(0,0,0,.25)"]])));
 }
 
 
@@ -4603,6 +4619,7 @@ function decorateRoom(){ if(!GIFT_ON||!me) return; const room=$("#home .room"); 
   unopened.slice(0,GSPOT.length).forEach((g,i)=>{ const [x,y]=GSPOT[i], c=fromAcc(g), b=document.createElement("div"); b.className="gx-box"; b.style.cssText=`left:${x}%;top:${y}%;--c:${c}`;
     b.innerHTML=`${giftSVG(c)}<span class="gx-from" style="border-color:${c}">${fromHTML(g)}</span>`; b.addEventListener("click",e=>{ e.stopPropagation(); openGiftFx(g,true); }); room.appendChild(b); });
   const st=document.createElement("div"); st.className="gx-stk"; st.innerHTML=GA.stocking(me.acc)+(opened.length?`<span class="gx-badge">${opened.length}</span>`:""); st.addEventListener("click",e=>{ e.stopPropagation(); sBlip(); openStocking(); }); room.appendChild(st);
+  requestAnimationFrame(()=>{ room.querySelectorAll(".gx-box").forEach(e=>stillSh(e,[[0,10,"rgba(255,214,140,.85)"]])); if(st.isConnected) stillSh(st,[[0,8,"rgba(227,184,106,.35)"],[5,6,"rgba(20,20,40,.45)"]]); });
   /* figure effects, for as long as fxLast says after opening */
   const m=room.querySelector(".me"); lkRoom(room,m); if(m){ m.querySelectorAll(".gx-ant,.gx-poop2,.gx-cloud,.gx-egg,.gx-pom,.gx-luck").forEach(e=>e.remove()); const mg=m.querySelector(".mg"); mg.style.filter=""; m.querySelectorAll(".mcast,.morb").forEach(e=>e.remove()); m.querySelectorAll(".mhid").forEach(e=>e.classList.remove("mhid"));
     const on=t=>activeFx(me.id,t);
@@ -5251,7 +5268,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="62";
+const BUILD="2026-12-31a"; const REV="63";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
