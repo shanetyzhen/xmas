@@ -798,6 +798,19 @@ body.gaming #game .wsc>:not(.gfield){animation-play-state:paused}
 .gmul.on{opacity:1;transform:scale(1);padding:1px 8px;border-radius:8px;border:1px solid rgba(227,184,106,.7);box-shadow:0 0 10px rgba(227,184,106,.45)}
 .gmul.m3{background:#E3B86A;color:#24262D}
 .gsec.plus{animation:gplus .6s ease-out}
+/* gifts earned in the three lives game: the card, the line with the rounds */
+#gfx.lqov{background:rgba(18,19,24,.96);backdrop-filter:none;-webkit-backdrop-filter:none}/* no blur: lighter for the phone */
+.lqc{padding:30px 22px 20px!important;width:80%!important;box-shadow:0 0 0 4px rgba(243,221,176,.1),0 0 34px rgba(227,184,106,.28)!important}
+.lqc>svg:first-child{display:block;margin:0 auto}.lqt{margin-top:16px;word-break:keep-all;overflow-wrap:anywhere;font-size:19px;font-weight:500;letter-spacing:.04em;line-height:1.4;color:#FFF8EC;text-wrap:balance}
+.lqd{margin-top:9px;font-size:13.5px;line-height:1.75;color:#CFCCD4;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.lqs{display:block;width:100%;max-width:236px;margin:22px auto 0;overflow:visible}.lqs .r{fill:none;stroke:var(--gl2);stroke-opacity:.55;stroke-width:1.2}.lqs .l{stroke:var(--gl2);stroke-opacity:.4;stroke-width:1}.lqs .l.on{stroke-opacity:1}.lqs .on .r{fill:var(--gl2);stroke-opacity:1}.lqs .g{fill:none;stroke:var(--gl2);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;opacity:.75}.lqs .on .g{opacity:1}.lqs .on .gf{fill:var(--gl2);fill-opacity:.3}
+.lqn{margin-top:7px;font-size:12px;letter-spacing:.06em;color:#A3A3AB}
+.lqb{display:grid;justify-items:center;gap:4px;margin-top:20px}.lqb button{font:inherit;cursor:pointer}
+.lqgo{min-width:158px;height:44px;padding:0 30px;border-radius:999px;border:1px solid #FFF3D6;background:linear-gradient(180deg,#FBE9C0,#E3B86A);color:#2A2118;font-size:15px!important;font-weight:500!important;letter-spacing:.12em;text-indent:.12em;display:grid;place-items:center;line-height:1}
+.lqno{background:none;border:0;color:#A3A3AB;font-size:13px!important;padding:10px 20px}
+/* in the game */
+.lqg{margin-top:auto;width:100%;text-align:center;padding:5px 0 7px;font-size:12px;letter-spacing:.04em;color:#A0844F;line-height:1.4}.night .lqg{color:var(--gl)}.lqg .lqs{max-width:176px;margin:0 auto 3px}
+.lqg.s{padding:2px 0 3px;font-size:11.5px;line-height:1.3}
 .gpick{margin:-8px auto 2px}.gpick~.gst{margin-top:0}.gpick~.gst .gbu{width:82px;height:106px;margin-bottom:-13px}.gpick~.gst>svg{width:122px;height:auto}.gpick button{min-width:88px}
 .nwp{display:block;flex:none;overflow:visible;pointer-events:none}.gpick.nw button{min-width:94px}.gpick .nwh{display:inline-flex;align-items:center;justify-content:center}.gpick .nwp{margin-left:3.5px;margin-right:1px;transform:translateY(var(--nwg,.6px))}.wlb .zh{position:relative}.wlb .nwp{position:absolute;left:calc(100% + 3px);top:50%;margin-top:-5px;transform:translateY(var(--nwy,0px))}
 .night .gpick button.on{background:rgba(227,184,106,.24)!important}
@@ -3467,7 +3480,7 @@ const gt=()=>GTX[curLang()]||GTX.en;
 const gName=k=>gt().name[k];
 const DAY=864e5;
 function gDate(t){ const m=String(t).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); return m?new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+08:00`):new Date(t); }
-function gKey(g){ return g.t+"|"+g.type+"|"+(g.from||"")+"|"+g.to; }
+function gKey(g){ return g.lq?"lq|"+g.type+"|"+g.to:g.t+"|"+g.type+"|"+(g.from||"")+"|"+g.to; }
 const LS={get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }};
 const TEST_SNAP={};
 function devGifts(){ return LS.get("xv26-dev-gifts",[]); }
@@ -3503,7 +3516,7 @@ async function liveFeed(){ if(!LIVE||liveBusy||document.hidden) return; liveBusy
 function earlyShow(){ try{ bellRefresh(); if($("#home.on")&&!$("#gfx.on")) decorateRoom(); }catch(e){} }
 async function earlyPull(){ if(!LIVE) return; let n=0; try{ const u=new URL(location.href), q=u.searchParams.get("g"); if(q){ const a=q.split("|"); if(earlyAdd({to:a[0],t:a[1],type:a[2],from:a[3]})) n++; u.searchParams.delete("g"); history.replaceState(null,"",u.pathname+u.search+u.hash); } }catch(e){}
   try{ if(window.caches){ const c=await caches.open("xv-gifts"); for(const r of await c.keys()){ const g=await (await c.match(r)).json(); if(earlyAdd(g)) n++; await c.delete(r); } } }catch(e){} if(n) earlyShow(); }
-function allGifts(){ if(RC_READ)return RC_SNAPSHOT.data.gifts; return GIFT_ON&&!LIVE?(TEST_SNAP.gifts||[]).concat(devGifts()):EARLY.length?GD.gifts.concat(EARLY):GD.gifts; }
+function allGifts(){ if(RC_READ)return RC_SNAPSHOT.data.gifts; return lqJoin(GIFT_ON&&!LIVE?(TEST_SNAP.gifts||[]).concat(devGifts()):EARLY.length?GD.gifts.concat(EARLY):GD.gifts); }
 function guestGifts(){ const p=n=>String(n).padStart(2,"0"), tw=new Date(Date.now()+8*36e5), f=(dd,h,m)=>{ const d=new Date(Date.UTC(tw.getUTCFullYear(),tw.getUTCMonth(),tw.getUTCDate()-dd)); return `${d.getUTCFullYear()}-${p(d.getUTCMonth()+1)}-${p(d.getUTCDate())} ${p(h)}:${p(m)}:00`; };
   return [{t:f(1,21,40),to:GUEST_P.id,type:"cocoa",from:SELF_ID},{t:f(1,15,12),to:GUEST_P.id,type:"flower",from:""},{t:f(2,19,5),to:GUEST_P.id,type:"firework",from:SELF_ID}]; }
 function giftsTo(id){ if(id===GUEST_P.id||id===TESTER_P.id) return guestGifts().map(g=>Object.assign(g,{to:id})); return allGifts().filter(g=>g.to===id&&GKA.includes(g.type)&&lkFirst(g)); }
@@ -3904,6 +3917,64 @@ const lkDay=()=>{ if(LKC) return LKC.d; const k=lkPick(); return k?[k]:[]; };
 const lkShown=()=>LK.filter(k=>k!=="sparkler"||lkDue(k)||(!!me&&lkGot(me.id).includes(k)));
 const lkGot=id=>{ const s=new Set(opensOf(id).map(o=>o.type)); return LK.filter(k=>s.has(k)); };
 /* two people can pick the same friend in the same moment: only the first of a kind counts, the later one goes back to its sender */
+/* ===== gifts earned by playing (her word, 1 Jan 2027): the people in LQP who still lack limited gifts get them from her by playing three lives: LQ_AT = [rounds, gifts in all].
+   A finished round with at least one catch is one row "o|life" in the record, sent through the outbox, so a lost one goes again and it counts on every phone.
+   The gifts themselves are NOT rows: everybody works them out from those rounds (lqGifts, joined on in allGifts), so there can't be two of one kind, whatever a phone sends twice, and no push goes out. Keep this code as long as people should keep what they earned.
+   What somebody lacks is fixed at LQ0 (kinds without a gift and without an opening before it). To add a person: put the id in LQP. Nothing to lack = nothing shows */
+const LQP=["2b204ace3ec5","98f6075b3acf","414290d748db","a83325c077c1","8cb493d7e70c","1e9f449de935","0c6d90bd2ced","8e6f763b5874","4cea06dbb0e3","4df5ab22217a","f8ae347353d6","090d736d5332","4f0554665577","5bcec69bb7c7","555045727b37"];
+const LQ0=Date.parse("2027-01-01T22:24:00+08:00"), LQ_AT=[[2,1],[5,3]];
+const LQT={
+ zh:{t:"還有禮物在等你 ✦",d:"接禮物有新玩法<br>來玩就補上你之前沒收到的限定禮物",ru:["玩 2 場送 1 份，玩 5 場集齊","玩 2 場就集齊"],go:"去玩",no:"晚點再說",n:(a,b)=>`玩了 ${a} / ${b} 場`,more:(k,n,all)=>`再玩 ${k} 場，${all?(n>1?`最後 ${n} 份`:"最後 1 份")+"就是你的":`送你 ${n} 份聖誕限定`}`,
+  got:n=>n>1?`${n} 份禮物到了 ✦`:"禮物到了 ✦",gd:(w,all)=>`${w} 送的聖誕限定，放在你房間了${all?"<br>這樣就全部集齊了":""}`,open:"去拆禮物",again:"再玩一場",ok:"先放著"},
+ en:{t:"Gifts are still waiting for you ✦",d:"There's a new way to play Catch the Gifts.<br>Play it to get the limited gifts you missed",ru:["2 rounds: 1 gift, 5 rounds: full set","2 rounds complete your set"],go:"Play",no:"Maybe later",n:(a,b)=>`${a} / ${b} rounds played`,more:(k,n,all)=>`${k} more round${k>1?"s":""} for ${all?`your last ${n>1?n+" gifts":"gift"}`:`${n} limited gift${n>1?"s":""}`}`,
+  got:n=>n>1?`${n} gifts have arrived ✦`:"A gift has arrived ✦",gd:(w,all)=>`A limited Christmas gift${all>1?"s":""} from ${w}, waiting in your room${all?"<br>That completes your set":""}`,open:"Open it",again:"Play again",ok:"Later"},
+ fr:{t:"Des cadeaux t'attendent encore ✦",d:"Attrape les cadeaux a un nouveau mode.<br>Joue et reçois les cadeaux limités manqués",ru:["2 parties : 1 cadeau, 5 parties : tous","2 parties et c'est complet"],go:"Jouer",no:"Plus tard",n:(a,b)=>`${a} / ${b} parties jouées`,more:(k,n,all)=>`Encore ${k} partie${k>1?"s":""} pour ${all?(n>1?`les ${n} derniers cadeaux`:"le dernier cadeau"):`${n} cadeau${n>1?"x":""} limité${n>1?"s":""}`}`,
+  got:n=>n>1?`${n} cadeaux sont arrivés ✦`:"Un cadeau est arrivé ✦",gd:(w,all)=>`De la part de ${w}, dans ta chambre${all?"<br>Ta collection est complète":""}`,open:"L'ouvrir",again:"Rejouer",ok:"Plus tard"},
+ ja:{t:"プレゼントが待ってるよ ✦",d:"プレゼントキャッチに新しい遊び方<br>もらってない限定ギフトが届くよ",ru:["2回で1つ、5回でぜんぶそろうよ","2回でぜんぶそろうよ"],go:"遊ぶ",no:"あとで",n:(a,b)=>`${a} / ${b} 回遊んだよ`,more:(k,n,all)=>`あと ${k} 回で、${all?`最後の ${n} つが届くよ`:`限定ギフトが ${n} つ届くよ`}`,
+  got:n=>n>1?`プレゼントが ${n} つ届いたよ ✦`:"プレゼントが届いたよ ✦",gd:(w,all)=>`${w} からの限定ギフト、部屋に置いてあるよ${all?"<br>これでぜんぶそろったね":""}`,open:"開けに行く",again:"もう一回",ok:"あとで"}};
+const LQ=()=>LQT[curLang()]||LQT.en;
+const lqBase=()=>{ let G, O; if(LIVE||lqV()){ G=EARLY.length&&!lqV()?GD.gifts.concat(EARLY):GD.gifts; O=GD.opens; } else { G=(TEST_SNAP.gifts||[]).concat(devGifts()); O=LS.get("xv26-dev-opens",[]); } return {G,O}; }, lqV=()=>typeof VIEW!=="undefined"&&VIEW;
+/* when this person's rounds ended, oldest first. My own ones that the record does not have yet count too */
+function lqRounds(id,O){ const mine=!!me&&me.id===id, T=O.filter(o=>o.id===id&&o.type==="life").map(o=>o.t); if(mine&&LIVE){ /* every row answers for one of them, the nearest within ten minutes first, then any later one. Also those seen before: the published sheet sometimes hands out an older copy */
+    const free=T.slice(), W=outAll().filter(e=>e.type==="life").sort((x,y)=>x.t-y.t), left=[], near=e=>{ let b=-1, bd=OUTW+1; free.forEach((t,i)=>{ const d=Math.min(...[e.t].concat(e.r||[]).map(x=>Math.abs(t-x))); if(d<bd){ bd=d; b=i; } }); return b; };
+    W.forEach(e=>{ const i=near(e); if(i<0) left.push(e); else free.splice(i,1); }); left.forEach(e=>{ const i=free.findIndex(t=>t>=e.t-OUTW); if(i<0) T.push(e.t); else free.splice(i,1); }); }
+  if(!LIVE) T.push(...(LS.get("xv26-lq-dev",{})[id]||[])); return T.sort((x,y)=>x-y); }
+/* what is missing (M, in a fixed order), the rounds (T), what those have brought (got), the steps that matter for this person */
+function lqOf(id,B){ B=B||lqBase(); const own=new Set(); B.G.forEach(g=>{ if(g.to===id&&LK.includes(g.type)&&gDate(g.t).getTime()<LQ0) own.add(g.type); }); B.O.forEach(o=>{ if(o.id===id&&o.t<LQ0&&LK.includes(o.type)) own.add(o.type); });
+  const M=LK.filter(k=>!own.has(k)), T=lqRounds(id,B.O), st=[]; let had=0; LQ_AT.forEach(([n,k])=>{ const c=Math.min(k,M.length); if(c>had){ st.push([n,c]); had=c; } }); const got=st.reduce((a,[n,k])=>T.length>=n?k:a,0); return {M,T,st,got,all:had}; }
+let lqC=null, lqN=0;
+/* the earned gifts of everybody, as if they were rows. Worked out again only when something new was read or a round ended */
+function lqGifts(){ if(!LQP.length||(LIVE&&(!GD.gifts.length||!GD.opens.length))){ lqC=null; return []; } const B=lqBase(), c=lqC, mi=me&&me.id, live=LIVE||lqV(); if(c&&c.n===lqN&&c.me===mi&&(live?c.G===GD.gifts&&c.O===GD.opens&&c.e===EARLY.length:c.G===B.G.length&&c.O===B.O.length)) return c.L;
+  const L=[], S={}, f=t=>new Date(t+288e5).toISOString().slice(0,16).replace("T"," "); LQP.forEach(id=>{ const s=S[id]=lqOf(id,B); s.M.slice(0,s.got).forEach((k,i)=>{ const n=s.st.find(x=>x[1]>i)[0]; if(!B.G.some(g=>g.to===id&&g.type===k)) L.push({t:f(s.T[n-1]),to:id,type:k,from:SELF_ID,lq:1}); }); });
+  lqC={n:lqN,me:mi,G:live?GD.gifts:B.G.length,O:live?GD.opens:B.O.length,e:EARLY.length,L,S}; return L; }
+function lqJoin(A){ const L=lqGifts(), j=lqJoin; if(!L.length) return A; if(j.A!==A||j.L!==L){ j.A=A; j.L=L; j.R=A.concat(L); } return j.R; }
+/* mine, as long as there is something to earn */
+function lqMine(){ if(lqMine.t) return lqMine.t; if(!GIFT_ON||!me||!meIn||isDemo()||isPeek()||!LQP.includes(me.id)||(LIVE&&(!GD.gifts.length||!GD.opens.length))) return null; lqGifts(); const s=lqC&&lqC.S[me.id]; return s&&s.got<s.all?s:null; }
+const lqGiftP='<path class="g" d="M-7-2H7V8H-7ZM-8.500-6H8.500V-2H-8.500ZM0-6V8M0-6C-2-11-7-10.500-5.500-7.500C-5-6.300-2-6 0-6C2-6 5-6.300 5.500-7.500C7-10.500 2-11 0-6"/>';
+/* the rounds as a thin line: a ring each, a small present where something comes */
+function lqLine(s){ const N=s.st[s.st.length-1][0], W=N>2?236:120, a=14, d=(W-2*a)/(N-1), n=s.T.length, x=i=>a+i*d, g=new Set(s.st.map(q=>q[0])); let h=""; for(let i=0;i<N-1;i++) h+=`<path class="l${n>i+1?" on":""}" d="M${x(i)+(g.has(i+1)?15:9)} 16H${x(i+1)-(g.has(i+2)?15:9)}"/>`;
+  for(let i=0;i<N;i++) h+=`<g class="${n>i?"on":""}" transform="translate(${x(i)} 16)">${g.has(i+1)?lqGiftP.replace('class="g"','class="g gf"'):'<circle class="r" r="4.500"/>'}</g>`; return `<svg class="lqs" viewBox="0 0 ${W} 30" style="${N>2?"":"max-width:120px"}" aria-hidden="true">${h}</svg>`; }
+const lqNext=s=>{ const q=s.st.find(q=>q[0]>s.T.length); return q?{k:q[0]-s.T.length,n:q[1]-s.got,all:q[1]>=s.all}:null; }, lqMore=s=>{ const q=lqNext(s); return q?LQ().more(q.k,q.n,q.all):""; };
+const lqArt=w=>`<svg viewBox="0 0 96 84" width="${w}" height="${Math.round(w*84/96)}" fill="none" stroke="#E3B86A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 44V76H74V44M17 32H79V44H17ZM42 32V76M54 32V76"/><path d="M48 31C40 12 24 11 25 22C25.500 29 38 31 48 31C58 31 70.500 29 71 22C72 11 56 12 48 31Z"/><g stroke="none" fill="#F3DDB0"><path d="M86 12c.5 3.500 1.500 4.500 5 5-3.500.5-4.500 1.500-5 5-.5-3.500-1.500-4.500-5-5 3.500-.5 4.500-1.500 5-5Z"/><path d="M10 20c.35 2.500 1 3.200 3.500 3.500-2.500.35-3.200 1-3.500 3.500-.35-2.500-1-3.200-3.500-3.500 2.500-.35 3.200-1 3.500-3.500Z"/></g></svg>`;
+function lqShow(html,wire){ const el=gfxLayer(); el.onclick=null; el.className="on card lqov"; el.innerHTML=`<div class="gx-card lqc">${html}</div>`; const shut=()=>{ el.className=""; el.innerHTML=""; el.onclick=null; }; wire(el,shut); return el; }
+function lqPlay(){ openGame(); GMODE="life"; gHome(); }
+/* the invitation. Also from its line in the bell */
+function lqCard(){ const s=lqMine(), L=LQ(); if(!s) return; lqShow(`${lqArt(78)}<div class="lqt">${L.t}</div><div class="lqd">${s.T.length?esc(lqMore(s)):L.d}</div>${lqLine(s)}<div class="lqn">${s.T.length?L.n(s.T.length,s.st[s.st.length-1][0]):L.ru[s.st.length>1?0:1]}</div><div class="lqb"><button type="button" class="lqgo">${L.go}</button><button type="button" class="lqno">${L.no}</button></div>`,(el,shut)=>{
+    el.querySelector(".lqgo").addEventListener("click",()=>{ shut(); sBlip(); lqPlay(); }); el.querySelector(".lqno").addEventListener("click",()=>{ shut(); sBlip(); }); }); sDing(); }
+/* it comes by itself once a day at most and on three days at most, when nothing else is open; the line in the bell stays until everything is earned */
+const lqK=()=>"xv26-lq-"+(me&&me.id);
+function lqMaybe(){ try{ if(document.hidden||GAMING||!me||!meIn||!LQP.includes(me.id)) return; const d=todayKey(), o=LS.get(lqK(),{})||{}; if(o.d===d||(o.n||0)>=3) return; const v=document.querySelector("#world.on,#home.on,#village.on"), A=lqMaybe;
+  if(!v||document.querySelector(".ov.on,#gfx.on,#gsheet.on,#jsheet.on,#wsheet.on,#swap.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,.magic")||(!LIVE?false:!GD.tutOK)||!tutSeen()||nysWant()||Date.now()<(nysMem.until||0)){ A.q=0; return; }
+  if(!A.q){ A.q=Date.now(); return; } if(Date.now()-A.q<2500) return; A.q=0; const s=lqMine(); if(!s) return; LS.set(lqK(),{d,n:(o.n||0)+1}); lqCard(); }catch(e){} }
+setInterval(lqMaybe,1500);
+function lqNote(){ const s=lqMine(); if(!s) return null; const L=LQ(); return {t:Math.max(LQ0,s.T.length?s.T[s.T.length-1]:0),html:`<b>${L.t}</b><br>${s.T.length?esc(lqMore(s)):L.d}`}; }
+/* a round has ended: note it, and say what it brought */
+function lqRound(score){ const a=lqMine(); if(!a||!(score>0)) return null; if(lqMine.t) return null; if(LIVE) outSend("o",me.id,"life",0,"o|life"); else { const m=LS.get("xv26-lq-dev",{}); (m[me.id]=m[me.id]||[]).push(now().getTime()); LS.set("xv26-lq-dev",m); }
+  lqN++; lqGifts(); const s=lqC.S[me.id]; return {s,add:s.got-a.got,done:s.got>=s.all}; }
+/* under the result and on the start screen: the line and what the next present takes */
+const lqBar=(s,line)=>`<div class="lqg${line===false?" s":""}">${line===false?"":lqLine(s)}${esc(s.got<s.all?lqMore(s):LQ().n(s.T.length,s.st[s.st.length-1][0]))}</div>`;
+function lqCame(r){ const L=LQ(), p=personOf(SELF_ID); villageBuilt=false; lqShow(`${lqArt(92)}<div class="lqt">${L.got(r.add)}</div><div class="lqd">${L.gd(esc(p?p.tag:"shanety"),r.done?r.add:0)}</div>${lqLine(r.s)}${r.done?"":`<div class="lqn">${esc(lqMore(r.s))}</div>`}<div class="lqb"><button type="button" class="lqgo">${L.open}</button><button type="button" class="lqno">${r.done?L.ok:L.again}</button></div>`,(el,shut)=>{
+    el.querySelector(".lqgo").addEventListener("click",()=>{ shut(); sBlip(); gStop(); renderHome(false); show("home"); }); el.querySelector(".lqno").addEventListener("click",()=>{ shut(); sBlip(); if(!r.done) gGo(); }); }); [784,988,1174.7,1568].forEach((q,i)=>tone(q,i*.11,.7,"sine",.05)); try{ bellRefresh(); }catch(e){} }
 const lkFirst=g=>{ if(!LK.includes(g.type)) return true; const A=allGifts().filter(h=>h.to===g.to&&h.type===g.type); if(A.length<2) return true; const t=gDate(g.t).getTime(), i=A.indexOf(g); return !A.some((h,j)=>{ if(h.from===g.from&&g.type!=="sparkler") return false; const u=gDate(h.t).getTime(); return u<t||(u===t&&j<i); }); };
 /* New Year's Eve login reward: available from 00:00 UTC Dec 31 to 00:00 UTC Jan 1
    (08:00 in Taiwan), once per signed-in character. Use the existing durable gift/open queue. */
@@ -4998,6 +5069,7 @@ function bellItems(){ if(!me||!meIn) return []; const L=BL[curLang()]||BL.zh, se
   try{ if(GIFT_ON&&!isDemo()&&lkHas()){ const K=lkDay(), k=K[0]; L4.who=me.id; out.push({t:lkEnd().getTime()-864e5,k:"lk"+k,nw:fresh("lk"+k,true),html:LT().bell(esc(lkLow(k))),icon:GA.icon(k,24),go:"lk"}); } }catch(e){}
   try{ const x=lkNote(); if(x) out.push({t:x.t,k:"lkn"+x.d,nw:fresh("lkn"+x.d,true),html:x.html,sub:ago(x.t),icon:GW_ICON(20),go:"lkn"}); }catch(e){}
   try{ const x=nysNote(); if(x) out.push({t:x.t,k:"nys27",nw:fresh("nys27",true),html:x.html,sub:ago(x.t),icon:NYS.icon(20),go:"nys"}); }catch(e){}
+  try{ const x=lqNote(); if(x) out.push({t:x.t,k:"lq27",nw:fresh("lq27",true),html:x.html,sub:ago(x.t),icon:GW_ICON(20),go:"lq"}); }catch(e){}
   try{ const x=lfNote(); if(x) out.push({t:x.t,k:"lf27",nw:fresh("lf27",true),html:x.html,sub:ago(x.t),icon:`<svg width="22" height="20" viewBox="-1 -1 26 24" fill="none" stroke="#E3B86A" stroke-width="1.6" stroke-linejoin="round"><path d="${LF_P}"/></svg>`,go:"life"}); }catch(e){}
   try{ gPassed().forEach(x=>out.push({t:x.t,k:x.k,nw:fresh(x.k,true)&&x.t>seen-12e5,html:(PN_TX[curLang()]||PN_TX.en).pass(esc(x.name)),sub:ago(x.t),icon:`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#E3B86A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h5v-5h6V7h5M14 7l5 0M16 4l3 3-3 3"/></svg>`,go:"game"})); }catch(e){}
   try{ const x=gDayLost(); if(x) out.push({t:x.t,k:x.k,nw:fresh(x.k,true)&&x.t>seen-12e5,html:x.html,sub:ago(x.t),icon:`<svg viewBox="-1 -2 40 33" width="22" height="18">${LART.silver("gcrd")}</svg>`,go:"game"}); }catch(e){}
@@ -5141,7 +5213,7 @@ async function pushAsk(btn){ if(pushBusy) return ""; pushBusy=true; btn.disabled
 function bellRefresh(){ try{ xtraNote(); }catch(e){} bellTimes(); const b=$("#bell"); if(!b) return; const on=!!(me&&meIn)&&!isPeek(); if(on){ if(PUSH_HOST&&("Notification" in window)&&Notification.permission==="granted"){ pushInit(); if(pushR.id!==me.id&&pushR.for!==me.id){ pushR={for:me.id}; pushN=0; } if(!pushV()&&!pushJob&&pushN<3&&!LS.get("xv26-pushoff",0)){ pushN++; pushCheck(); } } pushLogin(); } b.classList.toggle("show",on); b.classList.toggle("new",bellItems().some(x=>x.nw)); }
 $("#bell").addEventListener("click",e=>{ e.stopPropagation(); const p=$("#bellp"); if(!me||!meIn){ p.classList.remove("on"); return; } if(p.classList.contains("on")){ p.classList.remove("on"); return; } try{ sBlip(); }catch(_){} const L=BL[curLang()]||BL.zh, it=p._it=bellItems();
   p.innerHTML=`<div class="bh">${L.t}</div>${["ok","wait"].includes(pushState())?"":pushBox(L)}${it.length?it.map((x,i)=>`<div class="bi${x.nw?" nw":""}" data-i="${i}">${x.icon}<span class="bt">${x.html}${x.sub?`<span class="ba">${x.sub}</span>`:""}</span></div>`).join(""):`<div class="be">${L.none}</div>`}${["ok","wait"].includes(pushState())?pushBox(L):""}`; pushBind(p);
-  p.querySelectorAll(".bi").forEach(d=>d.addEventListener("click",()=>{ const x=it[+d.dataset.i]; p.classList.remove("on"); if(String(x.go).startsWith("egg:")) eggGo(x.go.slice(4)); else if(x.go==="tree"){ const o=visTrees().filter(t=>t.k!==treeOf(me)); VK=(o.find(t=>t.k==="net")||o[0]||curTree()).k; villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); } else if(x.go==="lk"){ if(lkHas()) lkGo(); } else if(x.go==="lkn") lkNoteGo(); else if(x.go==="nys") nysOpen(nysHas()); else if(x.go==="life"){ openGame(); GMODE="life"; gHome(); } else if(x.go==="who"){ GM=true; villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); } else if(x.go==="board"){ villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); openGiftBoard(); } else if(x.go==="home"){ renderHome(false); show("home"); } else if(x.go==="game"){ renderHome(false); openGame(); } else if(x.go==="stk"){ renderHome(false); show("home"); setTimeout(()=>{ try{ openStocking(); }catch(e){} },60); } else if(x.go==="msg") openMsg(); else if(x.go==="recap"&&typeof openRecap==="function") openRecap(); }));
+  p.querySelectorAll(".bi").forEach(d=>d.addEventListener("click",()=>{ const x=it[+d.dataset.i]; p.classList.remove("on"); if(String(x.go).startsWith("egg:")) eggGo(x.go.slice(4)); else if(x.go==="tree"){ const o=visTrees().filter(t=>t.k!==treeOf(me)); VK=(o.find(t=>t.k==="net")||o[0]||curTree()).k; villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); } else if(x.go==="lk"){ if(lkHas()) lkGo(); } else if(x.go==="lkn") lkNoteGo(); else if(x.go==="nys") nysOpen(nysHas()); else if(x.go==="lq") lqCard(); else if(x.go==="life"){ openGame(); GMODE="life"; gHome(); } else if(x.go==="who"){ GM=true; villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); } else if(x.go==="board"){ villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops); openGiftBoard(); } else if(x.go==="home"){ renderHome(false); show("home"); } else if(x.go==="game"){ renderHome(false); openGame(); } else if(x.go==="stk"){ renderHome(false); show("home"); setTimeout(()=>{ try{ openStocking(); }catch(e){} },60); } else if(x.go==="msg") openMsg(); else if(x.go==="recap"&&typeof openRecap==="function") openRecap(); }));
   p.classList.add("on"); LS.set("xv26-bellseen-"+me.id,now().getTime()); LS.set("xv26-bellknown-"+me.id,it.map(x=>x.k).filter(Boolean)); if(MSGS) LS.set("xv26-msgseen-"+me.id,Math.max(MSGS.length,LIVE?+LS.get("xv26-msgseen-"+me.id,0)||0:0)); $("#bell").classList.remove("new"); });
 document.addEventListener("click",e=>{ const p=$("#bellp"); if(p&&p.classList.contains("on")&&!p.contains(e.target)) p.classList.remove("on"); });
 setInterval(bellRefresh,30000);
@@ -5268,7 +5340,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="63";
+const BUILD="2026-12-31a"; const REV="64";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
@@ -5518,7 +5590,7 @@ function gHome(){ if(gLife()) lfPost();
   const lf=gLife(), s=gScr(`${lfPick()}<div class="gst"><div class="gstf gbu">${gBust(me)}</div>${pedOn(150,isNight())}</div>
     <div class="grules">${chip(G_GIFT(me.acc),L.gift,"+"+GPTS.gift)}${chip(G_FLAKE(),L.flake,"+"+GPTS.flake)}${chip(G_GOLD(),L.gold,lf?"+"+GPTS.gold:`+${GPTS.gold} <small>+${L.sec(G_GOLD_SEC)}</small>`)}${chip(petOf(me),L.magnet,"+"+GPTS.pet)}${chip(G_COAL(),L.coal,lf?"−"+lfSvg("lfh"):"−"+L.sec(G_COAL_SEC),1)}${chip('<span class="gxb">x2</span>',L.rule1,"x2 x3")}</div>
     <div class="grule2">${lf?esc(LFL().rule)+"<br>"+esc(LFL().heal):esc(L.rule2)}</div>${GAME_BOARD?`<div class="gcrl">${lf?LFC_S("a")+esc(LFL().crA):G_CROWN_S()+esc(L.crown)}</div>`:""}
-    ${lf&&gFree()&&!isPeek()?`<div style="margin-top:auto;height:10px"></div>`:`<div class="gleft">${gLeftTx()}</div>`}
+    ${lf&&lqMine()?lqBar(lqMine(),false):lf&&gFree()&&!isPeek()?`<div style="margin-top:auto;height:10px"></div>`:`<div class="gleft">${gLeftTx()}</div>`}
     ${gBtn(L.start)}${GAME_BOARD?`<button class="gbtn2 gbrd">${L.board}</button>`:""}
     ${!LIVE?`<button class="greset">${L.reset}</button>`:""}`);
   orbOver(s.querySelector(".gstf>svg")); s.querySelector(".gplay").addEventListener("click",gGo); s.querySelectorAll(".gpick button").forEach(b=>b.addEventListener("click",()=>{ if(GMODE===b.dataset.m) return; sBlip(); GMODE=b.dataset.m; gHome(); }));
@@ -5764,7 +5836,7 @@ function gPostBest(score){ const id=me.id, T=now().getTime(), d=twDay(T), k="xv2
   try{ fetch(LOG_FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.102721511":id,"entry.1210585563":"s|"+best})}).then(()=>{ const q=LS.get(k,{})||{}; if(q.d!==d||best>(+q.s||0)) LS.set(k,{d,s:best}); }).catch(()=>{}); }catch(e){} gSent(best); }
 async function gEnd(g){ if(isPeek()) PKN++; const lf=g.lf; if(!lf) gCount(g);
   g.run=false; cancelAnimationFrame(g.raf); g.items=[]; g.fx=[]; gGaming(false);
-  const score=g.score, lv=g.lv, maxc=g.maxc, demo=isDemo(), isNew=!demo&&(lf?lfKeep(score):gKeepBest(score)); if(lf) lfPost();
+  const score=g.score, lv=g.lv, maxc=g.maxc, demo=isDemo(), isNew=!demo&&(lf?lfKeep(score):gKeepBest(score)); if(lf) lfPost(); const lq=lf?lqRound(score):null;
   if(!lf&&LIVE&&GAME_CSV&&!demo&&score>0&&score<=GAME_CAP){ if(gFree()) gPostBest(score); else { postEv(me.id,"s|"+score); gSent(score); } }
   if(!lf&&!demo&&score<=GAME_CAP) gDayKeep(score); if(!lf||LF_DAY) GTAB="day";
   [523.3,659.3,784,1046.5].forEach((h,j)=>tone(h,j*.09,.35,"triangle",.07));
@@ -5772,7 +5844,8 @@ async function gEnd(g){ if(isPeek()) PKN++; const lf=g.lf; if(!lf) gCount(g);
   const L=GT(), left=gLeft();
   const s=gScr(`<div class="wcap" style="margin-top:4px">${lf?LFL().over:"TIME'S UP"}</div><div class="gbig">0</div><div class="glv">${esc(lf?LFL().sec(Math.round(g.t)):L.lvl(lv))}${maxc>1?" · "+esc(L.maxc(maxc)):""}</div>${isNew?`<div class="gnew">${L.newBest}</div>`:""}
     <div class="gchase"></div><div class="gmy"></div>${GAME_BOARD?`${gTabs()}<div class="gbl"><div class="gbe">…</div></div>`:""}
-    <div class="gleft">${gLeftTx()}</div><div class="gbtns"><button class="gbtn2 gbk2">${L.back}</button>${gBtn(L.again)}</div>`);
+    ${lq?lqBar(lq.s):`<div class="gleft">${gLeftTx()}</div>`}<div class="gbtns"><button class="gbtn2 gbk2">${L.back}</button>${gBtn(L.again)}</div>`);
+  if(lq&&lq.add>0) setTimeout(()=>{ if(s.isConnected&&s.querySelector(".lqg")&&!G&&$("#game.on")&&!document.querySelector("#gfx.on")) lqCame(lq); },2000);
   s.classList.add("res"); if(!GAME_BOARD) s.classList.add("nb");
   s.querySelector(".gplay").addEventListener("click",gGo);
   s.querySelector(".gbk2").addEventListener("click",()=>{ sBlip(); gHome(); });
