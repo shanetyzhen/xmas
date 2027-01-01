@@ -415,6 +415,18 @@ body.rest .eggline.cast{animation:none!important}body.rest .eggline.cast span{an
 html:not(.nt) .lkz i{filter:brightness(.6) saturate(1.7)}
 .gx-stcol{text-align:center;margin:16px auto 0;padding:12px 10px 10px;max-width:262px;border-radius:16px;border:1px solid rgba(243,221,176,.18);background:rgba(255,255,255,.03)}.gx-stcol .gx-col{margin:0 auto}
 .gx-it{display:grid;justify-items:center;gap:2px;padding:12px 4px 10px;border-radius:18px;border:1px solid rgba(243,221,176,.25);background:rgba(255,255,255,.04);font:inherit;color:inherit;cursor:pointer}
+.sgk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;max-width:400px;margin:24px auto 0}
+.sgk button,.sgk>i{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;height:88px;padding:6px 3px 4px;border-radius:16px;font:inherit;font-style:normal;color:inherit}
+.sgk button{border:1px solid rgba(243,221,176,.3);background:rgba(255,255,255,.04);cursor:pointer;touch-action:manipulation}.sgk button:active{background:rgba(243,221,176,.14)}
+.sgk .pl{box-shadow:0 4px 0 -2px #191a1f,0 4px 0 -1px rgba(243,221,176,.26)}html:not(.nt) .sgk .pl{box-shadow:0 4px 0 -2px #27282d,0 4px 0 -1px rgba(243,221,176,.26)}
+.sgk>i{border:1px dashed rgba(243,221,176,.28);font-family:var(--disp);font-size:13px;color:rgba(243,221,176,.4)}.sgk>i.next{border:1px solid var(--gl);color:var(--gl);animation:egnx 1.3s ease-in-out infinite}
+.sgk svg{display:block;flex:none}.sgk b{font-weight:400;font-size:11.5px;line-height:1.25;max-width:100%;text-align:center;text-wrap:balance}
+.sgk u{position:absolute;right:-7px;top:-9px;width:24px;height:24px;border-radius:12px;border:1px solid var(--gl);background:#1b1c21;color:#FFF3D6;display:grid;place-items:center;text-decoration:none;font:400 12px/1 var(--disp);font-variant-numeric:tabular-nums}
+.sgk .n2{width:30px}.sgk .n3{width:38px}
+.sgk .gold{border-color:#E8C060;background:linear-gradient(160deg,rgba(243,208,122,.24),rgba(243,221,176,.05))}.sgk .gold b{color:#FFE9B0}
+.sgkc{text-align:center;margin-top:16px}.sgkh{display:grid;justify-items:center;margin-top:10px}.lks .gx-col i[role]{cursor:pointer}.lks .gx-col i[role]:active{background:rgba(243,221,176,.24)}
+.sgkl{max-width:400px;margin:20px auto 0}.sgkl .gx-it{align-content:center;gap:5px;padding:13px 6px 12px;min-width:0}.sgkl .f{font-size:13.5px;line-height:1.3;max-width:100%;overflow-wrap:anywhere}.sgkl .d{font-size:11px}.sgkl .gold{grid-column:1/-1;grid-template-columns:auto auto;justify-content:center;justify-items:start;gap:3px 14px;padding:12px 14px}.sgkl .gold svg{grid-row:1/3}.sgkl .gold .n{font-size:13.5px}.sgkl .gold .s{display:flex;align-items:baseline;gap:8px}
+@media (max-width:359px){.sgk{gap:16px 9px;margin-left:-6px;margin-right:-4px}.sgk b{font-size:11px}}
 .gx-it .n{font-size:12px}.gx-it .f{font-size:10.5px}.gx-it .d{font-family:var(--disp);font-size:9.5px;color:#8E8F98;letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.room,.build .bi,.build .me,.build .pet,.build .gift,#intro .ball,.ld,.tw,.orb,#snowfx i{animation:none}}
 
@@ -2175,6 +2187,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2027-01-01","聖誕襪把同一種禮物收在一起，點開看是誰送的","Your stocking keeps gifts of a kind together, tap to see who sent them","Ta chaussette regroupe les cadeaux identiques, touche pour voir de qui ils viennent","靴下の中で同じプレゼントがまとまり、タップで誰からか見られる","a"],
  ["2027-01-01","打開名牌更順","Name cards open more smoothly","Les cartes s'ouvrent plus en douceur","ネームカードの表示がなめらかに","a"],
  ["2027-01-01","三條命改名叫「生存」","The 3 lives mode is now called Survival","Le mode 3 vies s'appelle maintenant Survie","「ライフ3つ」の名前が「サバイバル」に","a"],
  ["2027-01-01","首頁和房間的畫面更順","Home and your room run more smoothly","L'accueil et ta chambre sont plus fluides","ホームと部屋の動きがなめらかに","a"],
@@ -3584,8 +3597,6 @@ const goldTree=(()=>{ const TAU=Math.PI*2, M=.24, CSS=[[0,"FFFBEA"],[4,"F5D27A"]
 function eggAt(id){ const m={}; opensOf(id).forEach(o=>{ if(GK.includes(o.type)&&(!m[o.type]||o.t<m[o.type])) m[o.type]=o.t; }); const v=Object.values(m); return v.length>=GK.length?Math.max(...v):0; }
 function eggRow(g){ if(!me) return ""; if(LK.includes(g.type)) return lkRow(g); const t=new Set(opensOf(me.id).map(o=>o.type).filter(k=>GK.includes(k))); const was=t.has(g.type); t.add(g.type); const n=t.size;
   return `<div class="gx-col">${GK.map(k=>`<i class="${t.has(k)?"on":""}${k===g.type&&!was?" new":""}${n===11&&!t.has(k)?" next":""}">${t.has(k)?GA.icon(k,21):"?"}</i>`).join("")}</div><div class="gx-cn${n===11?" last":""}">${n===11?EG().last:EG().col(n)}</div>`; }
-function stColRow(){ if(!me) return ""; const t=new Set(opensOf(me.id).map(o=>o.type).filter(k=>GK.includes(k))), n=t.size;
-  return `<div class="gx-stcol"><div class="gx-col">${GK.map(k=>`<i class="${t.has(k)?"on":""}${n===11&&!t.has(k)?" next":""}">${t.has(k)?GA.icon(k,21):"?"}</i>`).join("")}</div><div class="gx-cn${n===11?" last":""}">${n===11?EG().last:EG().col(n)}</div></div>`; }
 function eggGo(id){ const p=personOf(id); if(!p) return; VK=treeOf(p); villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops);
   setTimeout(()=>{ const o=document.querySelector(`#village .o2[data-i="${PEOPLE.indexOf(p)}"]`); if(o){ o.scrollIntoView({block:"center",behavior:"smooth"}); o.classList.remove("ping"); void o.offsetWidth; o.classList.add("ping"); } },500); }
 /* the status bar goes dark with the overlay (its own colour if it gives one), and comes back to what the hour asks for */
@@ -3630,7 +3641,7 @@ function personOf(id){ return PEOPLE.find(p=>p.id===id)||ACT_ARCHIVE.get(id); }
 function fromName(g){ if(g.type==="sparkler"&&g.from===g.to)return ({zh:"聖誕村",en:"Christmas Village",fr:"Village de Noël",ja:"クリスマス村"}[curLang()]||"Christmas Village"); const p=g.from&&personOf(g.from); return p?p.tag:g.from?gt().some:gt().myst; }
 const fromLate=g=>/^[0-9a-f]{12}$/.test(g.from||"")&&!personOf(g.from);
 function fromHTML(g,mid){ const n=fromName(g); return fromLate(g)?`<span class="wholate" data-f="${g.from}">${esc(mid?n.charAt(0).toLowerCase()+n.slice(1):n)}</span>`:esc(n); }
-function whoFill(){ try{ document.querySelectorAll(".wholate").forEach(e=>{ const p=personOf(e.dataset.f); if(!p) return; const f=e.closest(".gx-it .f"); if(f) f.style.color=p.acc; e.replaceWith(p.tag); });
+function whoFill(){ try{ document.querySelectorAll(".wholate").forEach(e=>{ const p=personOf(e.dataset.f); if(!p) return; const f=e.closest(".gx-it .f"); if(f) f.style.color=sgkInk(p.acc); e.replaceWith(p.tag); });
   document.querySelectorAll(".gx-rep[data-late]").forEach(b=>{ if(personOf(b.dataset.late)){ b.style.display=""; delete b.dataset.late; } }); }catch(e){} }
 function fromAcc(g){ const p=g.from&&personOf(g.from); return p?p.acc:"#C9CCD6"; }
 function todayKey(){ const d=now(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
@@ -4594,7 +4605,7 @@ const SCX={
  ja:{r:["はずれ","ラッキースター","大当たり"],q:["気持ちが大事","当たり！ラッキースターが頭の上で 12 時間光るよ<br>村のみんなにも見える","おめでとう！この金色のくじは<br>ずっと靴下の中に残るよ"],gold:"金色のくじ",no:k=>`第 ${k} 回くじ大当たり`,open:k=>`第 ${k} 回スクラッチくじの大当たりはまだだよ`,news:(n,k)=>`<b>${n}</b> が${k?`第 ${k} 回`:""}スクラッチくじで大当たり ✦`,me:k=>`<b>${k?`第 ${k} 回`:""}スクラッチくじで大当たり</b>、金色のくじは靴下の中に ✦`}};
 const SC=()=>SCX[curLang()]||SCX.en;
 const SCRD=[]; /* test page only: cards from the test buttons, kept until the page is closed */
-const scrAll=id=>allGifts().filter(g=>g.to===id&&g.type==="scratch").map(g=>({g,t:gDate(g.t).getTime()})).sort((a,b)=>a.t-b.t);
+let SCRA=null; const scrAll=id=>{ if(SCRA&&SCRA.has(id)) return SCRA.get(id); const a=allGifts().filter(g=>g.to===id&&g.type==="scratch").map(g=>({g,t:gDate(g.t).getTime()})).sort((a,b)=>a.t-b.t); if(SCRA) SCRA.set(id,a); return a; };
 /* minutes are left out on purpose: a notification and the sheet can differ by one */
 function scrPrize(g,o){ if(g._r!==undefined) return g._r; const d=twDay(gDate(g.t).getTime()), f=g.from||"", t=gDate(g.t).getTime(), n=scrAll(g.to).filter(x=>(x.g.from||"")===f&&twDay(x.t)===d&&x.t<t).length;
   let h=2166136261; for(const c of `xv26|${g.to}|${f}|${d}|${n}|scratch`) h=Math.imul(h^c.charCodeAt(0),16777619); h^=h>>>16; h=Math.imul(h,2246822507); h^=h>>>13; h=Math.imul(h,3266489909); h^=h>>>16; h=(h>>>0)%300; return t>=SCR1||o>=SCR2?h<3?2:h>5&&h<36?1:0:h<6?2:h<56?1:0; }
@@ -4737,7 +4748,7 @@ function giftCard(g,extra=""){ const L=gt(), q=g.type==="scratch"?SC().q[g._show
 function repTo(g){ const p=g.from&&me&&g.from!==me.id&&personOf(g.from); return p||null; }
 function repBlock(p){ const L=gt(); return sentToday(p.id)?L.today(p.tag):giftWait(p.id)?L.waitOpen(p.tag):""; }
 function openGiftFx(g,isNew){ const L=gt(), el=gfxLayer();
-  const finish=(then)=>{ if(!el._scr) document.querySelectorAll(".scrb").forEach(e=>e.remove()); if(isNew&&el._scr){ const f=el._scr; el._scr=null; f(); return true; } el._scr=null; if(isNew&&g._r!==undefined){ if(!SCRD.includes(g)){ g._t=now().getTime(); SCRD.push(g); } decorateRoom.luck=g._r===1; el.className=""; el.innerHTML=""; el.onclick=null; villageBuilt=false; renderHome(false); return; } if(isNew&&g.type==="scratch"){ scrKeep(g,g._pick); decorateRoom.luck=g._show===1; } el.className=""; el.innerHTML=""; el.onclick=null; if(isNew){ const had=g._had===undefined?eggOf(me.id):g._had; markOpened(g); renderHome(false); if(!had&&!isDemo()&&eggOf(me.id)){ eggShow(pushNudge); return true; } pushNudge(); } else openStocking(); };
+  const finish=(then)=>{ if(!el._scr) document.querySelectorAll(".scrb").forEach(e=>e.remove()); if(isNew&&el._scr){ const f=el._scr; el._scr=null; f(); return true; } el._scr=null; if(isNew&&g._r!==undefined){ if(!SCRD.includes(g)){ g._t=now().getTime(); SCRD.push(g); } decorateRoom.luck=g._r===1; el.className=""; el.innerHTML=""; el.onclick=null; villageBuilt=false; renderHome(false); return; } if(isNew&&g.type==="scratch"){ scrKeep(g,g._pick); decorateRoom.luck=g._show===1; } el.className=""; el.innerHTML=""; el.onclick=null; if(isNew){ const had=g._had===undefined?eggOf(me.id):g._had; markOpened(g); renderHome(false); if(!had&&!isDemo()&&eggOf(me.id)){ eggShow(pushNudge); return true; } pushNudge(); } else openStocking(STK.k,STK.y); };
   const bind=()=>{ { const h=el.querySelector(".gx-hb"); if(h) h.addEventListener("click",openScrHist); } el.querySelector(".gx-ok").addEventListener("click",()=>finish()); const r=el.querySelector(".gx-rep"); if(r) r.addEventListener("click",()=>{ const p=repTo(g), b=repBlock(p); let n=el.querySelector(".gx-rn");
     if(b){ if(!n){ n=document.createElement("div"); n.className="gx-rn"; el.querySelector(".gx-acts").after(n); } n.textContent=b; r.classList.add("off"); n.classList.remove("hit"); void n.offsetWidth; n.classList.add("hit"); sBlip(); return; }
     if(isNew){ if(finish()===true) return; } else { el.className=""; el.innerHTML=""; el.onclick=null; } openGiftSheet(p,GW().back); }); };
@@ -4917,15 +4928,32 @@ function nysOpen(again,try_){ if(!nysOk()) return; const T=NYST(), el=gfxLayer()
  b.querySelector(".nylt").addEventListener("click",()=>{ sBlip(); nysMem.later=me.id; shut(); if(try_) return; toast(T.wait,3200); setTimeout(lkBoxMaybe,3800); }); }
 
 /* ---------- stocking ---------- */
-function openStocking(){ if(peekAsk("stk")) return; const L=gt(), el=gfxLayer(), op=openedSet(), got=giftsTo(me.id).filter(g=>op.has(gKey(g))).concat(SCRD.filter(g=>g.to===me.id)).sort((a,b)=>gDate(b.t)-gDate(a.t)); { const J=new Map(got.filter(g=>g.type==="scratch").map(g=>[g,scrOf(g)===2])); got.forEach(g=>{ g._gold=!!J.get(g); g._no=g._gold?scrNo(g._r!==undefined?g:scrPick(g).a):0; }); got.sort((a,b)=>b._gold-a._gold); }
-  const froms=new Set(got.map(g=>g.from||"?"+g.t)).size, sn=got.filter(g=>["snowball","pigeon","cloud"].includes(g.type)).length, md=t=>{ const d=gDate(t); return (d.getMonth()+1)+"/"+d.getDate(); };
+/* one cell for each kind with how many came; a tap lists that kind one by one. STK: the open kind where each page was scrolled to, and the gifts as read when the stocking was opened, so that going in and back is quick and ends at the same place */
+const STK={k:"",y:0,m:0,got:null}, SGX={zh:{n:n=>`收到 ${n} 次`,tap:"點一格看是誰送的",back:"回聖誕襪"},en:{n:n=>`${n} in total`,tap:"Tap one to see who it came from",back:"Back to my stocking"},fr:{n:n=>`${n} en tout`,tap:"Touche une case pour voir de qui ça vient",back:"Retour à ma chaussette"},ja:{n:n=>`${n} 回もらった`,tap:"タップすると誰からか見られる",back:"靴下にもどる"}}, SG=()=>SGX[curLang()]||SGX.en;
+const sgkInk=c=>{ for(let i=0;i<6&&/^#[0-9a-f]{6}$/i.test(c);i++){ const [r,g,b]=[1,3,5].map(j=>parseInt(c.substr(j,2),16)); if(r*.3+g*.59+b*.11>=120) break; c=mix(c,"#FFF8EC",.25); } return c; };
+/* the scratch cards of a person are read once for the whole count, not once for each card (SCRA) */
+function stkRead(){ SCRA=new Map(); try{ const op=openedSet(), got=giftsTo(me.id).filter(g=>op.has(gKey(g))).concat(SCRD.filter(g=>g.to===me.id)).sort((a,b)=>gDate(b.t)-gDate(a.t)); { const J=new Map(got.filter(g=>g.type==="scratch").map(g=>[g,scrOf(g)===2])); got.forEach(g=>{ g._gold=!!J.get(g); g._no=g._gold?scrNo(g._r!==undefined?g:scrPick(g).a):0; }); got.sort((a,b)=>b._gold-a._gold); } return got; }finally{ SCRA=null; } }
+function openStocking(kind,y){ if(peekAsk("stk")) return; const L=gt(), el=gfxLayer(), got=kind!==undefined&&STK.got||(STK.got=stkRead());
+  const people=a=>new Set(a.map(g=>g.from||"?"+g.t)).size, sn=got.filter(g=>["snowball","pigeon","cloud"].includes(g.type)).length, md=t=>{ const d=gDate(t); return (d.getMonth()+1)+"/"+d.getDate(); }, one=kind?got.filter(g=>g.type===kind):[];
+  const shut=()=>{ el.className=""; el.innerHTML=""; el.onclick=null; }, top=()=>el.querySelector(".gx-boxin").scrollTop, play=g=>{ STK.y=top(); openGiftFx(g,false); };
+  const away=(keep,fn)=>setTimeout(()=>{ el.onclick=e=>{ if(!e.target.closest(keep+",.actions button")) fn(); }; },0);
+  if(one.length){ STK.k=kind; const back=()=>{ sBlip(); openStocking("",STK.m); };
+    el.className="on box"; el.innerHTML=`<div class="gx-boxin"><div class="gx-cap">${L.stCap}</div><div class="sgkh">${GA.icon(kind,54)}</div><div class="gx-ttl big">${L.name[kind]}</div>
+   <div class="gx-stats"><span>${SG().n(one.length)}</span><span>${L.stFrom(people(one))}</span></div>
+   <div class="gx-items sgkl">${one.map((g,i)=>{ const f=`<span class="f" style="color:${sgkInk(fromAcc(g))}">${fromHTML(g)}</span><span class="d">${md(g.t)}</span>`; return `<button class="gx-it${g._gold?" gold":""}" data-i="${i}">${g._gold?`${LUCK.card(44,"lkgi"+i)}<span class="n">${g._no?SC().no(g._no):SC().gold}</span><span class="s">${f}</span>`:f}</button>`; }).join("")}</div><div class="gx-note">${L.stTap}</div></div>
+   <div class="actions"><button class="sgkb">${SG().back}</button></div>`;
+    el.querySelectorAll(".gx-it").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); play(one[+b.dataset.i]); }));
+    el.querySelector(".sgkb").addEventListener("click",e=>{ e.stopPropagation(); back(); }); away(".gx-items",back); el.querySelector(".gx-boxin").scrollTop=y||0; return; }
+  STK.k=""; const t=new Set(opensOf(me.id).map(o=>o.type).filter(k=>GK.includes(k))), n=t.size, N={}, gold=got.some(g=>g._gold); got.forEach(g=>N[g.type]=(N[g.type]||0)+1);
   el.className="on box"; el.innerHTML=`<div class="gx-boxin"><div class="gx-cap">${L.stCap}</div><div class="gx-ttl big">${got.length?L.stTitle(got.length):L.stEmpty}</div>
-   ${got.length?`<div class="gx-stats"><span>${L.stFrom(froms)}</span>${sn?`<span>${L.stSnow(sn)}</span>`:""}</div>`:""}${nysRow()}${stColRow()}${lkStocking()}
-   ${got.length?`<div class="gx-items">${got.map((g,i)=>`<button class="gx-it${g._gold?" gold":""}" data-i="${i}">${g._gold?LUCK.card(38,"lkgi"+i):GA.icon(g.type,38)}<span class="n">${g._gold?g._no?SC().no(g._no).replace(/^(第 \d+ [期回])/,"$1<br>"):SC().gold:LK.includes(g.type)?esc(lkUp(g.type)):L.name[g.type]}</span><span class="f" style="color:${fromAcc(g)}">${fromHTML(g)}</span><span class="d">${md(g.t)}</span></button>`).join("")}</div><div class="gx-note">${L.stTap}</div>`:""}</div>
+   ${got.length?`<div class="gx-stats"><span>${L.stFrom(people(got))}</span>${sn?`<span>${L.stSnow(sn)}</span>`:""}</div>`:""}${nysRow()}
+   <div class="sgk">${GK.map(k=>N[k]?`<button type="button" data-k="${k}" class="${N[k]>1?"pl":""}${gold&&k==="scratch"?" gold":""}">${gold&&k==="scratch"?LUCK.card(34,"lkgk"):GA.icon(k,34)}<b>${L.name[k]}</b><u class="n${String(N[k]).length}">${N[k]}</u></button>`:`<i class="${n===11&&!t.has(k)?"next":""}">?</i>`).join("")}</div>
+   <div class="sgkc"><div class="gx-cn${n===11?" last":""}">${n===11?EG().last:EG().col(n)}</div></div>${lkStocking()}${got.length?`<div class="gx-note">${SG().tap}</div>`:""}</div>
    <div class="actions"><button class="gx-w">${WS.world}</button></div>`;
-  el.querySelectorAll(".gx-it").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); openGiftFx(got[+b.dataset.i],false); }));
+  el.querySelectorAll(".sgk button").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); sBlip(); STK.m=top(); openStocking(b.dataset.k); }));
+  { const S=lkShown(); el.querySelectorAll(".lks .gx-col i").forEach((c,i)=>{ const g=got.find(g=>g.type===S[i]); if(!g) return; c.setAttribute("role","button"); c.setAttribute("aria-label",lkUp(S[i])); c.addEventListener("click",e=>{ e.stopPropagation(); play(g); }); }); }
   { const b=el.querySelector(".nyrow"); if(b) b.addEventListener("click",e=>{ e.stopPropagation(); sBlip(); nysOpen(nysHas()); }); }
-  setTimeout(()=>{ el.onclick=e=>{ if(!e.target.closest(".gx-it,.actions button")){ el.className=""; el.innerHTML=""; el.onclick=null; } }; },0);
+  away(".sgk,.lks",shut); el.querySelector(".gx-boxin").scrollTop=y||0;
   el.querySelector(".gx-w").addEventListener("click",()=>{ el.className=""; el.innerHTML=""; openWorld(); }); }
 
 /* ---------- village ---------- */
@@ -5347,7 +5375,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="68";
+const BUILD="2027-01-01a"; const REV="69";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
