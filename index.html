@@ -617,8 +617,10 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .pplart{position:absolute;left:50%;top:150px;translate:-50% 0;height:536px;aspect-ratio:9/16;display:grid;place-items:center;border-radius:4px;box-shadow:0 0 0 1px rgba(200,174,122,.6),0 18px 40px rgba(0,0,0,.25)}
 .pplart img{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;animation:fadein .4s ease}
 .pph{position:absolute;background:transparent!important;border-radius:40% 40% 10% 10%;cursor:pointer}.pph:active{background:rgba(255,255,255,.15)!important}
-/* 1 Jan: what a badge on the big ball is. The words come as the site's short note under the card, a thin gold circle shows which badge is meant */
-.zmc{position:absolute;transition:opacity .3s;pointer-events:none;z-index:6}.zmc svg{overflow:visible}.zmc circle{fill:none;stroke:#FFF3D0;stroke-width:1.200;filter:drop-shadow(0 0 3px rgba(90,58,10,.75));animation:zmf .3s ease-out}@keyframes zmf{from{opacity:0}}
+/* 1 Jan: what a badge on the big ball is. Its own outline lights up softly, the words rise below the card, both go as gently as they came */
+.zmg{will-change:opacity;opacity:0;transition:opacity .65s cubic-bezier(.4,0,.3,1);z-index:6}.zmg.on{opacity:1}.zmg.off{opacity:0;transition-duration:.8s}
+.zmn{position:absolute;left:50%;transform:translate(-50%,14px);background:#24262D;color:#FFF8EC;font-size:13px;padding:9px 16px;border-radius:999px;border:1px solid var(--gl);opacity:0;transition:opacity .6s .12s cubic-bezier(.4,0,.3,1),transform .9s .12s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:95;white-space:nowrap;will-change:opacity,transform}.zmn.next{transform:translate(-50%,0)}.zmn.on{opacity:1;transform:translate(-50%,0)}.zmn.off{opacity:0;transform:translate(-50%,0);transition:opacity .8s cubic-bezier(.4,0,.3,1)}.zmn.off.fast{transition-duration:.32s}
+@media (prefers-reduced-motion:reduce){.zmn{transform:translate(-50%,0)}}
 .zcard.pr{text-align:left;max-width:310px}.zcard.pr .zcap{text-align:center}
 .prt{font-size:18px;font-weight:400;letter-spacing:.1em;margin:12px 0 10px;text-align:center}
 .zcard.pr ol{margin:0;padding-left:20px;font-size:13px;line-height:1.75;letter-spacing:.03em}.zcard.pr li{margin-bottom:6px}
@@ -1953,11 +1955,27 @@ function zmAt(x,y){ const z=$("#zoom"), d=z._d, zb=z.querySelector(".zbust"); if
   z.querySelectorAll("[data-zm],.rgbig").forEach(e=>{ const r=e.getBoundingClientRect(), rx=r.width/2, ry=r.height/2, cx=r.left+rx, cy=r.top+ry; if(rx) L.push({k:e.dataset.zm||"bell",cx,cy,rx,ry,q:Math.hypot((x-cx)/Math.max(rx,19),(y-cy)/Math.max(ry,19))}); });
   const h=L.filter(m=>m.q<=1.150).sort((a,b)=>a.q-b.q)[0]; if(h) return h;
   const R=B.width/2, cx=B.left+R, cy=B.top+R, q=Math.hypot(x-cx,y-cy); return eggOf(d.id)&&q>R*.86&&q<R*1.170?{k:"ring",cx,cy,rx:R*1.075,ry:R*1.075}:null; }
-let zmT=0; const zmOff=()=>{ clearTimeout(zmT); const t=$("#toast"); if(t._zm){ t._zm=0; t.classList.remove("on"); setTimeout(()=>{ if(!t._zm) t.style.bottom=""; },320); } $("#zoom").querySelectorAll(".zmc").forEach(e=>{ e.style.opacity=0; setTimeout(()=>e.remove(),320); }); };
-function zmShow(m){ const z=$("#zoom"), zo=z.querySelector(".zorn"), zc=z.querySelector(".zcard"), t=$("#toast"); if(!zo||!zc) return; clearTimeout(zmT); z.querySelectorAll(".zmc").forEach(e=>e.remove()); if(m.k!=="bell") sBlip();
-  /* just below the card; on a short phone over its foot */ const a=t.offsetParent.getBoundingClientRect(); t._zm=1; t.style.bottom=a.bottom-Math.min(zc.getBoundingClientRect().bottom+56,Math.min(a.bottom,innerHeight)-14)+"px"; toast(zmText(m.k),9e3);
-  const o=zo.getBoundingClientRect(), r=Math.max(m.rx,m.ry)+(m.k==="ring"?0:3), c=document.createElement("div"); zo.style.position="relative"; c.className="zmc"; c.style.cssText=`${m.k==="ring"?"z-index:2;":""}left:${m.cx-o.left-r}px;top:${m.cy-o.top-r}px;width:${2*r}px;height:${2*r}px`; c.innerHTML=`<svg viewBox="0 0 ${2*r} ${2*r}" width="100%" height="100%"><circle cx="${r}" cy="${r}" r="${r}"/></svg>`; if(m.k!=="bell") zo.appendChild(c);
-  zmT=setTimeout(zmOff,2400); }
+let zmT=0; const zmGo=(e,fast)=>{ e.classList.add("off"); if(fast) e.classList.add("fast"); e.classList.remove("on"); setTimeout(()=>e.remove(),900); };
+const zmOff=()=>{ clearTimeout(zmT); document.querySelectorAll("#zoom .zmg:not(.off),#zoom .zmn:not(.off)").forEach(e=>zmGo(e)); };
+/* a light along the outline of the badge itself: a still copy of it, blurred once, of which only a thin band just outside the edge is kept. Drawn a single time on a layer of its own, so only its opacity moves */
+function zmGlow(m,zo,zb){ const src=m.k==="ring"?null:m.k==="bell"?zo.querySelector(".rgbig"):[...zo.querySelectorAll(`[data-zm="${m.k}"]`)][0], root=src&&zo.querySelector(".gx-zov:not(.zmg)>svg"); if(m.k!=="ring"&&!root) return null;
+  const ov=document.createElement("div"), f=uid("zg"), day=!document.querySelector("#app.night"); /* the card is white by day, so its light is a deeper gold */ let g, mx="", box=[-40,40,480,540], turn=null;
+  if(!src) g=`<circle cx="200" cy="310" r="191"/>`;
+  else { const c=src.cloneNode(true), A=root.getScreenCTM(), P=src.parentNode.getScreenCTM(); c.querySelectorAll("defs,.rgc,.rgg,.rain").forEach(e=>e.remove()); c.removeAttribute("data-zm");
+    const s=c.querySelector(".rgs"); if(s) s.removeAttribute("transform"); c.classList.remove("rgbig"); g=c.outerHTML; if(!A||!P) return null; const M=A.inverse().multiply(P); mx=` transform="matrix(${[M.a,M.b,M.c,M.d,M.e,M.f].map(v=>+v.toFixed(4))})"`;
+    if(m.k==="bell"){ turn=src.querySelector(".rgs"); ov.style.transformOrigin=`${((60*M.a+M.e-20)/3.600).toFixed(2)}% ${((6.700*M.d+M.f-130)/3.600).toFixed(2)}%`; }
+    const B=zb.getBoundingClientRect(), k=360/B.width, r=src.getBoundingClientRect(); box=[20+(r.left-B.left)*k-26,130+(r.top-B.top)*k-26,r.width*k+52,r.height*k+52].map(v=>+v.toFixed(1)); }
+  ov.className="gx-zov zmg"; ov.style.cssText+=`;${src?"":"z-index:2;"}left:${zb.offsetLeft}px;top:${zb.offsetTop}px;width:${zb.offsetWidth}px;height:${zb.offsetHeight}px`;
+  ov.innerHTML=`<svg viewBox="20 130 360 360" width="100%" height="100%" style="overflow:visible"><defs><filter id="${f}" filterUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha"><feFuncA type="linear" slope="5" intercept="-1.500"/></feComponentTransfer><feGaussianBlur stdDeviation="3.400" result="b"/><feComponentTransfer in="b"><feFuncA type="table" tableValues="0 .15 1 1 .5 0 0 0 0 0 0"/></feComponentTransfer><feComposite in2="SourceAlpha" operator="out" result="l"/><feFlood flood-color="${day?"#F0BE62":"#FFF6DF"}"/><feComposite in2="l" operator="in" result="L"/><feGaussianBlur in="l" stdDeviation="6" result="w"/><feFlood flood-color="${day?"#FFC65C":"#FFD98A"}"/><feComposite in2="w" operator="in" result="W"/><feMerge><feMergeNode in="W"/><feMergeNode in="W"/><feMergeNode in="L"/></feMerge></filter></defs><g filter="url(#${f})"><g${mx}>${g}</g></g></svg>`;
+  ov.dataset.k=m.k; zo.style.position="relative"; zo.appendChild(ov);
+  /* the bell swings: its light swings with it */
+  if(turn){ const go=()=>{ if(!ov.isConnected) return; const a=turn._s&&turn._s.on?turn._s.a:0; ov.style.transform=a?`rotate(${a.toFixed(2)}deg)`:""; requestAnimationFrame(go); }; go(); }
+  return ov; }
+function zmShow(m){ const z=$("#zoom"), zo=z.querySelector(".zorn"), zb=z.querySelector(".zbust"), zc=z.querySelector(".zcard"); if(!zo||!zb||!zc) return; clearTimeout(zmT); zmT=setTimeout(zmOff,3600); if(m.k!=="bell") sBlip();
+  const was=z.querySelector(".zmn:not(.off)"); if(was&&was.dataset.k===m.k) return; /* the same one again only stays longer */
+  z.querySelectorAll(".zmg:not(.off)").forEach(e=>zmGo(e)); const ov=zmGlow(m,zo,zb), n=document.createElement("div"); n.className="zmn"+(was?" next":""); n.dataset.k=m.k; n.textContent=zmText(m.k); if(was) zmGo(was,1);
+  /* just below the card; on a short phone over its foot */ const a=z.getBoundingClientRect(); n.style.bottom=a.bottom-Math.min(zc.getBoundingClientRect().bottom+56,Math.min(a.bottom,innerHeight)-14)+"px"; z.appendChild(n);
+  void n.offsetWidth; n.classList.add("on"); if(ov) ov.classList.add("on"); }
 $("#zoom").addEventListener("click",e=>{ const b=$("#zoom .rgbig"), q=b&&b.getBoundingClientRect(); /* a finger is wider than the bell */ if(b&&e.clientX>q.left-8&&e.clientX<q.right+8&&e.clientY>q.top-8&&e.clientY<q.bottom+6){ sRing(); ringPush(b); zmShow({k:"bell",cx:0,cy:0,rx:0,ry:0}); return; } const m=zmAt(e.clientX,e.clientY); if(m){ zmShow(m); return; } $("#zoom").classList.remove("on"); zmOff(); });
 
 /* ===== gift ===== */
@@ -5392,7 +5410,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="73";
+const BUILD="2027-01-01a"; const REV="74";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
