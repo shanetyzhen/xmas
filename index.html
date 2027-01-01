@@ -618,8 +618,8 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .pplart img{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;animation:fadein .4s ease}
 .pph{position:absolute;background:transparent!important;border-radius:40% 40% 10% 10%;cursor:pointer}.pph:active{background:rgba(255,255,255,.15)!important}
 /* 1 Jan: what a badge on the big ball is. Its own outline lights up softly, the words rise below the card, both go as gently as they came */
-.zmg{will-change:opacity;opacity:0;transition:opacity .65s cubic-bezier(.4,0,.3,1);z-index:6}.zmg.on{opacity:1}.zmg.off{opacity:0;transition-duration:.8s}
-.zmn{position:absolute;left:50%;transform:translate(-50%,14px);background:#24262D;color:#FFF8EC;font-size:13px;padding:9px 16px;border-radius:999px;border:1px solid var(--gl);opacity:0;transition:opacity .6s .12s cubic-bezier(.4,0,.3,1),transform .9s .12s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:95;white-space:nowrap;will-change:opacity,transform}.zmn.next{transform:translate(-50%,0)}.zmn.on{opacity:1;transform:translate(-50%,0)}.zmn.off{opacity:0;transform:translate(-50%,0);transition:opacity .8s cubic-bezier(.4,0,.3,1)}.zmn.off.fast{transition-duration:.32s}
+.zmg{will-change:opacity;opacity:0;transition:opacity .65s cubic-bezier(.4,0,.3,1);z-index:6}.zmg.on{opacity:1}.zmg.off{opacity:0;transition-duration:.55s}
+.zmn{position:absolute;left:50%;transform:translate(-50%,14px);background:#24262D;color:#FFF8EC;font-size:13px;padding:9px 16px;border-radius:999px;border:1px solid var(--gl);opacity:0;transition:opacity .6s .12s cubic-bezier(.4,0,.3,1),transform .9s .12s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:95;white-space:nowrap;will-change:opacity,transform}.zmn.next{transform:translate(-50%,0)}.zmn.on{opacity:1;transform:translate(-50%,0)}.zmn.off{opacity:0;transform:translate(-50%,0);transition:opacity .55s cubic-bezier(.4,0,.3,1)}.zmn.off.fast{transition-duration:.32s}
 @media (prefers-reduced-motion:reduce){.zmn{transform:translate(-50%,0)}}
 .zcard.pr{text-align:left;max-width:310px}.zcard.pr .zcap{text-align:center}
 .prt{font-size:18px;font-weight:400;letter-spacing:.1em;margin:12px 0 10px;text-align:center}
@@ -5410,7 +5410,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="74";
+const BUILD="2027-01-01a"; const REV="75";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
