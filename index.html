@@ -1971,7 +1971,7 @@ function zmGlow(m,zo,zb){ const src=m.k==="ring"?null:m.k==="bell"?zo.querySelec
   /* the bell swings: its light swings with it */
   if(turn){ const go=()=>{ if(!ov.isConnected) return; const a=turn._s&&turn._s.on?turn._s.a:0; ov.style.transform=a?`rotate(${a.toFixed(2)}deg)`:""; requestAnimationFrame(go); }; go(); }
   return ov; }
-function zmShow(m){ const z=$("#zoom"), zo=z.querySelector(".zorn"), zb=z.querySelector(".zbust"), zc=z.querySelector(".zcard"); if(!zo||!zb||!zc) return; clearTimeout(zmT); zmT=setTimeout(zmOff,3600); if(m.k!=="bell") sBlip();
+function zmShow(m){ const z=$("#zoom"), zo=z.querySelector(".zorn"), zb=z.querySelector(".zbust"), zc=z.querySelector(".zcard"); if(!zo||!zb||!zc) return; clearTimeout(zmT); zmT=setTimeout(zmOff,ZMX.en[m.k]?2300:1700); /* a sentence needs a little longer than a name */ if(m.k!=="bell") sBlip();
   const was=z.querySelector(".zmn:not(.off)"); if(was&&was.dataset.k===m.k) return; /* the same one again only stays longer */
   z.querySelectorAll(".zmg:not(.off)").forEach(e=>zmGo(e)); const ov=zmGlow(m,zo,zb), n=document.createElement("div"); n.className="zmn"+(was?" next":""); n.dataset.k=m.k; n.textContent=zmText(m.k); if(was) zmGo(was,1);
   /* just below the card; on a short phone over its foot */ const a=z.getBoundingClientRect(); n.style.bottom=a.bottom-Math.min(zc.getBoundingClientRect().bottom+56,Math.min(a.bottom,innerHeight)-14)+"px"; z.appendChild(n);
@@ -5410,7 +5410,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="75";
+const BUILD="2027-01-01a"; const REV="76";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
