@@ -1607,21 +1607,26 @@ function fmt(ms,done,floorDays=false){ if(ms<=0) return `<em>${done}</em>`; cons
 const cdsHTML=()=>`<div class="cds"><div class="cd"><span class="k">${T().xmas}</span><span class="v" data-to="x"></span></div><div class="cd"><span class="k">${T().ny}</span><span class="v" data-to="n"></span></div></div>`;
 /* fireworks */
 /* fireworks on a canvas behind everything */
-const fwc = $("#fw"), fx = fwc.getContext("2d"); let fwOn = 0, parts = [], rockets = [], lastLaunch = 0, fwRAF = 0;
+const fwc = $("#fw"), fx = fwc.getContext("2d"); let fwOn = 0, parts = [], rockets = [], fwRAF = 0;
 const FWC = ["#FF6FAE","#4DB8F0","#FFB830","#9B7BEF","#4FCB96"];
-function sizeFW(){ const r = app.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio||1); fwc.width = r.width*d; fwc.height = r.height*d; fx.setTransform(d,0,0,d,0,0); fwc._w = r.width; fwc._h = r.height; }
+/* 1/1 (her ask, the site still stuttered on her phone): fewer rockets, fewer sparks, drawn at half the sharpness and 30 times a second, and nothing at all between two rockets. They hold still while a finger moves the page, and stop during the game */
+function sizeFW(){ const r = app.getBoundingClientRect(), d = Math.min(1.25, window.devicePixelRatio||1), w = Math.round(r.width*d), h = Math.round(r.height*d); if(fwc.width!==w||fwc.height!==h){ fwc.width = w; fwc.height = h; } fx.setTransform(d,0,0,d,0,0); fwc._w = r.width; fwc._h = r.height; }
 /* 12/23: on New Year's Day itself (level 1) no new rockets while the phone rests; the ones in the air finish. The first ten minutes (level 2) never rest */
 const fwRest=()=>REST&&fwOn!==2;
-function setFW(l){ fwOn = l; if (l && !fwRAF && !fwRest()){ sizeFW(); fwRAF = requestAnimationFrame(fwLoop); } }
-function burst(r){ const n = fwOn===2 ? 46 : 34, sp = 2.2 + Math.random()*2.2;
+let fwHold=0, fwLast=0, fwNext=0; const fwGap=()=>(fwOn===2 ? 1300 : 5200)*(.7+Math.random()*.6), fwGo=()=>{ fwRAF = requestAnimationFrame(fwLoop); }, fwLater=ms=>{ fwRAF = -1; setTimeout(fwGo,ms); };
+["scroll","touchmove"].forEach(k=>document.addEventListener(k,()=>{ if(fwOn||fwRAF) fwHold = performance.now()+260; },{passive:true,capture:true}));
+function setFW(l){ fwOn = l; fwc.style.display = l||fwRAF ? "" : "none"; if (l && !fwRAF && !fwRest() && !GAMING){ sizeFW(); fwLast = 0; fwGo(); } }
+function burst(r){ const n = fwOn===2 ? 30 : 24, sp = 2.2 + Math.random()*2.2;
   for (let i=0;i<n;i++){ const a = i/n*Math.PI*2, v = sp*(.55+Math.random()*.55); parts.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:r.c,r:1.6+Math.random()*1.5,life:1,decay:.011+Math.random()*.008}); }
-  if (parts.length > 600) parts.splice(0, parts.length-600); }
-function fwLoop(t){ const W = fwc._w, H = fwc._h; fx.clearRect(0,0,W,H);
-  if (fwOn && !fwRest() && t - lastLaunch > (fwOn===2 ? 420 : 2600)*(.6+Math.random()*.8)){ lastLaunch = t; rockets.push({x:W*(.1+Math.random()*.8), y:H, vy:-(H*.012+Math.random()*H*.006), ty:H*(.1+Math.random()*.4), c:FWC[Math.floor(Math.random()*FWC.length)]}); }
-  rockets = rockets.filter(r=>{ r.y += r.vy; r.vy *= .985; fx.globalAlpha = .8; fx.fillStyle = r.c; fx.beginPath(); fx.arc(r.x,r.y,2,0,7); fx.fill(); if (r.y <= r.ty || r.vy > -1.2){ burst(r); return false; } return true; });
-  parts = parts.filter(p=>{ p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; p.life -= p.decay; if (p.life <= 0) return false; fx.globalAlpha = Math.max(0,p.life); fx.fillStyle = p.c; fx.beginPath(); fx.arc(p.x,p.y,p.r,0,7); fx.fill(); return true; });
-  fx.globalAlpha = 1;
-  if ((fwOn && !fwRest()) || parts.length || rockets.length) fwRAF = requestAnimationFrame(fwLoop); else { fwRAF = 0; fx.clearRect(0,0,W,H); } }
+  if (parts.length > 180) parts.splice(0, parts.length-180); }
+function fwStop(){ fwRAF = 0; parts = []; rockets = []; fx.clearRect(0,0,fwc._w,fwc._h); if(!fwOn) fwc.style.display = "none"; }
+function fwLoop(t){ if (GAMING || document.hidden){ fwStop(); return; } if (t < fwHold){ fwLast = 0; fwLater(Math.max(60,fwHold-t)); return; }
+  if (fwLast && t-fwLast < 29){ fwGo(); return; } const n = fwLast ? Math.min(4,Math.max(1,Math.round((t-fwLast)/16.7))) : 1, W = fwc._w, H = fwc._h; fwLast = t;
+  if (fwOn && !fwRest() && t > fwNext){ fwNext = t+fwGap(); rockets.push({x:W*(.1+Math.random()*.8), y:H, vy:-(H*.012+Math.random()*H*.006), ty:H*(.1+Math.random()*.4), c:FWC[Math.floor(Math.random()*FWC.length)]}); }
+  for (let k=0;k<n;k++){ rockets = rockets.filter(r=>{ r.y += r.vy; r.vy *= .985; if (r.y <= r.ty || r.vy > -1.2){ burst(r); return false; } return true; });
+    parts = parts.filter(p=>{ p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; return (p.life -= p.decay) > 0; }); }
+  fx.clearRect(0,0,W,H); const dot=(x,y,r,c,a)=>{ fx.globalAlpha = a; fx.fillStyle = c; fx.beginPath(); fx.arc(x,y,r,0,7); fx.fill(); }; rockets.forEach(r=>dot(r.x,r.y,2,r.c,.8)); parts.forEach(p=>dot(p.x,p.y,p.r,p.c,p.life)); fx.globalAlpha = 1;
+  if (parts.length || rockets.length) fwGo(); else if (fwOn && !fwRest()) { fwLast = 0; fwLater(Math.max(50,fwNext-t)); } else fwStop(); }
 $("#snowfx").innerHTML = Array.from({length:30},(_,i)=>`<i style="left:${(i*37)%100}%;--dx:${(i%2?1:-1)*(10+(i*7)%30)}px;width:${4+(i%4)}px;height:${4+(i%4)}px;animation-duration:${6+(i%6)}s;animation-delay:${-(i*.45)}s"></i>`).join("");
 let lastMode="";
 /* 12/25: from midnight on this phone's own clock everyone shows face and name ("early": revealed, no mailed badge). The light still waits for the person. Checked on every tick, so an open page changes by itself; the way back is only for the clock of the test version */
@@ -5245,7 +5250,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2026-12-31a"; const REV="60";
+const BUILD="2026-12-31a"; const REV="61";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
