@@ -479,7 +479,7 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .wlb{display:flex;flex-direction:column;align-items:center;margin-top:-8px}
 .wlb .en{font-family:var(--disp);font-size:8.5px;letter-spacing:.32em;color:#A0844F}.night .wlb .en{color:var(--gl)}
 .wlb .zh{font-size:13px;font-weight:400;letter-spacing:.12em;margin-top:2px}
-.wlb .sb{font-size:10px;color:#8E8F98;margin-top:2px;letter-spacing:.04em}
+.wlb>span{white-space:nowrap}.wlb .zh,.wlb .sb{max-width:calc(100% + 20px);overflow:hidden;text-overflow:ellipsis}.wpd .wlb{width:100%}#app:is([data-l=en],[data-l=fr],[data-l=ja]) .wlb .zh{letter-spacing:.05em}#app[data-l=ja] .wpd.wk .wlb .zh{letter-spacing:.02em}#app:is([data-l=en],[data-l=fr],[data-l=ja]) .cd .k{letter-spacing:.03em}#app:is([data-l=fr],[data-l=ja]) .cd{padding:5px 11px}.wlb .sb{font-size:10px;color:#8E8F98;margin-top:2px;letter-spacing:.04em}
 .wpd.wk .wlb .en{font-size:7.5px;letter-spacing:.2em;white-space:nowrap}.wpd.wk .wlb .zh{font-size:12px}.wpd.wk .wlb .sb{font-size:9.5px}.night .wlb .sb{color:#A3A3AB}
 .wfw .wb,.wfw g{transform-box:fill-box}
 .wb{transform-box:fill-box;animation:wbp 3.2s ease-out infinite}.wb.b2{animation-delay:-.8s}.wb.b3{animation-delay:-1.7s}.wb.b4{animation-delay:-2.3s}.wb.b5{animation-delay:-.4s}
@@ -1631,7 +1631,7 @@ function runTr(a,b){ if(!a||!b||a===b||!a.animate) return; try{ if(matchMedia("(
 function trChip(){ if(!me||me.id!==SELF_ID||document.getElementById("trchip")) return; const c=document.createElement("button"); c.id="trchip"; c.textContent="轉場 "+TRM;
   c.style.cssText="position:absolute;left:10px;top:10px;z-index:96;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gl);background:rgba(36,38,45,.85);color:var(--gl);font-size:12px;letter-spacing:.08em";
   c.addEventListener("click",()=>{ TRM=TRM%4+1; c.textContent="轉場 "+TRM; try{ localStorage.setItem("xv26-trm",TRM); }catch(e){} }); app.appendChild(c); }
-function show(id){ if(GM&&id!=="village") gmSet(false); try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); requestAnimationFrame(()=>smil()); setTimeout(()=>beat(),700); if(id==="world") setTimeout(eggCast,1300); if(id==="village") goldTree.go(); if(id==="village"&&upgradeHQ.go){ const f=upgradeHQ.go; upgradeHQ.go=null; setTimeout(f,400); } app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600), setTimeout(bellNudge,4200); }catch(e){} }
+function show(id){ langMark(); if(GM&&id!=="village") gmSet(false); try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); requestAnimationFrame(()=>smil()); setTimeout(()=>beat(),700); if(id==="world") setTimeout(eggCast,1300); if(id==="village") goldTree.go(); if(id==="village"&&upgradeHQ.go){ const f=upgradeHQ.go; upgradeHQ.go=null; setTimeout(f,400); } app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600), setTimeout(bellNudge,4200); }catch(e){} }
 function fmt(ms,done,floorDays=false){ if(ms<=0) return `<em>${done}</em>`; const m=Math.floor(ms/60000); if(ms<60000) return `${Math.ceil(ms/1000)}<small>${T().s}</small>`;
   if(m>=1440&&(!floorDays||ms>86400000)) return `${(floorDays?Math.floor:Math.ceil)(ms/86400000)}<small>${T().d}</small>`; return `${Math.floor(m/60)}<small>${T().h}</small>${String(m%60).padStart(2,"0")}<small>${T().m}</small>`; }
 const cdsHTML=()=>`<div class="cds"><div class="cd"><span class="k">${T().xmas}</span><span class="v" data-to="x"></span></div><div class="cd"><span class="k">${T().ny}</span><span class="v" data-to="n"></span></div></div>`;
@@ -1781,7 +1781,9 @@ function bigCount(){ const left=NY-now(), big=$("#big");
   else if(big.dataset.n){ big.dataset.n=""; big.className=""; } }
 function progText(){ const A=PEOPLE, litN=A.filter(p=>p.lit).length, ny=now()>=NY; return litN===A.length?(ny?T().progAllNY:T().progAll):T().prog(litN,A.length); }
 function progUpd(){ if(GM) return; const pt=document.querySelector(".prog .pt"); if(!pt) return; const L_=PEOPLE, litN=L_.filter(p=>p.lit).length, allLit=litN===L_.length, ny=now()>=NY; const t=progText(); const pb=document.querySelector(".prog .pb i"); if(pb) pb.style.width=(litN/L_.length*100).toFixed(1)+"%"; if(pt.innerHTML!==t) pt.innerHTML=t; const ph=document.querySelector(".prog .ph"); if(ph){ const h=ny?T().progHint.split(" ✦")[0]:T().progHint; if(ph.textContent!==h) ph.textContent=h; } }
-function tickText(){ if(GAMING||document.hidden) return; bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>{ const v=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027",true); if(el._v!==v){ el._v=v; el.innerHTML=v; } }); }
+/* #app carries the language, for the few widths that need it */
+function langMark(){ try{ const l=curLang(); if(app.dataset.l!==l) app.dataset.l=l; }catch(e){} }
+function tickText(){ langMark(); if(GAMING||document.hidden) return; bigCount(); progUpd(); const n=now(); document.querySelectorAll(".cd .v").forEach(el=>{ const v=el.dataset.to==="x"?fmt(XMAS-n,"Merry Xmas"):fmt(NY-n,"Happy 2027",true); if(el._v!==v){ el._v=v; el.innerHTML=v; } }); }
 
 /* intro: own bauble, power on, burst */
 /* code accepted: digits gather into one light, it blooms, the bauble drifts down out of it */
@@ -1804,7 +1806,7 @@ function renderLangPick(){
   document.querySelectorAll("#entry .elp button").forEach(b=>b.addEventListener("click",()=>{ sBlip(); setLang(b.dataset.l); renderEntry(); }));
 }
 /* New character registration is closed; existing sign-in and guest visits stay available. */
-const REG_OPEN=false, REG_L={zh:{closed:"新角色註冊已截止",existing:"已啟用的角色仍可登入"},en:{closed:"New character registration is closed",existing:"Existing characters can still sign in"},fr:{closed:"Les inscriptions de nouveaux personnages sont closes",existing:"Les personnages déjà activés peuvent toujours se connecter"},ja:{closed:"新規キャラクターの登録は終了しました",existing:"有効化済みのキャラクターは引き続きログインできます"}};
+const REG_OPEN=false, REG_L={zh:{closed:"新角色註冊已截止",existing:"已啟用的角色仍可登入",hub:"已啟用的角色仍可登入"},en:{closed:"New character registration is closed",existing:"Existing characters can still sign in",hub:"Have a character? Sign in"},fr:{closed:"Les inscriptions de nouveaux personnages sont closes",existing:"Les personnages déjà activés peuvent toujours se connecter",hub:"Déjà un perso ? Entre !"},ja:{closed:"新規キャラクターの登録は終了しました",existing:"有効化済みのキャラクターは引き続きログインできます",hub:"登録済みならログインOK"}};
 const regTx=l=>REG_L[l]||REG_L.en;
 function renderEntry(){ peekEnd(); meIn=false; try{ bellRefresh(); const bp=$("#bellp"); if(bp) bp.classList.remove("on"); }catch(e){} try{ lastMode=""; tick(); }catch(e){} const N=6, W=Object.assign({},WS_ZH,WS_TR[ELANG]||{}), M=MK_L[ELANG]||MK_L.zh;
   $("#entry").innerHTML=`<div class="ecap">XMAS WORLD</div><div class="eyr">2026</div><div class="esub">${W.enterCode}</div>
@@ -2219,6 +2221,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2027-01-02","其他語言的版面更整齊","Tidier layout in every language","Mise en page plus soignée dans toutes les langues","各言語の表示をきれいに整えました","a"],
  ["2027-01-02","生存被超過時會收到通知","A notification when someone beats your Survival score","Une notification quand quelqu'un bat ton score en Survie","サバイバルのスコアを抜かれたらお知らせが届くように","n"],
  ["2027-01-01","聖誕樹有了集齊徽章","The tree now has a full collection badge","Le sapin a maintenant un badge de collection complète","ツリーにコンプリートバッジが登場","a"],
  ["2027-01-01","聖誕襪的禮物換了排列方式","Gifts in your stocking are arranged in a new way","Les cadeaux de ta chaussette sont rangés autrement","靴下の中のプレゼントの並べ方が変わりました","a"],
@@ -2386,9 +2389,11 @@ async function inviteFriends(){ const L=INV[curLang()]||INV.en; sBlip();
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){ try{ await navigator.share({text:L.t,url:INV_URL}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(L.t+"\n"+INV_URL); toast(L.c); return; }catch(e){}
   try{ const a=document.createElement("textarea"); a.value=L.t+"\n"+INV_URL; a.style.cssText="position:fixed;left:0;top:0;opacity:0;font-size:16px"; document.body.appendChild(a); a.select(); const ok=document.execCommand("copy"); a.remove(); toast(ok?L.c:L.f); }catch(e){ toast(L.f); } }
+/* the numbers on the home page follow the live data, also when it arrives while the page is open */
+function hubNums(){ try{ if(!$("#world.on")) return; const a=$('#world [data-go="village"] .sb'), b=$('#world [data-go="msg"] .sb'); if(a) a.textContent=WS.litN(PEOPLE.filter(p=>p.lit).length,PEOPLE.length); if(b) b.textContent=WS.newMsg(MSGS.length); }catch(e){} }
 function openWorld(){
   const n=isNight(), litN=PEOPLE.filter(p=>p.lit).length, v=todayVisitor();
-  const ped=(id,w,inner,en,zh,sub,mb=-14,pos="")=>`<button class="wpd" data-go="${id}" style="${pos}"><div class="wobj" style="margin-bottom:${mb}px">${inner}</div>${pedOn(w,n)}<div class="wlb"><span class="en">${en}</span><span class="zh">${zh}</span>${sub?`<span class="sb">${sub}</span>`:""}</div></button>`;
+  const ped=(id,w,inner,en,zh,sub,mb=-14,pos="")=>`<button class="wpd" data-go="${id}" style="width:${w}px;${pos}"><div class="wobj" style="margin-bottom:${mb}px">${inner}</div>${pedOn(w,n)}<div class="wlb"><span class="en">${en}</span><span class="zh">${zh}</span>${sub?`<span class="sb">${sub}</span>`:""}</div></button>`;
   const days=Math.max(0,Math.ceil((NY-now())/86400000));
   $("#world").innerHTML=wv(`<div class="whall"><i style="left:${GAME_ON?3:6}%"></i><i style="right:${GAME_ON?3:6}%"></i><b></b></div>
     <div class="whd" style="top:44px"><div class="wcap" style="color:#A3A3AB">XMAS WORLD</div><div class="wbig">2026</div></div>${cdsHTML().replace('class="cds"','class="cds wcds"')}
@@ -3346,7 +3351,7 @@ const PK_L={
  en:{go:"Look around first ›",home:"Start page",mk:"Make my character ✦",you:"You",say:"Come make your own ✦",room:"Your room",roomS:"Comes with your character",stay:"Keep looking",sub:"Pick your own hair, eyes and colour",gift:n=>`Make your character, then you can send ${n} a gift`,cap:"Make your character, then you can write to next year's you",recap:"Make your character to get your own year in review",box:"A Christmas gift is waiting here. Make your character to open it",stk:"Make your character, and the gifts you get go in this stocking",note:"Make your character, then you can hang a note on the tree",tree:"Words and wishes people hung here, all anonymous",hub:"Try one round",one:"Try one round ✦",over:"Want another round? Make your own character ✦",rank:"Trial scores don't go on the board"},
  fr:{go:"Jeter un œil d'abord ›",home:"Accueil",mk:"Créer mon perso ✦",you:"Toi",say:"Viens créer le tien ✦",room:"Ta chambre",roomS:"Avec ton personnage",stay:"Continuer la visite",sub:"Choisis ta coiffure, tes yeux et ta couleur",gift:n=>`Crée ton personnage pour offrir un cadeau à ${n}`,cap:"Crée ton personnage pour écrire au toi de l'an prochain",recap:"Crée ton personnage pour avoir ton bilan de l'année",box:"Un cadeau de Noël attend ici. Crée ton personnage pour l'ouvrir",stk:"Crée ton personnage, et tes cadeaux iront dans cette chaussette",note:"Crée ton personnage pour accrocher un mot à l'arbre",tree:"Mots et vœux accrochés ici, tous anonymes",hub:"Une partie d'essai",one:"Une partie d'essai ✦",over:"Envie de rejouer ? Crée ton personnage ✦",rank:"Les scores d'essai ne comptent pas au classement"},
  ja:{go:"ちょっとのぞいてみる ›",home:"トップへ",mk:"キャラをつくる ✦",you:"あなた",say:"自分のキャラをつくってみてね ✦",room:"あなたの部屋",roomS:"キャラをつくるともらえる",stay:"もう少し見る",sub:"髪型も目も色も、自分でえらべるよ",gift:n=>`キャラをつくると、${n}\u00a0にプレゼントを贈れるよ`,cap:"キャラをつくると、来年の自分に手紙を書けるよ",recap:"キャラをつくると、自分だけのふりかえりが見られるよ",box:"クリスマスプレゼントがあるよ。キャラをつくると開けられるよ",stk:"キャラをつくると、もらったプレゼントがこの靴下に入るよ",note:"キャラをつくると、ツリーにひとこと掛けられるよ",tree:"みんなが匿名で掛けた、ことばと願いごと",hub:"1 回おためし",one:"1 回おためしで遊べるよ ✦",over:"もう一回遊ぶなら、自分のキャラをつくってね ✦",rank:"おためしのスコアはランキングに載りません"}};
-const PK=()=>{ const L=PK_L[curLang()]||PK_L.zh; if(REG_OPEN) return L; const R=regTx(curLang()); return {...L,mk:R.closed,say:R.closed,roomS:R.existing,sub:R.existing,gift:()=>R.closed,cap:R.closed,recap:R.closed,box:R.closed,stk:R.closed,note:R.closed,over:R.closed}; }, pkBtn=()=>REG_OPEN?`<button type="button" class="pkmk">${PK().mk}</button>`:"";
+const PK=()=>{ const L=PK_L[curLang()]||PK_L.zh; if(REG_OPEN) return L; const R=regTx(curLang()); return {...L,mk:R.closed,say:R.closed,roomS:R.hub,sub:R.existing,gift:()=>R.closed,cap:R.closed,recap:R.closed,box:R.closed,stk:R.closed,note:R.closed,over:R.closed}; }, pkBtn=()=>REG_OPEN?`<button type="button" class="pkmk">${PK().mk}</button>`:"";
 let PKN=0; /* rounds of the game played in this look round */
 function peekStart(){ if(!MK.d) mkDraft(); const d=MK.d, L=PK_L[ELANG]||PK_L.zh; guestUndo(); PKN=0;
   me={id:PEEK_ID,peek:true,guest:true,web:true,ig:L.you,tag:L.you,hair:d.hair,iris:d.iris,mo:d.mo,wink:false,gl:d.gl||"none",weather:d.weather,act:d.act,pet:d.pet,wish:d.wish,acc:d.acc,say:REG_OPEN?L.say:regTx(ELANG).closed,sl:ELANG,lang:ELANG,tr:{},state:"sent",lit:true};
@@ -3486,10 +3491,10 @@ async function syncLive(){ if(!LIVE) return;
       { const lm=netLocal(); if(lm&&!seen.has(lm.id)&&me&&me.id!==lm.id){ const k=PEOPLE.findIndex(x=>x.id===lm.id&&x.net); if(k>=0){ PEOPLE.splice(k,1); ch=true; } try{ localStorage.removeItem("xv26-netme"); localStorage.removeItem("xv26-netkey-"+lm.id); }catch(e){} } }
       if(NET_WAIT&&$("#entry.on")) start(); }catch(e){}
     if(actRead(rows)){ ch=true; gone=true; }
-    if(ch){ const v=document.getElementById("village"), on=!!(v&&v.classList.contains("on")); if(!on||gone) villageBuilt=false; if(on&&gone&&me){ buildVillage(); requestAnimationFrame(fixTops); } } }catch(e){}
+    if(ch){ const v=document.getElementById("village"), on=!!(v&&v.classList.contains("on")); if(!on||gone) villageBuilt=false; if(on&&gone&&me){ buildVillage(); requestAnimationFrame(fixTops); } } }catch(e){} hubNums();
   try{ if(typeof decorateRoom==="function"&&$("#home.on")) decorateRoom(); }catch(e){} whoFill();
   try{ const mt=Date.now(), mr=await fetch(TREE_CSV+"&t="+mt); if(!mr.ok) throw 0; const trows=csvRows(await mr.text()).slice(1); try{ GD.wh=trows.map(r=>(r[3]||"").trim()).filter(x=>/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x)).map(x=>new Date(x.replace(" ","T")+":00Z").getTime()).filter(t=>!isNaN(t)); }catch(e){} const m=trows.map(r=>(r[1]||"").trim()).filter(Boolean).map(t=>({t}));
-    if(m.length){ MSGS.length=0; MSGS.push(...m); myTidy(mt); try{ if(me&&LS.get("xv26-msgseen-"+me.id,null)===null) LS.set("xv26-msgseen-"+me.id,m.length); bellRefresh(); }catch(e){} } }catch(e){}
+    if(m.length){ MSGS.length=0; MSGS.push(...m); hubNums(); myTidy(mt); try{ if(me&&LS.get("xv26-msgseen-"+me.id,null)===null) LS.set("xv26-msgseen-"+me.id,m.length); bellRefresh(); }catch(e){} } }catch(e){}
   try{ if(me&&meIn&&!GAMING) await gLoadBoard(); }catch(e){} outCheck(); }
 /* ===== gifts between villagers, knock footprints, stocking ===== */
 const GIFT_ON=true;
@@ -5413,7 +5418,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="77";
+const BUILD="2027-01-01a"; const REV="78";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
