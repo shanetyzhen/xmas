@@ -425,7 +425,7 @@ html:not(.nt) .lkz i{filter:brightness(.6) saturate(1.7)}
 .sgk .n2{width:30px}.sgk .n3{width:38px}
 .sgk .gold{border-color:#E8C060;background:linear-gradient(160deg,rgba(243,208,122,.24),rgba(243,221,176,.05))}.sgk .gold b{color:#FFE9B0}
 .sgkc{text-align:center;margin-top:16px}.sgkh{display:grid;justify-items:center;margin-top:10px}.lks .gx-col i[role]{cursor:pointer}.lks .gx-col i[role]:active{background:rgba(243,221,176,.24)}
-.sgkl{max-width:400px;margin:20px auto 0}.sgkl .gx-it{align-content:center;gap:5px;padding:13px 6px 12px;min-width:0}.sgkl .f{font-size:13.5px;line-height:1.3;max-width:100%;overflow-wrap:anywhere}.sgkl .d{font-size:11px}.sgkl .gold{grid-column:1/-1;grid-template-columns:auto auto;justify-content:center;justify-items:start;gap:3px 14px;padding:12px 14px}.sgkl .gold svg{grid-row:1/3}.sgkl .gold .n{font-size:13.5px}.sgkl .gold .s{display:flex;align-items:baseline;gap:8px}
+.sgkl{max-width:400px;margin:20px auto 0}.sgks{position:absolute;right:-5px;top:-7px;pointer-events:none}.sgkl .gx-it{position:relative;align-content:center;gap:5px;padding:13px 6px 12px;min-width:0}.sgkl .f{font-size:13.5px;line-height:1.3;max-width:100%;overflow-wrap:anywhere}.sgkl .d{font-size:11px}.sgkl .gold{grid-column:1/-1;grid-template-columns:auto auto;justify-content:center;justify-items:start;gap:3px 14px;padding:12px 14px}.sgkl .gold svg{grid-row:1/3}.sgkl .gold .n{font-size:13.5px}.sgkl .gold .s{display:flex;align-items:baseline;gap:8px}
 @media (max-width:359px){.sgk{gap:16px 9px;margin-left:-6px;margin-right:-4px}.sgk b{font-size:11px}}
 .gx-it .n{font-size:12px}.gx-it .f{font-size:10.5px}.gx-it .d{font-family:var(--disp);font-size:9.5px;color:#8E8F98;letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.room,.build .bi,.build .me,.build .pet,.build .gift,#intro .ball,.ld,.tw,.orb,#snowfx i{animation:none}}
@@ -2188,11 +2188,9 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
  ["2027-01-01","聖誕襪把同一種禮物收在一起，點開看是誰送的","Your stocking keeps gifts of a kind together, tap to see who sent them","Ta chaussette regroupe les cadeaux identiques, touche pour voir de qui ils viennent","靴下の中で同じプレゼントがまとまり、タップで誰からか見られる","a"],
- ["2027-01-01","打開名牌更順","Name cards open more smoothly","Les cartes s'ouvrent plus en douceur","ネームカードの表示がなめらかに","a"],
+ ["2027-01-01","首頁、房間、聖誕樹和名牌都更順","Home, your room, the tree and name cards all run more smoothly","L'accueil, ta chambre, le sapin et les cartes sont plus fluides","ホーム、部屋、ツリー、ネームカードがなめらかに","a"],
  ["2027-01-01","三條命改名叫「生存」","The 3 lives mode is now called Survival","Le mode 3 vies s'appelle maintenant Survie","「ライフ3つ」の名前が「サバイバル」に","a"],
- ["2027-01-01","首頁和房間的畫面更順","Home and your room run more smoothly","L'accueil et ta chambre sont plus fluides","ホームと部屋の動きがなめらかに","a"],
  ["2027-01-01 08:00","聖誕限定禮物發放結束，收到的隨時都能拆","Limited Christmas gifts have ended, open the ones you received any time","Les cadeaux limités sont terminés, ouvre les tiens quand tu veux","クリスマス限定ギフトの配布は終了、届いた分はいつでも開けられます","a"],
- ["2027-01-01","聖誕樹滑起來更順","The Christmas tree scrolls more smoothly","Le sapin défile de façon plus fluide","クリスマスツリーのスクロールがなめらかに","a"],
  ["2027-01-01","背景煙火改成靜音","Background fireworks are now silent","Les feux d'artifice en arrière-plan sont maintenant silencieux","背景の花火を無音にしました","a"],
  ["2027-01-01","送禮畫面的按鈕恢復原本的樣子","The buttons in the gift view look right again","Les boutons de l'écran des cadeaux ont retrouvé leur apparence","プレゼント画面のボタンが元の見た目に戻りました","f"],
  ["2027-01-01","生存的第一名也有自己的王冠了","The Survival champions now have crowns of their own","Les n°1 en Survie ont maintenant leurs propres couronnes","「サバイバル」の1位にも専用の王冠ができました","n"],
@@ -4932,7 +4930,7 @@ function nysOpen(again,try_){ if(!nysOk()) return; const T=NYST(), el=gfxLayer()
 const STK={k:"",y:0,m:0,got:null}, SGX={zh:{n:n=>`收到 ${n} 次`,tap:"點一格看是誰送的",back:"回聖誕襪"},en:{n:n=>`${n} in total`,tap:"Tap one to see who it came from",back:"Back to my stocking"},fr:{n:n=>`${n} en tout`,tap:"Touche une case pour voir de qui ça vient",back:"Retour à ma chaussette"},ja:{n:n=>`${n} 回もらった`,tap:"タップすると誰からか見られる",back:"靴下にもどる"}}, SG=()=>SGX[curLang()]||SGX.en;
 const sgkInk=c=>{ for(let i=0;i<6&&/^#[0-9a-f]{6}$/i.test(c);i++){ const [r,g,b]=[1,3,5].map(j=>parseInt(c.substr(j,2),16)); if(r*.3+g*.59+b*.11>=120) break; c=mix(c,"#FFF8EC",.25); } return c; };
 /* the scratch cards of a person are read once for the whole count, not once for each card (SCRA) */
-function stkRead(){ SCRA=new Map(); try{ const op=openedSet(), got=giftsTo(me.id).filter(g=>op.has(gKey(g))).concat(SCRD.filter(g=>g.to===me.id)).sort((a,b)=>gDate(b.t)-gDate(a.t)); { const J=new Map(got.filter(g=>g.type==="scratch").map(g=>[g,scrOf(g)===2])); got.forEach(g=>{ g._gold=!!J.get(g); g._no=g._gold?scrNo(g._r!==undefined?g:scrPick(g).a):0; }); got.sort((a,b)=>b._gold-a._gold); } return got; }finally{ SCRA=null; } }
+function stkRead(){ SCRA=new Map(); try{ const op=openedSet(), got=giftsTo(me.id).filter(g=>op.has(gKey(g))).concat(SCRD.filter(g=>g.to===me.id)).sort((a,b)=>gDate(b.t)-gDate(a.t)); { const J=new Map(got.filter(g=>g.type==="scratch").map(g=>[g,scrOf(g)])); got.forEach(g=>{ g._gold=J.get(g)===2; g._star=J.get(g)===1; g._no=g._gold?scrNo(g._r!==undefined?g:scrPick(g).a):0; }); got.sort((a,b)=>b._gold-a._gold); } return got; }finally{ SCRA=null; } }
 function openStocking(kind,y){ if(peekAsk("stk")) return; const L=gt(), el=gfxLayer(), got=kind!==undefined&&STK.got||(STK.got=stkRead());
   const people=a=>new Set(a.map(g=>g.from||"?"+g.t)).size, sn=got.filter(g=>["snowball","pigeon","cloud"].includes(g.type)).length, md=t=>{ const d=gDate(t); return (d.getMonth()+1)+"/"+d.getDate(); }, one=kind?got.filter(g=>g.type===kind):[];
   const shut=()=>{ el.className=""; el.innerHTML=""; el.onclick=null; }, top=()=>el.querySelector(".gx-boxin").scrollTop, play=g=>{ STK.y=top(); openGiftFx(g,false); };
@@ -4940,7 +4938,7 @@ function openStocking(kind,y){ if(peekAsk("stk")) return; const L=gt(), el=gfxLa
   if(one.length){ STK.k=kind; const back=()=>{ sBlip(); openStocking("",STK.m); };
     el.className="on box"; el.innerHTML=`<div class="gx-boxin"><div class="gx-cap">${L.stCap}</div><div class="sgkh">${GA.icon(kind,54)}</div><div class="gx-ttl big">${L.name[kind]}</div>
    <div class="gx-stats"><span>${SG().n(one.length)}</span><span>${L.stFrom(people(one))}</span></div>
-   <div class="gx-items sgkl">${one.map((g,i)=>{ const f=`<span class="f" style="color:${sgkInk(fromAcc(g))}">${fromHTML(g)}</span><span class="d">${md(g.t)}</span>`; return `<button class="gx-it${g._gold?" gold":""}" data-i="${i}">${g._gold?`${LUCK.card(44,"lkgi"+i)}<span class="n">${g._no?SC().no(g._no):SC().gold}</span><span class="s">${f}</span>`:f}</button>`; }).join("")}</div><div class="gx-note">${L.stTap}</div></div>
+   <div class="gx-items sgkl">${one.map((g,i)=>{ const f=`<span class="f" style="color:${sgkInk(fromAcc(g))}">${fromHTML(g)}</span><span class="d">${md(g.t)}</span>`; return `<button class="gx-it${g._gold?" gold":""}" data-i="${i}">${g._gold?`${LUCK.card(44,"lkgi"+i)}<span class="n">${g._no?SC().no(g._no):SC().gold}</span><span class="s">${f}</span>`:f}${g._star?`<svg class="sgks" viewBox="-24 -24 48 48" width="20" height="20">${LUCK.star(0)}</svg>`:""}</button>`; }).join("")}</div><div class="gx-note">${L.stTap}</div></div>
    <div class="actions"><button class="sgkb">${SG().back}</button></div>`;
     el.querySelectorAll(".gx-it").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); play(one[+b.dataset.i]); }));
     el.querySelector(".sgkb").addEventListener("click",e=>{ e.stopPropagation(); back(); }); away(".gx-items",back); el.querySelector(".gx-boxin").scrollTop=y||0; return; }
@@ -5375,7 +5373,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="69";
+const BUILD="2027-01-01a"; const REV="70";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
