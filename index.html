@@ -181,7 +181,7 @@ body.rest .eggline.cast{animation:none!important}body.rest .eggline.cast span{an
 /* overlays */
 .ov{position:absolute;inset:0;background:#EEEEF1;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
 .night .ov{background:#191A1F}
-.ov.on{opacity:1;pointer-events:auto}.ov:not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}:is(.ov,#gsheet,#wsheet,#swap):not(.on) :is(*,*::before,*::after){animation-play-state:paused!important}:is(#gsheet,#wsheet,#swap):not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .6s}#maker .mgrid .orb,.gbb .orb,.sb .orb,.wball .orb{animation:none!important}
+.ov.on{opacity:1;pointer-events:auto}#cardov{pointer-events:auto}/* also while it fades out, so a second tap never lands on the room behind */.ov:not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}:is(.ov,#gsheet,#wsheet,#swap):not(.on) :is(*,*::before,*::after){animation-play-state:paused!important}:is(#gsheet,#wsheet,#swap):not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .6s}#maker .mgrid .orb,.gbb .orb,.sb .orb,.wball .orb{animation:none!important}
 .zcard{width:72%;text-align:center;background:rgba(30,32,38,.92);border:1px solid var(--gl);border-radius:30px;padding:20px 18px 22px;color:#FFF8EC;box-shadow:0 0 0 4px rgba(243,221,176,.18),0 0 40px rgba(227,184,106,.45);animation:pop .5s cubic-bezier(.34,1.4,.64,1) both}
 .zcap{font-family:var(--disp);font-size:10px;letter-spacing:.34em;color:var(--gl)}
 .zorn{width:76%;margin:18px auto 0}.zorn svg{width:100%;height:auto;display:block}
@@ -2056,6 +2056,12 @@ const svgDraw=(img,svg,w,h)=>new Promise((ok,no)=>{ const paint=i=>{ const c=doc
   bare.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace(/<g class="lkswt">.*?<\/g>/g,"")); });
 let DL=null;
 (async()=>{ try{ if(window.claude&&window.claude.use) DL=await window.claude.use("downloads"); }catch(e){ DL=null; } })();
+/* a tap anywhere beside the picture closes it, in all four places that use #cardov. Never from the picture itself (a long press saves it) or close to the photo booth's small buttons,
+   and only when the finger also went down there, a moment after the picture appeared */
+(function(){ const o=$("#cardov"); let t=0, ok=false; const im=()=>o.querySelector(".cwrap>img"), blank=e=>!e.target.closest("img,button,.btgs,.bbtns");
+  o.addEventListener("load",e=>{ if(e.target===im()) t=performance.now(); },true);
+  o.addEventListener("pointerdown",e=>{ const i=im(); ok=o.classList.contains("on")&&!!i&&i.complete&&performance.now()-t>350&&blank(e); });
+  o.addEventListener("click",e=>{ if(ok&&blank(e)&&im()) o.classList.remove("on"); ok=false; }); })();
 function saveCard(){
   const o=$("#cardov"); o.innerHTML=`<div class="cwrap"><div class="cload">${T().making}</div></div>`; o.classList.add("on");
   const done=(src,canvas)=>{
@@ -2250,6 +2256,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2027-01-02","存圖片的畫面更好關掉","Picture screens close more easily","Les images se ferment plus facilement","画像の画面が閉じやすく","a"],
  ["2027-01-02","可以選自己想收到的禮物","Pick the gifts you'd like to get","Choisis les cadeaux qui te font envie","ほしいプレゼントを選べるように","n"],
  ["2027-01-02","畫面最上方的顏色更一致","The top of the screen blends in","Le haut de l'écran se fond mieux","画面上部の色がなじむように","a"],
  ["2027-01-02","聖誕樹上的名字更清楚","Clearer names on the tree","Des prénoms plus lisibles sur le sapin","ツリーの名前が見やすく","a"],
@@ -5500,7 +5507,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="85";
+const BUILD="2027-01-01a"; const REV="86";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
