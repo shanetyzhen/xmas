@@ -57,7 +57,7 @@ body.rest .eggline.cast{animation:none!important}body.rest .eggline.cast span{an
 .view:not(.on),.view:not(.on) *{pointer-events:none!important}
 /* 12/23: whatever is behind an open card or sheet holds still (it is dimmed or blurred), and so do the tree tiers that are scrolled out of sight */
 /* 12/26: everything that moves without end, by name (a * here made each opening and closing slow). A new endless animation on a page goes on this list */
-#app:has(>.ov.on,>#gsheet.on,>#wsheet.on,>#swap.on,>#instov.on,>#gfx.on.card,>#gfx.on.box,>#gfx.on.lk,>#gfx.on.eggfx)>.view :is(.xrg,.xrh,.xsh>i,.gtwk,.xst,.hint,.pulse,.ld,.tw,.orb,.ball,.room,.sglow,.base>i,.rays,.wicon>svg,.pspn,.gx-tw,.gx-box,.rain>g,.rgg,.lkl0,.lkl1,.lkl2,.lkl3,.gm-al,.gm-ar,.gm-ll,.gm-lr,.gm-b,.b1,.wobj,.wb,.wcapobj,.gbhint,.wcp,.rec,.bf,.bscan,.vtarr,.gsec,.gstf,.gnew,.gx-col>i,.wfk,.eggline span),#app:has(>.ov.on,>#gsheet.on,>#wsheet.on,>#swap.on,>#instov.on,>#gfx.on.card,>#gfx.on.box,>#gfx.on.lk,>#gfx.on.eggfx)>.gsnow svg,#app:has(>.ov.on,>#gsheet.on,>#wsheet.on,>#swap.on,>#instov.on,>#gfx.on.card,>#gfx.on.box,>#gfx.on.lk,>#gfx.on.eggfx)>.hall i::after,#village .tier.off :is(.rgg,.rain g,.gx-tw,.gtwk),#village .mv :is(.rgg,.rain g,.gx-tw,.gtwk),#village .mv .tstar *,#village .tstar.off *,#world .wfk{animation-play-state:paused!important}
+#app:has(>.ov.on,>#gsheet.on,>#wsheet.on,>#instov.on,>#gfx.on.card,>#gfx.on.box,>#gfx.on.lk,>#gfx.on.eggfx)>.view :is(.xrg,.xrh,.xsh>i,.gtwk,.xst,.hint,.pulse,.ld,.tw,.orb,.ball,.room,.sglow,.base>i,.rays,.wicon>svg,.pspn,.gx-tw,.gx-box,.rain>g,.rgg,.lkl0,.lkl1,.lkl2,.lkl3,.gm-al,.gm-ar,.gm-ll,.gm-lr,.gm-b,.b1,.wobj,.wb,.wcapobj,.gbhint,.wcp,.vtarr,.gsec,.gstf,.gnew,.gx-col>i,.wfk,.eggline span),#app:has(>.ov.on,>#gsheet.on,>#wsheet.on,>#instov.on,>#gfx.on.card,>#gfx.on.box,>#gfx.on.lk,>#gfx.on.eggfx)>.gsnow svg,#app:has(>.ov.on,>#gsheet.on,>#wsheet.on,>#instov.on,>#gfx.on.card,>#gfx.on.box,>#gfx.on.lk,>#gfx.on.eggfx)>.hall i::after,#village .tier.off :is(.rgg,.rain g,.gx-tw,.gtwk),#village .mv :is(.rgg,.rain g,.gx-tw,.gtwk),#village .mv .tstar *,#village .tstar.off *,#world .wfk{animation-play-state:paused!important}
 .head{position:absolute;top:6%;left:0;right:0;text-align:center;z-index:5}
 .cap{font-family:var(--disp);font-weight:400;font-size:10px;letter-spacing:.36em;color:#7E7F88}
 .night .cap{color:#A3A3AB}
@@ -181,7 +181,7 @@ body.rest .eggline.cast{animation:none!important}body.rest .eggline.cast span{an
 /* overlays */
 .ov{position:absolute;inset:0;background:#EEEEF1;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
 .night .ov{background:#191A1F}
-.ov.on{opacity:1;pointer-events:auto}#cardov{pointer-events:auto}/* also while it fades out, so a second tap never lands on the room behind */.ov:not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}:is(.ov,#gsheet,#wsheet,#swap):not(.on) :is(*,*::before,*::after){animation-play-state:paused!important}:is(#gsheet,#wsheet,#swap):not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .6s}#maker .mgrid .orb,.gbb .orb,.sb .orb,.wball .orb{animation:none!important}
+.ov.on{opacity:1;pointer-events:auto}#cardov{pointer-events:auto}/* also while it fades out, so a second tap never lands on the room behind */.ov:not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}:is(.ov,#gsheet,#wsheet):not(.on) :is(*,*::before,*::after){animation-play-state:paused!important}:is(#gsheet,#wsheet):not(.on){visibility:hidden;transition:opacity .3s,visibility 0s linear .6s}#maker .mgrid .orb,.gbb .orb,.wball .orb{animation:none!important}
 .zcard{width:72%;text-align:center;background:rgba(30,32,38,.92);border:1px solid var(--gl);border-radius:30px;padding:20px 18px 22px;color:#FFF8EC;box-shadow:0 0 0 4px rgba(243,221,176,.18),0 0 40px rgba(227,184,106,.45);animation:pop .5s cubic-bezier(.34,1.4,.64,1) both}
 .zcap{font-family:var(--disp);font-size:10px;letter-spacing:.34em;color:var(--gl)}
 .zorn{width:76%;margin:18px auto 0}.zorn svg{width:100%;height:auto;display:block}
@@ -456,7 +456,7 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 /* iOS 26 (WebKit 301108): a home screen app is laid out one status bar too short, and nothing below that line is ever painted, unless the document itself is as tall as the screen. So html stays in the flow with this height; stretching #app instead only cuts off the buttons */
 @media (display-mode: standalone){ html{position:static;overflow:visible;min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));overscroll-behavior:none;background:var(--sbg,#F8F8F9)} body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--sbg,#F8F8F9)} /* keep the buttons and titles about 38px below the status bar area: iOS 26 lays its own blur there (to about 98pt on a 62pt status bar) and anything under it goes soft. Moving #app up was tried 12/20 and blurred the buttons */ #app{position:fixed;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0px);bottom:0;height:auto;margin:0} #mute,#bell,#tutb{top:38px} #bellp{top:78px} }
 /* home screen app at night: the two gold lines run on up behind the clock, so the empty part under the status bar does not look cut off. Only the lines: iOS blurs everything up there */
-@media (display-mode: standalone) and (max-width:430px){ #app{overflow:visible} #gfx.on.lk{overflow:visible}#gfx.on:is(.card,.box,.lk,.fw)::before,:is(#gsheet,#wsheet,#jsheet) .gx-dim::before,#swap::before,#instov::before,#tut::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(160px + env(safe-area-inset-top,0px));background:var(--sbg);z-index:9;pointer-events:none}#tut{overflow:visible} #app .hall i{top:calc(-1*env(safe-area-inset-top,0px))} #app .whall i{top:-100px;height:452px} #app .whall i,#app .hall i{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.7) 22%,#000 42%);mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.7) 22%,#000 42%)} }
+@media (display-mode: standalone) and (max-width:430px){ #app{overflow:visible} #gfx.on.lk{overflow:visible}#gfx.on:is(.card,.box,.lk,.fw)::before,:is(#gsheet,#wsheet,#jsheet) .gx-dim::before,#instov::before,#tut::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(160px + env(safe-area-inset-top,0px));background:var(--sbg);z-index:9;pointer-events:none}#tut{overflow:visible} #app .hall i{top:calc(-1*env(safe-area-inset-top,0px))} #app .whall i{top:-100px;height:452px} #app .whall i,#app .hall i{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.7) 22%,#000 42%);mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.7) 22%,#000 42%)} }
 /* home screen app: the first 38px under the status bar stay empty (iOS blur), so the world page closes up from below to keep its weight in the middle */
 @media (display-mode: standalone){ #world .wcds{margin-top:-4px} #world .wpd[data-go="village"],#world .wpd.wk{margin-top:-9px} #world .whall b{top:343px} #world .wpd[data-go="home"],#world .wpd[data-go="msg"]{margin-top:-14px} #world .wpd[data-go="game"],#world .wpd[data-go="globe"]{margin-top:-18px} #world .winv{margin-top:-22px!important} }
 @media (display-mode: standalone) and (max-width:430px){ #app #world .whall i{height:443px} }
@@ -562,56 +562,11 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .hpill svg{width:22px;height:22px;flex:none}
 .room .visit{position:absolute;z-index:4;opacity:.95}
 #home .hint{bottom:13.5%}
-/* booth */
+/* two tabs at the top of a page (atelier) */
 .bseg{position:absolute;top:112px;left:50%;translate:-50% 0;display:flex;width:220px;border-bottom:1px solid rgba(243,221,176,.25)}
 .bseg button{flex:1;font-family:var(--disp)!important;font-size:10px!important;letter-spacing:.28em;padding:8px 0!important;color:#8E8F98!important;cursor:pointer}.bseg button.on{color:#A0844F!important;box-shadow:inset 0 -2px 0 var(--gl)}.night .bseg button.on{color:var(--gl)!important}
-.bvf{position:absolute;left:34px;top:150px;width:322px;height:470px;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#101115,#1F2127 70%,#16171B);color:#F4F2EE}
-.bmono{position:absolute;font-family:var(--disp);font-size:8.5px;letter-spacing:.32em;color:#8E8F98}
-.rec{color:var(--gl);animation:recb 1s steps(2) infinite}@keyframes recb{50%{opacity:.2}}
-.bnames{font-family:var(--disp);font-weight:500;font-size:15px;letter-spacing:.2em;margin-top:6px;white-space:nowrap}
-.bf{position:absolute;translate:-50% 0;animation:bfb 2.6s ease-in-out infinite;transform-origin:50% 100%}
-.bf svg{display:block}.bf .j{position:absolute;inset:0;opacity:0}
-@keyframes bfb{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-3px) rotate(.8deg)}}
-.bvf.jump .bf{animation:bfj .7s cubic-bezier(.3,1.4,.5,1)}.bvf.jump .bf .j{opacity:1}.bvf.jump .bf .n{opacity:0}
-@keyframes bfj{40%{transform:translateY(-18px)}}
-.bbr{position:absolute;width:18px;height:18px;border-color:var(--gl);border-style:solid}.bbr.tl{left:10px;top:10px;border-width:1.5px 0 0 1.5px}.bbr.tr{right:10px;top:10px;border-width:1.5px 1.5px 0 0}.bbr.bl{left:10px;bottom:10px;border-width:0 0 1.5px 1.5px}.bbr.br{right:10px;bottom:10px;border-width:0 1.5px 1.5px 0}
-.bscan{position:absolute;left:0;right:0;top:0;height:1px;background:var(--gl);box-shadow:0 0 10px var(--gl2);opacity:.5;animation:scan 3.6s linear infinite}@keyframes scan{to{transform:translateY(470px)}}
-.bcnt{position:absolute;left:0;right:0;top:170px;text-align:center;font-family:var(--disp);font-weight:300;font-size:64px;color:#FFF6DF;text-shadow:0 0 18px var(--gl2);z-index:40;pointer-events:none}
-.bcnt.on{animation:cnt .65s ease-out}@keyframes cnt{from{transform:scale(1.4);opacity:0}30%{opacity:1}to{transform:scale(1);opacity:.6}}
-.bcnt.small{font-size:18px;letter-spacing:.3em;top:20px;opacity:1}
-.bflash{position:absolute;inset:0;background:#FFF9EC;opacity:0;z-index:41;pointer-events:none}.bflash.on{animation:bfl .5s ease-out}@keyframes bfl{from{opacity:.95}to{opacity:0}}
-.bsolo{position:absolute;left:0;right:0;top:632px;text-align:center;font-size:12px;color:#8E8F98;letter-spacing:.06em}
-.bopts{position:absolute;left:0;right:0;top:656px;display:flex;justify-content:center;gap:10px}
-.bo{position:relative;width:96px;height:58px;border-radius:6px;border:1px solid rgba(243,221,176,.22)!important;overflow:hidden;background:#17181D!important;cursor:pointer}.bo.on{border-color:var(--gl)!important;box-shadow:0 0 12px rgba(227,184,106,.45)}
-.bo span{position:absolute;left:6px;bottom:4px;font-family:var(--disp);font-size:7px;letter-spacing:.24em;color:#A3A3AB}.bo.on span{color:var(--gl)}
-.bshut{position:absolute;left:50%;bottom:36px;translate:-50% 0;width:66px;height:66px;border-radius:50%;border:1.5px solid var(--gl)!important;display:grid;place-items:center;box-shadow:0 0 18px rgba(227,184,106,.45);cursor:pointer}
-.bshut i{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF6DF,var(--gl2))}.bshut:active i{transform:scale(.92)}
-.bside{position:absolute;bottom:56px;font-family:var(--disp)!important;font-size:10px!important;letter-spacing:.22em;color:#8E8F98!important;cursor:pointer;padding:8px 4px!important}.bside.on{color:#A0844F!important}.night .bside.on{color:var(--gl)!important}
-.bshot img{max-height:68vh;max-width:86%;border-radius:4px;box-shadow:0 0 30px rgba(227,184,106,.35)}.bshot img.strip{max-height:66vh}
-.btgs{display:flex;justify-content:center;gap:14px;margin-top:12px;flex-wrap:wrap}
-.btg{display:flex;align-items:center;gap:5px;font-size:11px;color:#8E8F98}.btg button{padding:4px 11px;border-radius:999px;border:1px solid rgba(160,160,170,.4);background:transparent;font-size:12px}.btg button.on{border-color:var(--gl);color:#A0844F;box-shadow:0 0 8px rgba(227,184,106,.4)}
-.night .btg button.on{color:var(--gl)}
-.bbtns{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}.bbtns button{padding:10px 24px;border-radius:999px;border:1px solid var(--gl);background:rgba(255,255,255,.92);color:#1F2026;font-size:14px;letter-spacing:.1em}.bbtns .gsave{margin:0;background:#24262D;color:#FFF8EC}.bbtns .ctip{margin:0}.night .ctip{color:#BDBDC4}
-.cwrap.bshot{width:86%}
-.bx{position:absolute;top:4.5%;right:6%;width:40px;height:40px;border-radius:50%;border:1px solid var(--gl);background:rgba(255,255,255,.9);color:#1F2026;font-size:16px;z-index:5;box-shadow:0 0 12px rgba(227,184,106,.4)}.night .bx{background:#24262D;color:#FFF8EC}
+.night .ctip{color:#BDBDC4}
 .wmode .hall{opacity:0}.hall{transition:opacity .4s}
-/* swap sheet */
-#swap{position:absolute;inset:0;z-index:92;background:rgba(10,10,14,.55);opacity:0;pointer-events:none;transition:opacity .3s}
-#swap.on{opacity:1;pointer-events:auto}
-#swap .sheet{position:absolute;left:0;right:0;bottom:0;height:68%;background:#17181D;color:#F4F2EE;border-top:1px solid var(--gl);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5),0 -1px 18px rgba(227,184,106,.25);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.3,1);display:flex;flex-direction:column}
-#swap.on .sheet{transform:none}
-.grab{display:block;width:40px;height:3px;border-radius:3px;background:#4A4C55;margin:10px auto 0}
-.shd{display:flex;justify-content:space-between;align-items:baseline;padding:12px 22px 0}.shd .wcap{color:var(--gl)}
-.sttl{font-size:17px;font-weight:400;letter-spacing:.12em;margin-top:3px}.scount{font-family:var(--disp);font-size:12px;color:#A3A3AB}.scount b{color:var(--gl);font-size:16px}
-.ssearch{margin:12px 22px 0;height:38px;border-radius:10px;border:1px solid rgba(243,221,176,.3);display:flex;align-items:center;padding:0 12px;gap:8px}
-.ssearch input{flex:1;background:transparent;border:0;outline:0;color:#F4F2EE;font:inherit;font-size:14px}
-.stabs{display:flex;gap:8px;padding:10px 22px 0}.stabs button{font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid rgba(243,221,176,.3);background:transparent;color:#A3A3AB}.stabs button.on{border-color:var(--gl);color:var(--gl)}
-.sgrid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px 0;padding:10px 16px 90px;align-content:start;scrollbar-width:none}
-.sb{position:relative;display:grid;justify-items:center;background:transparent;border:0;color:#A3A3AB;opacity:.8}.sb svg{width:58px;height:auto}.sb span{font-size:9.5px;margin-top:-3px}
-.sb.on{opacity:1;color:var(--gl);filter:drop-shadow(0 0 6px #FFF1CF) drop-shadow(0 0 12px rgba(255,205,120,.9))}
-.sb em{position:absolute;right:6px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--gl);color:#24262D;font:600 10px var(--disp);font-style:normal;display:grid;place-items:center}
-.sempty{grid-column:1/-1;text-align:center;font-size:12px;color:#8E8F98;padding:30px 0}
-.sdone{position:absolute;left:22px;right:22px;bottom:24px;height:46px;border-radius:999px;background:#24262D;border:1px solid var(--gl);color:#FFF8EC;font-size:14px;letter-spacing:.14em;box-shadow:0 0 16px rgba(227,184,106,.45)}
 
 /* atelier + people */
 .atprev{position:absolute;left:50%;top:166px;translate:-50% 0;height:440px;aspect-ratio:9/16;display:grid;place-items:center;border-radius:4px;box-shadow:0 0 0 1px rgba(200,174,122,.6),0 18px 40px rgba(0,0,0,.25)}
@@ -634,8 +589,6 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 .prn{font-size:11px;color:#8E8F98;margin-top:8px;line-height:1.6}
 .zcard.pr .gsave{margin-top:14px}
 .atacts{gap:8px}.atacts button{padding:11px 16px!important;font-size:13px!important}.atacts button:first-child{background:transparent!important;box-shadow:none!important;border-color:rgba(160,160,170,.4)!important;color:inherit!important}
-.zphoto{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 20px;border-radius:999px;border:1px solid var(--gl);background:transparent;color:#A0844F;font-size:14px;letter-spacing:.12em;box-shadow:0 0 14px rgba(227,184,106,.35)}
-.night .zphoto{color:var(--gl)}
 
 
 .rhub{position:absolute;left:50%;top:738px;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:9px 20px!important;border-radius:999px;border:1px solid rgba(227,184,106,.6)!important;background:rgba(36,38,45,.85)!important;color:#FFF8EC!important;font-size:13px;letter-spacing:.12em;box-shadow:0 0 18px rgba(227,184,106,.25);cursor:pointer;white-space:nowrap}
@@ -919,8 +872,8 @@ body:not(.gaming) .gground{display:none}
 <div id="app">
   <div class="hall"><i></i><i></i><b></b></div><div class="gsnow"></div>
   <canvas id="fw"></canvas><div id="snowfx"></div>
-  <section id="entry" class="view"></section><section id="intro" class="view"></section><section id="home" class="view"></section><section id="village" class="view"></section><section id="world" class="view"></section><section id="same" class="view"></section><section id="msg" class="view"></section><section id="booth" class="view"></section><section id="capsule" class="view"></section><section id="globe" class="view"></section><section id="plaza" class="view"></section><section id="atelier" class="view"></section><section id="people" class="view"></section><section id="recap" class="view"></section><section id="game" class="view"></section><section id="maker" class="view"></section>
-  <div id="zoom" class="ov"></div><div id="giftov" class="ov"></div><div id="cardov" class="ov"></div><div id="swap"></div><div id="toast"></div><div id="big"></div>
+  <section id="entry" class="view"></section><section id="intro" class="view"></section><section id="home" class="view"></section><section id="village" class="view"></section><section id="world" class="view"></section><section id="same" class="view"></section><section id="msg" class="view"></section><section id="capsule" class="view"></section><section id="globe" class="view"></section><section id="plaza" class="view"></section><section id="atelier" class="view"></section><section id="people" class="view"></section><section id="recap" class="view"></section><section id="game" class="view"></section><section id="maker" class="view"></section>
+  <div id="zoom" class="ov"></div><div id="giftov" class="ov"></div><div id="cardov" class="ov"></div><div id="toast"></div><div id="big"></div>
   <button id="inst" aria-label="add to home screen"><svg viewBox="0 0 24 24" width="15" height="15"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div id="instov"></div>
   <button id="mute" aria-label="聲音開關"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9.500 h3.500 L12 6 v12 l-4.500 -3.500 H4 Z" fill="currentColor"/><path class="w" d="M15 9 q2.500 3 0 6 M17.500 6.500 q4.500 5.500 0 11" stroke="currentColor" stroke-width="1.600" fill="none" stroke-linecap="round"/><path class="x" d="M15.500 9.500 l5 5 M20.500 9.500 l-5 5" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg></button>
   <button id="bell" aria-label="notifications"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 4.2c-3 0-5.2 2.3-5.2 5.4v3.2L5.2 15.6c-.3.5 0 1 .6 1h12.4c.6 0 .9-.5.6-1l-1.6-2.8V9.6c0-3.1-2.2-5.4-5.2-5.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18.6a2.1 2.1 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></button><button id="tutb" type="button" aria-label="help">?</button><div id="bellp"></div>
@@ -1638,7 +1591,7 @@ function runTr(a,b){ if(!a||!b||a===b||!a.animate) return; try{ if(matchMedia("(
 function trChip(){ if(!me||me.id!==SELF_ID||document.getElementById("trchip")) return; const c=document.createElement("button"); c.id="trchip"; c.textContent="轉場 "+TRM;
   c.style.cssText="position:absolute;left:10px;top:10px;z-index:96;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gl);background:rgba(36,38,45,.85);color:var(--gl);font-size:12px;letter-spacing:.08em";
   c.addEventListener("click",()=>{ TRM=TRM%4+1; c.textContent="轉場 "+TRM; try{ localStorage.setItem("xv26-trm",TRM); }catch(e){} }); app.appendChild(c); }
-function show(id){ langMark(); if(GM&&id!=="village") gmSet(false); try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); requestAnimationFrame(()=>smil()); setTimeout(()=>beat(),700); if(id==="world") setTimeout(eggCast,1300); if(id==="village") goldTree.go(); if(id==="village"&&upgradeHQ.go){ const f=upgradeHQ.go; upgradeHQ.go=null; setTimeout(f,400); } app.classList.toggle("wmode",["world","same","msg","booth","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600), setTimeout(bellNudge,4200); }catch(e){} }
+function show(id){ langMark(); if(GM&&id!=="village") gmSet(false); try{ if(me&&id==="msg") LS.set("xv26-msgseen-"+me.id,MSGS.length); setTimeout(bellRefresh,50); }catch(e){} const prevV=document.querySelector(".view.on"); document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id)); try{ runTr(prevV,document.getElementById(id)); }catch(e){} requestAnimationFrame(fixTops); requestAnimationFrame(()=>smil()); setTimeout(()=>beat(),700); if(id==="world") setTimeout(eggCast,1300); if(id==="village") goldTree.go(); if(id==="village"&&upgradeHQ.go){ const f=upgradeHQ.go; upgradeHQ.go=null; setTimeout(f,400); } app.classList.toggle("wmode",["world","same","msg","capsule","globe","plaza","atelier","people","recap","maker","game"].includes(id)); try{ if(id==="world") setTimeout(()=>{ if(typeof tutMaybe==="function") tutMaybe(); },700); if(id==="world"&&prevV&&prevV.id!=="world") setTimeout(instNudge,600), setTimeout(bellNudge,4200); }catch(e){} }
 function fmt(ms,done,floorDays=false){ if(ms<=0) return `<em>${done}</em>`; const m=Math.floor(ms/60000); if(ms<60000) return `${Math.ceil(ms/1000)}<small>${T().s}</small>`;
   if(m>=1440&&(!floorDays||ms>86400000)) return `${(floorDays?Math.floor:Math.ceil)(ms/86400000)}<small>${T().d}</small>`; return `${Math.floor(m/60)}<small>${T().h}</small>${String(m%60).padStart(2,"0")}<small>${T().m}</small>`; }
 const cdsHTML=()=>`<div class="cds"><div class="cd"><span class="k">${T().xmas}</span><span class="v" data-to="x"></span></div><div class="cd"><span class="k">${T().ny}</span><span class="v" data-to="n"></span></div></div>`;
@@ -1940,7 +1893,6 @@ function orbOver(s){ try{ const o=s&&s.querySelector(".orb"), P=s&&s.parentNode;
 function openZoom(d){
     const pend=isMy(d); const z=$("#zoom"); z._d=d;
     z.innerHTML=`<div class="zcard${pend?" locked":""}"><div class="zcap">${pend?"LOCKED":d.id===SELF_ID?`<svg viewBox="-10 -10 20 20" style="width:10px;height:10px;display:inline-block;vertical-align:-1px;margin-right:4px"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="#F3DDB0"/></svg>THE HOST`:"XMAS VILLAGE 2026"}</div><div class="zorn">${pend?baubleSVG(d):`<div class="zbust" style="--a:${d.acc}">${bustSVG(d)}</div>`}</div><div class="zname">${pend?T().mystery:esc(d.tag)}</div>${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&GBOARD[0]&&GBOARD[0].id===d.id?`<div class="zcrn">${G_CROWN_S()}<span>${esc((GTR[curLang()]||GTR.zh).zcr)}</span></div>`:""}${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON&&(gSilver()||{}).id===d.id?`<div class="zcrn">${G_SILVER_S()}<span>${esc(DT().z)}</span></div>`:""}${!pend&&typeof GAME_ON!=="undefined"&&GAME_ON?[["a","zA"],["d","zD"]].map(([k,w])=>(lfTop()[k]||{}).id===d.id?`<div class="zcrn">${LFC_S(k)}<span>${esc(LFL()[w])}</span></div>`:"").join(""):""}${!pend&&GIFT_ON&&(gwBoard()[0]||{}).id===d.id?`<div class="zcrn">${GW_ICON(16)}<span>${esc(GW().zcr)}</span></div>`:""}${pend&&d.hide&&d.state!=="pending"?`<div class="zsay">${WS.hiddenNote}</div>`:pend?`<div class="zsay">${T().preparing}</div><div class="zlater">${T().later}</div>`:(d.say?`<div class="zsay">${esc(clipW(d.say.replace(/\s+/g," "),26))}</div>${vw(d.say)>26?`<div class="zlater">${WS.sayMore}</div>`:""}`:"")}</div>`;
-    const zp=z.querySelector(".zphoto"); if(zp) zp.addEventListener("click",(e)=>{ e.stopPropagation(); z.classList.remove("on"); openBooth(d.id); });
     if(GIFT_ON&&me&&d!==me&&(d.state!=="pending"||!LIVE)){ const zc=z.querySelector(".zcard"), b=document.createElement("button"); b.className="gx-zbtn"; b.innerHTML=`${GA.icon("cocoa",18)}<span>${gt().send}</span>`; zc.appendChild(b); b.addEventListener("click",e=>{ e.stopPropagation(); z.classList.remove("on"); openGiftSheet(d); }); }
     if(GIFT_ON&&me){ const zc=z.querySelector(".zcard"), got=new Set(giftsTo(d.id).map(g=>g.type)), ks=GK.filter(k=>got.has(k)); if(ks.length){ const r=document.createElement("div"); r.className="gx-zs"; r.classList.add("lkz"); r.innerHTML=`<span>${gt().recv(ks.length)}</span><p class="${ks.length>9?"al":""}">${ks.map(k=>`<i>${GA.icon(k,ks.length>9?18:22)}</i>`).join("")}</p>`; zc.appendChild(r); }
       { const G=lkGot(d.id); if(G.length){ const r=document.createElement("div"); r.className="gx-zs lkz lm"; r.innerHTML=`<span>${LT().zoom} ${G.length}/${lkShown().length}</span><p class="${ks.length>9?"al":""}">${G.map(k=>`<i>${GA.icon(k,ks.length>9?18:22)}</i>`).join("")}</p>`; zc.appendChild(r); } }
@@ -2056,9 +2008,9 @@ const svgDraw=(img,svg,w,h)=>new Promise((ok,no)=>{ const paint=i=>{ const c=doc
   bare.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace(/<g class="lkswt">.*?<\/g>/g,"")); });
 let DL=null;
 (async()=>{ try{ if(window.claude&&window.claude.use) DL=await window.claude.use("downloads"); }catch(e){ DL=null; } })();
-/* a tap anywhere beside the picture closes it, in all four places that use #cardov. Never from the picture itself (a long press saves it) or close to the photo booth's small buttons,
+/* a tap anywhere beside the picture closes it, in all places that use #cardov. Never from the picture itself (a long press saves it),
    and only when the finger also went down there, a moment after the picture appeared */
-(function(){ const o=$("#cardov"); let t=0, ok=false; const im=()=>o.querySelector(".cwrap>img"), blank=e=>!e.target.closest("img,button,.btgs,.bbtns");
+(function(){ const o=$("#cardov"); let t=0, ok=false; const im=()=>o.querySelector(".cwrap>img"), blank=e=>!e.target.closest("img,button");
   o.addEventListener("load",e=>{ if(e.target===im()) t=performance.now(); },true);
   o.addEventListener("pointerdown",e=>{ const i=im(); ok=o.classList.contains("on")&&!!i&&i.complete&&performance.now()-t>350&&blank(e); });
   o.addEventListener("click",e=>{ if(ok&&blank(e)&&im()) o.classList.remove("on"); ok=false; }); })();
@@ -2109,78 +2061,70 @@ function saveCard(){
   try{ const st=document.createElement("style"); st.media="(prefers-reduced-motion:no-preference)"; st.textContent=css; document.head.appendChild(st); }catch(e){}
   /* 12/25: they all started at their own moment, so the screen was still redrawn up to 50 times a second in between. Each one is moved by less than a twentieth of a second so they step together */
   const NM=new Set(D.map(d=>d[1]).concat("wfk","rgg","grot","lktw")); beat=()=>{ if(REST||document.hidden) return; try{ document.getAnimations().forEach(a=>{ const n=a.animationName; if(!n||!NM.has(n)||a.playState!=="running"||typeof a.startTime!=="number"||a._bt===a.startTime) return; const T=a.effect.getTiming(); if(T.iterations===Infinity){ const s=a.startTime+T.delay, r=Math.round(s/100)*100-s; if(Math.abs(r)>.5) a.startTime+=r; } a._bt=a.startTime; }); }catch(e){} }; setTimeout(beat,1200); })();
-/* ===== Xmas World: hub, same-as-you, message tree, photo booth, capsule, plaza ===== */
+/* ===== Xmas World: hub, same-as-you, message tree, capsule, plaza ===== */
 const MSG_FORM = "https://forms.gle/rqKJuvsRY4hTdARf6"; /* 留言表單連結 */
 const MSGS = [ /* 留言樹上的留言 */
   {t:"歡迎來到聖誕世界",f:"Shanety"},{t:"今年也謝謝你",f:"Shanety"}];
 const CAP_OPEN = new Date(2027,11,25,0,0,0);
 const CAP_NOTE = "一年過去了，謝謝你還記得回來打開它。不管這一年怎麼樣，你都走到這裡了。"; /* Shanety 寫給大家的一句話，之後換成她自己的 */
 const WS_ZH = {
-  world:"聖誕世界", myRoom:"我的房間", village:"聖誕村", msg:"留言樹", photo:"照相館", capsule:"時光郵筒", plaza:"煙火廣場", same:"跟你一樣的人",
-  litN:(a,b)=>`亮了 ${a} / ${b} 盞燈`, visitor:(n,p)=>`今天是 ${n} 家的${p}來玩`, newMsg:(n)=>`${n} 張留言`, photoSub:"合照・四格拍貼", capSub:"2027.12.25 開",
+  world:"聖誕世界", myRoom:"我的房間", village:"聖誕村", msg:"留言樹", capsule:"時光郵筒", plaza:"煙火廣場", same:"跟你一樣的人",
+  litN:(a,b)=>`亮了 ${a} / ${b} 盞燈`, visitor:(n,p)=>`今天是 ${n} 家的${p}來玩`, newMsg:(n)=>`${n} 張留言`, capSub:"2027.12.25 開",
   plazaSub:"跨年夜 0:00 一起放", sameCat:{weather:"同天氣",acc:"同顏色",pet:"同寵物",wish:"同願望"},
   sameLine:{weather:(n,v)=>`${n} 個人今年也是 ${v}`,acc:(n)=>`${n} 個人跟你選了同一個顏色`,pet:(n,v)=>`${n} 個人也帶了${v}`,wish:(n,v)=>`${n} 個人 2027 也想要${v}`},
   sameNone:"今天還沒有人跟你一樣，明天再看看", sameHint:"選一個，看看誰跟你一樣", you:"你",
   msgHint:"匿名留言樹，點下面掛上想說的話或願望", hang:"我也要掛一張", formSoon:"留言表單快開好了", from:"FROM", anon:"匿名",
-  boothSolo:"只有你一個人 ✦ 按 SWAP 找人一起拍", swapTitle:"找人一起拍", picked:(n)=>`已選 ${n} / 3`, done:"完成", search:"搜尋暱稱",
-  tabSame:"跟你一樣", tabAll:"全部", maxThree:"最多選 3 個人", withPhoto:"一起拍照", frame:"圖框", tone:"色調", white:"白", black:"黑", color:"彩色", mono:"黑白",
-  retake:"重拍", saveImg:"存成圖片", capTitle:"2026 的你，寫了一段話給 2027 的自己", capWhat:"寫一段話給明年的自己，封起來，2027 年聖誕節才打得開", capDays:(d)=>`${d}`, capDaysUnit:"天後打開",
+  capTitle:"2026 的你，寫了一段話給 2027 的自己", capWhat:"寫一段話給明年的自己，封起來，2027 年聖誕節才打得開", capDays:(d)=>`${d}`, capDaysUnit:"天後打開",
   capInside:"✦ 去年寫給自己的一段話<br>✦ 去年的天氣<br>✦ 2027 最想要的", capHow:"明年聖誕，掃卡片 QR 輸入代碼就能打開", capOpened:"去年的你說",
   capEmpty:"去年的你沒有寫，但你今年也辛苦了", capWeather:"去年的天氣", capWish:"2027 最想要",
   plazaTitle:"跨年夜 0:00，所有人的畫面一起放", globe:"今日一句", globeSub:"每天三句", sayMore:"完整的話，去今日一句點玻璃球會遇到 ✦", globeTitle:"點一下玻璃球，聽聽村裡的人對世界說了什麼", globeHint:"點一下玻璃球", globeAgain:"再看一次", globeTmr:"明天會飄出另外三句", globeLeft:(n)=>`今天還可以點 ${n} 次`, globeDone:"今天的三句都看過了 ✦ 明天再來", globeEmpty:"村裡還很安靜 ✦ 明天再來看看", globeMystery:"神秘小人", globeLater:"卡片寄出後，就會知道是誰", saveWait:"12/25 聖誕節才能存卡片 ✦", g1:"點點看你的小人 ✦", g2:"再點點看禮物 ✦", g3a:"你的燈還沒亮 ✦ 按「聖誕世界」去點亮它", g3b:"按「聖誕世界」去看看大家 ✦", plazaNow:"新年快樂 ✦ 煙火正在放"
 };
-Object.assign(WS_ZH,{todaysOld:"點星星回看今天的話", nth:(i)=>`第 ${i} 句`, dayU:"天", close:"關閉", translated:"(translated)", hiddenNote:"這位村民想保持神秘 ✦", enterCode:"輸入卡片上的代碼", codeLbl:"代碼", enter:"進入", codeShort:"代碼是 6 位數字", codeBad:"找不到這個代碼，再看一下卡片"});
+Object.assign(WS_ZH,{todaysOld:"點星星回看今天的話", nth:(i)=>`第 ${i} 句`, dayU:"天", translated:"(translated)", hiddenNote:"這位村民想保持神秘 ✦", enterCode:"輸入卡片上的代碼", codeLbl:"代碼", enter:"進入", codeShort:"代碼是 6 位數字", codeBad:"找不到這個代碼，再看一下卡片"});
 const LANGS=["zh","en","fr","ja"], LANG_LBL={zh:"中",en:"EN",fr:"FR",ja:"日"};
 let ELANG=(()=>{ try{ const s=localStorage.getItem("xv26-lang"); if(LANGS.includes(s)) return s; }catch(e){} try{ const n=(navigator.language||"").toLowerCase(); return !n||n.startsWith("zh")?"zh":n.startsWith("fr")?"fr":n.startsWith("ja")?"ja":"en"; }catch(e){ return "zh"; } })();
 function setLang(l){ if(!LANGS.includes(l)) return; ELANG=l; try{ localStorage.setItem("xv26-lang",l); }catch(e){} }
 const curLang=()=>(me&&meIn)?(me.lang||"zh"):ELANG;
 const WS_TR = {
  fr:{
-  world:"Monde de Noël", myRoom:"Ma chambre", village:"Le village", msg:"L'arbre à messages", photo:"Photomaton", capsule:"Capsule temporelle", plaza:"Place des feux", same:"Comme toi",
-  litN:(a,b)=>`${a} / ${b} lumières allumées`, visitor:(n,p)=>`Aujourd'hui, ${p} de ${n} vient jouer`, newMsg:(n)=>`${n} messages`, photoSub:"Photo de groupe · bande de 4", capK:"Capsule", capSub:"25.12.2027",
+  world:"Monde de Noël", myRoom:"Ma chambre", village:"Le village", msg:"L'arbre à messages", capsule:"Capsule temporelle", plaza:"Place des feux", same:"Comme toi",
+  litN:(a,b)=>`${a} / ${b} lumières allumées`, visitor:(n,p)=>`Aujourd'hui, ${p} de ${n} vient jouer`, newMsg:(n)=>`${n} messages`, capK:"Capsule", capSub:"25.12.2027",
   plazaSub:"Tous ensemble à minuit le 31", sameCat:{weather:"Même météo",acc:"Même couleur",pet:"Même compagnon",wish:"Même vœu"},
   sameLine:{weather:(n,v)=>`${n} personnes ont aussi choisi « ${v} » cette année`,acc:(n)=>`${n} personnes ont choisi la même couleur que toi`,pet:(n,v)=>`${n} personnes ont aussi emmené ${v}`,wish:(n,v)=>`${n} personnes veulent aussi « ${v} » en 2027`},
   sameNone:"Personne ne te ressemble encore aujourd'hui, reviens demain", sameHint:"Choisis-en un pour voir qui te ressemble", you:"Toi",
   msgHint:"Anonyme. Accroche un mot en bas", hang:"Accrocher le mien", formSoon:"Le formulaire arrive bientôt", from:"FROM", anon:"Anonyme",
-  boothSolo:"Tu es seul ✦ appuie sur SWAP pour inviter quelqu'un", swapTitle:"Prendre une photo ensemble", picked:(n)=>`${n} / 3 choisis`, done:"OK", search:"Chercher un pseudo",
-  tabSame:"Comme toi", tabAll:"Tous", maxThree:"3 personnes maximum", withPhoto:"Photo ensemble", frame:"Cadre", tone:"Ton", white:"Blanc", black:"Noir", color:"Couleur", mono:"N&B",
-  retake:"Reprendre", saveImg:"Enregistrer l'image", capTitle:"Le toi de 2026 a écrit un mot pour le toi de 2027", capWhat:"Écris un mot pour le toi de l'an prochain. Il reste scellé jusqu'à Noël 2027.", capDays:(d)=>`${d}`, capDaysUnit:"jours avant l'ouverture",
+  capTitle:"Le toi de 2026 a écrit un mot pour le toi de 2027", capWhat:"Écris un mot pour le toi de l'an prochain. Il reste scellé jusqu'à Noël 2027.", capDays:(d)=>`${d}`, capDaysUnit:"jours avant l'ouverture",
   capInside:"✦ Ton mot à toi-même<br>✦ Ta météo de l'an dernier<br>✦ Ton vœu pour 2027", capHow:"À Noël prochain, rouvre-la avec ta carte", capOpened:"Le toi de l'an dernier a dit",
   capEmpty:"Tu n'avais rien écrit l'an dernier, mais tu as bien travaillé cette année aussi", capWeather:"Ta météo de l'an dernier", capWish:"Ton vœu pour 2027",
   plazaTitle:"À minuit le 31, les écrans de tout le monde s'illuminent ensemble", globe:"Mot du jour", globeSub:"Trois par jour", sayMore:"Le message entier t'attend dans le Mot du jour ✦", globeTitle:"Touche la boule pour écouter le village", globeHint:"Touche la boule", globeAgain:"Revoir", globeTmr:"Trois autres mots arriveront demain", globeLeft:(n)=>`Encore ${n} aujourd'hui`, globeDone:"Tu as lu les trois mots du jour ✦ reviens demain", globeEmpty:"Le village est encore calme ✦ reviens demain", globeMystery:"Personnage mystère", globeLater:"Tu sauras qui c'est quand sa carte sera envoyée", saveWait:"Tu pourras créer ta carte le 25 décembre ✦", g1:"Touche ton personnage ✦", g2:"Maintenant, touche le cadeau ✦", g3a:"Ta lumière n'est pas encore allumée ✦ va dans « Monde de Noël » pour l'allumer", g3b:"Va dans « Monde de Noël » pour voir tout le monde ✦", plazaNow:"Bonne année ✦ les feux d'artifice commencent",
-  todaysOld:"Touche une étoile pour relire", nth:(i)=>`Mot ${i}`, dayU:"j", close:"Fermer", translated:"(traduit)", hiddenNote:"Ce villageois préfère rester mystérieux ✦",
+  todaysOld:"Touche une étoile pour relire", nth:(i)=>`Mot ${i}`, dayU:"j", translated:"(traduit)", hiddenNote:"Ce villageois préfère rester mystérieux ✦",
   enterCode:"Entre le code écrit sur ta carte", codeLbl:"Code", enter:"Entrer", codeShort:"Le code fait 6 chiffres", codeBad:"Code introuvable, vérifie ta carte"
  },
  ja:{
-  world:"クリスマスワールド", myRoom:"わたしの部屋", village:"クリスマス村", msg:"メッセージツリー", photo:"写真館", capsule:"タイムカプセル", plaza:"花火広場", same:"あなたと同じ人",
-  litN:(a,b)=>`${a} / ${b} の灯りがついた`, visitor:(n,p)=>`今日は ${n} さんの${p}が遊びに来た`, newMsg:(n)=>`メッセージ ${n} 件`, photoSub:"集合写真・4コマ", capSub:"2027.12.25 に開く",
+  world:"クリスマスワールド", myRoom:"わたしの部屋", village:"クリスマス村", msg:"メッセージツリー", capsule:"タイムカプセル", plaza:"花火広場", same:"あなたと同じ人",
+  litN:(a,b)=>`${a} / ${b} の灯りがついた`, visitor:(n,p)=>`今日は ${n} さんの${p}が遊びに来た`, newMsg:(n)=>`メッセージ ${n} 件`, capSub:"2027.12.25 に開く",
   plazaSub:"大晦日 0:00 にみんなで", sameCat:{weather:"同じ天気",acc:"同じ色",pet:"同じ相棒",wish:"同じ願い"},
   sameLine:{weather:(n,v)=>`${n} 人も今年は「${v}」`,acc:(n)=>`${n} 人があなたと同じ色を選んだ`,pet:(n,v)=>`${n} 人も${v}を連れてきた`,wish:(n,v)=>`${n} 人も 2027 は「${v}」がほしい`},
   sameNone:"今日はまだ同じ人がいないよ、また明日見てみて", sameHint:"ひとつ選んで、誰が同じか見てみよう", you:"あなた",
   msgHint:"匿名の木。下から願いごとを掛けよう", hang:"わたしも掛ける", formSoon:"メッセージフォームはもうすぐ", from:"FROM", anon:"匿名",
-  boothSolo:"今はあなただけ ✦ SWAP で誰かと一緒に撮ろう", swapTitle:"一緒に撮る人を選ぶ", picked:(n)=>`${n} / 3 選択中`, done:"完了", search:"ニックネームで検索",
-  tabSame:"同じ人", tabAll:"全員", maxThree:"最大 3 人まで", withPhoto:"一緒に撮る", frame:"フレーム", tone:"トーン", white:"白", black:"黒", color:"カラー", mono:"モノクロ",
-  retake:"撮り直す", saveImg:"画像を保存", capTitle:"2026 のあなたが、2027 の自分にメッセージを書いた", capWhat:"来年の自分にメッセージを書いて封をしよう。2027年のクリスマスまで開けられないよ。", capDays:(d)=>`${d}`, capDaysUnit:"日後に開く",
+  capTitle:"2026 のあなたが、2027 の自分にメッセージを書いた", capWhat:"来年の自分にメッセージを書いて封をしよう。2027年のクリスマスまで開けられないよ。", capDays:(d)=>`${d}`, capDaysUnit:"日後に開く",
   capInside:"✦ 去年の自分へのメッセージ<br>✦ 去年の天気<br>✦ 2027 にいちばんほしいもの", capHow:"来年のクリスマス、カードの QR で開けるよ", capOpened:"去年のあなたはこう言った",
   capEmpty:"去年のあなたは何も書かなかったけど、今年もおつかれさま", capWeather:"去年の天気", capWish:"2027 にほしいもの",
   plazaTitle:"大晦日 0:00、みんなの画面で一斉に", globe:"今日のひとこと", globeSub:"毎日3つ", sayMore:"全文は「今日のひとこと」のガラス玉で ✦", globeTitle:"ガラス玉をタップして村の声を聞こう", globeHint:"ガラス玉をタップ", globeAgain:"もう一度", globeTmr:"明日はまた別の3つが届く", globeLeft:(n)=>`今日はあと ${n} 回`, globeDone:"今日の3つはぜんぶ見たよ ✦ また明日", globeEmpty:"村はまだ静か ✦ また明日見てみて", globeMystery:"ひみつの住人", globeLater:"カードが送られたら誰かわかる", saveWait:"カードは 12/25 のクリスマスに保存できる ✦", g1:"自分のキャラをタップしてみて ✦", g2:"次はプレゼントをタップ ✦", g3a:"まだ灯りがついてないよ ✦「クリスマスワールド」で灯そう", g3b:"「クリスマスワールド」でみんなを見に行こう ✦", plazaNow:"あけましておめでとう ✦ 花火が上がってる",
-  todaysOld:"星をタップして今日のひとことを見返す", nth:(i)=>`${i} つ目`, dayU:"日", close:"閉じる", translated:"(翻訳)", hiddenNote:"この住人はひみつのままでいたいみたい ✦",
+  todaysOld:"星をタップして今日のひとことを見返す", nth:(i)=>`${i} つ目`, dayU:"日", translated:"(翻訳)", hiddenNote:"この住人はひみつのままでいたいみたい ✦",
   enterCode:"カードに書かれたコードを入力", codeLbl:"コード", enter:"入る", codeShort:"コードは6桁の数字", codeBad:"コードが見つからない、カードをもう一度見てみて"
  },
  en:{
-  world:"Xmas World", myRoom:"My room", village:"The village", msg:"Message tree", photo:"Photo booth", capsule:"Time capsule", plaza:"Firework plaza", same:"People like you",
-  litN:(a,b)=>`${a} / ${b} lights on`, visitor:(n,p)=>`${n}'s ${p} came to visit today`, newMsg:(n)=>`${n} messages`, photoSub:"Group photo · 4-cut strip", capSub:"Opens 2027.12.25",
+  world:"Xmas World", myRoom:"My room", village:"The village", msg:"Message tree", capsule:"Time capsule", plaza:"Firework plaza", same:"People like you",
+  litN:(a,b)=>`${a} / ${b} lights on`, visitor:(n,p)=>`${n}'s ${p} came to visit today`, newMsg:(n)=>`${n} messages`, capSub:"Opens 2027.12.25",
   plazaSub:"Together at midnight on NYE", sameCat:{weather:"Same weather",acc:"Same colour",pet:"Same buddy",wish:"Same wish"},
   sameLine:{weather:(n,v)=>`${n} people were also "${v}" this year`,acc:(n)=>`${n} people picked the same colour as you`,pet:(n,v)=>`${n} people also brought ${v}`,wish:(n,v)=>`${n} people also want "${v}" in 2027`},
   sameNone:"No one matches you yet today, check again tomorrow", sameHint:"Pick one to see who's like you", you:"You",
   msgHint:"Anonymous. Tap below to hang a note", hang:"Hang one too", formSoon:"The message form is almost ready", from:"FROM", anon:"Anonymous",
-  boothSolo:"It's just you ✦ tap SWAP to invite someone", swapTitle:"Pick who to shoot with", picked:(n)=>`${n} / 3 picked`, done:"Done", search:"Search nickname",
-  tabSame:"Like you", tabAll:"All", maxThree:"Up to 3 people", withPhoto:"Take a photo", frame:"Frame", tone:"Tone", white:"White", black:"Black", color:"Colour", mono:"B&W",
-  retake:"Retake", saveImg:"Save image", capTitle:"You in 2026 wrote a note to you in 2027", capWhat:"Write a note to next year's you. It stays sealed until Christmas 2027.", capDays:(d)=>`${d}`, capDaysUnit:"days until it opens",
+  capTitle:"You in 2026 wrote a note to you in 2027", capWhat:"Write a note to next year's you. It stays sealed until Christmas 2027.", capDays:(d)=>`${d}`, capDaysUnit:"days until it opens",
   capInside:"✦ Your note to yourself<br>✦ Last year's weather<br>✦ What you want in 2027", capHow:"Open it next Christmas with your card's QR", capOpened:"Last year you said",
   capEmpty:"You didn't write anything last year, but you did well this year too", capWeather:"Last year's weather", capWish:"Wanted in 2027",
   plazaTitle:"At midnight on NYE, everyone's screens light up together", globe:"Today's word", globeSub:"Three a day", sayMore:"The full message is waiting in Today's word ✦", globeTitle:"Tap the globe to hear the village", globeHint:"Tap the snow globe", globeAgain:"See again", globeTmr:"Three new words float in tomorrow", globeLeft:(n)=>`${n} left today`, globeDone:"You've seen today's three ✦ come back tomorrow", globeEmpty:"The village is still quiet ✦ come back tomorrow", globeMystery:"Mystery villager", globeLater:"You'll know who once their card is sent", saveWait:"You can save your card on 12/25 ✦", g1:"Tap your character ✦", g2:"Now tap the gift ✦", g3a:"Your light isn't on yet ✦ go to \"Xmas World\" to light it", g3b:"Go to \"Xmas World\" to see everyone ✦", plazaNow:"Happy New Year ✦ fireworks are on",
-  todaysOld:"Tap a star to see today's words again", nth:(i)=>`Word ${i}`, dayU:"d", close:"Close", translated:"(translated)", hiddenNote:"This villager prefers to stay a mystery ✦",
+  todaysOld:"Tap a star to see today's words again", nth:(i)=>`Word ${i}`, dayU:"d", translated:"(translated)", hiddenNote:"This villager prefers to stay a mystery ✦",
   enterCode:"Enter the code on your card", codeLbl:"Code", enter:"Enter", codeShort:"The code is 6 digits", codeBad:"Code not found, check your card again"
  }
 };
@@ -3080,121 +3024,9 @@ function plazaTick(){ const el=$("#plazaCd"); if(!el||document.hidden) return; c
   el.innerHTML=`${d}<small>${WS.dayU}</small>${z(h)}:${z(m)}:${z(s)}`; }
 setInterval(()=>{ if($("#plaza.on")) plazaTick(); },500);
 
-/* ---------- photo booth ---------- */
-const BOOTH={ids:[], mode:"group", bg:"hall", busy:false, comp:null, frame:"black", tone:"color", sel:[], tab:"same", q:""};
-const LAY={1:[[0,0,1.18]],2:[[-46,0,1.06],[46,0,1.06]],3:[[-78,-6,.92],[0,4,1.04],[78,-6,.92]],4:[[-104,-14,.8],[-36,2,.92],[36,2,.92],[104,-14,.8]]};
-const boothPeople=()=>{ const o=BOOTH.ids.map(id=>PEOPLE.find(p=>p.id===id)).filter(Boolean); const n=o.length+1, c=Math.floor(n/2); const a=[...o]; a.splice(c,0,me); return a; };
-const bgArt=(k,w,h)=>{ /* tree, hall, sky backdrops in viewfinder coordinates */
-  const bars=[w*.16,w*.84].map(x=>`<rect x="${x-1.2}" y="0" width="2.4" height="${h*.74}" fill="${GL}"/><rect x="${x-5}" y="0" width="10" height="${h*.74}" fill="${GL2}" opacity=".25" filter="url(#gw)"/>`).join("");
-  const floor=`<rect x="0" y="${h*.74}" width="${w}" height="1.6" fill="${GL}"/>`;
-  if(k==="tree") return `<path d="M${w/2} ${h*.08} L${w*.14} ${h*.74} Q${w/2} ${h*.8} ${w*.86} ${h*.74} Z" fill="rgba(255,255,255,.05)" stroke="#5A5D68"/>${[.3,.5,.68].map((t,i)=>`<path d="M${w/2-w*.36*t*1.3} ${h*(.08+.66*t)} Q${w/2} ${h*(.11+.66*t)} ${w/2+w*.36*t*1.3} ${h*(.08+.66*t)}" fill="none" stroke="${GL}" stroke-width="1.2" opacity=".8"/>`).join("")}<path d="${star4p(w/2,h*.08,9)}" fill="#FFF6DF" stroke="${GL2}"/>${floor}`;
-  if(k==="sky") return [...Array(34)].map((_,i)=>`<circle cx="${((i*73)%w).toFixed(0)}" cy="${((i*41)%(h*.7)).toFixed(0)}" r="${i%4?.8:1.6}" fill="${i%3?"#fff":GL}" opacity="${i%3?.5:.9}"/>`).join("")+burstSVG(w*.22,h*.2,w*.12,12)+burstSVG(w*.78,h*.14,w*.15,16)+floor;
-  return bars+floor; };
-function openBooth(withId){
-  if(withId){ BOOTH.ids=[withId]; } BOOTH.ids=BOOTH.ids.filter(id=>id!==me.id).slice(0,3);
-  const ps=boothPeople(), L=LAY[ps.length], n=ps.length;
-  const figs=dressed(()=>ps.map((p,k)=>{ const [dx,dy,sc]=L[k], h=176*sc; return `<div class="bf" style="left:calc(50% + ${dx}px);bottom:${86+dy}px;z-index:${20-Math.round(Math.abs(dx)/10)};animation-delay:${(-k*.41).toFixed(2)}s"><div class="n">${figOf(p).replace('viewBox="0 0 400 800"','viewBox="40 80 320 720" height="'+h.toFixed(0)+'"')}</div><div class="j">${figOf(p,{joy:true}).replace('viewBox="0 0 400 800"','viewBox="40 80 320 720" height="'+h.toFixed(0)+'"')}</div></div>`; }).join(""));
-  const opt=(k,label,inner)=>`<button class="bo${BOOTH.bg===k?" on":""}" data-bg="${k}"><svg viewBox="0 0 96 58" width="96" height="58">${inner}</svg><span>${label}</span></button>`;
-  $("#booth").innerHTML=wv(`${wHead("PHOTO BOOTH",WS.photo)}<div class="bseg"><button data-m="group" class="${BOOTH.mode==="group"?"on":""}">GROUP</button><button data-m="cut" class="${BOOTH.mode==="cut"?"on":""}">4-CUT</button></div>
-    <div class="bvf"><svg width="322" height="470" viewBox="0 0 322 470" style="position:absolute;inset:0">${bgArt(BOOTH.bg,322,470)}<ellipse cx="161" cy="404" rx="135" ry="32" fill="${GL2}" opacity=".12"/></svg>
-      <div class="bmono" style="left:18px;top:16px"><span class="rec">●</span> LIVE</div><div class="bmono" style="right:18px;top:16px">XW-2026 · <span class="bclock"></span></div>
-      <div style="position:absolute;top:46px;left:0;right:0;text-align:center"><div class="bmono" style="position:static;color:${GL}">XMAS WORLD 2026</div><div class="bnames">${ps.map(p=>esc(p.tag).toUpperCase()).join(" · ")}</div></div>
-      <div style="position:absolute;left:50%;bottom:64px;translate:-50% 0">${pedSVG(n>2?270:220,true)}</div>${figs}
-      <i class="bbr tl"></i><i class="bbr tr"></i><i class="bbr bl"></i><i class="bbr br"></i><div class="bscan"></div><div class="bcnt"></div><div class="bflash"></div>
-      <div class="bmono" style="left:0;right:0;bottom:14px;text-align:center">A LITTLE SPACE MADE BY @SHANETYZHEN</div></div>
-    ${n===1?`<div class="bsolo">${WS.boothSolo}</div>`:""}
-    <div class="bopts">${opt("tree","TREE",`<path d="M48 8 L30 48 Q48 53 66 48 Z" fill="none" stroke="#C9CCD6"/><path d="M30 48 Q48 53 66 48" stroke="${GL}" fill="none"/>`)}${opt("hall","HALL",`<rect x="18" y="0" width="1.5" height="40" fill="${GL}"/><rect x="76" y="0" width="1.5" height="40" fill="${GL}"/><rect x="0" y="40" width="96" height="1.2" fill="${GL}"/>`)}${opt("sky","NIGHT SKY",[[24,18],[60,12],[78,26],[40,30],[14,34],[86,10]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?1:1.6}" fill="${GL}"/>`).join("")+`<rect x="0" y="44" width="96" height="1.2" fill="${GL}"/>`)}</div>
-    <button class="bside" style="left:30px" id="bWorld">${WS.world}</button><button class="bside on" style="right:30px" id="bSwap">SWAP ＋</button><button class="bshut" aria-label="${WS.saveImg}"><i></i></button>`);
-  const b=$("#booth");
-  b.querySelectorAll("[data-m]").forEach(x=>x.addEventListener("click",()=>{ BOOTH.mode=x.dataset.m; sBlip(); openBooth(); }));
-  b.querySelectorAll("[data-bg]").forEach(x=>x.addEventListener("click",()=>{ BOOTH.bg=x.dataset.bg; sBlip(); openBooth(); }));
-  $("#bWorld").addEventListener("click",()=>openWorld()); $("#bSwap").addEventListener("click",openSwap);
-  b.querySelector(".bshut").addEventListener("click",shoot);
-  boothClock(); go("booth");
-}
-function boothClock(){ const c=$("#booth .bclock"); if(!c) return; const d=now(); c.textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
-setInterval(boothClock,15000);
-function shoot(){
-  if(BOOTH.busy) return; BOOTH.busy=true; const vf=$("#booth .bvf"), cnt=vf.querySelector(".bcnt"), fl=vf.querySelector(".bflash");
-  const flash=(after)=>{ fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on"); tone(2400,0,.08,"square",.04); noise(0,.12,.08); vf.classList.add("jump"); setTimeout(()=>vf.classList.remove("jump"),700); setTimeout(after,750); };
-  const count=(n,after)=>{ if(n===0){ cnt.textContent=""; after(); return; } cnt.textContent=n; cnt.classList.remove("on"); void cnt.offsetWidth; cnt.classList.add("on"); tone(880,0,.1,"sine",.06); setTimeout(()=>count(n-1,after),650); };
-  if(BOOTH.mode==="group"){ count(3,()=>flash(()=>{ BOOTH.busy=false; BOOTH.comp=null; showShot(); })); }
-  else { BOOTH.comp=compose4(); let k=0; const next=()=>{ if(k>=4){ BOOTH.busy=false; showShot(); return; } cnt.textContent=`0${k+1} / 04`; cnt.classList.add("small"); setTimeout(()=>flash(()=>{ k++; next(); }),500); };
-    count(3,()=>{ next(); }); }
-}
-/* random composition for 4 frames, in a 170x120 frame space */
-const POOL=[{},{joy:true},{wink:true},{mo:"open"},{mo:"smile"},{mo:"cat"},{mo:"o"},{mo:"smirk"},{mo:"fang"},{joy:true,mo:"open"}];
-function compose4(){ const ps=boothPeople(), n=ps.length, base={1:178,2:166,3:154,4:140}[n];
-  return [0,1,2,3].map(()=>{ const order=[...ps].sort(()=>Math.random()-.5), close=Math.random()<.4?Math.floor(Math.random()*n):-1;
-    return order.map((p,k)=>{ const e=POOL[Math.floor(Math.random()*POOL.length)]; let d=n===1?.6+Math.random()*.4:Math.random(); if(k===close) d=1.25;
-      let cx=170*(k+.5)/n+(Math.random()-.5)*(n===1?40:18); if(k===close) cx=cx*.6+85*.4;
-      const sc=k===close?(n===1?1.22:1.32):(.84+.24*d), H=base*sc, up=e.joy?4+Math.round(Math.random()*4):0;
-      return {p,e,cx,H,bottom:-H*(k===close?.47:.35)+(1-Math.min(d,1))*16+up,z:Math.round(d*10),tilt:(Math.random()-.5)*7}; }).sort((a,b)=>a.z-b.z); }); }
 /* --- image builders (SVG strings, then rendered to PNG) --- */
 const flakeSVG=(x,y,r,c,o=1)=>`<g transform="translate(${x} ${y})" stroke="${c}" stroke-width="${(r/6).toFixed(2)}" stroke-linecap="round" fill="none" opacity="${o}"><path d="M0 -${r}V${r}M-${(r*.87).toFixed(1)} -${r/2}L${(r*.87).toFixed(1)} ${r/2}M-${(r*.87).toFixed(1)} ${r/2}L${(r*.87).toFixed(1)} -${r/2}"/></g>`;
-const MONO_F=`<filter id="mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.38" intercept="-0.19"/><feFuncG type="linear" slope="1.38" intercept="-0.19"/><feFuncB type="linear" slope="1.38" intercept="-0.19"/></feComponentTransfer></filter>`;
 const sans=`'Space Grotesk','PingFang TC','Noto Sans TC',sans-serif`;
-const nestFig=(svg,x,y,w,h,extra="")=>svg.replace('<svg viewBox="0 0 400 800"',`<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="0 0 400 800" overflow="visible" ${extra}`);
-function stripSVG(){
-  const comp=BOOTH.comp, white=BOOTH.frame==="white", mono=BOOTH.tone==="mono", ps=boothPeople();
-  const W=600, k=540/170, FH=120*k, top=70, gap=22, bg=white?"#F4F4F6":"#17181D", ink=white?"#1F2026":"#F4F2EE", fr=white?"#D9C08A":GL, H=top+4*FH+3*gap+190;
-  const frames=comp.map((fs,i)=>{ const y=top+i*(FH+gap); const id="fc"+i;
-    const bars=`<rect x="${[8,161,10,159][i]*k}" y="0" width="${1.4*k}" height="${FH}" fill="${GL}" opacity=".8"/>`;
-    const figs=fs.map(f=>{ const w=f.H/2*k, h=f.H*k, x=(f.cx-f.H/4)*k, yy=FH-(f.bottom*k)-h; const cxp=x+w/2, cyp=yy+h*.7;
-      return `<g transform="rotate(${f.tilt.toFixed(1)} ${cxp.toFixed(1)} ${cyp.toFixed(1)})">${nestFig(figOf(f.p,Object.assign({wink:false},f.e)),x,yy,w,h)}</g>`; }).join("");
-    return `<g transform="translate(30 ${y})"><clipPath id="${id}"><rect width="540" height="${FH}"/></clipPath><g clip-path="url(#${id})" ${mono?'filter="url(#mono)"':""}><rect width="540" height="${FH}" fill="${white?"#2A2C33":"#14151A"}"/>${bars}<ellipse cx="${[60,110,70,100][i]*k}" cy="${50*k}" rx="${60*k}" ry="${44*k}" fill="${GL2}" opacity=".08"/>${flakeSVG(60,60,9,"#fff",.5)}${flakeSVG(470,280,7,"#fff",.4)}${figs}</g>
-      <rect width="540" height="${FH}" fill="none" stroke="${fr}" stroke-width="2"/><rect x="12" y="12" width="96" height="30" fill="rgba(16,17,21,.85)"/><text x="60" y="33" text-anchor="middle" font-family="${sans}" font-size="17" letter-spacing="5" fill="#C9CBD2">0${i+1} / 04</text></g>`; }).join("");
-  const names=ps.map(p=>esc(p.tag).toUpperCase()).join(" · ");
-  return {w:W,h:H,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${GWF}${MONO_F}</defs><rect width="${W}" height="${H}" fill="${bg}"/><rect x="3" y="3" width="${W-6}" height="${H-6}" fill="none" stroke="${fr}" stroke-width="2"/>
-    <text x="30" y="48" font-family="${sans}" font-size="18" letter-spacing="8" fill="${white?"#A0844F":GL}">XW-2026</text><text x="${W-30}" y="48" text-anchor="end" font-family="${sans}" font-size="18" letter-spacing="8" fill="#8E8F98">${mono?"MONO":"COLOR"}</text>
-    ${frames}${flakeSVG(W/2-60,H-150,10,white?"#C9A35A":GL)}${flakeSVG(W/2,H-150,15,white?"#C9A35A":GL)}${flakeSVG(W/2+60,H-150,10,white?"#C9A35A":GL)}
-    <text x="${W/2}" y="${H-92}" text-anchor="middle" font-family="${sans}" font-weight="500" font-size="${ps.length>3?24:30}" letter-spacing="4" fill="${ink}">${names}</text>
-    <text x="${W/2}" y="${H-52}" text-anchor="middle" font-family="${sans}" font-size="14" letter-spacing="6" fill="#8E8F98">A LITTLE SPACE MADE BY @SHANETYZHEN</text>
-    ${flakeSVG(4,4,20,white?"#C9A35A":GL)}${flakeSVG(W-4,H-4,20,white?"#C9A35A":GL)}</svg>`}; }
-function groupSVG(){
-  const ps=boothPeople(), L=LAY[ps.length], mono=BOOTH.tone==="mono", W=1080, H=1920, k=W/322, vh=470*k;
-  const figsStr=ps.map((p,i)=>{ const [dx,dy,sc]=L[i], h=176*sc*k, w=h*320/720, x=W/2+dx*k-w/2, y=vh-(86+dy)*k-h;
-    return figOf(p,{joy:true}).replace('<svg viewBox="0 0 400 800"',`<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="40 80 320 720" overflow="visible"`); }).join("");
-  return {w:W,h:H,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${GWF}${MONO_F}<linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101115"/><stop offset=".7" stop-color="#1F2127"/><stop offset="1" stop-color="#16171B"/></linearGradient></defs>
-    <g ${mono?'filter="url(#mono)"':""}><rect width="${W}" height="${H}" fill="url(#gbg)"/><g transform="scale(${k})">${bgArt(BOOTH.bg,322,470)}</g>
-    <ellipse cx="${W/2}" cy="${(470-52)*k}" rx="${W*.42}" ry="70" fill="${GL2}" opacity=".14" filter="url(#gw)"/>${pedSVG(ps.length>2?900:740,true).replace('<svg class="wdisc" viewBox="0 0 200 60"',`<svg x="${W/2-(ps.length>2?450:370)}" y="${(470-64)*k-(ps.length>2?900:740)*.3*.62}" height="${((ps.length>2?900:740)*.3).toFixed(0)}" viewBox="0 0 200 60"`)}${figsStr}</g>
-    <text x="${W/2}" y="150" text-anchor="middle" font-family="${sans}" font-size="26" letter-spacing="14" fill="${GL}">XMAS WORLD 2026</text>
-    <text x="${W/2}" y="230" text-anchor="middle" font-family="${sans}" font-weight="500" font-size="${ps.length>3?44:56}" letter-spacing="8" fill="#F4F2EE">${ps.map(p=>esc(p.tag).toUpperCase()).join(" · ")}</text>
-    <text x="${W/2}" y="${H-150}" text-anchor="middle" font-family="${sans}" font-size="20" letter-spacing="10" fill="${GL}">XW-2026 · ${String(now().getMonth()+1).padStart(2,"0")}.${String(now().getDate()).padStart(2,"0")}</text><text x="${W/2}" y="${H-90}" text-anchor="middle" font-family="${sans}" font-size="22" letter-spacing="8" fill="#8E8F98">A LITTLE SPACE MADE BY @SHANETYZHEN</text>
-    ${flakeSVG(70,70,26,GL)}${flakeSVG(W-70,H-70,26,GL)}</svg>`}; }
-function showShot(){
-  const o=$("#cardov"); const isCut=BOOTH.mode==="cut";
-  const render=()=>{ const r=dressed(()=>isCut?stripSVG():groupSVG()); o.innerHTML=`<div class="cwrap bshot"><div class="cload">${T().making}</div></div>`;
-    const url="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(r.svg), img=new Image();
-    img.onload=async()=>{ let src=url, cv=null; try{ cv=await svgDraw(img,r.svg,r.w,r.h); src=cv.toDataURL("image/png"); }catch(e){ cv=null; }
-      const tg=(key,vals)=>`<div class="btg"><span>${WS[key]}</span>${vals.map(([v,l])=>`<button data-${key}="${v}" class="${BOOTH[key]===v?"on":""}">${l}</button>`).join("")}</div>`;
-      o.innerHTML=`<button class="bx" aria-label="${WS.close}">✕</button><div class="cwrap bshot"><img alt="" src="${src}" class="${isCut?"strip":""}"><div class="btgs">${isCut?tg("frame",[["white",WS.white],["black",WS.black]]):""}${tg("tone",[["color",WS.color],["mono",WS.mono]])}</div>
-        <div class="bbtns"><button class="bretake ghost">${WS.retake}</button>${DL&&cv?`<button class="gsave">${WS.saveImg}</button>`:`<div class="ctip">${T().longPress}</div>`}</div></div>`;
-      o.querySelectorAll("[data-frame]").forEach(b=>b.addEventListener("click",()=>{ BOOTH.frame=b.dataset.frame; render(); }));
-      o.querySelectorAll("[data-tone]").forEach(b=>b.addEventListener("click",()=>{ BOOTH.tone=b.dataset.tone; render(); }));
-      o.querySelector(".bretake").addEventListener("click",()=>o.classList.remove("on")); o.querySelector(".bx").addEventListener("click",()=>o.classList.remove("on"));
-      const sb=o.querySelector(".gsave"); if(sb) sb.addEventListener("click",()=>cv.toBlob(async(blob)=>{ try{ await DL.save({filename:`xmas-world-${isCut?"4cut":"group"}-${Date.now()}.png`,data:blob}); toast(T().saved); }catch(e){ if(!e||e.code!=="declined") toast(T().saveFail); } },"image/png")); };
-    img.onerror=()=>{ o.classList.remove("on"); toast(T().cardFail); }; img.src=url; };
-  o.classList.add("on"); render(); sDing();
-}
-/* swap sheet */
-function openSwap(){
-  BOOTH.sel=[...BOOTH.ids]; BOOTH.q=""; BOOTH.tab="same"; drawSwap(); $("#swap").classList.add("on"); }
-function drawSwap(){
-  const sk=sameKey(); let pool=BOOTH.tab==="same"?sameOf(sk):others(); if(BOOTH.q) pool=others().filter(p=>p.tag.toLowerCase().includes(BOOTH.q.toLowerCase()));
-  const s=$("#swap"); const keepQ=BOOTH.q;
-  s.innerHTML=`<div class="sheet"><i class="grab"></i><div class="shd"><div><div class="wcap">SWAP</div><div class="sttl">${WS.swapTitle}</div></div><div class="scount">${WS.picked(`<b>${BOOTH.sel.length}</b>`)}</div></div>
-    <label class="ssearch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8F98" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="${WS.search}" value="${esc(keepQ)}"></label>
-    <div class="stabs"><button data-t="same" class="${BOOTH.tab==="same"&&!BOOTH.q?"on":""}">${WS.tabSame}</button><button data-t="all" class="${BOOTH.tab==="all"&&!BOOTH.q?"on":""}">${WS.tabAll}</button></div>
-    <div class="sgrid">${pool.map(p=>{ const i=BOOTH.sel.indexOf(p.id); return `<button class="sb${i>=0?" on":""}" data-id="${p.id}">${baubleSVG(p,{})}<span>${esc(p.tag)}</span>${i>=0?`<em>${i+1}</em>`:""}</button>`; }).join("")||`<div class="sempty">${WS.sameNone}</div>`}</div>
-    <button class="sdone">${WS.done}</button></div>`;
-  const inp=s.querySelector("input"); inp.addEventListener("input",()=>{ BOOTH.q=inp.value; const pos=inp.selectionStart; drawSwap(); const ni=$("#swap input"); ni.focus(); try{ ni.setSelectionRange(pos,pos); }catch(e){} });
-  s.querySelectorAll(".stabs button").forEach(b=>b.addEventListener("click",()=>{ BOOTH.tab=b.dataset.t; BOOTH.q=""; drawSwap(); }));
-  s.querySelectorAll(".sb").forEach(b=>b.addEventListener("click",()=>{ const id=b.dataset.id, i=BOOTH.sel.indexOf(id);
-    if(i>=0) BOOTH.sel.splice(i,1); else if(BOOTH.sel.length<3) BOOTH.sel.push(id); else { toast(WS.maxThree); return; } sBlip(); drawSwap(); }));
-  s.querySelector(".sdone").addEventListener("click",()=>{ BOOTH.ids=[...BOOTH.sel]; s.classList.remove("on"); openBooth(); });
-  s.addEventListener("click",(e)=>{ if(e.target===s) s.classList.remove("on"); },{once:true});
-}
 
 /* ===== Atelier (poster + collectible cards) and The People (collective artwork) ===== */
 const COL_EN={"紅":"RED","綠":"GREEN","藍":"BLUE","粉":"PINK","黃":"YELLOW","黑":"BLACK","紫":"VIOLET","橘":"ORANGE","咖啡":"BROWN"};
@@ -3682,13 +3514,13 @@ function eggGo(id){ const p=personOf(id); if(!p) return; VK=treeOf(p); villageBu
 let SBH=null, SBC="", SBK="";
 /* what lies over the page right now, lowest first: [name, r, g, b, how dense]. The strip is the page's colour seen through them, so it comes back by itself when they close, in any order */
 function sbLay(){ const L=[]; if(innerWidth>500) return L; const on=q=>document.querySelector("#app>"+q), g=on("#gfx.on"), c=g&&g.classList, d=[10,10,14,.55];
-  for(const q of ["#gsheet.on","#wsheet.on","#swap.on"]) if(on(q)) L.push([q,...d]);
+  for(const q of ["#gsheet.on","#wsheet.on"]) if(on(q)) L.push([q,...d]);
   if(c){ const k=c.contains("lkfly")||c.contains("lkride")?[11,13,24,1]:c.contains("lk")?g.querySelector(":scope>.lkbx")?[23,25,38,1]:[18,19,24,.93]:c.contains("lqov")?[18,19,24,.96]:c.contains("card")||c.contains("box")?[18,19,24,.9]:c.contains("fw")?[10,10,16,.35]:0; if(k) L.push(["#gfx",...k]); }
   if(on("#jsheet.on")) L.push(["#jsheet",...d]); if(on("#tut.on")) L.push(["#tut",10,11,14,.68]); if(on("#instov.on")) L.push(["#instov",14,15,19,.72]); return L; }
 function sbPaint(){ try{ const n=isNight(), g=document.querySelector("#app>#gfx.on"), H=SBH&&!(g&&/\b(card|box)\b/.test(g.className))?SBH:null, L=H?[]:sbLay(), k=L.map(x=>x[0]).join(); let v=n?[23,24,29]:[248,248,249]; L.forEach(x=>{ v=v.map((o,i)=>o*(1-x[4])+x[i+1]*x[4]); }); const c=H?H.c:"#"+v.map(x=>Math.round(x).toString(16).padStart(2,"0")).join("").toUpperCase(), dark=H||n||v[0]<110;
   if(c===SBC){ SBK=k; return; } const t=H||SBK===k?".8s":(SBK+","+k).split(",").filter((x,i,a)=>x&&a.indexOf(x)===a.lastIndexOf(x)).every(x=>x==="#gfx"||x==="#instov")?"0s":".3s"; SBC=c; SBK=k;
   const d=document.documentElement, m=document.querySelector('meta[name="theme-color"]'), sb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]'); d.style.setProperty("--sbt",t); d.style.setProperty("--sbg",c); if(m) m.setAttribute("content",c); if(sb) sb.setAttribute("content",dark?"black-translucent":"default"); }catch(e){} }
-try{ const a=document.getElementById("app"), O=new MutationObserver(M=>{ if(M.some(m=>m.target===a)) look(); sbPaint(); }), seen=new WeakSet(), look=()=>{ for(const e of a.children) if(/^(gfx|gsheet|wsheet|jsheet|swap|tut|instov)$/.test(e.id)&&!seen.has(e)){ seen.add(e); O.observe(e,{attributes:true,attributeFilter:["class"],childList:e.id==="gfx"}); } }; O.observe(a,{childList:true}); look(); }catch(e){}
+try{ const a=document.getElementById("app"), O=new MutationObserver(M=>{ if(M.some(m=>m.target===a)) look(); sbPaint(); }), seen=new WeakSet(), look=()=>{ for(const e of a.children) if(/^(gfx|gsheet|wsheet|jsheet|tut|instov)$/.test(e.id)&&!seen.has(e)){ seen.add(e); O.observe(e,{attributes:true,attributeFilter:["class"],childList:e.id==="gfx"}); } }; O.observe(a,{childList:true}); look(); }catch(e){}
 function sbDark(c){ const h=SBH={c:c||"#0E0E12"}; sbPaint(); return ()=>{ if(SBH!==h) return; SBH=null; sbPaint(); }; }
 function eggShow(after){ const L=EG(), el=gfxLayer(); EGG_PLAIN=true; let a=""; try{ a=baubleSVG(me,{self:true,mine:true}); }finally{ EGG_PLAIN=false; } const b=baubleSVG(me,{self:true,mine:true});
   LS.set("xv26-eggseen-"+me.id,1); el.onclick=null; el.className="on eggfx"; const sbUndo=sbDark();
@@ -3718,7 +3550,7 @@ function eggLine(){ setTimeout(()=>eggCast("village"),1300); return; const v=$("
 /* it passes twice (once when it holds more than three), once per visit on the home screen and once on the tree. Something new while the site stays open (a jackpot, all 12 gifts) runs by itself, only the new ones.
    had = what has already passed once. Coming back after an hour away counts as a new visit: an iPhone keeps the app in memory and never loads the page again.
    Returns 1 when it runs, 0 when nothing is left, nothing at all when it isn't the moment */
-function eggCast(vw){ vw=vw||"world"; const E=eggCast; E.seen=E.seen||{}; E.had=E.had||new Set(); if(!me||!meIn||!$("#"+vw+".on")||$("#"+vw+" .eggline")||document.querySelector("#gfx.on,#gsheet.on,#jsheet.on,#wsheet.on,#swap.on,#zoom.on,.ov.on,#bellp.on,#tut,#instov.on")) return; const A=eggList(), L=E.seen[vw]?A.filter(x=>!E.had.has(x.k)):A, R=E.seen[vw]?L.filter(x=>!x.scr||x.no):L; if(!R.length) return L.length?undefined:0; const N=R.length>3?1:2, b=eggBar(N,R); if(!b) return 0; E.seen[vw]=true; b.done=()=>R.forEach(x=>E.had.add(x.k)); b.classList.add("cast"); $("#"+vw).appendChild(b); const place=()=>{ try{ const v=$("#"+vw), V=v.getBoundingClientRect(), k=V.width/(v.offsetWidth||V.width)||1, c=v.querySelector(".cd"); if(c&&c.offsetHeight){ const r=c.getBoundingClientRect(); b.style.top=Math.round((r.top-V.top+r.height/2)/k-b.offsetHeight/2)+"px"; } }catch(e){} }; place(); setTimeout(place,700); b.go(); /* k and the second look: on a busy phone the page can still be growing into place */ const bye=()=>{ if(b.isConnected) b.done(); b.classList.add("out"); setTimeout(()=>b.remove(),600); }, sp=b.querySelector("span"); sp.addEventListener("animationend",bye); const D=(parseFloat(sp.style.animationDuration)||11)*1000; setTimeout(bye,D*N+1500); setTimeout(()=>{ if(b.isConnected) b.done(); },D-200); return 1; }
+function eggCast(vw){ vw=vw||"world"; const E=eggCast; E.seen=E.seen||{}; E.had=E.had||new Set(); if(!me||!meIn||!$("#"+vw+".on")||$("#"+vw+" .eggline")||document.querySelector("#gfx.on,#gsheet.on,#jsheet.on,#wsheet.on,#zoom.on,.ov.on,#bellp.on,#tut,#instov.on")) return; const A=eggList(), L=E.seen[vw]?A.filter(x=>!E.had.has(x.k)):A, R=E.seen[vw]?L.filter(x=>!x.scr||x.no):L; if(!R.length) return L.length?undefined:0; const N=R.length>3?1:2, b=eggBar(N,R); if(!b) return 0; E.seen[vw]=true; b.done=()=>R.forEach(x=>E.had.add(x.k)); b.classList.add("cast"); $("#"+vw).appendChild(b); const place=()=>{ try{ const v=$("#"+vw), V=v.getBoundingClientRect(), k=V.width/(v.offsetWidth||V.width)||1, c=v.querySelector(".cd"); if(c&&c.offsetHeight){ const r=c.getBoundingClientRect(); b.style.top=Math.round((r.top-V.top+r.height/2)/k-b.offsetHeight/2)+"px"; } }catch(e){} }; place(); setTimeout(place,700); b.go(); /* k and the second look: on a busy phone the page can still be growing into place */ const bye=()=>{ if(b.isConnected) b.done(); b.classList.add("out"); setTimeout(()=>b.remove(),600); }, sp=b.querySelector("span"); sp.addEventListener("animationend",bye); const D=(parseFloat(sp.style.animationDuration)||11)*1000; setTimeout(bye,D*N+1500); setTimeout(()=>{ if(b.isConnected) b.done(); },D-200); return 1; }
 /* new data only leaves a note (want); it runs when the home screen or the tree has been in view for a few seconds with nothing on top */
 eggCast.want=1; setInterval(()=>{ try{ const E=eggCast, v=document.hidden||REST||GAMING?"":$("#world.on")?"world":$("#village.on")?"village":"", same=v&&v===E.v; E.v=v; if(E.want&&same&&eggCast(v)===0) E.want=0; }catch(e){} },3000);
 document.addEventListener("visibilitychange",()=>{ const E=eggCast; if(document.hidden) E.off=Date.now(); else if(E.off&&Date.now()-E.off>36e5){ E.seen={}; E.had=new Set(); E.want=1; E.v=""; } });
@@ -3936,7 +3768,7 @@ let RWTRY=false;
 /* mine waits for the window; everybody else's is simply there */
 const ringWait=()=>RWTRY||(LIVE&&!!me&&meIn&&!isDemo()&&!isGuest()&&!(typeof VIEW!=="undefined"&&VIEW)&&pushV()==="ok"&&pushState()==="ok"&&!xGot("ring",me.id));
 /* true while the window is up or just went up; n: keep looking that many seconds more */
-function ringWin(n,try_){ if(!try_){ if(!ringWait()) return false; if(GD.tutOK===false||!GD.tutOK||!tutSeen()||GAMING||GM||(typeof LKM!=="undefined"&&LKM)||!document.querySelector("#world.on,#home.on,#village.on")||document.querySelector(".ov.on,#gfx.on,#gsheet.on,#wsheet.on,#swap.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,#maker.on,#giftov.on,.magic")||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))){ if(n>0) setTimeout(()=>ringWin(n-1),1000); return false; } }
+function ringWin(n,try_){ if(!try_){ if(!ringWait()) return false; if(GD.tutOK===false||!GD.tutOK||!tutSeen()||GAMING||GM||(typeof LKM!=="undefined"&&LKM)||!document.querySelector("#world.on,#home.on,#village.on")||document.querySelector(".ov.on,#gfx.on,#gsheet.on,#wsheet.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,#maker.on,#giftov.on,.magic")||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))){ if(n>0) setTimeout(()=>ringWin(n-1),1000); return false; } }
   RWTRY=!!try_; const X=RW_TX[curLang()]||RW_TX.en, el=gfxLayer(), id=me.id, p=me, ball=()=>baubleSVG(p,{self:true,mine:true}); el.onclick=null;
   el.innerHTML=`<div class="gx-card pnud rgwin"><div class="rwst"><i class="rwgl"></i><div class="rwbl">${ball()}</div><svg class="rwbe" viewBox="0 0 28 32"><g transform="translate(-46 -3)">${RING(1)}</g></svg></div><div class="rwtx"><div class="gx-ttl">${X.t}</div><div class="gx-q">${X.d}</div><div class="gx-acts"><button class="gsave gx-rep rwok">${X.b}</button></div></div></div>`;
   el.className="on card"; const be=el.querySelector(".rwbe"); setTimeout(()=>{ if(be.isConnected){ sRing(); ringPush(be); } },420); be.addEventListener("click",()=>{ if(!went){ sRing(); ringPush(be); } }); let went=false;
@@ -4067,7 +3899,7 @@ function lqCard(own){ const s=lqMine(), L=LQ(); if(!s) return; LS.set(lqK(),{...
 /* it comes by itself once a day at most and on three days at most, when nothing else is open; the line in the bell stays until everything is earned */
 const lqK=()=>"xv26-lq-"+(me&&me.id);
 function lqMaybe(){ try{ if(document.hidden||GAMING||!me||!meIn||!LQP.includes(me.id)) return; const d=todayKey(), o=LS.get(lqK(),{})||{}; if(o.d===d||(o.n||0)>=3) return; const v=document.querySelector("#world.on,#home.on,#village.on"), A=lqMaybe;
-  if(!v||document.querySelector(".ov.on,#gfx.on,#gsheet.on,#jsheet.on,#wsheet.on,#swap.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,.magic,#toast.on")||(!LIVE?false:!GD.tutOK)||!tutSeen()||nysWant()||Date.now()<(nysMem.until||0)){ A.q=0; return; }
+  if(!v||document.querySelector(".ov.on,#gfx.on,#gsheet.on,#jsheet.on,#wsheet.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,.magic,#toast.on")||(!LIVE?false:!GD.tutOK)||!tutSeen()||nysWant()||Date.now()<(nysMem.until||0)){ A.q=0; return; }
   if(!A.q){ A.q=Date.now(); return; } if(Date.now()-A.q<2500) return; A.q=0; const s=lqMine(); if(!s) return; LS.set(lqK(),{d,n:(o.n||0)+1}); lqCard(); }catch(e){} }
 setInterval(lqMaybe,1500);
 function lqNote(){ const s=lqMine(); if(!s) return null; const L=LQ(); return {t:Math.max(LQ0,s.T.length?s.T[s.T.length-1]:0),html:`<b>${L.t}</b><br>${s.T.length?esc(lqMore(s)):L.d}`}; }
@@ -4802,7 +4634,7 @@ function hwkNote(){ const n=now().getTime(); return !GIFT_ON||isDemo()||isPeek()
 let hwkMem=0; const HWKGO="xv26-hwkgo", hwkWant=v=>{ try{ if(v===undefined) return +sessionStorage.getItem(HWKGO)||hwkMem; if(v) sessionStorage.setItem(HWKGO,v); else sessionStorage.removeItem(HWKGO); }catch(e){ if(v===undefined) return hwkMem; } hwkMem=v; };
 function hwkGo(){ clearTimeout(hwkGo.t); let n=0, q=0, s=0; const f=()=>{ const t=hwkWant(); if(!t) return; if(Date.now()-t>18e5) return hwkWant(0); let ok=false; try{ ok=!document.hidden&&!!me&&meIn&&!isPeek()&&!!document.querySelector("#world.on,#home.on,#village.on"); if(ok) n++;
     /* the first tutorial, the New Year slip and whatever else opens by itself come first */
-    ok=ok&&tutSeen()&&(!LIVE||!!GD.tutOK||n>40)&&!GAMING&&!GM&&!LKM&&!document.querySelector(".ov.on,#gfx.on,#gsheet.on,#wsheet.on,#jsheet.on,#swap.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,#maker.on,#giftov.on,.magic")&&!(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)); if(ok&&!(typeof VIEW!=="undefined"&&VIEW)&&nysWant()&&s++<30) ok=false; }catch(e){}
+    ok=ok&&tutSeen()&&(!LIVE||!!GD.tutOK||n>40)&&!GAMING&&!GM&&!LKM&&!document.querySelector(".ov.on,#gfx.on,#gsheet.on,#wsheet.on,#jsheet.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,#maker.on,#giftov.on,.magic")&&!(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)); if(ok&&!(typeof VIEW!=="undefined"&&VIEW)&&nysWant()&&s++<30) ok=false; }catch(e){}
     q=ok?q+1:0; if(q>2){ hwkWant(0); return hwkTour(); } hwkGo.t=setTimeout(f,500); }; hwkGo.t=setTimeout(f,500); }
 try{ const u=new URL(location.href); if(u.searchParams.get("go")==="wish"){ hwkWant(Date.now()); u.searchParams.delete("go"); history.replaceState(null,"",u.pathname+u.search+u.hash); } if(hwkWant()) hwkGo(); }catch(e){}
 function hwkTour(){ if(!me||!meIn||isPeek()) return; if(!$("#home.on")){ renderHome(false); show("home"); } setTimeout(()=>{ try{ openStocking(); requestAnimationFrame(hwkSpot); }catch(e){} },60); }
@@ -5296,7 +5128,7 @@ const bellDue=()=>!!me&&(!LIVE||!!GD.tutOK)&&!xGot("ring",me.id);
 function pushDue(st){ return ["off","den","ios","fail"].includes(st)&&!LS.get("xv26-pushoff",0)&&LS.get("xv26-pushask","")!==todayKey()&&(!LIVE||bellDue()||(!!GD.tutOK&&(st==="fail"||!!LS.get("xv26-pushwas",0)))); }
 /* looks for a quiet moment on the home or the hub: after today's surprise box, not over anything open, not while gifts wait to be opened. While something is going on it looks every three seconds only */
 let pbT=0; function pushBell(n,calm){ clearTimeout(pbT); pbT=0; try{ if(!LIVE||!me||!meIn||isDemo()||isGuest()||(typeof VIEW!=="undefined"&&VIEW)||!pushDue(pushState())) return; const op=openedSet(), home=!!$("#home.on");
-  const box=n>60&&GIFT_ON&&lkSeen()&&!LS.get(lkBoxK(),0)&&lkHas(), busy=document.hidden||box||!tutSeen()||GAMING||GM||LKM||!document.querySelector("#home.on,#world.on")||document.querySelector(".ov.on,#gfx.on,#gsheet.on,#wsheet.on,#swap.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,#maker.on,#giftov.on,.magic")||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))||(home&&giftsTo(me.id).some(g=>!op.has(gKey(g))));
+  const box=n>60&&GIFT_ON&&lkSeen()&&!LS.get(lkBoxK(),0)&&lkHas(), busy=document.hidden||box||!tutSeen()||GAMING||GM||LKM||!document.querySelector("#home.on,#world.on")||document.querySelector(".ov.on,#gfx.on,#gsheet.on,#wsheet.on,#zoom.on,#tut,#instov.on,#bellp.on,#entry.on,#intro.on,#maker.on,#giftov.on,.magic")||(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))||(home&&giftsTo(me.id).some(g=>!op.has(gKey(g))));
   calm=busy?0:(calm||0)+1; if(calm>3){ pushNudge(home?"home":"world"); return; } if(n>0) pbT=setTimeout(()=>pushBell(n-1,calm),busy?3000:1000); }catch(e){} }
 /* on entering: look for the first quiet moment of the day */
 function pushAgain(){ if(!pbT) pushBell(90); }
@@ -5507,7 +5339,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="86";
+const BUILD="2027-01-01a"; const REV="87";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
