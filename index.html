@@ -296,8 +296,7 @@ body.rest .eggline.cast{animation:none!important}body.rest .eggline.cast span{an
 .hwkg .on{border-color:var(--gl);background:rgba(243,221,176,.13)}.hwkg .on b{color:#FFF3D6}.hwkg .on u{border-color:var(--gl)}.hwkg .on u svg path{fill:var(--hf);stroke:none}.hwkg.full button:not(.on){border-color:rgba(243,221,176,.16)}.hwkg.full button:not(.on) b{color:#8E8F98}.hwkg.full button:not(.on) u{visibility:hidden}
 .hwks{min-height:1.6em}.hwks.hit{color:#F3DDB0;animation:gxrn .4s}
 .gx-t .gx-n{min-width:17px;height:17px;padding-top:1px}
-@media (max-width:359px){.gx-t .gx-n{left:5px;top:5px}}
-.gx-t{position:relative}.gx-n{position:absolute;left:7px;top:7px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--gl);color:#24262D;font-style:normal;font-size:10px;font-family:var(--disp);display:grid;place-items:center}
+.gx-t{position:relative}.gx-n{position:absolute;left:3px;top:3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--gl);color:#24262D;font-style:normal;font-size:10px;font-family:var(--disp);display:grid;place-items:center}
 .gx-zov{position:absolute;pointer-events:none;z-index:3}.gx-egg{position:absolute;inset:0;pointer-events:none;z-index:5}.gx-tw{animation:gxtw 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes gxtw{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
 .gx-zs{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin-top:10px;font-size:11px;color:#8E8F98}.gx-zs i{display:inline-flex;align-items:center;gap:1px;font-style:normal}.gx-zs b{font-weight:400;font-size:10.5px;color:var(--gl)}
 .gx-per{font-family:var(--disp);font-size:11px;letter-spacing:.18em;color:var(--gl);margin-top:6px}
@@ -5501,7 +5500,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="84";
+const BUILD="2027-01-01a"; const REV="85";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
