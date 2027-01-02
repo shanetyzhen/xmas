@@ -12,7 +12,7 @@
 <title>Xmas World 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--sbg,#F8F8F9);transition:background .8s}
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--sbg,#F8F8F9);transition:background var(--sbt,.8s)}
 body{font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;color:#1F2026;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{position:relative;width:min(100vw,430px);height:100dvh;min-height:620px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#F8F8F9 0%,#ECECEF 62%,#F8F8F9 100%);isolation:isolate;transition:background .8s;--disp:"Space Grotesk","Noto Sans TC",sans-serif;--gl:#F3DDB0;--gl2:#E3B86A}
@@ -449,7 +449,7 @@ html,body{overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}
 /* iOS 26 (WebKit 301108): a home screen app is laid out one status bar too short, and nothing below that line is ever painted, unless the document itself is as tall as the screen. So html stays in the flow with this height; stretching #app instead only cuts off the buttons */
 @media (display-mode: standalone){ html{position:static;overflow:visible;min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));overscroll-behavior:none;background:var(--sbg,#F8F8F9)} body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--sbg,#F8F8F9)} /* keep the buttons and titles about 38px below the status bar area: iOS 26 lays its own blur there (to about 98pt on a 62pt status bar) and anything under it goes soft. Moving #app up was tried 12/20 and blurred the buttons */ #app{position:fixed;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0px);bottom:0;height:auto;margin:0} #mute,#bell,#tutb{top:38px} #bellp{top:78px} }
 /* home screen app at night: the two gold lines run on up behind the clock, so the empty part under the status bar does not look cut off. Only the lines: iOS blurs everything up there */
-@media (display-mode: standalone) and (max-width:430px){ #app{overflow:visible} #app .hall i{top:calc(-1*env(safe-area-inset-top,0px))} #app .whall i{top:-100px;height:452px} #app .whall i,#app .hall i{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.7) 22%,#000 42%);mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.7) 22%,#000 42%)} }
+@media (display-mode: standalone) and (max-width:430px){ #app{overflow:visible} #gfx.on.lk{overflow:visible}#gfx.on:is(.card,.box,.lk,.fw)::before,:is(#gsheet,#wsheet,#jsheet) .gx-dim::before,#swap::before,#instov::before,#tut::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(160px + env(safe-area-inset-top,0px));background:var(--sbg);z-index:9;pointer-events:none}#tut{overflow:visible} #app .hall i{top:calc(-1*env(safe-area-inset-top,0px))} #app .whall i{top:-100px;height:452px} #app .whall i,#app .hall i{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.7) 22%,#000 42%);mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.7) 22%,#000 42%)} }
 /* home screen app: the first 38px under the status bar stay empty (iOS blur), so the world page closes up from below to keep its weight in the middle */
 @media (display-mode: standalone){ #world .wcds{margin-top:-4px} #world .wpd[data-go="village"],#world .wpd.wk{margin-top:-9px} #world .whall b{top:343px} #world .wpd[data-go="home"],#world .wpd[data-go="msg"]{margin-top:-14px} #world .wpd[data-go="game"],#world .wpd[data-go="globe"]{margin-top:-18px} #world .winv{margin-top:-22px!important} }
 @media (display-mode: standalone) and (max-width:430px){ #app #world .whall i{height:443px} }
@@ -2243,6 +2243,7 @@ const W_EASEL=(h)=>`<svg viewBox="0 0 120 120" height="${h}"><path d="M40 112 L5
    To add one, put a new line at the top. The same date is grouped by itself (new, adjusted, fixed in that order), the version number counts itself and the little dot lights up again for everyone.
    A line that must wait gets a time, like "2026-12-26 08:00" (Taiwan): nobody sees it before that. Never name a limited gift or an easter egg here */
 const NB=[
+ ["2027-01-02","畫面最上方的顏色更一致","The top of the screen blends in","Le haut de l'écran se fond mieux","画面上部の色がなじむように","a"],
  ["2027-01-02","聖誕樹上的名字更清楚","Clearer names on the tree","Des prénoms plus lisibles sur le sapin","ツリーの名前が見やすく","a"],
  ["2027-01-02","其他語言的版面更整齊","Tidier layout in every language","Une mise en page plus soignée","各言語の画面をすっきり整理","a"],
  ["2027-01-02","生存被超過時會收到通知","A notice when you're passed in Survival","Une alerte si on te dépasse en Survie","サバイバルで抜かれたら通知が届く","n"],
@@ -3663,7 +3664,16 @@ function eggRow(g){ if(!me) return ""; if(LK.includes(g.type)) return lkRow(g); 
 function eggGo(id){ const p=personOf(id); if(!p) return; VK=treeOf(p); villageBuilt=false; buildVillage(); show("village"); requestAnimationFrame(fixTops);
   setTimeout(()=>{ const o=document.querySelector(`#village .o2[data-i="${PEOPLE.indexOf(p)}"]`); if(o){ o.scrollIntoView({block:"center",behavior:"smooth"}); o.classList.remove("ping"); void o.offsetWidth; o.classList.add("ping"); } },500); }
 /* the status bar goes dark with the overlay (its own colour if it gives one), and comes back to what the hour asks for */
-let SBH=null; function sbPaint(){ try{ const n=isNight(), c=SBH?SBH.c:n?"#17181D":"#F8F8F9", d=document.documentElement, m=document.querySelector('meta[name="theme-color"]'), sb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]'); d.style.setProperty("--sbg",c); if(m) m.setAttribute("content",c); if(sb) sb.setAttribute("content",SBH||n?"black-translucent":"default"); }catch(e){} }
+let SBH=null, SBC="", SBK="";
+/* what lies over the page right now, lowest first: [name, r, g, b, how dense]. The strip is the page's colour seen through them, so it comes back by itself when they close, in any order */
+function sbLay(){ const L=[]; if(innerWidth>500) return L; const on=q=>document.querySelector("#app>"+q), g=on("#gfx.on"), c=g&&g.classList, d=[10,10,14,.55];
+  for(const q of ["#gsheet.on","#wsheet.on","#swap.on"]) if(on(q)) L.push([q,...d]);
+  if(c){ const k=c.contains("lkfly")||c.contains("lkride")?[11,13,24,1]:c.contains("lk")?g.querySelector(":scope>.lkbx")?[23,25,38,1]:[18,19,24,.93]:c.contains("lqov")?[18,19,24,.96]:c.contains("card")||c.contains("box")?[18,19,24,.9]:c.contains("fw")?[10,10,16,.35]:0; if(k) L.push(["#gfx",...k]); }
+  if(on("#jsheet.on")) L.push(["#jsheet",...d]); if(on("#tut.on")) L.push(["#tut",10,11,14,.68]); if(on("#instov.on")) L.push(["#instov",14,15,19,.72]); return L; }
+function sbPaint(){ try{ const n=isNight(), g=document.querySelector("#app>#gfx.on"), H=SBH&&!(g&&/\b(card|box)\b/.test(g.className))?SBH:null, L=H?[]:sbLay(), k=L.map(x=>x[0]).join(); let v=n?[23,24,29]:[248,248,249]; L.forEach(x=>{ v=v.map((o,i)=>o*(1-x[4])+x[i+1]*x[4]); }); const c=H?H.c:"#"+v.map(x=>Math.round(x).toString(16).padStart(2,"0")).join("").toUpperCase(), dark=H||n||v[0]<110;
+  if(c===SBC){ SBK=k; return; } const t=H||SBK===k?".8s":(SBK+","+k).split(",").filter((x,i,a)=>x&&a.indexOf(x)===a.lastIndexOf(x)).every(x=>x==="#gfx"||x==="#instov")?"0s":".3s"; SBC=c; SBK=k;
+  const d=document.documentElement, m=document.querySelector('meta[name="theme-color"]'), sb=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]'); d.style.setProperty("--sbt",t); d.style.setProperty("--sbg",c); if(m) m.setAttribute("content",c); if(sb) sb.setAttribute("content",dark?"black-translucent":"default"); }catch(e){} }
+try{ const a=document.getElementById("app"), O=new MutationObserver(M=>{ if(M.some(m=>m.target===a)) look(); sbPaint(); }), seen=new WeakSet(), look=()=>{ for(const e of a.children) if(/^(gfx|gsheet|wsheet|jsheet|swap|tut|instov)$/.test(e.id)&&!seen.has(e)){ seen.add(e); O.observe(e,{attributes:true,attributeFilter:["class"],childList:e.id==="gfx"}); } }; O.observe(a,{childList:true}); look(); }catch(e){}
 function sbDark(c){ const h=SBH={c:c||"#0E0E12"}; sbPaint(); return ()=>{ if(SBH!==h) return; SBH=null; sbPaint(); }; }
 function eggShow(after){ const L=EG(), el=gfxLayer(); EGG_PLAIN=true; let a=""; try{ a=baubleSVG(me,{self:true,mine:true}); }finally{ EGG_PLAIN=false; } const b=baubleSVG(me,{self:true,mine:true});
   LS.set("xv26-eggseen-"+me.id,1); el.onclick=null; el.className="on eggfx"; const sbUndo=sbDark();
@@ -5444,7 +5454,7 @@ function tutOpen(){ if(!me) return; if(!document.querySelector("#world.on")){ tr
   o.addEventListener("click",e=>e.stopPropagation());
   app.appendChild(o); draw(1); window.addEventListener("resize",tutPlace); requestAnimationFrame(()=>{ place(); o.classList.add("on"); }); setTimeout(place,400); }
 try{ const tb=document.getElementById("tutb"); if(tb) tb.addEventListener("click",e=>{ e.stopPropagation(); try{ const p=$("#bellp"); if(p) p.classList.remove("on"); }catch(_){} tutOpen(); }); }catch(e){}
-const BUILD="2027-01-01a"; const REV="81";
+const BUILD="2027-01-01a"; const REV="82";
 (function(){ const sa=()=>{ try{ return navigator.standalone||matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }; document.addEventListener("visibilitychange",()=>{ try{ if(document.hidden||!sa()||typeof window.__sbN!=="boolean") return; if(isNight()!==window.__sbN&&!G) location.reload(); }catch(e){} }); })();
 /* new version: note it quietly, switch only while nobody is using the page (resting, or just back from the background). Never during a game, a gift opening or typing */
 (function(){ if(!/github\.io$/.test(location.hostname)) return; let busy=false, fresh="", tag0=""; const verOf=t=>{ const m=t.match(/const BUILD="([^"]+)"/), r=t.match(/const REV="([^"]+)"/); return m?m[1]+"."+(r?r[1]:"0"):""; };
